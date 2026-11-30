@@ -24,6 +24,22 @@ The following properties are defined for a SUT, specifically an EUDI Wallet Unit
 | Stored credentials | The Wallet Unit has been issued `default_credential_A`, `default_credential_B`, and `default_credential_C`, and these Credentials remain valid. |
 | Network connectivity | Data connectivity is available and unrestricted. If filtering is applied for an isolated test network, all dependencies, such as DNS and NTP, are provided so that the SUT can operate without restriction. |
 
+### `default_configuration_2`
+
+As `default_configuration_1`, with one difference:
+
+| Property | Setting, contents, or value |
+| --- | --- |
+| Stored credentials | The Wallet Unit has been issued `default_credential_Z` only, and this Credential remains valid. |
+
+### `default_configuration_4`
+
+As `default_configuration_1`, with one difference:
+
+| Property | Setting, contents, or value |
+| --- | --- |
+| Stored credentials | The Wallet Unit has been issued `default_credential_A`, `default_credential_B`, `default_credential_C` and `default_credential_G`, and these Credentials remain valid. |
+
 ## Default credentials
 
 Unless a test case states a deviation, the SD-JWT VC variant of every default credential carries the issuer's signing certificate and its chain, excluding the trust anchor, in the `x5c` header parameter ([HAIP] clause 6.1.1, applied through [CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-05); where the Credential is a QEAA or a PuB-EAA, the protected header also carries `x5u` and `x5t#S256` ([ETSI TS 119 472-1] QEAA-5.6.2-02 and PuB-EAA-5.6.3-02). The mdoc variant carries the MSO signing certificate in the `x5chain` element of the `IssuerAuth` header ([ISO/IEC 18013-5]). A Credential that deviates from this is a named default item (`default_credential_F`), never an unnamed variation in a test step.
@@ -65,6 +81,30 @@ A Credential, specifically an EAA, in SD-JWT VC format only, issued by `Issuer A
 ### `default_credential_F`
 
 The SD-JWT VC variant of `default_credential_A`, issued by `Issuer A`, whose protected header carries no `x5c`, `x5u` or `x5t#S256` parameter; the Issuer's public key is published only through `default_jwt_vc_issuer_metadata_A`. It is not an EUDI-conformant PID or EAA ([HAIP] clause 6.1.1) and serves only the test cases of the JWT VC Issuer Metadata issuer signature mechanism ([SD-JWT VC] sections 3.5 and 5), whose relevancy is `EUDI_generic | EUDI_undefined`.
+
+### `default_credential_Z`
+
+A Credential, specifically an EAA, held in SD-JWT VC format only and issued by `Issuer A`, identified by its SD-JWT VC `vct`. It serves negative cases in which the Verifier requests it in the `ldp_vc` format, which the Wallet Unit does not support.
+
+The Credential has at least the following Attributes:
+
+| Attribute | Type | Value |
+| --- | --- | --- |
+| `attribute_A` | numerical | positive number |
+| `attribute_B` | string | non-empty string consisting of Latin-1 characters, with a maximum length of 64 characters |
+| `attribute_C` | date | valid date in the past |
+
+### `default_credential_G`
+
+A second Credential of the same type as `default_credential_A` (same mdoc `doctype` or SD-JWT VC `vct`), in both mdoc and SD-JWT VC format, issued by `Issuer B` to the same Wallet Unit, with attribute values that differ from those of `default_credential_A`. It is held only in `default_configuration_4`.
+
+The Credential has at least the following Attributes:
+
+| Attribute | Type | Value |
+| --- | --- | --- |
+| `attribute_A` | numerical | positive number, different from the value in `default_credential_A` |
+| `attribute_B` | string | non-empty string consisting of Latin-1 characters, with a maximum length of 64 characters, different from the value in `default_credential_A` |
+| `attribute_C` | date | valid date in the past |
 
 ## Test trust establishment
 
