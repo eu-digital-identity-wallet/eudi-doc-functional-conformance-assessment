@@ -1289,6 +1289,62 @@
          <lastmod>2026-11-30</lastmod>
     </url>
     <url>
+         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/Interaction/MainInteraction/WS_RP_IA_MainInteraction_036/</loc>
+         <lastmod>2026-11-30</lastmod>
+    </url>
+    <url>
+         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/Interaction/MainInteraction/WS_RP_IA_MainInteraction_037/</loc>
+         <lastmod>2026-11-30</lastmod>
+    </url>
+    <url>
+         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/Interaction/MainInteraction/WS_RP_IA_MainInteraction_038/</loc>
+         <lastmod>2026-11-30</lastmod>
+    </url>
+    <url>
+         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/Interaction/MainInteraction/WS_RP_IA_MainInteraction_039/</loc>
+         <lastmod>2026-11-30</lastmod>
+    </url>
+    <url>
+         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/Interaction/MainInteraction/WS_RP_IA_MainInteraction_040/</loc>
+         <lastmod>2026-11-30</lastmod>
+    </url>
+    <url>
+         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/Interaction/MainInteraction/WS_RP_IA_MainInteraction_041/</loc>
+         <lastmod>2026-11-30</lastmod>
+    </url>
+    <url>
+         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/Interaction/MainInteraction/WS_RP_IA_MainInteraction_042/</loc>
+         <lastmod>2026-11-30</lastmod>
+    </url>
+    <url>
+         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/Interaction/MainInteraction/WS_RP_IA_MainInteraction_046/</loc>
+         <lastmod>2026-11-30</lastmod>
+    </url>
+    <url>
+         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/Interaction/MainInteraction/WS_RP_IA_MainInteraction_053/</loc>
+         <lastmod>2026-11-30</lastmod>
+    </url>
+    <url>
+         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/Interaction/MainInteraction/WS_RP_IA_MainInteraction_054/</loc>
+         <lastmod>2026-11-30</lastmod>
+    </url>
+    <url>
+         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/Interaction/MainInteraction/WS_RP_IA_MainInteraction_055/</loc>
+         <lastmod>2026-11-30</lastmod>
+    </url>
+    <url>
+         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/Interaction/MainInteraction/WS_RP_IA_MainInteraction_064/</loc>
+         <lastmod>2026-11-30</lastmod>
+    </url>
+    <url>
+         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/Interaction/MainInteraction/WS_RP_IA_MainInteraction_066/</loc>
+         <lastmod>2026-11-30</lastmod>
+    </url>
+    <url>
+         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/Interaction/MainInteraction/WS_RP_IA_MainInteraction_067/</loc>
+         <lastmod>2026-11-30</lastmod>
+    </url>
+    <url>
          <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/Interaction/MainInteraction/WS_RP_IA_MainInteraction__003/</loc>
          <lastmod>2026-11-30</lastmod>
     </url>
@@ -1465,91 +1521,11 @@
          <lastmod>2026-11-30</lastmod>
     </url>
     <url>
-         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/Interaction/MainInteraction/WS_RP_IA_MainInteraction__036/</loc>
-         <lastmod>2026-11-30</lastmod>
-    </url>
-    <url>
-         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/Interaction/MainInteraction/WS_RP_IA_MainInteraction__037/</loc>
-         <lastmod>2026-11-30</lastmod>
-    </url>
-    <url>
-         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/Interaction/MainInteraction/WS_RP_IA_MainInteraction__038/</loc>
-         <lastmod>2026-11-30</lastmod>
-    </url>
-    <url>
-         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/Interaction/MainInteraction/WS_RP_IA_MainInteraction__039/</loc>
-         <lastmod>2026-11-30</lastmod>
-    </url>
-    <url>
-         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/Interaction/MainInteraction/WS_RP_IA_MainInteraction__040/</loc>
-         <lastmod>2026-11-30</lastmod>
-    </url>
-    <url>
-         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/Interaction/MainInteraction/WS_RP_IA_MainInteraction__041/</loc>
-         <lastmod>2026-11-30</lastmod>
-    </url>
-    <url>
-         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/Interaction/MainInteraction/WS_RP_IA_MainInteraction__042/</loc>
-         <lastmod>2026-11-30</lastmod>
-    </url>
-    <url>
-         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/Interaction/MainInteraction/WS_RP_IA_MainInteraction__043/</loc>
-         <lastmod>2026-11-30</lastmod>
-    </url>
-    <url>
-         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/Interaction/MainInteraction/WS_RP_IA_MainInteraction__046/</loc>
-         <lastmod>2026-11-30</lastmod>
-    </url>
-    <url>
-         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/Interaction/MainInteraction/WS_RP_IA_MainInteraction__049/</loc>
-         <lastmod>2026-11-30</lastmod>
-    </url>
-    <url>
-         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/Interaction/MainInteraction/WS_RP_IA_MainInteraction__052/</loc>
-         <lastmod>2026-11-30</lastmod>
-    </url>
-    <url>
-         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/Interaction/MainInteraction/WS_RP_IA_MainInteraction__053/</loc>
-         <lastmod>2026-11-30</lastmod>
-    </url>
-    <url>
-         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/Interaction/MainInteraction/WS_RP_IA_MainInteraction__054/</loc>
-         <lastmod>2026-11-30</lastmod>
-    </url>
-    <url>
-         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/Interaction/MainInteraction/WS_RP_IA_MainInteraction__055/</loc>
-         <lastmod>2026-11-30</lastmod>
-    </url>
-    <url>
-         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/Interaction/MainInteraction/WS_RP_IA_MainInteraction__056/</loc>
-         <lastmod>2026-11-30</lastmod>
-    </url>
-    <url>
-         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/Interaction/MainInteraction/WS_RP_IA_MainInteraction__057/</loc>
-         <lastmod>2026-11-30</lastmod>
-    </url>
-    <url>
          <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/Interaction/MainInteraction/WS_RP_IA_MainInteraction__060/</loc>
          <lastmod>2026-11-30</lastmod>
     </url>
     <url>
-         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/Interaction/MainInteraction/WS_RP_IA_MainInteraction__061/</loc>
-         <lastmod>2026-11-30</lastmod>
-    </url>
-    <url>
-         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/Interaction/MainInteraction/WS_RP_IA_MainInteraction__064/</loc>
-         <lastmod>2026-11-30</lastmod>
-    </url>
-    <url>
          <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/Interaction/MainInteraction/WS_RP_IA_MainInteraction__065/</loc>
-         <lastmod>2026-11-30</lastmod>
-    </url>
-    <url>
-         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/Interaction/MainInteraction/WS_RP_IA_MainInteraction__066/</loc>
-         <lastmod>2026-11-30</lastmod>
-    </url>
-    <url>
-         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/Interaction/MainInteraction/WS_RP_IA_MainInteraction__067/</loc>
          <lastmod>2026-11-30</lastmod>
     </url>
     <url>
@@ -1641,19 +1617,11 @@
          <lastmod>2026-11-30</lastmod>
     </url>
     <url>
-         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/Interaction/Supportive/WS_RP_IA_Supportive__001/</loc>
+         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/Interaction/Supportive/WS_RP_IA_Supportive_007/</loc>
          <lastmod>2026-11-30</lastmod>
     </url>
     <url>
          <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/Interaction/Supportive/WS_RP_IA_Supportive__002/</loc>
-         <lastmod>2026-11-30</lastmod>
-    </url>
-    <url>
-         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/Interaction/Supportive/WS_RP_IA_Supportive__006/</loc>
-         <lastmod>2026-11-30</lastmod>
-    </url>
-    <url>
-         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/Interaction/Supportive/WS_RP_IA_Supportive__007/</loc>
          <lastmod>2026-11-30</lastmod>
     </url>
     <url>
@@ -2833,7 +2801,15 @@
          <lastmod>2026-11-30</lastmod>
     </url>
     <url>
-         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/SecurityMechanisms/RpIntegrity/WS_RP_SM_RpIntegrity_CryptographicSignature_002/</loc>
+         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/SecurityMechanisms/RpIntegrity/WS_RP_SM_RpIntegrity_024/</loc>
+         <lastmod>2026-11-30</lastmod>
+    </url>
+    <url>
+         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/SecurityMechanisms/RpIntegrity/WS_RP_SM_RpIntegrity_025/</loc>
+         <lastmod>2026-11-30</lastmod>
+    </url>
+    <url>
+         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/SecurityMechanisms/RpIntegrity/WS_RP_SM_RpIntegrity_026/</loc>
          <lastmod>2026-11-30</lastmod>
     </url>
     <url>
@@ -2842,6 +2818,10 @@
     </url>
     <url>
          <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/SecurityMechanisms/RpIntegrity/WS_RP_SM_RpIntegrity_CryptographicSignature_004/</loc>
+         <lastmod>2026-11-30</lastmod>
+    </url>
+    <url>
+         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/SecurityMechanisms/RpIntegrity/WS_RP_SM_RpIntegrity_CryptographicSignature_007/</loc>
          <lastmod>2026-11-30</lastmod>
     </url>
     <url>
@@ -2949,18 +2929,6 @@
          <lastmod>2026-11-30</lastmod>
     </url>
     <url>
-         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/SecurityMechanisms/RpIntegrity/WS_RP_SM_RpIntegrity__024/</loc>
-         <lastmod>2026-11-30</lastmod>
-    </url>
-    <url>
-         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/SecurityMechanisms/RpIntegrity/WS_RP_SM_RpIntegrity__025/</loc>
-         <lastmod>2026-11-30</lastmod>
-    </url>
-    <url>
-         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/SecurityMechanisms/RpIntegrity/WS_RP_SM_RpIntegrity__026/</loc>
-         <lastmod>2026-11-30</lastmod>
-    </url>
-    <url>
          <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/SecurityMechanisms/RpIntegrity/WS_RP_SM_RpIntegrity__027/</loc>
          <lastmod>2026-11-30</lastmod>
     </url>
@@ -2978,10 +2946,6 @@
     </url>
     <url>
          <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/SecurityMechanisms/RpIntegrity/WS_RP_SM_RpIntegrity__031/</loc>
-         <lastmod>2026-11-30</lastmod>
-    </url>
-    <url>
-         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/SecurityMechanisms/RpIntegrity/WS_RP_SM_RpIntegrity__032/</loc>
          <lastmod>2026-11-30</lastmod>
     </url>
     <url>
@@ -3013,7 +2977,43 @@
          <lastmod>2026-11-30</lastmod>
     </url>
     <url>
-         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/SecurityMechanisms/SessionEncryption/WS_RP_SM_SessionEncryption__001/</loc>
+         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/SecurityMechanisms/SessionEncryption/WS_RP_SM_SessionEncryption_001/</loc>
+         <lastmod>2026-11-30</lastmod>
+    </url>
+    <url>
+         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/SecurityMechanisms/SessionEncryption/WS_RP_SM_SessionEncryption_002/</loc>
+         <lastmod>2026-11-30</lastmod>
+    </url>
+    <url>
+         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/SecurityMechanisms/SessionEncryption/WS_RP_SM_SessionEncryption_005/</loc>
+         <lastmod>2026-11-30</lastmod>
+    </url>
+    <url>
+         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/SecurityMechanisms/SessionEncryption/WS_RP_SM_SessionEncryption_006/</loc>
+         <lastmod>2026-11-30</lastmod>
+    </url>
+    <url>
+         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/SecurityMechanisms/SessionEncryption/WS_RP_SM_SessionEncryption_007/</loc>
+         <lastmod>2026-11-30</lastmod>
+    </url>
+    <url>
+         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/SecurityMechanisms/SessionEncryption/WS_RP_SM_SessionEncryption_008/</loc>
+         <lastmod>2026-11-30</lastmod>
+    </url>
+    <url>
+         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/SecurityMechanisms/SessionEncryption/WS_RP_SM_SessionEncryption_009/</loc>
+         <lastmod>2026-11-30</lastmod>
+    </url>
+    <url>
+         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/SecurityMechanisms/SessionEncryption/WS_RP_SM_SessionEncryption_010/</loc>
+         <lastmod>2026-11-30</lastmod>
+    </url>
+    <url>
+         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/SecurityMechanisms/SessionEncryption/WS_RP_SM_SessionEncryption_011/</loc>
+         <lastmod>2026-11-30</lastmod>
+    </url>
+    <url>
+         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/SecurityMechanisms/SessionEncryption/WS_RP_SM_SessionEncryption_012/</loc>
          <lastmod>2026-11-30</lastmod>
     </url>
     <url>
@@ -3038,46 +3038,6 @@
     </url>
     <url>
          <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/SecurityMechanisms/SessionEncryption/WS_RP_SM_SessionEncryption__001f/</loc>
-         <lastmod>2026-11-30</lastmod>
-    </url>
-    <url>
-         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/SecurityMechanisms/SessionEncryption/WS_RP_SM_SessionEncryption__002/</loc>
-         <lastmod>2026-11-30</lastmod>
-    </url>
-    <url>
-         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/SecurityMechanisms/SessionEncryption/WS_RP_SM_SessionEncryption__003/</loc>
-         <lastmod>2026-11-30</lastmod>
-    </url>
-    <url>
-         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/SecurityMechanisms/SessionEncryption/WS_RP_SM_SessionEncryption__005/</loc>
-         <lastmod>2026-11-30</lastmod>
-    </url>
-    <url>
-         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/SecurityMechanisms/SessionEncryption/WS_RP_SM_SessionEncryption__006/</loc>
-         <lastmod>2026-11-30</lastmod>
-    </url>
-    <url>
-         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/SecurityMechanisms/SessionEncryption/WS_RP_SM_SessionEncryption__007/</loc>
-         <lastmod>2026-11-30</lastmod>
-    </url>
-    <url>
-         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/SecurityMechanisms/SessionEncryption/WS_RP_SM_SessionEncryption__008/</loc>
-         <lastmod>2026-11-30</lastmod>
-    </url>
-    <url>
-         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/SecurityMechanisms/SessionEncryption/WS_RP_SM_SessionEncryption__009/</loc>
-         <lastmod>2026-11-30</lastmod>
-    </url>
-    <url>
-         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/SecurityMechanisms/SessionEncryption/WS_RP_SM_SessionEncryption__010/</loc>
-         <lastmod>2026-11-30</lastmod>
-    </url>
-    <url>
-         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/SecurityMechanisms/SessionEncryption/WS_RP_SM_SessionEncryption__011/</loc>
-         <lastmod>2026-11-30</lastmod>
-    </url>
-    <url>
-         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/SecurityMechanisms/SessionEncryption/WS_RP_SM_SessionEncryption__012/</loc>
          <lastmod>2026-11-30</lastmod>
     </url>
     <url>

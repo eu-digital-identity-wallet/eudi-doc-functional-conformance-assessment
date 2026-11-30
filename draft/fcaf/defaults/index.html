@@ -854,6 +854,28 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#default_configuration_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        default_configuration_2
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#default_configuration_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        default_configuration_4
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -920,6 +942,28 @@
     <span class="md-ellipsis">
       
         default_credential_F
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#default_credential_g" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        default_credential_G
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#default_credential_z" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        default_credential_Z
       
     </span>
   </a>
@@ -1954,6 +1998,38 @@ These definitions are intentionally logical rather than physical: they describe 
 </tr>
 </tbody>
 </table>
+<h3 id="default_configuration_2"><code>default_configuration_2</code><a class="headerlink" href="#default_configuration_2" title="Link to this section">&para;</a></h3>
+<p>As <code>default_configuration_1</code>, with one difference:</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Setting, contents, or value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stored credentials</td>
+<td>The Wallet Unit has been issued <code>default_credential_Z</code> only, and this Credential remains valid.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="default_configuration_4"><code>default_configuration_4</code><a class="headerlink" href="#default_configuration_4" title="Link to this section">&para;</a></h3>
+<p>As <code>default_configuration_1</code>, with one difference:</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Setting, contents, or value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stored credentials</td>
+<td>The Wallet Unit has been issued <code>default_credential_A</code>, <code>default_credential_B</code>, <code>default_credential_C</code> and <code>default_credential_G</code>, and these Credentials remain valid.</td>
+</tr>
+</tbody>
+</table>
 <h2 id="default-credentials">Default credentials<a class="headerlink" href="#default-credentials" title="Link to this section">&para;</a></h2>
 <p>Unless a test case states a deviation, the SD-JWT VC variant of every default credential carries the issuer's signing certificate and its chain, excluding the trust anchor, in the <code>x5c</code> header parameter ([HAIP] clause 6.1.1, applied through [CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-05); where the Credential is a QEAA or a PuB-EAA, the protected header also carries <code>x5u</code> and <code>x5t#S256</code> ([ETSI TS 119 472-1] QEAA-5.6.2-02 and PuB-EAA-5.6.3-02). The mdoc variant carries the MSO signing certificate in the <code>x5chain</code> element of the <code>IssuerAuth</code> header ([ISO/IEC 18013-5]). A Credential that deviates from this is a named default item (<code>default_credential_F</code>), never an unnamed variation in a test step.</p>
 <h3 id="default_credential_a"><code>default_credential_A</code><a class="headerlink" href="#default_credential_a" title="Link to this section">&para;</a></h3>
@@ -2027,6 +2103,64 @@ These definitions are intentionally logical rather than physical: they describe 
 <p>A Credential, specifically an EAA, in SD-JWT VC format only, issued by <code>Issuer A</code>, for test cases of SD-JWT VC Type Metadata. Its <code>vct</code> claim is an HTTPS URL under the tester's control that serves <code>default_type_metadata_A</code>, and it carries a <code>vct#integrity</code> claim matching that document. It has the Attributes of <code>default_credential_A</code>.</p>
 <h3 id="default_credential_f"><code>default_credential_F</code><a class="headerlink" href="#default_credential_f" title="Link to this section">&para;</a></h3>
 <p>The SD-JWT VC variant of <code>default_credential_A</code>, issued by <code>Issuer A</code>, whose protected header carries no <code>x5c</code>, <code>x5u</code> or <code>x5t#S256</code> parameter; the Issuer's public key is published only through <code>default_jwt_vc_issuer_metadata_A</code>. It is not an EUDI-conformant PID or EAA ([HAIP] clause 6.1.1) and serves only the test cases of the JWT VC Issuer Metadata issuer signature mechanism ([SD-JWT VC] sections 3.5 and 5), whose relevancy is <code>EUDI_generic | EUDI_undefined</code>.</p>
+<h3 id="default_credential_g"><code>default_credential_G</code><a class="headerlink" href="#default_credential_g" title="Link to this section">&para;</a></h3>
+<p>A second Credential of the same type as <code>default_credential_A</code> (same mdoc <code>doctype</code> or SD-JWT VC <code>vct</code>), in both mdoc and SD-JWT VC format, issued by <code>Issuer B</code> to the same Wallet Unit, with attribute values that differ from those of <code>default_credential_A</code>. It is held only in <code>default_configuration_4</code>.</p>
+<p>The Credential has at least the following Attributes:</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Type</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>attribute_A</code></td>
+<td>numerical</td>
+<td>positive number, different from the value in <code>default_credential_A</code></td>
+</tr>
+<tr>
+<td><code>attribute_B</code></td>
+<td>string</td>
+<td>non-empty string consisting of Latin-1 characters, with a maximum length of 64 characters, different from the value in <code>default_credential_A</code></td>
+</tr>
+<tr>
+<td><code>attribute_C</code></td>
+<td>date</td>
+<td>valid date in the past</td>
+</tr>
+</tbody>
+</table>
+<h3 id="default_credential_z"><code>default_credential_Z</code><a class="headerlink" href="#default_credential_z" title="Link to this section">&para;</a></h3>
+<p>A Credential, specifically an EAA, held in SD-JWT VC format only and issued by <code>Issuer A</code>, identified by its SD-JWT VC <code>vct</code>. It serves negative cases in which the Verifier requests it in the <code>ldp_vc</code> format, which the Wallet Unit does not support.</p>
+<p>The Credential has at least the following Attributes:</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Type</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>attribute_A</code></td>
+<td>numerical</td>
+<td>positive number</td>
+</tr>
+<tr>
+<td><code>attribute_B</code></td>
+<td>string</td>
+<td>non-empty string consisting of Latin-1 characters, with a maximum length of 64 characters</td>
+</tr>
+<tr>
+<td><code>attribute_C</code></td>
+<td>date</td>
+<td>valid date in the past</td>
+</tr>
+</tbody>
+</table>
 <h2 id="test-trust-establishment">Test trust establishment<a class="headerlink" href="#test-trust-establishment" title="Link to this section">&para;</a></h2>
 <p>Tests are designed to run in a controlled environment. The FCAF assumes that this environment is separate from production and that all aspects of it can be controlled.
 A separate environment is necessary to control which systems in the ecosystem are trusted. Functional testing includes tests with explicitly trusted and untrusted systems, as well as unsuccessful flows, or negative test cases, so control of trust relationships is essential. Production trust infrastructure cannot support this because its policies typically do not allow trust in test systems that intentionally produce incorrect data.
