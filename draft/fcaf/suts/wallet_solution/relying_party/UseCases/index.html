@@ -1653,26 +1653,61 @@
 <!-- BEGIN INCLUDE ./*/index.md -->
 <h2 id="use-cases-presentation">Use Cases - Presentation<a class="headerlink" href="#use-cases-presentation" title="Link to this section">&para;</a></h2>
 <!-- BEGIN INCLUDE ./[A-Z]*.md -->
-<h4 id="ws_rp_uc_presentation_003">WS_RP_UC_Presentation_003<a class="headerlink" href="#ws_rp_uc_presentation_003" title="Link to this section">&para;</a></h4>
+<h4 id="ws_rp_uc_presentation_006">WS_RP_UC_Presentation_006<a class="headerlink" href="#ws_rp_uc_presentation_006" title="Link to this section">&para;</a></h4>
 <h5 id="objective">Objective<a class="headerlink" href="#objective" title="Link to this section">&para;</a></h5>
-<p>Verify that a Wallet supporting OAuth 2.0 scope-based Presentation requests processes an Authorization Request using a valid pre-defined scope value, by presenting a credential of the type the scope value identifies.</p>
+<p>When an SD-JWT VC contains claim values with overly long text and with special characters, verify that the wallet displays the values properly escaped and that the display of the user interface elements is not distorted.</p>
 <h5 id="references">References<a class="headerlink" href="#references" title="Link to this section">&para;</a></h5>
+<ul>
+<li>[CIR 2024/2979 amended] Article 8, Annex II</li>
+<li>[ETSI TS 119 472-1] clause 5.1 EAA-5.1-01</li>
+<li>[SD-JWT VC] section 10.5</li>
+</ul>
+<h5 id="profile-applicability">Profile applicability<a class="headerlink" href="#profile-applicability" title="Link to this section">&para;</a></h5>
+<p>None</p>
+<h5 id="eudi-wallet-relevancy">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy" title="Link to this section">&para;</a></h5>
+<p>EUDI_generic | EUDI_required</p>
+<h5 id="technology">Technology<a class="headerlink" href="#technology" title="Link to this section">&para;</a></h5>
+<p>Credential in SD-JWT VC format</p>
+<h5 id="preconditions">Preconditions<a class="headerlink" href="#preconditions" title="Link to this section">&para;</a></h5>
+<ol class="precond-alpha">
+<li>Wallet is set to <code>default_configuration_1</code>.</li>
+<li>The wallet holds the SD-JWT VC variant of <code>default_credential_A</code> with two additional claims: one whose value is a text far longer than the display area, for example 10000 characters without a space, and one whose value contains the characters <code>&amp;</code>, <code>"</code>, <code>'</code>, <code>&lt;</code> and <code>&gt;</code> and non-printable characters.</li>
+</ol>
+<h5 id="test-scenario">Test Scenario<a class="headerlink" href="#test-scenario" title="Link to this section">&para;</a></h5>
+<ol>
+<li>The wallet displays the SD-JWT VC with the two additional claims to the user.</li>
+</ol>
+<h5 id="expected-results">Expected results<a class="headerlink" href="#expected-results" title="Link to this section">&para;</a></h5>
+<ol>
+<li>The SD-JWT VC is displayed with the following characteristics:<ol>
+<li>The characters <code>&amp;</code>, <code>"</code>, <code>'</code>, <code>&lt;</code> and <code>&gt;</code> appear as literal characters and are not interpreted as markup.</li>
+<li>The long text does not distort the user interface: no element is hidden, overlapped or moved out of view.</li>
+</ol>
+</li>
+</ol>
+<h5 id="comments">Comments<a class="headerlink" href="#comments" title="Link to this section">&para;</a></h5>
+<p>TODO: This test requires a visual manual check and should be included in the test book (https://github.com/eu-digital-identity-wallet/eudi-doc-functional-conformance-assessment/issues/97).</p>
+<!-- END INCLUDE -->
+<h4 id="ws_rp_uc_presentation_003">WS_RP_UC_Presentation_003<a class="headerlink" href="#ws_rp_uc_presentation_003" title="Link to this section">&para;</a></h4>
+<h5 id="objective_1">Objective<a class="headerlink" href="#objective_1" title="Link to this section">&para;</a></h5>
+<p>Verify that a Wallet supporting OAuth 2.0 scope-based Presentation requests processes an Authorization Request using a valid pre-defined scope value, by presenting a credential of the type the scope value identifies.</p>
+<h5 id="references_1">References<a class="headerlink" href="#references_1" title="Link to this section">&para;</a></h5>
 <ul>
 <li>[OpenID4VP] Section 5.5</li>
 </ul>
-<h5 id="profile-applicability">Profile applicability<a class="headerlink" href="#profile-applicability" title="Link to this section">&para;</a></h5>
+<h5 id="profile-applicability_1">Profile applicability<a class="headerlink" href="#profile-applicability_1" title="Link to this section">&para;</a></h5>
 <p>Wallet supports OAuth 2.0</p>
-<h5 id="eudi-wallet-relevancy">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy" title="Link to this section">&para;</a></h5>
+<h5 id="eudi-wallet-relevancy_1">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_1" title="Link to this section">&para;</a></h5>
 <p>EUDI_generic | EUDI_forbidden</p>
-<h5 id="preconditions">Preconditions<a class="headerlink" href="#preconditions" title="Link to this section">&para;</a></h5>
+<h5 id="preconditions_1">Preconditions<a class="headerlink" href="#preconditions_1" title="Link to this section">&para;</a></h5>
 <p>None</p>
-<h5 id="test-scenario">Test Scenario<a class="headerlink" href="#test-scenario" title="Link to this section">&para;</a></h5>
+<h5 id="test-scenario_1">Test Scenario<a class="headerlink" href="#test-scenario_1" title="Link to this section">&para;</a></h5>
 <ol>
 <li>Engage wallet-verifier interaction (e.g. click link / scan QR code).</li>
 <li>Wallet receives an Authorization Request using a valid pre-defined scope value as defined by the applicable profile.</li>
 <li>The Wallet returns a response to the Verifier.</li>
 </ol>
-<h5 id="expected-results">Expected results<a class="headerlink" href="#expected-results" title="Link to this section">&para;</a></h5>
+<h5 id="expected-results_1">Expected results<a class="headerlink" href="#expected-results_1" title="Link to this section">&para;</a></h5>
 <ol>
 <li>Wallet-verifier interaction is successfully initiated.</li>
 <li>The Wallet successfully processes the Authorization Request.</li>
@@ -1680,19 +1715,19 @@
 </ol>
 <!-- END INCLUDE -->
 <h4 id="ws_rp_uc_presentation_004">WS_RP_UC_Presentation_004<a class="headerlink" href="#ws_rp_uc_presentation_004" title="Link to this section">&para;</a></h4>
-<h5 id="objective_1">Objective<a class="headerlink" href="#objective_1" title="Link to this section">&para;</a></h5>
+<h5 id="objective_2">Objective<a class="headerlink" href="#objective_2" title="Link to this section">&para;</a></h5>
 <p>Verify that when an Authorization Request is rendered on Device A using the invocation mechanism mandated by the applicable profile (e.g. a custom URL scheme, universal link, or QR code encoding such a URI), the Wallet on Device B is able to receive and process the request.</p>
-<h5 id="references_1">References<a class="headerlink" href="#references_1" title="Link to this section">&para;</a></h5>
+<h5 id="references_2">References<a class="headerlink" href="#references_2" title="Link to this section">&para;</a></h5>
 <ul>
 <li>[OpenID4VP] Section 5.7</li>
 </ul>
-<h5 id="profile-applicability_1">Profile applicability<a class="headerlink" href="#profile-applicability_1" title="Link to this section">&para;</a></h5>
+<h5 id="profile-applicability_2">Profile applicability<a class="headerlink" href="#profile-applicability_2" title="Link to this section">&para;</a></h5>
 <p>Wallet supports DC API cross-device flow (Appendix A); HAIP/ETSI profile defines cross-device requirements</p>
-<h5 id="eudi-wallet-relevancy_1">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_1" title="Link to this section">&para;</a></h5>
+<h5 id="eudi-wallet-relevancy_2">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_2" title="Link to this section">&para;</a></h5>
 <p>EUDI_generic | EUDI_required</p>
-<h5 id="preconditions_1">Preconditions<a class="headerlink" href="#preconditions_1" title="Link to this section">&para;</a></h5>
+<h5 id="preconditions_2">Preconditions<a class="headerlink" href="#preconditions_2" title="Link to this section">&para;</a></h5>
 <p>None</p>
-<h5 id="test-scenario_1">Test Scenario<a class="headerlink" href="#test-scenario_1" title="Link to this section">&para;</a></h5>
+<h5 id="test-scenario_2">Test Scenario<a class="headerlink" href="#test-scenario_2" title="Link to this section">&para;</a></h5>
 <ol>
 <li>Engage wallet-verifier interaction on Device A (Verifier device), which renders the Authorization Request using the invocation mechanism mandated by the applicable profile.</li>
 <li>User transfers the Authorization Request from Device A to Device B (Wallet device) using the rendered invocation mechanism.</li>
@@ -1700,7 +1735,7 @@
 <li>Wallet parses and validates the Authorization Request.</li>
 <li>Wallet performs the presentation flow on Device B.</li>
 </ol>
-<h5 id="expected-results_1">Expected results<a class="headerlink" href="#expected-results_1" title="Link to this section">&para;</a></h5>
+<h5 id="expected-results_2">Expected results<a class="headerlink" href="#expected-results_2" title="Link to this section">&para;</a></h5>
 <ol>
 <li>Authorization Request is successfully rendered on Device A using the profile-mandated mechanism.</li>
 <li>The request is successfully transferred to Device B.</li>
@@ -1712,7 +1747,7 @@
 
 <!-- END INCLUDE -->
 
-<!-- BEGIN INCLUDE ./[A-Z]*.md -->
+<!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md -->
 
 
 
