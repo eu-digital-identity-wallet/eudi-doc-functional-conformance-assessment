@@ -38,6 +38,7 @@ The syntax follows that used for the EUDI Wallet Architecture and Reference Fram
 | [RFC7049] | - | [RFC 7049](https://datatracker.ietf.org/doc/html/rfc7049): Concise Binary Object Representation (CBOR). |
 | [RFC7515] | - | [RFC 7515](https://datatracker.ietf.org/doc/html/rfc7515): JSON Web Signature (JWS). |
 | [RFC7516] | - | [RFC 7516](https://datatracker.ietf.org/doc/html/rfc7516): JSON Web Encryption (JWE). |
+| [RFC7517] | - | [RFC 7517](https://datatracker.ietf.org/doc/html/rfc7517): JSON Web Key (JWK). |
 | [RFC7518] | - | [RFC 7518](https://datatracker.ietf.org/doc/html/rfc7518): JSON Web Algorithms (JWA). |
 | [RFC7519] | - | [RFC 7519](https://datatracker.ietf.org/doc/html/rfc7519): JSON Web Token (JWT). |
 | [RFC7800] | - | [RFC 7800](https://datatracker.ietf.org/doc/html/rfc7800): Proof-of-Possession Key Semantics for JSON Web Tokens (JWTs). |
