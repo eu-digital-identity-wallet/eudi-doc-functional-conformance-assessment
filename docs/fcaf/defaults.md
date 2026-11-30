@@ -82,18 +82,6 @@ A Credential, specifically an EAA, in SD-JWT VC format only, issued by `Issuer A
 
 The SD-JWT VC variant of `default_credential_A`, issued by `Issuer A`, whose protected header carries no `x5c`, `x5u` or `x5t#S256` parameter; the Issuer's public key is published only through `default_jwt_vc_issuer_metadata_A`. It is not an EUDI-conformant PID or EAA ([HAIP] clause 6.1.1) and serves only the test cases of the JWT VC Issuer Metadata issuer signature mechanism ([SD-JWT VC] sections 3.5 and 5), whose relevancy is `EUDI_generic | EUDI_undefined`.
 
-### `default_credential_Z`
-
-A Credential, specifically an EAA, held in SD-JWT VC format only and issued by `Issuer A`, identified by its SD-JWT VC `vct`. It serves negative cases in which the Verifier requests it in the `ldp_vc` format, which the Wallet Unit does not support.
-
-The Credential has at least the following Attributes:
-
-| Attribute | Type | Value |
-| --- | --- | --- |
-| `attribute_A` | numerical | positive number |
-| `attribute_B` | string | non-empty string consisting of Latin-1 characters, with a maximum length of 64 characters |
-| `attribute_C` | date | valid date in the past |
-
 ### `default_credential_G`
 
 A second Credential of the same type as `default_credential_A` (same mdoc `doctype` or SD-JWT VC `vct`), in both mdoc and SD-JWT VC format, issued by `Issuer B` to the same Wallet Unit, with attribute values that differ from those of `default_credential_A`. It is held only in `default_configuration_4`.
@@ -104,6 +92,18 @@ The Credential has at least the following Attributes:
 | --- | --- | --- |
 | `attribute_A` | numerical | positive number, different from the value in `default_credential_A` |
 | `attribute_B` | string | non-empty string consisting of Latin-1 characters, with a maximum length of 64 characters, different from the value in `default_credential_A` |
+| `attribute_C` | date | valid date in the past |
+
+### `default_credential_Z`
+
+A Credential, specifically an EAA, held in SD-JWT VC format only and issued by `Issuer A`, identified by its SD-JWT VC `vct`. It serves negative cases in which the Verifier requests it in the `ldp_vc` format, which the Wallet Unit does not support.
+
+The Credential has at least the following Attributes:
+
+| Attribute | Type | Value |
+| --- | --- | --- |
+| `attribute_A` | numerical | positive number |
+| `attribute_B` | string | non-empty string consisting of Latin-1 characters, with a maximum length of 64 characters |
 | `attribute_C` | date | valid date in the past |
 
 ## Test trust establishment
