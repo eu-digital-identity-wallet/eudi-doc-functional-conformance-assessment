@@ -2065,6 +2065,7 @@ Issuer uses compact serialization of SD-JWT and SD-JWT VC</p>
 <p>Verify that the Wallet includes a valid signed key binding JWT cryptographically bound to the credential, if a presented credential in SD-JWT VC format is key bound.</p>
 <h5 id="references_12">References<a class="headerlink" href="#references_12" title="Link to this section">&para;</a></h5>
 <ul>
+<li>[CIR 2024/2982 amended] Article 5(3)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-05</li>
 <li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
@@ -2151,6 +2152,7 @@ Issuer uses compact serialization of SD-JWT and SD-JWT VC</p>
 <p>When an SD-JWT VC is presented to a Verifier, verify that the Issuer signature of the presented SD-JWT VC is valid, so that the Verifier can verify the authenticity of the data.</p>
 <h5 id="references_14">References<a class="headerlink" href="#references_14" title="Link to this section">&para;</a></h5>
 <ul>
+<li>[CIR 2024/2982 amended] Article 5(2)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-05</li>
 <li>[HAIP] section 6.1.1</li>
 <li>[SD-JWT VC] sections 3.4 and 3.5</li>
@@ -2269,6 +2271,7 @@ Issuer uses compact serialization of SD-JWT and SD-JWT VC</p>
 <p>Before an SD-JWT VC is presented to a Verifier, verify that the user is informed that, besides the requested claims, the <code>vct</code> information is shared with the Verifier.</p>
 <h5 id="references_18">References<a class="headerlink" href="#references_18" title="Link to this section">&para;</a></h5>
 <ul>
+<li>[CIR 2024/2982 amended] Article 3(6)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-05</li>
 <li>[SD-JWT VC] section 11.2</li>
 </ul>
@@ -2300,7 +2303,8 @@ Issuer uses compact serialization of SD-JWT and SD-JWT VC</p>
 <p>When an SD-JWT VC is issued and presented whose <code>cnf</code> claim contains a JWK with an <code>x5u</code> parameter, verify that the wallet does not retrieve key material from that URL.</p>
 <h5 id="references_19">References<a class="headerlink" href="#references_19" title="Link to this section">&para;</a></h5>
 <ul>
-<li>[CIR 2024/2979 amended] Article 8, Annex II</li>
+<li>[CIR 2024/2979 amended] Article 8</li>
+<li>[CIR 2024/2979 amended] Annex II EAA-5.5-03, EAA-5.5-04</li>
 <li>[ETSI TS 119 472-1] clause 5.5 EAA-5.5-03, EAA-5.5-04</li>
 <li>[SD-JWT VC] section 11.3</li>
 <li>[RFC7517] section 4.6</li>
@@ -2337,6 +2341,7 @@ Issuer uses compact serialization of SD-JWT and SD-JWT VC</p>
 <p>Verify that, for signed requests, if the Verifier does not use Client Identifier Prefix <code>x509_hash</code>, the Wallet responds with an error (detailed or not) or discontinues the transaction.</p>
 <h5 id="references_20">References<a class="headerlink" href="#references_20" title="Link to this section">&para;</a></h5>
 <ul>
+<li>[CIR 2024/2982 amended] Article 3(3)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
 <li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
 <li>[HAIP] section 5</li>
@@ -2375,6 +2380,7 @@ Issuer uses compact serialization of SD-JWT and SD-JWT VC</p>
 <p>Verify that if X.509 certificate of the trust anchor is included in the <code>x5c</code> JOSE header of the signed request, the Wallet responds with an error (detailed or not) or discontinues the transaction.</p>
 <h5 id="references_21">References<a class="headerlink" href="#references_21" title="Link to this section">&para;</a></h5>
 <ul>
+<li>[CIR 2024/2982 amended] Article 3(1), 3(3)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
 <li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
 <li>[HAIP] section 5</li>
@@ -2411,6 +2417,7 @@ Issuer uses compact serialization of SD-JWT and SD-JWT VC</p>
 <p>Verify that if X.509 certificate signing the request is self-signed, the Wallet responds with an error (detailed or not) or discontinues the transaction.</p>
 <h5 id="references_22">References<a class="headerlink" href="#references_22" title="Link to this section">&para;</a></h5>
 <ul>
+<li>[CIR 2024/2982 amended] Article 3(1), 3(3)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
 <li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
 <li>[HAIP] section 5</li>
@@ -2503,6 +2510,7 @@ Issuer uses compact serialization of SD-JWT and SD-JWT VC</p>
 <p>Verify that a Wallet supporting <code>PS384</code> validates a Request Object signed with <code>PS384</code> and proceeds with the presentation.</p>
 <h5 id="references_25">References<a class="headerlink" href="#references_25" title="Link to this section">&para;</a></h5>
 <ul>
+<li>[CIR 2024/2982 amended] Article 3(3)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
 <li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
 <li>[HAIP] section 7</li>
@@ -2910,6 +2918,7 @@ Issuer uses compact serialization of SD-JWT and SD-JWT VC</p>
 <p>Verify that the Wallet accepts a signed Request Object, when using OpenID4VP presentation via redirects and Request Object by reference, if the request signature is valid.</p>
 <h5 id="references_39">References<a class="headerlink" href="#references_39" title="Link to this section">&para;</a></h5>
 <ul>
+<li>[CIR 2024/2982 amended] Article 3(3)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
 <li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-COMMON-REQ-RO-23</li>
@@ -2955,6 +2964,7 @@ Issuer uses compact serialization of SD-JWT and SD-JWT VC</p>
 <p>Verify that the Wallet does not process a signed Request Object, when using OpenID4VP presentation via redirects and Request Object by reference, if the request signature is invalid due to an incorrect signature value.</p>
 <h5 id="references_40">References<a class="headerlink" href="#references_40" title="Link to this section">&para;</a></h5>
 <ul>
+<li>[CIR 2024/2982 amended] Article 3(3)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
 <li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-COMMON-REQ-RO-23</li>
@@ -3000,6 +3010,7 @@ Issuer uses compact serialization of SD-JWT and SD-JWT VC</p>
 <p>Verify that the Wallet does not process a signed Request Object, when using OpenID4VP presentation via redirects and Request Object by reference, if the request signature is invalid due to an unacceptable algorithm being used.</p>
 <h5 id="references_41">References<a class="headerlink" href="#references_41" title="Link to this section">&para;</a></h5>
 <ul>
+<li>[CIR 2024/2982 amended] Article 3(3)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
 <li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-COMMON-REQ-RO-23</li>
@@ -3621,6 +3632,7 @@ Issuer uses compact serialization of SD-JWT and SD-JWT VC</p>
 <p>Verify that, when encrypting the Authorization Response, the Wallet returns the <code>response</code> parameter as an unsigned, encrypted JWT (JWE).</p>
 <h5 id="references_62">References<a class="headerlink" href="#references_62" title="Link to this section">&para;</a></h5>
 <ul>
+<li>[CIR 2024/2982 amended] Article 5(2)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
 <li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
 <li>[OpenID4VP] section 8.3, 8.3.1</li>
@@ -3655,6 +3667,7 @@ Encrypted response ('direct_post.jwt')</p>
 <p>Verify that the Wallet does not produce an encrypted response when the Verifier's selected encryption JWK lacks the required <code>alg</code> parameter, returning an error or discontinuing the interaction.</p>
 <h5 id="references_63">References<a class="headerlink" href="#references_63" title="Link to this section">&para;</a></h5>
 <ul>
+<li>[CIR 2024/2982 amended] Article 3(3), 5(2)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
 <li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
 <li>[OpenID4VP] section 8.3, 8.3.1, 8.5</li>
@@ -3687,6 +3700,7 @@ Encrypted response ('direct_post.jwt')</p>
 <p>Verify that the JWE <code>alg</code> header of the Wallet's encrypted Authorization Response equals the <code>alg</code> of the selected Verifier JWK, here <code>ECDH-ES</code> with a key on the P-256 curve.</p>
 <h5 id="references_64">References<a class="headerlink" href="#references_64" title="Link to this section">&para;</a></h5>
 <ul>
+<li>[CIR 2024/2982 amended] Article 5(2)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
 <li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-COMMON-REQ-RO-20</li>
@@ -3729,6 +3743,7 @@ Encrypted response ('direct_post.jwt')</p>
 <p>Verify that the Wallet returns an error or discontinues the interaction when the Verifier's <code>client_metadata</code> provides one <code>P-256</code> key whose <code>alg</code> is not a JWE key management <code>alg</code> (e.g. <code>ES256</code>).</p>
 <h5 id="references_65">References<a class="headerlink" href="#references_65" title="Link to this section">&para;</a></h5>
 <ul>
+<li>[CIR 2024/2982 amended] Article 3(3), 5(2)</li>
 <li>[HAIP] section 5</li>
 <li>[OpenID4VP] section 8.3, 8.3.1, 8.5</li>
 <li>[RFC6749] section 4.1.2.1</li>
@@ -3766,6 +3781,7 @@ Encrypted response ('direct_post.jwt')</p>
 <p>Verify that a Wallet supporting A128GCM sets the JWE <code>enc</code> header of its encrypted Authorization Response to <code>A128GCM</code>.</p>
 <h5 id="references_66">References<a class="headerlink" href="#references_66" title="Link to this section">&para;</a></h5>
 <ul>
+<li>[CIR 2024/2982 amended] Article 5(2)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
 <li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
 <li>[OpenID4VP] section 8.3</li>
@@ -3800,6 +3816,7 @@ Encrypted response ('direct_post.jwt')</p>
 <p>Verify that a Wallet supporting A256GCM sets the JWE <code>enc</code> header of its encrypted Authorization Response to <code>A256GCM</code>.</p>
 <h5 id="references_67">References<a class="headerlink" href="#references_67" title="Link to this section">&para;</a></h5>
 <ul>
+<li>[CIR 2024/2982 amended] Article 5(2)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
 <li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
 <li>[OpenID4VP] section 8.3</li>
@@ -3834,7 +3851,9 @@ Encrypted response ('direct_post.jwt')</p>
 <p>Verify that a Wallet supporting both A128GCM and A256GCM selects <code>A256GCM</code> for the JWE <code>enc</code> header of its encrypted Authorization Response.</p>
 <h5 id="references_68">References<a class="headerlink" href="#references_68" title="Link to this section">&para;</a></h5>
 <ul>
+<li>[CIR 2024/2982 amended] Article 5(2)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
+<li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-02</li>
 <li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
 <li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-02</li>
 <li>[OpenID4VP] section 8.3</li>
@@ -3872,6 +3891,7 @@ Encrypted response ('direct_post.jwt')</p>
 <p>Verify that the Wallet returns an error (detailed or not) or discontinues the transaction when the Verifier requests an encrypted response but supplies no encryption public key in <code>client_metadata</code>.</p>
 <h5 id="references_69">References<a class="headerlink" href="#references_69" title="Link to this section">&para;</a></h5>
 <ul>
+<li>[CIR 2024/2982 amended] Article 3(3), 5(2)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
 <li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-COMMON-REQ-RO-19</li>
@@ -3913,6 +3933,7 @@ Encrypted response ('direct_post.jwt')</p>
 <p>Verify that the Wallet encrypts each Authorization Response to the encryption public key supplied in that specific Authorization Request's <code>client_metadata</code>.</p>
 <h5 id="references_70">References<a class="headerlink" href="#references_70" title="Link to this section">&para;</a></h5>
 <ul>
+<li>[CIR 2024/2982 amended] Article 5(2)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
 <li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-COMMON-REQ-RO-20</li>
@@ -3959,6 +3980,7 @@ Encrypted response ('direct_post.jwt')</p>
 <p>Verify that, in the presentation flow via Redirects, the Wallet sends an encrypted Authorization Response when the Authorization Request uses <code>response_mode</code> <code>direct_post.jwt</code>.</p>
 <h5 id="references_71">References<a class="headerlink" href="#references_71" title="Link to this section">&para;</a></h5>
 <ul>
+<li>[CIR 2024/2982 amended] Article 5(2)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
 <li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-REDIRECTS-01</li>
@@ -3994,6 +4016,7 @@ Encrypted response ('direct_post.jwt')</p>
 <p>Verify that the Wallet correctly serializes an encrypted Authorization Response (JWE compact serialization), when presenting (a) credential(s) using OpenID4VP.</p>
 <h5 id="references_72">References<a class="headerlink" href="#references_72" title="Link to this section">&para;</a></h5>
 <ul>
+<li>[CIR 2024/2982 amended] Article 5(2)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
 <li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
 <li>[HAIP] section 5</li>
@@ -4688,6 +4711,7 @@ Issuer uses compact serialization of SD-JWT and SD-JWT VC</p>
 <p>Verify that the Wallet accepts a valid Wallet Relying Party Registration Certificate, when using OpenID4VP presentation.</p>
 <h5 id="references_93">References<a class="headerlink" href="#references_93" title="Link to this section">&para;</a></h5>
 <ul>
+<li>[CIR 2024/2982 amended] Article 3(4)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-COMMON-REQ-RO-13</li>
 <li>[ETSI TS 119 472-2] section 6.3.2.2 OIDFVP-HAIP-COMMON-REQ-RO-13</li>
 <li>[ETSI TS 119 475] section 5.1.3, 5.2.4</li>
@@ -4734,6 +4758,7 @@ Issuer uses compact serialization of SD-JWT and SD-JWT VC</p>
 <p>Verify that the Wallet does not present a credential to a Relying Party, if a Wallet Relying Party Registration Certificate with an invalid signature is used, when using OpenID4VP presentation.</p>
 <h5 id="references_94">References<a class="headerlink" href="#references_94" title="Link to this section">&para;</a></h5>
 <ul>
+<li>[CIR 2024/2982 amended] Article 3(4)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-COMMON-REQ-RO-13</li>
 <li>[ETSI TS 119 472-2] section 6.3.2.2 OIDFVP-HAIP-COMMON-REQ-RO-13</li>
 <li>[ETSI TS 119 475] section 5.1.3, 5.2.4</li>
@@ -4791,6 +4816,7 @@ Issuer uses compact serialization of SD-JWT and SD-JWT VC</p>
 <p>Verify that the Wallet does not present a credential to a Relying Party, if a Wallet Relying Party Registration Certificate is used that does not match to the same organization of the WRPAC used, when using OpenID4VP presentation.</p>
 <h5 id="references_95">References<a class="headerlink" href="#references_95" title="Link to this section">&para;</a></h5>
 <ul>
+<li>[CIR 2024/2982 amended] Article 3(4)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-COMMON-REQ-RO-13</li>
 <li>[ETSI TS 119 472-2] section 6.3.2.2 OIDFVP-HAIP-COMMON-REQ-RO-13</li>
 <li>[ETSI TS 119 475] section 5.1.3, 5.2.4</li>

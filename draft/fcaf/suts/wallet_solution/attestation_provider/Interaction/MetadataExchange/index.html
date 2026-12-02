@@ -1656,7 +1656,8 @@
 <p>When JWT VC Issuer Metadata is used for key resolution, verify that the wallet retrieves the metadata from the correct well-known URI derived from the <code>iss</code> claim.</p>
 <h4 id="references">References<a class="headerlink" href="#references" title="Link to this section">&para;</a></h4>
 <ul>
-<li>[CIR 2024/2979 amended] Article 8, Annex II</li>
+<li>[CIR 2024/2979 amended] Article 8</li>
+<li>[CIR 2024/2979 amended] Annex II EAA-5.1-01</li>
 <li>[ETSI TS 119 472-1] clause 5.1 EAA-5.1-01</li>
 <li>[SD-JWT VC] sections 3.5, 5 and 5.1</li>
 </ul>
@@ -1690,7 +1691,8 @@
 <p>When processing an SD-JWT VC that uses JWT VC Issuer Metadata for key resolution and the <code>iss</code> value contains a trailing <code>/</code>, verify that the wallet constructs the well-known URI without the trailing <code>/</code>.</p>
 <h4 id="references_1">References<a class="headerlink" href="#references_1" title="Link to this section">&para;</a></h4>
 <ul>
-<li>[CIR 2024/2979 amended] Article 8, Annex II</li>
+<li>[CIR 2024/2979 amended] Article 8</li>
+<li>[CIR 2024/2979 amended] Annex II EAA-5.1-01</li>
 <li>[ETSI TS 119 472-1] clause 5.1 EAA-5.1-01</li>
 <li>[SD-JWT VC] section 5.1</li>
 </ul>
@@ -1724,7 +1726,8 @@
 <p>When processing an SD-JWT VC and retrieving its Type Metadata, verify that the wallet retrieves the Type Metadata again for a second SD-JWT VC of the same type when the first response carried <code>Cache-Control: no-store</code>.</p>
 <h4 id="references_2">References<a class="headerlink" href="#references_2" title="Link to this section">&para;</a></h4>
 <ul>
-<li>[CIR 2024/2979 amended] Article 8, Annex II</li>
+<li>[CIR 2024/2979 amended] Article 8</li>
+<li>[CIR 2024/2979 amended] Annex II EAA-5.2.1.2-01, EAA-5.2.1.2-02, EAA-5.2.1.2-03</li>
 <li>[ETSI TS 119 472-1] clause 5.2.1.2 EAA-5.2.1.2-01, EAA-5.2.1.2-02, EAA-5.2.1.2-03</li>
 <li>[SD-JWT VC] section 6.3.4</li>
 </ul>
@@ -1758,7 +1761,8 @@ Wallet applies the Cache-Control header to cached SD-JWT VC Type Metadata regard
 <p>When processing an SD-JWT VC and retrieving its Type Metadata, verify that the wallet retrieves the Type Metadata again for a second SD-JWT VC of the same type after the <code>Cache-Control: max-age</code> duration has expired.</p>
 <h4 id="references_3">References<a class="headerlink" href="#references_3" title="Link to this section">&para;</a></h4>
 <ul>
-<li>[CIR 2024/2979 amended] Article 8, Annex II</li>
+<li>[CIR 2024/2979 amended] Article 8</li>
+<li>[CIR 2024/2979 amended] Annex II EAA-5.2.1.2-01, EAA-5.2.1.2-02, EAA-5.2.1.2-03</li>
 <li>[ETSI TS 119 472-1] clause 5.2.1.2 EAA-5.2.1.2-01, EAA-5.2.1.2-02, EAA-5.2.1.2-03</li>
 <li>[SD-JWT VC] section 6.3.4</li>
 </ul>
@@ -1792,7 +1796,8 @@ Wallet applies the Cache-Control header to cached SD-JWT VC Type Metadata regard
 <p>When processing an SD-JWT VC and retrieving its Type Metadata, verify that the wallet accepts a second SD-JWT VC of the same type from its cached Type Metadata while the <code>Cache-Control: max-age</code> duration has not expired.</p>
 <h4 id="references_4">References<a class="headerlink" href="#references_4" title="Link to this section">&para;</a></h4>
 <ul>
-<li>[CIR 2024/2979 amended] Article 8, Annex II</li>
+<li>[CIR 2024/2979 amended] Article 8</li>
+<li>[CIR 2024/2979 amended] Annex II EAA-5.2.1.2-01, EAA-5.2.1.2-02, EAA-5.2.1.2-03</li>
 <li>[ETSI TS 119 472-1] clause 5.2.1.2 EAA-5.2.1.2-01, EAA-5.2.1.2-02, EAA-5.2.1.2-03</li>
 <li>[SD-JWT VC] section 6.3.4</li>
 </ul>
@@ -1826,7 +1831,8 @@ Wallet applies the Cache-Control header to cached SD-JWT VC Type Metadata regard
 <p>When processing an SD-JWT VC whose Type Metadata extends another type, verify that the wallet retrieves the Type Metadata of the extended type referenced by the <code>extends</code> property before accepting the SD-JWT VC.</p>
 <h4 id="references_5">References<a class="headerlink" href="#references_5" title="Link to this section">&para;</a></h4>
 <ul>
-<li>[CIR 2024/2979 amended] Article 8, Annex II</li>
+<li>[CIR 2024/2979 amended] Article 8</li>
+<li>[CIR 2024/2979 amended] Annex II EAA-5.2.1.2-01, EAA-5.2.1.2-02</li>
 <li>[ETSI TS 119 472-1] clause 5.2.1.2 EAA-5.2.1.2-01, EAA-5.2.1.2-02</li>
 <li>[SD-JWT VC] section 6.3.1</li>
 <li>[SD-JWT VC] section 6.4</li>
@@ -1861,7 +1867,8 @@ Wallet applies the Cache-Control header to cached SD-JWT VC Type Metadata regard
 <p>When processing an SD-JWT VC whose Type Metadata extends a type that itself extends a third type, verify that the wallet retrieves the Type Metadata of both extended types referenced through the <code>extends</code> properties before accepting the SD-JWT VC.</p>
 <h4 id="references_6">References<a class="headerlink" href="#references_6" title="Link to this section">&para;</a></h4>
 <ul>
-<li>[CIR 2024/2979 amended] Article 8, Annex II</li>
+<li>[CIR 2024/2979 amended] Article 8</li>
+<li>[CIR 2024/2979 amended] Annex II EAA-5.2.1.2-01, EAA-5.2.1.2-02</li>
 <li>[ETSI TS 119 472-1] clause 5.2.1.2 EAA-5.2.1.2-01, EAA-5.2.1.2-02</li>
 <li>[SD-JWT VC] section 6.3.1</li>
 <li>[SD-JWT VC] section 6.4</li>
@@ -1897,7 +1904,8 @@ Wallet applies the Cache-Control header to cached SD-JWT VC Type Metadata regard
 <p>When Type Metadata has been pre-populated in the wallet's local cache before credential use, verify that the wallet accepts a subsequently issued SD-JWT VC referencing that type without requiring a live metadata fetch.</p>
 <h4 id="references_7">References<a class="headerlink" href="#references_7" title="Link to this section">&para;</a></h4>
 <ul>
-<li>[CIR 2024/2979 amended] Article 8, Annex II</li>
+<li>[CIR 2024/2979 amended] Article 8</li>
+<li>[CIR 2024/2979 amended] Annex II EAA-5.2.1.2-01, EAA-5.2.1.2-02, EAA-5.2.1.2-03</li>
 <li>[ETSI TS 119 472-1] clause 5.2.1.2 EAA-5.2.1.2-01, EAA-5.2.1.2-02, EAA-5.2.1.2-03</li>
 <li>[SD-JWT VC] section 6.3.4</li>
 <li>[SD-JWT VC] section 10.4</li>
@@ -1928,7 +1936,8 @@ Wallet applies the Cache-Control header to cached SD-JWT VC Type Metadata regard
 <p>When the wallet supports an alternative method for retrieving SD-JWT VC Type Metadata and the <code>vct</code> URL of an SD-JWT VC is unreachable, verify that the wallet accepts the SD-JWT VC.</p>
 <h4 id="references_8">References<a class="headerlink" href="#references_8" title="Link to this section">&para;</a></h4>
 <ul>
-<li>[CIR 2024/2979 amended] Article 8, Annex II</li>
+<li>[CIR 2024/2979 amended] Article 8</li>
+<li>[CIR 2024/2979 amended] Annex II EAA-5.2.1.2-01, EAA-5.2.1.2-02</li>
 <li>[ETSI TS 119 472-1] clause 5.2.1.2 EAA-5.2.1.2-01, EAA-5.2.1.2-02</li>
 <li>[SD-JWT VC] section 6.3.2</li>
 <li>[SD-JWT VC] section 6.3.3</li>
@@ -1962,7 +1971,8 @@ Wallet applies the Cache-Control header to cached SD-JWT VC Type Metadata regard
 <p>When the wallet neither retrieves SD-JWT VC Type Metadata from the <code>vct</code> URL nor supports an alternative retrieval method, verify that the wallet accepts the SD-JWT VC without retrieving its Type Metadata from the <code>vct</code> URL.</p>
 <h4 id="references_9">References<a class="headerlink" href="#references_9" title="Link to this section">&para;</a></h4>
 <ul>
-<li>[CIR 2024/2979 amended] Article 8, Annex II</li>
+<li>[CIR 2024/2979 amended] Article 8</li>
+<li>[CIR 2024/2979 amended] Annex II EAA-5.2.1.2-01, EAA-5.2.1.2-02</li>
 <li>[ETSI TS 119 472-1] clause 5.2.1.2 EAA-5.2.1.2-01, EAA-5.2.1.2-02</li>
 <li>[SD-JWT VC] section 6.3.1</li>
 <li>[SD-JWT VC] section 12.1</li>

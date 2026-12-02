@@ -1658,6 +1658,7 @@
 <p>When presenting an SD-JWT VC that contains a public claim, verify that the presentation includes the public claim that the Verifier requests.</p>
 <h5 id="references">References<a class="headerlink" href="#references" title="Link to this section">&para;</a></h5>
 <ul>
+<li>[CIR 2024/2982 amended] Article 5(2)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-05</li>
 <li>[OpenID4VP] sections 6.4.1 and 7.1</li>
 <li>[SD-JWT VC] section 3.2.2.3</li>
@@ -1699,6 +1700,7 @@
 <p>When presenting an SD-JWT VC that contains binary data encoded as a data URI, verify that the presentation includes the data URI as issued when the Verifier requests the claim.</p>
 <h5 id="references_1">References<a class="headerlink" href="#references_1" title="Link to this section">&para;</a></h5>
 <ul>
+<li>[CIR 2024/2982 amended] Article 5(2)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-05</li>
 <li>[OpenID4VP] section 6.4.1</li>
 <li>[SD-JWT VC] section 3.2.2.3</li>
@@ -1740,6 +1742,7 @@
 <p>When presenting an SD-JWT VC that contains no selectively disclosable claims, verify that the presented SD-JWT VC does not contain a <code>_sd</code> claim and does not include any Disclosures.</p>
 <h5 id="references_2">References<a class="headerlink" href="#references_2" title="Link to this section">&para;</a></h5>
 <ul>
+<li>[CIR 2024/2982 amended] Article 5(2)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-05</li>
 <li>[SD-JWT VC] sections 3.2 and 3.2.2.4</li>
 <li>[RFC9901] section 4</li>
@@ -2837,6 +2840,7 @@ Credential with Revocation status information in Token Status List Format</p>
 <p>Verify that the Wallet syntactically correctly serializes a presentation of a credential in SD-JWT VC format, when the issuer is using compact serialization, the credential has key binding and using OpenID4VP.</p>
 <h5 id="references_33">References<a class="headerlink" href="#references_33" title="Link to this section">&para;</a></h5>
 <ul>
+<li>[CIR 2024/2982 amended] Article 5(2)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-05</li>
 <li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
@@ -2883,6 +2887,7 @@ Issuer uses compact serialization of SD-JWT and SD-JWT VC</p>
 <p>Verify that the Wallet correctly serializes the SD-JWT in a presentation of a credential in SD-JWT VC format, when the issuer is using compact serialization, the credential has key binding and using OpenID4VP.</p>
 <h5 id="references_34">References<a class="headerlink" href="#references_34" title="Link to this section">&para;</a></h5>
 <ul>
+<li>[CIR 2024/2982 amended] Article 5(2)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-05</li>
 <li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
@@ -2964,6 +2969,7 @@ Issuer uses compact serialization of SD-JWT and SD-JWT VC</p>
 <p>Verify that the Wallet correctly serializes the key binding JWT in a presentation of a credential in SD-JWT VC format, when the issuer is using compact serialization, the credential has key binding and using OpenID4VP.</p>
 <h5 id="references_36">References<a class="headerlink" href="#references_36" title="Link to this section">&para;</a></h5>
 <ul>
+<li>[CIR 2024/2982 amended] Article 5(3)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-05</li>
 <li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
@@ -3072,7 +3078,8 @@ Wallet profile supports JSON serialization and Credential profile requires it</p
 <p>When presenting an SD-JWT VC, verify that the presented SD-JWT VC uses the media type <code>application/dc+sd-jwt</code> and a corresponding <code>typ</code> header value.</p>
 <h5 id="references_39">References<a class="headerlink" href="#references_39" title="Link to this section">&para;</a></h5>
 <ul>
-<li>[CIR 2024/2979 amended] Article 8, Annex II</li>
+<li>[CIR 2024/2979 amended] Article 8</li>
+<li>[CIR 2024/2979 amended] Annex II EAA-5.1-01</li>
 <li>[ETSI TS 119 472-1] clause 5.1 EAA-5.1-01</li>
 <li>[SD-JWT VC] sections 3.1 and 3.2.1</li>
 <li>[RFC7515] section 4.1.9</li>
@@ -3103,6 +3110,7 @@ Wallet profile supports JSON serialization and Credential profile requires it</p
 <p>When an SD-JWT VC is presented to a Verifier, if the SD-JWT VC's claim metadata sets the <code>mandatory</code> property to <code>true</code> for a claim that is not selectively disclosable, verify that the SD-JWT VC presented by the wallet includes that claim.</p>
 <h5 id="references_40">References<a class="headerlink" href="#references_40" title="Link to this section">&para;</a></h5>
 <ul>
+<li>[CIR 2024/2982 amended] Article 5(2)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-05</li>
 <li>[SD-JWT VC] sections 9 and 9.3</li>
 <li>[RFC9901] section 7.2</li>
@@ -4962,6 +4970,7 @@ Wallet profile supports JSON serialization and Credential profile requires it</p
 <p>Verify that the Wallet, when interacting using OpenID4VP, accepts an Authorization Request sent as a Request Object where the <code>typ</code> header parameter has the correct value of <code>oauth-authz-req+jwt</code>.</p>
 <h5 id="references_105">References<a class="headerlink" href="#references_105" title="Link to this section">&para;</a></h5>
 <ul>
+<li>[CIR 2024/2982 amended] Article 3(3)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-REDIRECTS-01</li>
 <li>[ETSI TS 119 472-2] section 6.4.1 OIDFVP-HAIP-REDIRECTS-01</li>
 <li>[OpenID4VP] section 5</li>
@@ -8483,6 +8492,7 @@ Wallet profile supports JSON serialization and Credential profile requires it</p
 <p>Verify that the Wallet's Authorization Response has syntactically correct presentation(s) in each entry in a <code>vp_token</code>, if presenting (a) credential(s) in response to a request for (a) credential(s), using OpenID4VP.</p>
 <h5 id="references_230">References<a class="headerlink" href="#references_230" title="Link to this section">&para;</a></h5>
 <ul>
+<li>[CIR 2024/2982 amended] Article 5(2)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
 <li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
 <li>[HAIP] section 5</li>
@@ -8567,6 +8577,7 @@ Credential in SD-JWT VC format</p>
 <p>Verify that the Wallet's Authorization Response has (a) syntactically correct mdoc presentation(s) in a <code>vp_token</code>, if presenting (a) credential(s) in response to a request for (a) credential(s), using OpenID4VP and presenting a mdoc credential.</p>
 <h5 id="references_232">References<a class="headerlink" href="#references_232" title="Link to this section">&para;</a></h5>
 <ul>
+<li>[CIR 2024/2982 amended] Article 5(2)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-04</li>
 <li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>

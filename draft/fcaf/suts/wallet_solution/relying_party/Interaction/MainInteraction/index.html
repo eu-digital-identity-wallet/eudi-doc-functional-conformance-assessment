@@ -1656,6 +1656,7 @@
 <p>Test that the <code>vp_token</code> parameter returned by the Wallet must be a JSON-encoded object.</p>
 <h4 id="references">References<a class="headerlink" href="#references" title="Link to this section">&para;</a></h4>
 <ul>
+<li>[CIR 2024/2982 amended] Article 5(2)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
 <li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
 <li>[OpenID4VP] section 8.1, 8.3</li>
@@ -1689,6 +1690,7 @@
 <p>Verify that for a credential request using a DCQL query, the returned <code>vp_token</code> object contains top-level keys exactly equal to the <code>id</code> of the corresponding Credential Query, and that no additional keys are present.</p>
 <h4 id="references_1">References<a class="headerlink" href="#references_1" title="Link to this section">&para;</a></h4>
 <ul>
+<li>[CIR 2024/2982 amended] Article 5(2)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
 <li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
 <li>[OpenID4VP] section 8.1</li>
@@ -1725,6 +1727,8 @@
 <p>Verify that each value in the returned <code>vp_token</code> object is an array of one or more Presentations for the corresponding Credential Query.</p>
 <h4 id="references_2">References<a class="headerlink" href="#references_2" title="Link to this section">&para;</a></h4>
 <ul>
+<li>[CIR 2024/2982 amended] Article 5(2)</li>
+<li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
 <li>[OpenID4VP] Sections 6.1, 8.1</li>
 <li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
 </ul>
@@ -1754,6 +1758,7 @@
 <p>Verify that for a multi-credential request, the returned <code>vp_token</code> object contains a distinct top-level key for each unique Credential Query <code>id</code> from the DCQL query, and that no additional or unexpected keys are present.</p>
 <h4 id="references_3">References<a class="headerlink" href="#references_3" title="Link to this section">&para;</a></h4>
 <ul>
+<li>[CIR 2024/2982 amended] Article 5(2)</li>
 <li>[OpenID4VP] section 8.1</li>
 <li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
@@ -1791,6 +1796,7 @@
 <p>Test that if the <code>multiple</code> parameter is omitted from a Credential Query in a DCQL query, the Wallet treats it as <code>false</code> by default and returns exactly one Presentation in the corresponding <code>vp_token</code> array for credentials in SD-JWT VC format.</p>
 <h4 id="references_4">References<a class="headerlink" href="#references_4" title="Link to this section">&para;</a></h4>
 <ul>
+<li>[CIR 2024/2982 amended] Article 5(2)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
 <li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
 <li>[OpenID4VP] Section 6.1, 8.1</li>
@@ -1825,6 +1831,8 @@
 <p>Verify that when a Credential Query sets <code>multiple</code> to <code>false</code>, the corresponding <code>vp_token</code> array contains exactly one Presentation even if multiple held Credentials match.</p>
 <h4 id="references_5">References<a class="headerlink" href="#references_5" title="Link to this section">&para;</a></h4>
 <ul>
+<li>[CIR 2024/2982 amended] Article 5(2)</li>
+<li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
 <li>[OpenID4VP] Sections 6.1, 8.1</li>
 <li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
 </ul>
@@ -1857,6 +1865,8 @@
 <p>Verify that the Wallet omits <code>vp_token</code> entries for optional Credential Queries that have no matching Credential, while still returning entries for matched Credential Queries.</p>
 <h4 id="references_6">References<a class="headerlink" href="#references_6" title="Link to this section">&para;</a></h4>
 <ul>
+<li>[CIR 2024/2982 amended] Article 5(2)</li>
+<li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
 <li>[OpenID4VP] section 6.2, 8.1</li>
 <li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
 </ul>
@@ -1889,6 +1899,8 @@
 <p>Verify that the Wallet submits a large Authorization Response, the presentation of 'default_credential_C', using <code>response_mode=direct_post.jwt</code> in the body of an HTTP POST request to the Verifier's <code>response_uri</code>.</p>
 <h4 id="references_7">References<a class="headerlink" href="#references_7" title="Link to this section">&para;</a></h4>
 <ul>
+<li>[CIR 2024/2982 amended] Article 5(2)</li>
+<li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-REDIRECTS-01</li>
 <li>[OpenID4VP] section 8.2, 8.3.1</li>
 <li>[HAIP] section 5.1</li>
 <li>[ETSI TS 119 472-2] section 6.4.1 OIDFVP-HAIP-REDIRECTS-01</li>
@@ -1920,6 +1932,7 @@ Encrypted response ('direct_post.jwt')</p>
 <p>Verify that the Wallet rejects an Authorization Request that uses <code>response_mode=direct_post.jwt</code> but omits the required <code>response_uri</code> parameter.</p>
 <h4 id="references_8">References<a class="headerlink" href="#references_8" title="Link to this section">&para;</a></h4>
 <ul>
+<li>[CIR 2024/2982 amended] Article 3(3), 5(2)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-REDIRECTS-01</li>
 <li>[ETSI TS 119 472-2] section 6.4.1 OIDFVP-HAIP-REDIRECTS-01</li>
 <li>[OpenID4VP] Sections 8.2, 8.3.1, 8.5</li>
@@ -1952,6 +1965,7 @@ Presentation via Redirects</p>
 <p>Verify that the Wallet sends the Authorization Response to the provided <code>response_uri</code> in an HTTP POST request whose <code>application/x-www-form-urlencoded</code> body carries the <code>response</code> parameter containing the JWT.</p>
 <h4 id="references_9">References<a class="headerlink" href="#references_9" title="Link to this section">&para;</a></h4>
 <ul>
+<li>[CIR 2024/2982 amended] Article 5(2)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-REDIRECTS-01</li>
 <li>[ETSI TS 119 472-2] section 6.4.1 OIDFVP-HAIP-REDIRECTS-01</li>
 <li>[OpenID4VP] section 8.2, 8.3.1</li>
@@ -1989,6 +2003,8 @@ Presentation via Redirects</p>
 <p>Verify that the Wallet returns an <code>invalid_request</code> Authorization Error Response and sends no <code>vp_token</code> if an Authorization Request with <code>response_mode=direct_post.jwt</code> contains a <code>redirect_uri</code> parameter in addition to the <code>response_uri</code>.</p>
 <h4 id="references_10">References<a class="headerlink" href="#references_10" title="Link to this section">&para;</a></h4>
 <ul>
+<li>[CIR 2024/2982 amended] Article 3(3), 5(2)</li>
+<li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-REDIRECTS-01</li>
 <li>[OpenID4VP] section 8.2, 8.5</li>
 <li>[HAIP] section 5.1</li>
 <li>[ETSI TS 119 472-2] section 6.4.1 OIDFVP-HAIP-REDIRECTS-01</li>
@@ -2022,6 +2038,8 @@ Presentation via Redirects</p>
 <p>Verify that, in the same-device presentation flow, after sending an Authorization Error Response to the <code>response_uri</code>, the Wallet navigates the user agent to the absolute <code>redirect_uri</code> returned by the Verifier.</p>
 <h4 id="references_11">References<a class="headerlink" href="#references_11" title="Link to this section">&para;</a></h4>
 <ul>
+<li>[CIR 2024/2982 amended] Article 5(1)</li>
+<li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-REDIRECTS-01</li>
 <li>[OpenID4VP] section 8.2, 8.5</li>
 <li>[HAIP] section 5.1</li>
 <li>[ETSI TS 119 472-2] section 6.4.1 OIDFVP-HAIP-REDIRECTS-01</li>
@@ -2056,6 +2074,8 @@ Encrypted response ('direct_post.jwt')</p>
 <p>Verify that, in the same-device redirect flow, if the Verifier omits <code>redirect_uri</code> from the HTTP 200 response to the Wallet's POST to the <code>response_uri</code>, the Wallet does not navigate the user agent to a Verifier frontend and either shows an error to the End-User or discontinues the transaction.</p>
 <h4 id="references_12">References<a class="headerlink" href="#references_12" title="Link to this section">&para;</a></h4>
 <ul>
+<li>[CIR 2024/2982 amended] Article 5(1)</li>
+<li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-REDIRECTS-01</li>
 <li>[HAIP] section 5.1</li>
 <li>[OpenID4VP] section 8.2</li>
 <li>[ETSI TS 119 472-2] section 6.4.1 OIDFVP-HAIP-REDIRECTS-01</li>
@@ -2093,6 +2113,8 @@ Presentation via Redirects</p>
 <p>Verify that in the [HAIP] same-device redirect flow the Wallet navigates the user agent to the <code>redirect_uri</code> returned by the Verifier after a successful Authorization Response.</p>
 <h4 id="references_13">References<a class="headerlink" href="#references_13" title="Link to this section">&para;</a></h4>
 <ul>
+<li>[CIR 2024/2982 amended] Article 5(1)</li>
+<li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-REDIRECTS-01</li>
 <li>[OpenID4VP] section 8.2</li>
 <li>[HAIP] section 5.1</li>
 <li>[ETSI TS 119 472-2] section 6.4.1 OIDFVP-HAIP-REDIRECTS-01</li>
@@ -2379,6 +2401,7 @@ Presentation via Redirects</p>
 <p>Verify that the Wallet responds to a DCQL-query for a single claim with disclosure of that claim, and does not include other selectively disclosable claims, for a credential in SD-JWT VC format.</p>
 <h4 id="references_22">References<a class="headerlink" href="#references_22" title="Link to this section">&para;</a></h4>
 <ul>
+<li>[CIR 2024/2982 amended] Article 5(2), 5(4)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-05</li>
 <li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
@@ -2420,6 +2443,7 @@ Presentation via Redirects</p>
 <p>Verify that the Wallet responds to a DCQL-query for a single claim with disclosure of that data element, and does not include other data elements, for a credential in mdoc format.</p>
 <h4 id="references_23">References<a class="headerlink" href="#references_23" title="Link to this section">&para;</a></h4>
 <ul>
+<li>[CIR 2024/2982 amended] Article 5(2), 5(4)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-04</li>
 <li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
@@ -2461,6 +2485,7 @@ Presentation via Redirects</p>
 <p>Verify that the Wallet does not present a credential in response to a DCQL-query for a single claim not present in any matching credential in SD-JWT VC format.</p>
 <h4 id="references_24">References<a class="headerlink" href="#references_24" title="Link to this section">&para;</a></h4>
 <ul>
+<li>[CIR 2024/2982 amended] Article 5(2)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-05</li>
 <li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
@@ -2505,6 +2530,7 @@ Presentation via Redirects</p>
 <p>Verify that the Wallet does not present a credential in response to a DCQL-query for a single data element not present in any matching credential in mdoc format.</p>
 <h4 id="references_25">References<a class="headerlink" href="#references_25" title="Link to this section">&para;</a></h4>
 <ul>
+<li>[CIR 2024/2982 amended] Article 5(2)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-04</li>
 <li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
@@ -3151,6 +3177,7 @@ Presentation via Redirects</p>
 <p>Verify that the Wallet responds to a DCQL-query for two selectively disclosable claims with disclosure of both claims, and does not include other selectively disclosable claims, for a credential in SD-JWT VC format.</p>
 <h4 id="references_48">References<a class="headerlink" href="#references_48" title="Link to this section">&para;</a></h4>
 <ul>
+<li>[CIR 2024/2982 amended] Article 5(2), 5(4)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-05</li>
 <li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
@@ -3197,6 +3224,7 @@ Presentation via Redirects</p>
 <p>Verify that the Wallet responds to a DCQL-query for two data elements with both data elements present, and does not include other data elements, for a credential in mdoc format.</p>
 <h4 id="references_49">References<a class="headerlink" href="#references_49" title="Link to this section">&para;</a></h4>
 <ul>
+<li>[CIR 2024/2982 amended] Article 5(2), 5(4)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-04</li>
 <li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
@@ -3243,6 +3271,7 @@ Presentation via Redirects</p>
 <p>Verify that the Wallet responds to a DCQL-query selecting one element of a top-level array claim by its array index, and does not include other selectively disclosable claims, for a credential in SD-JWT VC format.</p>
 <h4 id="references_50">References<a class="headerlink" href="#references_50" title="Link to this section">&para;</a></h4>
 <ul>
+<li>[CIR 2024/2982 amended] Article 5(2), 5(4)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-05</li>
 <li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
@@ -3289,6 +3318,7 @@ Presentation via Redirects</p>
 <p>Verify that the Wallet responds to a DCQL-query selecting one property of a top-level object claim, and does not include other selectively disclosable claims, for a credential in SD-JWT VC format.</p>
 <h4 id="references_51">References<a class="headerlink" href="#references_51" title="Link to this section">&para;</a></h4>
 <ul>
+<li>[CIR 2024/2982 amended] Article 5(2), 5(4)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-05</li>
 <li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
@@ -3335,6 +3365,7 @@ Presentation via Redirects</p>
 <p>Verify that the Wallet responds to a DCQL-query selecting all elements of a top-level array claim with a <code>null</code> path component, and does not include other selectively disclosable claims, for a credential in SD-JWT VC format.</p>
 <h4 id="references_52">References<a class="headerlink" href="#references_52" title="Link to this section">&para;</a></h4>
 <ul>
+<li>[CIR 2024/2982 amended] Article 5(2), 5(4)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-05</li>
 <li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
@@ -3381,6 +3412,7 @@ Presentation via Redirects</p>
 <p>Verify that the Wallet responds to a DCQL-query selecting the first element of a top-level array claim, and does not include other selectively disclosable claims, for a credential in SD-JWT VC format.</p>
 <h4 id="references_53">References<a class="headerlink" href="#references_53" title="Link to this section">&para;</a></h4>
 <ul>
+<li>[CIR 2024/2982 amended] Article 5(2), 5(4)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-05</li>
 <li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
@@ -3427,6 +3459,7 @@ Presentation via Redirects</p>
 <p>Verify that the Wallet responds to a DCQL-query selecting the last element of a top-level array claim, and does not include other selectively disclosable claims, for a credential in SD-JWT VC format.</p>
 <h4 id="references_54">References<a class="headerlink" href="#references_54" title="Link to this section">&para;</a></h4>
 <ul>
+<li>[CIR 2024/2982 amended] Article 5(2), 5(4)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-05</li>
 <li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
@@ -3473,6 +3506,7 @@ Presentation via Redirects</p>
 <p>Verify that the Wallet does not present a credential in response to a DCQL-query requesting two claims, of which one is selectively disclosable in the held credential and the other is not present in it, for a credential in SD-JWT VC format.</p>
 <h4 id="references_55">References<a class="headerlink" href="#references_55" title="Link to this section">&para;</a></h4>
 <ul>
+<li>[CIR 2024/2982 amended] Article 5(2)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-05</li>
 <li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
@@ -3523,6 +3557,7 @@ Presentation via Redirects</p>
 <p>Verify that the Wallet does not present a credential in response to a DCQL-query requesting two data elements, of which one is not present in the held credential, for a credential in mdoc format.</p>
 <h4 id="references_56">References<a class="headerlink" href="#references_56" title="Link to this section">&para;</a></h4>
 <ul>
+<li>[CIR 2024/2982 amended] Article 5(2)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-04</li>
 <li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>

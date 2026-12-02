@@ -1658,7 +1658,8 @@
 <p>When processing an issued SD-JWT VC, verify that the wallet rejects the SD-JWT VC if the SD-JWT is missing the trailing <code>~</code> delimiter.</p>
 <h5 id="references">References<a class="headerlink" href="#references" title="Link to this section">&para;</a></h5>
 <ul>
-<li>[CIR 2024/2979 amended] Article 8, Annex II</li>
+<li>[CIR 2024/2979 amended] Article 8</li>
+<li>[CIR 2024/2979 amended] Annex II EAA-5.1-01</li>
 <li>[ETSI TS 119 472-1] clause 5.1 EAA-5.1-01</li>
 <li>[SD-JWT VC] Section 3.2, Section 3.4</li>
 <li>[RFC9901] Section 4, Section 7.1</li>
@@ -1687,7 +1688,8 @@
 <p>When processing an issued SD-JWT VC, verify that the wallet rejects the SD-JWT VC if the issuer-signed JWT is missing the signature component.</p>
 <h5 id="references_1">References<a class="headerlink" href="#references_1" title="Link to this section">&para;</a></h5>
 <ul>
-<li>[CIR 2024/2979 amended] Article 8, Annex II</li>
+<li>[CIR 2024/2979 amended] Article 8</li>
+<li>[CIR 2024/2979 amended] Annex II EAA-5.1-01</li>
 <li>[ETSI TS 119 472-1] clause 5.1 EAA-5.1-01</li>
 <li>[SD-JWT VC] Section 3.2, Section 3.4</li>
 <li>[RFC9901] Section 4.1, Section 7.1</li>
@@ -1716,7 +1718,8 @@
 <p>When processing an issued SD-JWT VC, verify that the wallet rejects the SD-JWT VC if the issuer-signed JWT is missing the JOSE header.</p>
 <h5 id="references_2">References<a class="headerlink" href="#references_2" title="Link to this section">&para;</a></h5>
 <ul>
-<li>[CIR 2024/2979 amended] Article 8, Annex II</li>
+<li>[CIR 2024/2979 amended] Article 8</li>
+<li>[CIR 2024/2979 amended] Annex II EAA-5.1-01</li>
 <li>[ETSI TS 119 472-1] clause 5.1 EAA-5.1-01</li>
 <li>[SD-JWT VC] Section 3.2, Section 3.2.1, Section 3.4</li>
 <li>[RFC9901] Section 4.1, Section 7.1</li>
@@ -1745,7 +1748,8 @@
 <p>When processing an issued SD-JWT VC, verify that the wallet accepts the SD-JWT VC if its <code>_sd</code> claim contains a digest for which no Disclosure is provided.</p>
 <h5 id="references_3">References<a class="headerlink" href="#references_3" title="Link to this section">&para;</a></h5>
 <ul>
-<li>[CIR 2024/2979 amended] Article 8, Annex II</li>
+<li>[CIR 2024/2979 amended] Article 8</li>
+<li>[CIR 2024/2979 amended] Annex II EAA-5.1-01, EAA-5.4.1.1-01, EAA-5.4.1.4-01</li>
 <li>[ETSI TS 119 472-1] clause 5.1 EAA-5.1-01</li>
 <li>[ETSI TS 119 472-1] clause 5.4.1.1 EAA-5.4.1.1-01</li>
 <li>[ETSI TS 119 472-1] clause 5.4.1.4 EAA-5.4.1.4-01</li>
@@ -1776,7 +1780,8 @@
 <p>When processing Type Metadata for an SD-JWT VC, verify that the wallet rejects the SD-JWT VC if the Type Metadata is not a JSON object.</p>
 <h5 id="references_4">References<a class="headerlink" href="#references_4" title="Link to this section">&para;</a></h5>
 <ul>
-<li>[CIR 2024/2979 amended] Article 8, Annex II</li>
+<li>[CIR 2024/2979 amended] Article 8</li>
+<li>[CIR 2024/2979 amended] Annex II EAA-5.2.1.2-01</li>
 <li>[ETSI TS 119 472-1] clause 5.2.1.2 EAA-5.2.1.2-01</li>
 <li>[SD-JWT VC] Section 6.2</li>
 </ul>
@@ -1812,7 +1817,8 @@ Wallet requires SD-JWT VC Type Metadata to accept an SD-JWT VC.</p>
 <p>When processing Type Metadata for an SD-JWT VC that does not include an <code>extends</code> property, verify that the wallet rejects the SD-JWT VC if the <code>vct</code> value in the Type Metadata does not match the <code>vct</code> value in the SD-JWT VC.</p>
 <h5 id="references_5">References<a class="headerlink" href="#references_5" title="Link to this section">&para;</a></h5>
 <ul>
-<li>[CIR 2024/2979 amended] Article 8, Annex II</li>
+<li>[CIR 2024/2979 amended] Article 8</li>
+<li>[CIR 2024/2979 amended] Annex II EAA-5.2.1.2-01</li>
 <li>[ETSI TS 119 472-1] clause 5.2.1.2 EAA-5.2.1.2-01</li>
 <li>[SD-JWT VC] Section 6.2, Section 6.3</li>
 </ul>
@@ -1848,7 +1854,8 @@ Wallet requires SD-JWT VC Type Metadata to accept an SD-JWT VC.</p>
 <p>When processing SD-JWT VC Type Metadata for an SD-JWT VC, verify that the wallet rejects the SD-JWT VC if a <code>claims</code> entry does not contain a required <code>path</code> property.</p>
 <h5 id="references_6">References<a class="headerlink" href="#references_6" title="Link to this section">&para;</a></h5>
 <ul>
-<li>[CIR 2024/2979 amended] Article 8, Annex II</li>
+<li>[CIR 2024/2979 amended] Article 8</li>
+<li>[CIR 2024/2979 amended] Annex II EAA-5.2.1.2-01</li>
 <li>[ETSI TS 119 472-1] clause 5.2.1.2 EAA-5.2.1.2-01</li>
 <li>[SD-JWT VC] Section 9</li>
 <li>[SD-JWT VC] Section 9.1.2</li>
@@ -1884,7 +1891,8 @@ Wallet requires SD-JWT VC Type Metadata to accept an SD-JWT VC.</p>
 <p>When processing a <code>path</code> property for a claim in SD-JWT VC Type Metadata, verify that the wallet resolves the path starting from the root element of the SD-JWT VC payload.</p>
 <h5 id="references_7">References<a class="headerlink" href="#references_7" title="Link to this section">&para;</a></h5>
 <ul>
-<li>[CIR 2024/2979 amended] Article 8, Annex II</li>
+<li>[CIR 2024/2979 amended] Article 8</li>
+<li>[CIR 2024/2979 amended] Annex II EAA-5.2.1.2-01</li>
 <li>[ETSI TS 119 472-1] clause 5.2.1.2 EAA-5.2.1.2-01</li>
 <li>[SD-JWT VC] Section 9.1.2</li>
 </ul>
@@ -1919,7 +1927,8 @@ Wallet requires SD-JWT VC Type Metadata to accept an SD-JWT VC.</p>
 <p>When processing the <code>path</code> property for a claim in SD-JWT VC Type Metadata, verify that the wallet processes the path components from left to right.</p>
 <h5 id="references_8">References<a class="headerlink" href="#references_8" title="Link to this section">&para;</a></h5>
 <ul>
-<li>[CIR 2024/2979 amended] Article 8, Annex II</li>
+<li>[CIR 2024/2979 amended] Article 8</li>
+<li>[CIR 2024/2979 amended] Annex II EAA-5.2.1.2-01</li>
 <li>[ETSI TS 119 472-1] clause 5.2.1.2 EAA-5.2.1.2-01</li>
 <li>[SD-JWT VC] Section 9.1.2</li>
 <li>[SD-JWT VC] Section 9.3</li>
@@ -1955,7 +1964,8 @@ Wallet requires SD-JWT VC Type Metadata to accept an SD-JWT VC.</p>
 <p>When processing the <code>path</code> property for a claim in SD-JWT VC Type Metadata, verify that if a <code>path</code> component is a string, the wallet selects the corresponding key in the currently selected element.</p>
 <h5 id="references_9">References<a class="headerlink" href="#references_9" title="Link to this section">&para;</a></h5>
 <ul>
-<li>[CIR 2024/2979 amended] Article 8, Annex II</li>
+<li>[CIR 2024/2979 amended] Article 8</li>
+<li>[CIR 2024/2979 amended] Annex II EAA-5.2.1.2-01</li>
 <li>[ETSI TS 119 472-1] clause 5.2.1.2 EAA-5.2.1.2-01</li>
 <li>[SD-JWT VC] Section 9.1.2</li>
 <li>[SD-JWT VC] Section 9.3</li>
@@ -1989,7 +1999,8 @@ Wallet requires SD-JWT VC Type Metadata to accept an SD-JWT VC.</p>
 <p>When processing the <code>path</code> property for a mandatory claim in SD-JWT VC Type Metadata, verify that the wallet rejects the SD-JWT VC if a key of the path does not exist in any of the currently selected elements.</p>
 <h5 id="references_10">References<a class="headerlink" href="#references_10" title="Link to this section">&para;</a></h5>
 <ul>
-<li>[CIR 2024/2979 amended] Article 8, Annex II</li>
+<li>[CIR 2024/2979 amended] Article 8</li>
+<li>[CIR 2024/2979 amended] Annex II EAA-5.2.1.2-01</li>
 <li>[ETSI TS 119 472-1] clause 5.2.1.2 EAA-5.2.1.2-01</li>
 <li>[SD-JWT VC] Section 9.1.2</li>
 </ul>
@@ -2024,7 +2035,8 @@ Wallet requires SD-JWT VC Type Metadata to accept an SD-JWT VC.</p>
 <p>When processing the <code>path</code> property for a claim in SD-JWT VC Type Metadata, verify that if a <code>path</code> component is <code>null</code>, the wallet evaluates all elements of the currently selected array.</p>
 <h5 id="references_11">References<a class="headerlink" href="#references_11" title="Link to this section">&para;</a></h5>
 <ul>
-<li>[CIR 2024/2979 amended] Article 8, Annex II</li>
+<li>[CIR 2024/2979 amended] Article 8</li>
+<li>[CIR 2024/2979 amended] Annex II EAA-5.2.1.2-01</li>
 <li>[ETSI TS 119 472-1] clause 5.2.1.2 EAA-5.2.1.2-01</li>
 <li>[SD-JWT VC] Section 9.1.2</li>
 <li>[SD-JWT VC] Section 9.3</li>
@@ -2060,7 +2072,8 @@ Wallet requires SD-JWT VC Type Metadata to accept an SD-JWT VC.</p>
 <p>When processing the <code>path</code> property for a claim in SD-JWT VC Type Metadata, verify that if a <code>path</code> component is <code>null</code> and any currently selected element is not an array, the wallet rejects the SD-JWT VC.</p>
 <h5 id="references_12">References<a class="headerlink" href="#references_12" title="Link to this section">&para;</a></h5>
 <ul>
-<li>[CIR 2024/2979 amended] Article 8, Annex II</li>
+<li>[CIR 2024/2979 amended] Article 8</li>
+<li>[CIR 2024/2979 amended] Annex II EAA-5.2.1.2-01</li>
 <li>[ETSI TS 119 472-1] clause 5.2.1.2 EAA-5.2.1.2-01</li>
 <li>[SD-JWT VC] Section 9.1.2</li>
 </ul>
@@ -2095,7 +2108,8 @@ Wallet requires SD-JWT VC Type Metadata to accept an SD-JWT VC.</p>
 <p>When processing the <code>path</code> property for a mandatory claim in SD-JWT VC Type Metadata, verify that the wallet rejects the SD-JWT VC if a <code>path</code> component is a non-negative integer and the index does not exist in the currently selected array.</p>
 <h5 id="references_13">References<a class="headerlink" href="#references_13" title="Link to this section">&para;</a></h5>
 <ul>
-<li>[CIR 2024/2979 amended] Article 8, Annex II</li>
+<li>[CIR 2024/2979 amended] Article 8</li>
+<li>[CIR 2024/2979 amended] Annex II EAA-5.2.1.2-01</li>
 <li>[ETSI TS 119 472-1] clause 5.2.1.2 EAA-5.2.1.2-01</li>
 <li>[SD-JWT VC] Section 9.1.2</li>
 </ul>
@@ -2130,7 +2144,8 @@ Wallet requires SD-JWT VC Type Metadata to accept an SD-JWT VC.</p>
 <p>When processing the <code>path</code> property for a claim in SD-JWT VC Type Metadata, verify that if a <code>path</code> component is a non-negative integer and any currently selected element is not an array, the wallet rejects the SD-JWT VC.</p>
 <h5 id="references_14">References<a class="headerlink" href="#references_14" title="Link to this section">&para;</a></h5>
 <ul>
-<li>[CIR 2024/2979 amended] Article 8, Annex II</li>
+<li>[CIR 2024/2979 amended] Article 8</li>
+<li>[CIR 2024/2979 amended] Annex II EAA-5.2.1.2-01</li>
 <li>[ETSI TS 119 472-1] clause 5.2.1.2 EAA-5.2.1.2-01</li>
 <li>[SD-JWT VC] Section 9.1.2</li>
 </ul>
@@ -2165,7 +2180,8 @@ Wallet requires SD-JWT VC Type Metadata to accept an SD-JWT VC.</p>
 <p>When processing the <code>path</code> property for a claim in SD-JWT VC Type Metadata that is not mandatory, verify that the wallet accepts the SD-JWT VC if a <code>path</code> component is a non-negative integer and the index does not exist in the currently selected array.</p>
 <h5 id="references_15">References<a class="headerlink" href="#references_15" title="Link to this section">&para;</a></h5>
 <ul>
-<li>[CIR 2024/2979 amended] Article 8, Annex II</li>
+<li>[CIR 2024/2979 amended] Article 8</li>
+<li>[CIR 2024/2979 amended] Annex II EAA-5.2.1.2-01</li>
 <li>[ETSI TS 119 472-1] clause 5.2.1.2 EAA-5.2.1.2-01</li>
 <li>[SD-JWT VC] Section 9.1.2</li>
 </ul>
@@ -2204,8 +2220,9 @@ Wallet requires SD-JWT VC Type Metadata to accept an SD-JWT VC.</p>
 <p>When an SD-JWT VC is provisioned and its Type Metadata contains a <code>display</code> property and a <code>claims</code> property that are valid arrays of objects, verify that the SD-JWT VC is accepted.</p>
 <h5 id="references_16">References<a class="headerlink" href="#references_16" title="Link to this section">&para;</a></h5>
 <ul>
-<li>[CIR 2024/2979 amended] Article 8, Annex II</li>
-<li>[ETSI TS 119 472-1] clause 5.2.1.2</li>
+<li>[CIR 2024/2979 amended] Article 8</li>
+<li>[CIR 2024/2979 amended] Annex II EAA-5.2.1.2-01</li>
+<li>[ETSI TS 119 472-1] clause 5.2.1.2 EAA-5.2.1.2-01</li>
 <li>[SD-JWT VC] Section 6.2</li>
 </ul>
 <h5 id="profile-applicability_16">Profile applicability<a class="headerlink" href="#profile-applicability_16" title="Link to this section">&para;</a></h5>
@@ -2237,8 +2254,9 @@ Wallet requires SD-JWT VC Type Metadata to accept an SD-JWT VC.</p>
 <p>When an SD-JWT VC is provisioned and a claim metadata object in its Type Metadata contains a <code>display</code> property that is not a valid array of objects, verify that the SD-JWT VC is accepted.</p>
 <h5 id="references_17">References<a class="headerlink" href="#references_17" title="Link to this section">&para;</a></h5>
 <ul>
-<li>[CIR 2024/2979 amended] Article 8, Annex II</li>
-<li>[ETSI TS 119 472-1] clause 5.2.1.2</li>
+<li>[CIR 2024/2979 amended] Article 8</li>
+<li>[CIR 2024/2979 amended] Annex II EAA-5.2.1.2-01</li>
+<li>[ETSI TS 119 472-1] clause 5.2.1.2 EAA-5.2.1.2-01</li>
 <li>[SD-JWT VC] Section 6.2</li>
 </ul>
 <h5 id="profile-applicability_17">Profile applicability<a class="headerlink" href="#profile-applicability_17" title="Link to this section">&para;</a></h5>
@@ -2272,8 +2290,9 @@ Wallet requires SD-JWT VC Type Metadata to accept an SD-JWT VC.</p>
 <p>When an SD-JWT VC is provisioned and the SD-JWT VC Type Metadata does not contain a <code>display</code> property, verify that the SD-JWT VC is accepted.</p>
 <h5 id="references_18">References<a class="headerlink" href="#references_18" title="Link to this section">&para;</a></h5>
 <ul>
-<li>[CIR 2024/2979 amended] Article 8, Annex II</li>
-<li>[ETSI TS 119 472-1] clause 5.2.1.2</li>
+<li>[CIR 2024/2979 amended] Article 8</li>
+<li>[CIR 2024/2979 amended] Annex II EAA-5.2.1.2-01</li>
+<li>[ETSI TS 119 472-1] clause 5.2.1.2 EAA-5.2.1.2-01</li>
 <li>[SD-JWT VC] Section 6.2</li>
 </ul>
 <h5 id="profile-applicability_18">Profile applicability<a class="headerlink" href="#profile-applicability_18" title="Link to this section">&para;</a></h5>
@@ -2305,8 +2324,9 @@ Wallet requires SD-JWT VC Type Metadata to accept an SD-JWT VC.</p>
 <p>When SD-JWT VC Type Metadata is retrieved via a <code>vct</code> claim URL and the Type Metadata contains a <code>claims</code> property, verify that an SD-JWT VC is rejected if the <code>claims</code> property is not a valid array of objects.</p>
 <h5 id="references_19">References<a class="headerlink" href="#references_19" title="Link to this section">&para;</a></h5>
 <ul>
-<li>[CIR 2024/2979 amended] Article 8, Annex II</li>
-<li>[ETSI TS 119 472-1] clause 5.2.1.2</li>
+<li>[CIR 2024/2979 amended] Article 8</li>
+<li>[CIR 2024/2979 amended] Annex II EAA-5.2.1.2-01</li>
+<li>[ETSI TS 119 472-1] clause 5.2.1.2 EAA-5.2.1.2-01</li>
 <li>[SD-JWT VC] Section 6.2</li>
 </ul>
 <h5 id="profile-applicability_19">Profile applicability<a class="headerlink" href="#profile-applicability_19" title="Link to this section">&para;</a></h5>
@@ -2340,8 +2360,9 @@ Wallet requires SD-JWT VC Type Metadata to accept an SD-JWT VC.</p>
 <p>When SD-JWT VC Type Metadata is retrieved via a <code>vct</code> claim URL and the Type Metadata does not contain a <code>claims</code> property, verify that the SD-JWT VC is accepted.</p>
 <h5 id="references_20">References<a class="headerlink" href="#references_20" title="Link to this section">&para;</a></h5>
 <ul>
-<li>[CIR 2024/2979 amended] Article 8, Annex II</li>
-<li>[ETSI TS 119 472-1] clause 5.2.1.2</li>
+<li>[CIR 2024/2979 amended] Article 8</li>
+<li>[CIR 2024/2979 amended] Annex II EAA-5.2.1.2-01</li>
+<li>[ETSI TS 119 472-1] clause 5.2.1.2 EAA-5.2.1.2-01</li>
 <li>[SD-JWT VC] Section 6.2</li>
 </ul>
 <h5 id="profile-applicability_20">Profile applicability<a class="headerlink" href="#profile-applicability_20" title="Link to this section">&para;</a></h5>
@@ -2373,8 +2394,9 @@ Wallet requires SD-JWT VC Type Metadata to accept an SD-JWT VC.</p>
 <p>When an SD-JWT VC is provisioned and its Type Metadata contains additional top-level or subordinate properties that the Wallet does not understand, verify that the SD-JWT VC is accepted.</p>
 <h5 id="references_21">References<a class="headerlink" href="#references_21" title="Link to this section">&para;</a></h5>
 <ul>
-<li>[CIR 2024/2979 amended] Article 8, Annex II</li>
-<li>[ETSI TS 119 472-1] clause 5.2.1.2</li>
+<li>[CIR 2024/2979 amended] Article 8</li>
+<li>[CIR 2024/2979 amended] Annex II EAA-5.2.1.2-01</li>
+<li>[ETSI TS 119 472-1] clause 5.2.1.2 EAA-5.2.1.2-01</li>
 <li>[SD-JWT VC] Section 6.2</li>
 </ul>
 <h5 id="profile-applicability_21">Profile applicability<a class="headerlink" href="#profile-applicability_21" title="Link to this section">&para;</a></h5>
@@ -2410,7 +2432,8 @@ Wallet requires SD-JWT VC Type Metadata to accept an SD-JWT VC.</p>
 <p>When processing an issued SD-JWT VC, verify that the wallet accepts an SD-JWT VC with a <code>typ</code> header value of <code>dc+sd-jwt</code>.</p>
 <h5 id="references_22">References<a class="headerlink" href="#references_22" title="Link to this section">&para;</a></h5>
 <ul>
-<li>[CIR 2024/2979 amended] Article 8, Annex II</li>
+<li>[CIR 2024/2979 amended] Article 8</li>
+<li>[CIR 2024/2979 amended] Annex II EAA-5.1-01</li>
 <li>[ETSI TS 119 472-1] clause 5.1 EAA-5.1-01</li>
 <li>[SD-JWT VC] section 3.2.1</li>
 </ul>
@@ -2438,7 +2461,8 @@ Wallet requires SD-JWT VC Type Metadata to accept an SD-JWT VC.</p>
 <p>When processing an issued SD-JWT VC, verify that the wallet rejects an SD-JWT VC that does not include a <code>vct</code> claim.</p>
 <h5 id="references_23">References<a class="headerlink" href="#references_23" title="Link to this section">&para;</a></h5>
 <ul>
-<li>[CIR 2024/2979 amended] Article 8, Annex II</li>
+<li>[CIR 2024/2979 amended] Article 8</li>
+<li>[CIR 2024/2979 amended] Annex II EAA-5.2.1.2-01</li>
 <li>[ETSI TS 119 472-1] clause 5.2.1.2 EAA-5.2.1.2-01</li>
 <li>[SD-JWT VC] sections 3.2.2.1, 3.2.2.2 and 3.4</li>
 <li>[RFC9901] sections 7.1 and 7.2</li>
@@ -2467,7 +2491,8 @@ Wallet requires SD-JWT VC Type Metadata to accept an SD-JWT VC.</p>
 <p>When processing an issued SD-JWT VC, verify that the wallet rejects an SD-JWT VC in which the <code>iss</code> claim is included in the disclosures.</p>
 <h5 id="references_24">References<a class="headerlink" href="#references_24" title="Link to this section">&para;</a></h5>
 <ul>
-<li>[CIR 2024/2979 amended] Article 8, Annex II</li>
+<li>[CIR 2024/2979 amended] Article 8</li>
+<li>[CIR 2024/2979 amended] Annex II EAA-5.1-01</li>
 <li>[ETSI TS 119 472-1] clause 5.1 EAA-5.1-01</li>
 <li>[SD-JWT VC] sections 3.2.2.2 and 3.4</li>
 <li>[RFC9901] sections 7.1 and 7.2</li>
@@ -2496,7 +2521,8 @@ Wallet requires SD-JWT VC Type Metadata to accept an SD-JWT VC.</p>
 <p>When processing an issued SD-JWT VC, verify that the wallet rejects an SD-JWT VC in which the <code>nbf</code> claim is included in the Disclosures.</p>
 <h5 id="references_25">References<a class="headerlink" href="#references_25" title="Link to this section">&para;</a></h5>
 <ul>
-<li>[CIR 2024/2979 amended] Article 8, Annex II</li>
+<li>[CIR 2024/2979 amended] Article 8</li>
+<li>[CIR 2024/2979 amended] Annex II EAA-5.2.7.1-01</li>
 <li>[ETSI TS 119 472-1] clause 5.2.7.1 EAA-5.2.7.1-01</li>
 <li>[SD-JWT VC] sections 3.2.2.2 and 3.4</li>
 <li>[RFC9901] sections 7.1 and 7.2</li>
@@ -2525,7 +2551,8 @@ Wallet requires SD-JWT VC Type Metadata to accept an SD-JWT VC.</p>
 <p>When processing an issued SD-JWT VC, verify that the wallet rejects an SD-JWT VC in which the <code>exp</code> claim is included in the Disclosures.</p>
 <h5 id="references_26">References<a class="headerlink" href="#references_26" title="Link to this section">&para;</a></h5>
 <ul>
-<li>[CIR 2024/2979 amended] Article 8, Annex II</li>
+<li>[CIR 2024/2979 amended] Article 8</li>
+<li>[CIR 2024/2979 amended] Annex II EAA-5.2.7.1-03</li>
 <li>[ETSI TS 119 472-1] clause 5.2.7.1 EAA-5.2.7.1-03</li>
 <li>[SD-JWT VC] sections 3.2.2.2 and 3.4</li>
 <li>[RFC9901] sections 7.1 and 7.2</li>
@@ -2554,7 +2581,8 @@ Wallet requires SD-JWT VC Type Metadata to accept an SD-JWT VC.</p>
 <p>When processing an issued SD-JWT VC, verify that the wallet rejects an SD-JWT VC in which the <code>cnf</code> claim is included in the Disclosures.</p>
 <h5 id="references_27">References<a class="headerlink" href="#references_27" title="Link to this section">&para;</a></h5>
 <ul>
-<li>[CIR 2024/2979 amended] Article 8, Annex II</li>
+<li>[CIR 2024/2979 amended] Article 8</li>
+<li>[CIR 2024/2979 amended] Annex II EAA-5.5-01</li>
 <li>[ETSI TS 119 472-1] clause 5.5 EAA-5.5-01</li>
 <li>[SD-JWT VC] sections 3.2.2.2 and 3.4</li>
 <li>[RFC9901] sections 7.1 and 7.2</li>
@@ -2583,7 +2611,8 @@ Wallet requires SD-JWT VC Type Metadata to accept an SD-JWT VC.</p>
 <p>When processing an issued SD-JWT VC, verify that the wallet rejects an SD-JWT VC in which the <code>vct</code> claim is included in the Disclosures.</p>
 <h5 id="references_28">References<a class="headerlink" href="#references_28" title="Link to this section">&para;</a></h5>
 <ul>
-<li>[CIR 2024/2979 amended] Article 8, Annex II</li>
+<li>[CIR 2024/2979 amended] Article 8</li>
+<li>[CIR 2024/2979 amended] Annex II EAA-5.2.1.2-01</li>
 <li>[ETSI TS 119 472-1] clause 5.2.1.2 EAA-5.2.1.2-01</li>
 <li>[SD-JWT VC] sections 3.2.2.2 and 3.4</li>
 <li>[RFC9901] sections 7.1 and 7.2</li>
@@ -2612,7 +2641,8 @@ Wallet requires SD-JWT VC Type Metadata to accept an SD-JWT VC.</p>
 <p>When processing an issued SD-JWT VC, verify that the wallet rejects an SD-JWT VC in which the <code>vct#integrity</code> claim is included in the Disclosures.</p>
 <h5 id="references_29">References<a class="headerlink" href="#references_29" title="Link to this section">&para;</a></h5>
 <ul>
-<li>[CIR 2024/2979 amended] Article 8, Annex II</li>
+<li>[CIR 2024/2979 amended] Article 8</li>
+<li>[CIR 2024/2979 amended] Annex II EAA-5.2.1.2-03</li>
 <li>[ETSI TS 119 472-1] clause 5.2.1.2 EAA-5.2.1.2-03</li>
 <li>[SD-JWT VC] sections 3.2.2.2 and 3.4</li>
 <li>[RFC9901] sections 7.1 and 7.2</li>
@@ -2641,7 +2671,8 @@ Wallet requires SD-JWT VC Type Metadata to accept an SD-JWT VC.</p>
 <p>When processing an issued SD-JWT VC, verify that the wallet rejects an SD-JWT VC in which the <code>status</code> claim is included in the Disclosures.</p>
 <h5 id="references_30">References<a class="headerlink" href="#references_30" title="Link to this section">&para;</a></h5>
 <ul>
-<li>[CIR 2024/2979 amended] Article 8, Annex II</li>
+<li>[CIR 2024/2979 amended] Article 8</li>
+<li>[CIR 2024/2979 amended] Annex II EAA-5.2.10.1-02</li>
 <li>[ETSI TS 119 472-1] clause 5.2.10.1 EAA-5.2.10.1-02</li>
 <li>[SD-JWT VC] sections 3.2.2.2 and 3.4</li>
 <li>[RFC9901] sections 7.1 and 7.2</li>
@@ -2670,7 +2701,8 @@ Wallet requires SD-JWT VC Type Metadata to accept an SD-JWT VC.</p>
 <p>When processing an issued SD-JWT VC, verify that the wallet rejects an SD-JWT VC in which the <code>vct</code> claim value is not a string.</p>
 <h5 id="references_31">References<a class="headerlink" href="#references_31" title="Link to this section">&para;</a></h5>
 <ul>
-<li>[CIR 2024/2979 amended] Article 8, Annex II</li>
+<li>[CIR 2024/2979 amended] Article 8</li>
+<li>[CIR 2024/2979 amended] Annex II EAA-5.2.1.2-01</li>
 <li>[ETSI TS 119 472-1] clause 5.2.1.2 EAA-5.2.1.2-01</li>
 <li>[SD-JWT VC] sections 3.2.2.1, 3.2.2.2 and 3.4</li>
 <li>[RFC9901] sections 7.1 and 7.2</li>
@@ -2699,7 +2731,8 @@ Wallet requires SD-JWT VC Type Metadata to accept an SD-JWT VC.</p>
 <p>When processing an issued SD-JWT VC using the JWT VC Issuer Metadata Issuer Signature Mechanism and the JWT VC Issuer Metadata references the issuer's keys through <code>jwks_uri</code>, verify that the wallet retrieves the JWK Set from the <code>jwks_uri</code> and accepts the SD-JWT VC.</p>
 <h5 id="references_32">References<a class="headerlink" href="#references_32" title="Link to this section">&para;</a></h5>
 <ul>
-<li>[CIR 2024/2979 amended] Article 8, Annex II</li>
+<li>[CIR 2024/2979 amended] Article 8</li>
+<li>[CIR 2024/2979 amended] Annex II EAA-5.1-01</li>
 <li>[ETSI TS 119 472-1] clause 5.1 EAA-5.1-01</li>
 <li>[SD-JWT VC] sections 3.4, 3.5, 5, 5.1 and 5.2</li>
 </ul>
@@ -2733,7 +2766,8 @@ Wallet requires SD-JWT VC Type Metadata to accept an SD-JWT VC.</p>
 <p>When processing an issued SD-JWT VC using the JWT VC Issuer Metadata Issuer Signature Mechanism, verify that the wallet rejects the SD-JWT VC if the Issuer Metadata does not provide a valid public key for signature validation.</p>
 <h5 id="references_33">References<a class="headerlink" href="#references_33" title="Link to this section">&para;</a></h5>
 <ul>
-<li>[CIR 2024/2979 amended] Article 8, Annex II</li>
+<li>[CIR 2024/2979 amended] Article 8</li>
+<li>[CIR 2024/2979 amended] Annex II EAA-5.1-01</li>
 <li>[ETSI TS 119 472-1] clause 5.1 EAA-5.1-01</li>
 <li>[SD-JWT VC] sections 3.4, 3.5, 5.1 and 5.2</li>
 </ul>
@@ -2763,7 +2797,8 @@ Wallet requires SD-JWT VC Type Metadata to accept an SD-JWT VC.</p>
 <p>When processing an issued SD-JWT VC using the JWT VC Issuer Metadata Issuer Signature Mechanism, verify that the wallet rejects the SD-JWT VC if the <code>issuer</code> value in the Issuer Metadata does not match the <code>iss</code> claim.</p>
 <h5 id="references_34">References<a class="headerlink" href="#references_34" title="Link to this section">&para;</a></h5>
 <ul>
-<li>[CIR 2024/2979 amended] Article 8, Annex II</li>
+<li>[CIR 2024/2979 amended] Article 8</li>
+<li>[CIR 2024/2979 amended] Annex II EAA-5.1-01</li>
 <li>[ETSI TS 119 472-1] clause 5.1 EAA-5.1-01</li>
 <li>[SD-JWT VC] sections 3.4, 3.5, 5.1 and 5.3</li>
 </ul>
@@ -2793,7 +2828,8 @@ Wallet requires SD-JWT VC Type Metadata to accept an SD-JWT VC.</p>
 <p>When processing an issued SD-JWT VC whose <code>vct</code> claim is a URL using the HTTPS scheme, verify that the wallet retrieves the Type Metadata from that URL.</p>
 <h5 id="references_35">References<a class="headerlink" href="#references_35" title="Link to this section">&para;</a></h5>
 <ul>
-<li>[CIR 2024/2979 amended] Article 8, Annex II</li>
+<li>[CIR 2024/2979 amended] Article 8</li>
+<li>[CIR 2024/2979 amended] Annex II EAA-5.2.1.2-01, EAA-5.2.1.2-02</li>
 <li>[ETSI TS 119 472-1] clause 5.2.1.2 EAA-5.2.1.2-01, EAA-5.2.1.2-02</li>
 <li>[SD-JWT VC] section 6.3.1</li>
 </ul>
@@ -2827,6 +2863,7 @@ Wallet requires SD-JWT VC Type Metadata to accept an SD-JWT VC.</p>
 <p>Verify that the Wallet can handle a correctly formatted Credential Offer, using the issuer initiated flow and credential offer by value.</p>
 <h5 id="references_36">References<a class="headerlink" href="#references_36" title="Link to this section">&para;</a></h5>
 <ul>
+<li>[CIR 2024/2982 amended] Article 4(1)</li>
 <li>[CIR 2024/2982 amended] Annex I GEN-REQ-4.1-01</li>
 <li>[ETSI TS 119 472-3] section 4.1 GEN-REQ-4.1-01</li>
 <li>[HAIP] section 4.2</li>
@@ -2863,6 +2900,7 @@ Wallet requires SD-JWT VC Type Metadata to accept an SD-JWT VC.</p>
 <p>Verify that the Wallet does not engage issuance based on a Credential Offer with the <code>credential_issuer</code> omitted, using the issuer initiated flow and credential offer by value.</p>
 <h5 id="references_37">References<a class="headerlink" href="#references_37" title="Link to this section">&para;</a></h5>
 <ul>
+<li>[CIR 2024/2982 amended] Article 4(1)</li>
 <li>[CIR 2024/2982 amended] Annex I GEN-REQ-4.1-01</li>
 <li>[ETSI TS 119 472-3] section 4.1 GEN-REQ-4.1-01</li>
 <li>[HAIP] section 4.2</li>
@@ -2903,6 +2941,7 @@ Wallet requires SD-JWT VC Type Metadata to accept an SD-JWT VC.</p>
 <p>Verify that the Wallet does not engage issuance based on a Credential Offer with the <code>credential_configuration_ids</code> property omitted, using the issuer initiated flow and credential offer by value.</p>
 <h5 id="references_38">References<a class="headerlink" href="#references_38" title="Link to this section">&para;</a></h5>
 <ul>
+<li>[CIR 2024/2982 amended] Article 4(1)</li>
 <li>[CIR 2024/2982 amended] Annex I GEN-REQ-4.1-01</li>
 <li>[ETSI TS 119 472-3] section 4.1 GEN-REQ-4.1-01</li>
 <li>[HAIP] section 4.2</li>
@@ -2942,6 +2981,7 @@ Wallet requires SD-JWT VC Type Metadata to accept an SD-JWT VC.</p>
 <p>Verify that the Wallet sends the HTTP Request Body in the correct format when sending a Pushed Authorization Request, when using Pushed Authorization Requests for issuance.</p>
 <h5 id="references_39">References<a class="headerlink" href="#references_39" title="Link to this section">&para;</a></h5>
 <ul>
+<li>[CIR 2024/2982 amended] Article 4(1)</li>
 <li>[CIR 2024/2982 amended] Annex I GEN-REQ-4.1-01, GEN-REQ-4.1-03</li>
 <li>[ETSI TS 119 472-3] section 4.1 GEN-REQ-4.1-01, GEN-REQ-4.1-03</li>
 <li>[HAIP] section 4.3</li>
@@ -2975,6 +3015,8 @@ Wallet requires SD-JWT VC Type Metadata to accept an SD-JWT VC.</p>
 <p>Verify that the Wallet sends a HTTP Request that contains one <code>OAuth-Client-Attestation</code> HTTP header when sending a Pushed Authorization Request, when using Pushed Authorization Requests for issuance.</p>
 <h5 id="references_40">References<a class="headerlink" href="#references_40" title="Link to this section">&para;</a></h5>
 <ul>
+<li>[CIR 2024/2982 amended] Article 4(1), 4(3)(b)</li>
+<li>[CIR 2024/2979 amended] Article 6(2)</li>
 <li>[CIR 2024/2979 amended] annex Ib TR-WIA-3</li>
 <li>[CIR 2024/2982 amended] Annex I AUTH-REQ-4.4.2-01</li>
 <li>[ETSI TS 119 472-3] section 4.4.2 AUTH-REQ-4.4.2-01</li>
@@ -3010,6 +3052,8 @@ Wallet requires SD-JWT VC Type Metadata to accept an SD-JWT VC.</p>
 <p>Verify that the Wallet sends a HTTP Request that contains a syntactically correct <code>OAuth-Client-Attestation</code> HTTP header when sending a Pushed Authorization Request, when using Pushed Authorization Requests for issuance.</p>
 <h5 id="references_41">References<a class="headerlink" href="#references_41" title="Link to this section">&para;</a></h5>
 <ul>
+<li>[CIR 2024/2982 amended] Article 4(1), 4(3)(b)</li>
+<li>[CIR 2024/2979 amended] Article 6(2)</li>
 <li>[CIR 2024/2979 amended] annex Ib TR-WIA-3, FR-WIA-1.1</li>
 <li>[CIR 2024/2982 amended] Annex I AUTH-REQ-4.4.2-01</li>
 <li>[ETSI TS 119 472-3] section 4.4.2 AUTH-REQ-4.4.2-01</li>
@@ -3046,6 +3090,8 @@ Wallet requires SD-JWT VC Type Metadata to accept an SD-JWT VC.</p>
 <p>Verify that the Wallet sends a HTTP Request that contains one <code>OAuth-Client-Attestation-PoP</code> HTTP header when sending a Pushed Authorization Request, when using Pushed Authorization Requests for issuance.</p>
 <h5 id="references_42">References<a class="headerlink" href="#references_42" title="Link to this section">&para;</a></h5>
 <ul>
+<li>[CIR 2024/2982 amended] Article 4(1), 4(3)(b)</li>
+<li>[CIR 2024/2979 amended] Article 6(2)</li>
 <li>[CIR 2024/2979 amended] annex Ib TR-WIA-3.1</li>
 <li>[CIR 2024/2982 amended] Annex I AUTH-REQ-4.4.2-02</li>
 <li>[ETSI TS 119 472-3] section 4.4.2 AUTH-REQ-4.4.2-02</li>
@@ -3081,6 +3127,8 @@ Wallet requires SD-JWT VC Type Metadata to accept an SD-JWT VC.</p>
 <p>Verify that the Wallet sends a HTTP Request that contains a syntactically correct <code>OAuth-Client-Attestation-PoP</code> HTTP header when sending a Pushed Authorization Request, when using Pushed Authorization Requests for issuance.</p>
 <h5 id="references_43">References<a class="headerlink" href="#references_43" title="Link to this section">&para;</a></h5>
 <ul>
+<li>[CIR 2024/2982 amended] Article 4(1), 4(3)(b)</li>
+<li>[CIR 2024/2979 amended] Article 6(2)</li>
 <li>[CIR 2024/2979 amended] annex Ib TR-WIA-3.1</li>
 <li>[CIR 2024/2982 amended] Annex I AUTH-REQ-4.4.2-02</li>
 <li>[ETSI TS 119 472-3] section 4.4.2 AUTH-REQ-4.4.2-02</li>
@@ -3117,6 +3165,8 @@ Wallet requires SD-JWT VC Type Metadata to accept an SD-JWT VC.</p>
 <p>Verify that the Wallet sends a syntactically correct body of the Wallet Instance Attestation as Client Attestation, when using Pushed Authorization Requests for issuance.</p>
 <h5 id="references_44">References<a class="headerlink" href="#references_44" title="Link to this section">&para;</a></h5>
 <ul>
+<li>[CIR 2024/2982 amended] Article 4(1), 4(3)(b)</li>
+<li>[CIR 2024/2979 amended] Article 6(2)</li>
 <li>[CIR 2024/2979 amended] annex Ib TR-WIA-3, C_WIA-1, C_WIA-2</li>
 <li>[CIR 2024/2982 amended] Annex I AUTH-REQ-4.4.2-01</li>
 <li>[ETSI TS 119 472-3] section 4.4.2 AUTH-REQ-4.4.2-01</li>
@@ -3166,6 +3216,8 @@ Wallet requires SD-JWT VC Type Metadata to accept an SD-JWT VC.</p>
 <p>Verify that the Wallet sends a syntactically correct header of the Wallet Instance Attestation as Client Attestation, when using Pushed Authorization Requests for issuance.</p>
 <h5 id="references_45">References<a class="headerlink" href="#references_45" title="Link to this section">&para;</a></h5>
 <ul>
+<li>[CIR 2024/2982 amended] Article 4(1), 4(3)(b)</li>
+<li>[CIR 2024/2979 amended] Article 6(2)</li>
 <li>[CIR 2024/2979 amended] annex Ib TR-WIA-3, FR-WIA-1.1</li>
 <li>[CIR 2024/2982 amended] Annex I AUTH-REQ-4.4.2-01</li>
 <li>[ETSI TS 119 472-3] section 4.4.2 AUTH-REQ-4.4.2-01</li>
@@ -3203,6 +3255,8 @@ Wallet requires SD-JWT VC Type Metadata to accept an SD-JWT VC.</p>
 <p>Verify that the Wallet sends a correct <code>typ</code> header of the Wallet Instance Attestation as Client Attestation, when using Pushed Authorization Requests for issuance.</p>
 <h5 id="references_46">References<a class="headerlink" href="#references_46" title="Link to this section">&para;</a></h5>
 <ul>
+<li>[CIR 2024/2982 amended] Article 4(1), 4(3)(b)</li>
+<li>[CIR 2024/2979 amended] Article 6(2)</li>
 <li>[CIR 2024/2979 amended] annex Ib TR-WIA-3, FR-WIA-1.1</li>
 <li>[CIR 2024/2982 amended] Annex I AUTH-REQ-4.4.2-01</li>
 <li>[ETSI TS 119 472-3] section 4.4.2 AUTH-REQ-4.4.2-01</li>
@@ -3241,6 +3295,8 @@ Wallet requires SD-JWT VC Type Metadata to accept an SD-JWT VC.</p>
 <p>Verify that the Wallet sends a syntactically correct Wallet Instance Attestation Proof of Possesion, when using Pushed Authorization Requests for issuance.</p>
 <h5 id="references_47">References<a class="headerlink" href="#references_47" title="Link to this section">&para;</a></h5>
 <ul>
+<li>[CIR 2024/2982 amended] Article 4(1), 4(3)(b)</li>
+<li>[CIR 2024/2979 amended] Article 6(2)</li>
 <li>[CIR 2024/2979 amended] annex Ib TR-WIA-3.1</li>
 <li>[CIR 2024/2982 amended] Annex I AUTH-REQ-4.4.2-02</li>
 <li>[ETSI TS 119 472-3] section 4.4.2 AUTH-REQ-4.4.2-02</li>
@@ -3286,6 +3342,7 @@ Wallet requires SD-JWT VC Type Metadata to accept an SD-JWT VC.</p>
 <p>Verify that the Wallet sends a syntactically correct Authorization Request to the Authorization Endpoint, when authentication to a Authorization Server for requesting issuance of a Credential.</p>
 <h5 id="references_48">References<a class="headerlink" href="#references_48" title="Link to this section">&para;</a></h5>
 <ul>
+<li>[CIR 2024/2982 amended] Article 4(1)</li>
 <li>[CIR 2024/2982 amended] Annex I GEN-REQ-4.1-01, GEN-REQ-4.1-03</li>
 <li>[ETSI TS 119 472-3] section 4.1 GEN-REQ-4.1-01, GEN-REQ-4.1-03</li>
 <li>[HAIP] section 4.3</li>
@@ -3327,6 +3384,7 @@ Wallet requires SD-JWT VC Type Metadata to accept an SD-JWT VC.</p>
 <p>Verify that the Wallet sends a syntactically correct <code>request_uri</code> parameter in the Authorization Request to the Authorization Endpoint, when authentication to a Authorization Server for requesting issuance of a Credential.</p>
 <h5 id="references_49">References<a class="headerlink" href="#references_49" title="Link to this section">&para;</a></h5>
 <ul>
+<li>[CIR 2024/2982 amended] Article 4(1)</li>
 <li>[CIR 2024/2982 amended] Annex I GEN-REQ-4.1-01, GEN-REQ-4.1-03</li>
 <li>[ETSI TS 119 472-3] section 4.1 GEN-REQ-4.1-01, GEN-REQ-4.1-03</li>
 <li>[HAIP] section 4.3</li>
@@ -3363,6 +3421,7 @@ Wallet requires SD-JWT VC Type Metadata to accept an SD-JWT VC.</p>
 <p>Verify that the Wallet sends a syntactically correct Pushed Authorization Request, when authentication to a Authorization Server for requesting issuance of a Credential.</p>
 <h5 id="references_50">References<a class="headerlink" href="#references_50" title="Link to this section">&para;</a></h5>
 <ul>
+<li>[CIR 2024/2982 amended] Article 4(1)</li>
 <li>[CIR 2024/2982 amended] Annex I GEN-REQ-4.1-01, GEN-REQ-4.1-03</li>
 <li>[ETSI TS 119 472-3] section 4.1 GEN-REQ-4.1-01, GEN-REQ-4.1-03</li>
 <li>[HAIP] section 4.3</li>
@@ -3409,6 +3468,7 @@ Wallet requires SD-JWT VC Type Metadata to accept an SD-JWT VC.</p>
 <p>Verify that the Wallet sends a correct Pushed Authorization Request, when authentication to a Authorization Server for requesting issuance of a Credential.</p>
 <h5 id="references_51">References<a class="headerlink" href="#references_51" title="Link to this section">&para;</a></h5>
 <ul>
+<li>[CIR 2024/2982 amended] Article 4(1)</li>
 <li>[CIR 2024/2982 amended] Annex I GEN-REQ-4.1-01, GEN-REQ-4.1-03</li>
 <li>[ETSI TS 119 472-3] section 4.1 GEN-REQ-4.1-01, GEN-REQ-4.1-03</li>
 <li>[HAIP] section 4.3</li>
@@ -3449,6 +3509,7 @@ Wallet requires SD-JWT VC Type Metadata to accept an SD-JWT VC.</p>
 <p>Verify that the Wallet sends a syntactically correct Credential Request to the Credential Endpoint of the Credential Issuer, when requesting issuance of a Credential with Key Binding.</p>
 <h5 id="references_52">References<a class="headerlink" href="#references_52" title="Link to this section">&para;</a></h5>
 <ul>
+<li>[CIR 2024/2982 amended] Article 4(1)</li>
 <li>[CIR 2024/2982 amended] Annex I GEN-REQ-4.1-01</li>
 <li>[ETSI TS 119 472-3] section 4.1 GEN-REQ-4.1-01</li>
 <li>[HAIP] section 4.5</li>
@@ -3492,6 +3553,7 @@ Wallet requires SD-JWT VC Type Metadata to accept an SD-JWT VC.</p>
 <p>Verify that the Wallet sends a syntactically correct <code>credential_configuration_id</code> parameter in the Credential Request to the Credential Endpoint of the Credential Issuer, when requesting issuance of a Credential with Key Binding.</p>
 <h5 id="references_53">References<a class="headerlink" href="#references_53" title="Link to this section">&para;</a></h5>
 <ul>
+<li>[CIR 2024/2982 amended] Article 4(1)</li>
 <li>[CIR 2024/2982 amended] Annex I GEN-REQ-4.1-01</li>
 <li>[ETSI TS 119 472-3] section 4.1 GEN-REQ-4.1-01</li>
 <li>[HAIP] section 4.5</li>
@@ -3526,6 +3588,7 @@ Wallet requires SD-JWT VC Type Metadata to accept an SD-JWT VC.</p>
 <p>Verify that the Wallet sends a correct <code>credential_configuration_id</code> parameter in the Credential Request to the Credential Endpoint of the Credential Issuer, when requesting issuance of a Credential with Key Binding.</p>
 <h5 id="references_54">References<a class="headerlink" href="#references_54" title="Link to this section">&para;</a></h5>
 <ul>
+<li>[CIR 2024/2982 amended] Article 4(1)</li>
 <li>[CIR 2024/2982 amended] Annex I GEN-REQ-4.1-01</li>
 <li>[ETSI TS 119 472-3] section 4.1 GEN-REQ-4.1-01</li>
 <li>[HAIP] section 4.5</li>
@@ -3560,6 +3623,8 @@ Wallet requires SD-JWT VC Type Metadata to accept an SD-JWT VC.</p>
 <p>Verify that the Wallet sends a correctly formatted <code>proofs</code> parameter in the Credential Request to the Credential Endpoint of the Credential Issuer, when requesting issuance of a Credential with Key Binding.</p>
 <h5 id="references_55">References<a class="headerlink" href="#references_55" title="Link to this section">&para;</a></h5>
 <ul>
+<li>[CIR 2024/2982 amended] Article 4(1), 4(3)(b)</li>
+<li>[CIR 2024/2979 amended] Article 6(2)</li>
 <li>[CIR 2024/2979 amended] annex Ib TR_KA-3</li>
 <li>[CIR 2024/2982 amended] Annex I CRED-REQ-4.6.1.1-01</li>
 <li>[ETSI TS 119 472-3] section 4.6.1.1 CRED-REQ-4.6.1.1-01</li>
@@ -3595,6 +3660,8 @@ Wallet requires SD-JWT VC Type Metadata to accept an SD-JWT VC.</p>
 <p>Verify that the Wallet sends a syntactically correct <code>proofs</code> parameter in the Credential Request to the Credential Endpoint of the Credential Issuer, when requesting issuance of a Credential with Key Binding.</p>
 <h5 id="references_56">References<a class="headerlink" href="#references_56" title="Link to this section">&para;</a></h5>
 <ul>
+<li>[CIR 2024/2982 amended] Article 4(1), 4(3)(b)</li>
+<li>[CIR 2024/2979 amended] Article 6(2)</li>
 <li>[CIR 2024/2979 amended] annex Ib TR_KA-3</li>
 <li>[CIR 2024/2982 amended] Annex I CRED-REQ-4.6.1.1-02</li>
 <li>[ETSI TS 119 472-3] section 4.6.1.1 CRED-REQ-4.6.1.1-02</li>
@@ -3630,6 +3697,8 @@ Wallet requires SD-JWT VC Type Metadata to accept an SD-JWT VC.</p>
 <p>Verify that the Wallet sends a <code>jwt</code> in the <code>proofs</code> in the Credential Request to the Credential Endpoint of a Credential Issuer, when the <code>jwt</code> Proof Type is used.</p>
 <h5 id="references_57">References<a class="headerlink" href="#references_57" title="Link to this section">&para;</a></h5>
 <ul>
+<li>[CIR 2024/2982 amended] Article 4(1), 4(3)(b)</li>
+<li>[CIR 2024/2979 amended] Article 6(2)</li>
 <li>[CIR 2024/2979 amended] annex Ib TR_KA-3</li>
 <li>[CIR 2024/2982 amended] Annex I CRED-REQ-4.6.1.1-02</li>
 <li>[ETSI TS 119 472-3] section 4.6.1.1 CRED-REQ-4.6.1.1-02</li>
@@ -3663,6 +3732,8 @@ Wallet requires SD-JWT VC Type Metadata to accept an SD-JWT VC.</p>
 <p>Verify that the Wallet sends a correctly formatted  <code>jwt</code> in the <code>proofs</code> in the Credential Request to the Credential Endpoint of a Credential Issuer, when the <code>jwt</code> Proof Type is used.</p>
 <h5 id="references_58">References<a class="headerlink" href="#references_58" title="Link to this section">&para;</a></h5>
 <ul>
+<li>[CIR 2024/2982 amended] Article 4(1), 4(3)(b)</li>
+<li>[CIR 2024/2979 amended] Article 6(2)</li>
 <li>[CIR 2024/2979 amended] annex Ib TR_KA-3</li>
 <li>[CIR 2024/2982 amended] Annex I CRED-REQ-4.6.1.2-01</li>
 <li>[ETSI TS 119 472-3] section 4.6.1.2 CRED-REQ-4.6.1.2-01</li>
@@ -3697,6 +3768,8 @@ Wallet requires SD-JWT VC Type Metadata to accept an SD-JWT VC.</p>
 <p>Verify that the Wallet sends correctly formatted value(s) for the <code>jwt</code> parameter in the Credential Request to the Credential Endpoint of a Credential Issuer, when the <code>jwt</code> Proof Type is used.</p>
 <h5 id="references_59">References<a class="headerlink" href="#references_59" title="Link to this section">&para;</a></h5>
 <ul>
+<li>[CIR 2024/2982 amended] Article 4(1), 4(3)(b)</li>
+<li>[CIR 2024/2979 amended] Article 6(2)</li>
 <li>[CIR 2024/2979 amended] annex Ib TR_KA-3</li>
 <li>[CIR 2024/2982 amended] Annex I GEN-REQ-4.1-01</li>
 <li>[ETSI TS 119 472-3] section 4.1 GEN-REQ-4.1-01</li>
@@ -3731,6 +3804,8 @@ Wallet requires SD-JWT VC Type Metadata to accept an SD-JWT VC.</p>
 <p>Verify that the Wallet sends a syntactically correct header of the proof with Key Attestation in the Credential Request, when the <code>jwt</code> Proof Type is used.</p>
 <h5 id="references_60">References<a class="headerlink" href="#references_60" title="Link to this section">&para;</a></h5>
 <ul>
+<li>[CIR 2024/2982 amended] Article 4(1), 4(3)(b)</li>
+<li>[CIR 2024/2979 amended] Article 6(2)</li>
 <li>[CIR 2024/2979 amended] annex Ib TR_KA-3</li>
 <li>[CIR 2024/2982 amended] Annex I CRED-REQ-4.6.1.2-03</li>
 <li>[ETSI TS 119 472-3] section 4.6.1.2 CRED-REQ-4.6.1.2-03</li>
@@ -3774,6 +3849,8 @@ Wallet requires SD-JWT VC Type Metadata to accept an SD-JWT VC.</p>
 <p>Verify that the Wallet sends a correctly formatted <code>typ</code> header of the proof with Key Attestation in the Credential Request, when the <code>jwt</code> Proof Type is used.</p>
 <h5 id="references_61">References<a class="headerlink" href="#references_61" title="Link to this section">&para;</a></h5>
 <ul>
+<li>[CIR 2024/2982 amended] Article 4(1), 4(3)(b)</li>
+<li>[CIR 2024/2979 amended] Article 6(2)</li>
 <li>[CIR 2024/2979 amended] annex Ib TR_KA-3</li>
 <li>[CIR 2024/2982 amended] Annex I GEN-REQ-4.1-01</li>
 <li>[ETSI TS 119 472-3] section 4.1 GEN-REQ-4.1-01</li>
@@ -3809,6 +3886,8 @@ Wallet requires SD-JWT VC Type Metadata to accept an SD-JWT VC.</p>
 <p>Verify that the Wallet sends a correct <code>typ</code> header of the proof with Key Attestation in the Credential Request, when the <code>jwt</code> Proof Type is used.</p>
 <h5 id="references_62">References<a class="headerlink" href="#references_62" title="Link to this section">&para;</a></h5>
 <ul>
+<li>[CIR 2024/2982 amended] Article 4(1), 4(3)(b)</li>
+<li>[CIR 2024/2979 amended] Article 6(2)</li>
 <li>[CIR 2024/2979 amended] annex Ib TR_KA-3</li>
 <li>[CIR 2024/2982 amended] Annex I GEN-REQ-4.1-01</li>
 <li>[ETSI TS 119 472-3] section 4.1 GEN-REQ-4.1-01</li>
@@ -3844,6 +3923,8 @@ Wallet requires SD-JWT VC Type Metadata to accept an SD-JWT VC.</p>
 <p>Verify that the Wallet sends a syntactically correct body of the proof with Key Attestation in the Credential Request, when the <code>jwt</code> Proof Type is used.</p>
 <h5 id="references_63">References<a class="headerlink" href="#references_63" title="Link to this section">&para;</a></h5>
 <ul>
+<li>[CIR 2024/2982 amended] Article 4(1), 4(3)(b)</li>
+<li>[CIR 2024/2979 amended] Article 6(2)</li>
 <li>[CIR 2024/2979 amended] annex Ib TR_KA-3</li>
 <li>[CIR 2024/2982 amended] Annex I CRED-REQ-4.6.1.2-02</li>
 <li>[ETSI TS 119 472-3] section 4.6.1.2 CRED-REQ-4.6.1.2-02</li>
@@ -3886,6 +3967,8 @@ Wallet requires SD-JWT VC Type Metadata to accept an SD-JWT VC.</p>
 <p>Verify that the Wallet sends a correctly formatted <code>aud</code> claim in the proof with Key Attestation in the Credential Request, when the <code>jwt</code> Proof Type is used.</p>
 <h5 id="references_64">References<a class="headerlink" href="#references_64" title="Link to this section">&para;</a></h5>
 <ul>
+<li>[CIR 2024/2982 amended] Article 4(1), 4(3)(b)</li>
+<li>[CIR 2024/2979 amended] Article 6(2)</li>
 <li>[CIR 2024/2979 amended] annex Ib TR_KA-3</li>
 <li>[CIR 2024/2982 amended] Annex I GEN-REQ-4.1-01</li>
 <li>[ETSI TS 119 472-3] section 4.1 GEN-REQ-4.1-01</li>
@@ -3923,6 +4006,8 @@ Wallet requires SD-JWT VC Type Metadata to accept an SD-JWT VC.</p>
 <p>Verify that the Wallet sends a correct <code>aud</code> claim in the proof with Key Attestation in the Credential Request, when the <code>jwt</code> Proof Type is used.</p>
 <h5 id="references_65">References<a class="headerlink" href="#references_65" title="Link to this section">&para;</a></h5>
 <ul>
+<li>[CIR 2024/2982 amended] Article 4(1), 4(3)(b)</li>
+<li>[CIR 2024/2979 amended] Article 6(2)</li>
 <li>[CIR 2024/2979 amended] annex Ib TR_KA-3</li>
 <li>[CIR 2024/2982 amended] Annex I GEN-REQ-4.1-01</li>
 <li>[ETSI TS 119 472-3] section 4.1 GEN-REQ-4.1-01</li>
@@ -3960,6 +4045,8 @@ Wallet requires SD-JWT VC Type Metadata to accept an SD-JWT VC.</p>
 <p>Verify that the Wallet sends a correctly formatted <code>nonce</code> claim in the proof with Key Attestation in the Credential Request, when the <code>jwt</code> Proof Type is used.</p>
 <h5 id="references_66">References<a class="headerlink" href="#references_66" title="Link to this section">&para;</a></h5>
 <ul>
+<li>[CIR 2024/2982 amended] Article 4(1), 4(3)(b)</li>
+<li>[CIR 2024/2979 amended] Article 6(2)</li>
 <li>[CIR 2024/2979 amended] annex Ib TR_KA-3</li>
 <li>[CIR 2024/2982 amended] Annex I CRED-REQ-4.6.1.2-02</li>
 <li>[ETSI TS 119 472-3] section 4.6.1.2 CRED-REQ-4.6.1.2-02</li>
