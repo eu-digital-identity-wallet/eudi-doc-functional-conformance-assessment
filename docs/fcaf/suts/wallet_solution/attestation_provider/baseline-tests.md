@@ -1,6 +1,6 @@
 # Attestation Provider baseline tests
 
-The following 56 Attestation Provider test cases form the baseline test set.
+The following 64 Attestation Provider test cases form the baseline test set.
 
 - [WS_AP_IA_Engagement_007a](Interaction/Engagement/WS_AP_IA_Engagement_007a.md)
 - [WS_AP_IA_Engagement_007b](Interaction/Engagement/WS_AP_IA_Engagement_007b.md)
@@ -54,8 +54,16 @@ The following 56 Attestation Provider test cases form the baseline test set.
 - [WS_AP_MS_ProtocolMessages_053c](MessageStructure/ProtocolMessages/WS_AP_MS_ProtocolMessages_053c.md)
 - [WS_AP_MS_ProtocolMessages_053d](MessageStructure/ProtocolMessages/WS_AP_MS_ProtocolMessages_053d.md)
 - [WS_AP_SM_DeviceBinding_011a](SecurityMechanisms/DeviceBinding/WS_AP_SM_DeviceBinding_011a.md)
+- [WS_AP_SM_DeviceBinding_011b](SecurityMechanisms/DeviceBinding/WS_AP_SM_DeviceBinding_011b.md)
 - [WS_AP_SM_DeviceBinding_012a](SecurityMechanisms/DeviceBinding/WS_AP_SM_DeviceBinding_012a.md)
 - [WS_AP_SM_DeviceBinding_013a](SecurityMechanisms/DeviceBinding/WS_AP_SM_DeviceBinding_013a.md)
+- [WS_AP_IA_ProtocolFlow_010a](Interaction/ProtocolFlow/WS_AP_IA_ProtocolFlow_010a.md)
+- [WS_AP_IA_ProtocolFlow_010b](Interaction/ProtocolFlow/WS_AP_IA_ProtocolFlow_010b.md)
+- [WS_AP_IA_ProtocolFlow_010c](Interaction/ProtocolFlow/WS_AP_IA_ProtocolFlow_010c.md)
+- [WS_AP_IA_ProtocolFlow_010d](Interaction/ProtocolFlow/WS_AP_IA_ProtocolFlow_010d.md)
+- [WS_AP_IA_ProtocolFlow_010e_UF](Interaction/ProtocolFlow/WS_AP_IA_ProtocolFlow_010e_UF.md)
+- [WS_AP_IA_ProtocolFlow_010f_UF](Interaction/ProtocolFlow/WS_AP_IA_ProtocolFlow_010f_UF.md)
+- [WS_AP_IA_ProtocolFlow_010g_UF](Interaction/ProtocolFlow/WS_AP_IA_ProtocolFlow_010g_UF.md)
 - [WS_AP_IA_MainInteraction_031a](Interaction/MainInteraction/WS_AP_IA_MainInteraction_031a.md)
 - [WS_AP_IA_MainInteraction_031b_UF](Interaction/MainInteraction/WS_AP_IA_MainInteraction_031b_UF.md)
 
