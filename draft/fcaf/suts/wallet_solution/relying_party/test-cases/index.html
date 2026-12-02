@@ -9533,12 +9533,12 @@ Same-device flow</p>
 <p>Verify that the Wallet, in the presentation flow via DC API using OpenID4VP, supports the Response mode <code>dc_api.jwt</code>.</p>
 <h6 id="references_223">References<a class="headerlink" href="#references_223" title="Link to this section">&para;</a></h6>
 <ul>
+<li>[CIR 2024/2982 amended] Article 5(1)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-SUPPORT-02</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-API-01</li>
 <li>[ETSI TS 119 472-2] section 6.5.1 OIDFVP-HAIP-API-01</li>
 <li>[HAIP] section 5.2</li>
 <li>[OpenID4VP] section 8.3, A.2</li>
-<li>[DC API]</li>
 </ul>
 <h6 id="profile-applicability_223">Profile applicability<a class="headerlink" href="#profile-applicability_223" title="Link to this section">&para;</a></h6>
 <p>None</p>
@@ -9580,12 +9580,12 @@ Presentation using OpenID4VP</p>
 <p>Verify that the Wallet, in the presentation flow via DC API using OpenID4VP, does not provide a response with the Response mode <code>dc_api</code>.</p>
 <h6 id="references_224">References<a class="headerlink" href="#references_224" title="Link to this section">&para;</a></h6>
 <ul>
+<li>[CIR 2024/2982 amended] Article 5(1)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-SUPPORT-02</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-API-01</li>
 <li>[ETSI TS 119 472-2] section 6.5.1 OIDFVP-HAIP-API-01</li>
 <li>[HAIP] section 5.2</li>
 <li>[OpenID4VP] section 8.5, A.2</li>
-<li>[DC API]</li>
 </ul>
 <h6 id="profile-applicability_224">Profile applicability<a class="headerlink" href="#profile-applicability_224" title="Link to this section">&para;</a></h6>
 <p>None</p>
@@ -10977,6 +10977,7 @@ Issuer uses compact serialization of SD-JWT and SD-JWT VC</p>
 <p>Verify that the Wallet correctly serializes the disclosure(s) in a presentation of a credential in SD-JWT VC format, when the issuer is using compact serialization, the credential has key binding and using OpenID4VP.</p>
 <h6 id="references_262">References<a class="headerlink" href="#references_262" title="Link to this section">&para;</a></h6>
 <ul>
+<li>[CIR 2024/2982 amended] Article 5(4)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-05</li>
 <li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
@@ -11002,15 +11003,15 @@ Issuer uses compact serialization of SD-JWT and SD-JWT VC</p>
 </ol>
 <h6 id="test-scenario_262">Test Scenario<a class="headerlink" href="#test-scenario_262" title="Link to this section">&para;</a></h6>
 <ol>
-<li>Extract the disclosure part(s) of the presentation value, that is each part  of the presentation delineated by tildes ('~'), consisting of base64url-encoded data.</li>
-<li>Perform all Shared_JSON test cases on each disclosure part.</li>
-<li>Verify each disclosure part is a JSON array.</li>
+<li>Extract the disclosure part(s) of the presentation value, that is each part of the presentation between the first and the last tilde ('~'), consisting of base64url-encoded data.</li>
+<li>Perform all Shared_JSON test cases on each decoded disclosure part.</li>
+<li>Verify each decoded disclosure part is a JSON array.</li>
 </ol>
 <h6 id="expected-results_262">Expected results<a class="headerlink" href="#expected-results_262" title="Link to this section">&para;</a></h6>
 <ol>
-<li>Each disclosure part contains base64url-encoded data and can be base64-decoded.</li>
-<li>All test cases pass, for each disclosure part.</li>
-<li>Each disclosure part is a JSON array, of length 2 or 3.</li>
+<li>Each disclosure part contains base64url-encoded data and can be base64url-decoded.</li>
+<li>All test cases pass, for each decoded disclosure part.</li>
+<li>Each decoded disclosure part is a JSON array, of length 2 or 3.</li>
 </ol>
 <!-- END INCLUDE -->
 <h5 id="ws_rp_ms_credentialformats_045d">WS_RP_MS_CredentialFormats_045d<a class="headerlink" href="#ws_rp_ms_credentialformats_045d" title="Link to this section">&para;</a></h5>
@@ -12981,6 +12982,7 @@ Wallet profile supports JSON serialization and Credential profile requires it</p
 <p>Verify that the Wallet, when interacting using OpenID4VP, does not process an Authorization Request sent as a Request Object where the <code>typ</code> header parameter does not have the value of <code>oauth-authz-req+jwt</code> or <code>application/oauth-authz-req+jwt</code>.</p>
 <h6 id="references_331">References<a class="headerlink" href="#references_331" title="Link to this section">&para;</a></h6>
 <ul>
+<li>[CIR 2024/2982 amended] Article 3(2)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-REDIRECTS-01</li>
 <li>[ETSI TS 119 472-2] section 6.4.1 OIDFVP-HAIP-REDIRECTS-01</li>
 <li>[OpenID4VP] section 5</li>
@@ -13001,7 +13003,7 @@ Wallet profile supports JSON serialization and Credential profile requires it</p
 <li>contains all minimal required parameters to request 'default_credential_A',</li>
 <li>is valid, including a valid signature,</li>
 <li>has a <code>typ</code> header parameter with an invalid value, that is a value other than <code>oauth-authz-req+jwt</code> or <code>application/oauth-authz-req+jwt</code>.
-    Note: the value <code>application/jwt</code> is mentioned in [RFC9101], but not valid according to [OIDF.OIFD4VP].</li>
+    Note: the value <code>application/jwt</code> is mentioned in [RFC9101], but not valid according to [OpenID4VP].</li>
 </ol>
 </li>
 </ol>
@@ -16499,6 +16501,7 @@ Wallet profile supports JSON serialization and Credential profile requires it</p
 <p>Verify that the Wallet's Authorization Response has a syntactically correct <code>vp_token</code>, if presenting (a) credential(s) in response to a request for (a) credential(s), using OpenID4VP.</p>
 <h6 id="references_456">References<a class="headerlink" href="#references_456" title="Link to this section">&para;</a></h6>
 <ul>
+<li>[CIR 2024/2982 amended] Article 5(2)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
 <li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
 <li>[HAIP] section 5</li>
@@ -16525,7 +16528,7 @@ Wallet profile supports JSON serialization and Credential profile requires it</p
 <ol>
 <li>The decrypted Authorization Response contains a <code>vp_token</code> parameter. The <code>vp_token</code> parameter is a JSON object, with:<ol>
 <li>each entry in the object has a key that is a string,</li>
-<li>each entry in the object has a value that is an array.</li>
+<li>each entry in the object has a value that is a non-empty array.</li>
 </ol>
 </li>
 </ol>
@@ -16572,13 +16575,14 @@ Wallet profile supports JSON serialization and Credential profile requires it</p
 <p>Verify that the Wallet's Authorization Response has (a) syntactically correct SD-JWT VC presentation(s) in a <code>vp_token</code>, if presenting (a) credential(s) in response to a request for (a) credential(s), using OpenID4VP and presenting a SD-JWT VC credential.</p>
 <h6 id="references_458">References<a class="headerlink" href="#references_458" title="Link to this section">&para;</a></h6>
 <ul>
+<li>[CIR 2024/2982 amended] Article 5(2)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-05</li>
 <li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
 <li>[HAIP] section 5, 6.1</li>
 <li>[OpenID4VP] section 8.1, B.3.6</li>
 <li>[SD-JWT VC] section 4.1</li>
-<li>[RFC9901] section 4, 8</li>
+<li>[RFC9901] section 4</li>
 </ul>
 <h6 id="profile-applicability_458">Profile applicability<a class="headerlink" href="#profile-applicability_458" title="Link to this section">&para;</a></h6>
 <p>None</p>
@@ -16602,19 +16606,15 @@ Credential in SD-JWT VC format</p>
 </ol>
 <h6 id="expected-results_458">Expected results<a class="headerlink" href="#expected-results_458" title="Link to this section">&para;</a></h6>
 <ol>
-<li>Each value in each presentation in the <code>vp_token</code> parameter of the Authorization Response is either<ol>
-<li>a string, that has as value a syntactically correct compact serialization ([SD-JWT] section 4) of either a SD-JWT or a SD-JWT+KB,</li>
-<li>a JSON object, that is a syntactically correct JWS JSON serialization ([SD-JWT] section 8) of either a SD-JWT or a SD-JWT+KB.</li>
-</ol>
-</li>
+<li>Each value in each presentation in the <code>vp_token</code> parameter of the Authorization Response is a string, that has as value a syntactically correct compact serialization ([RFC9901] section 4) of either a SD-JWT or a SD-JWT+KB.</li>
 </ol>
 <h6 id="comments_14">Comments<a class="headerlink" href="#comments_14" title="Link to this section">&para;</a></h6>
 <ul>
 <li>Note: the syntactically correct here can be limited to basic notation checks, since the contents and its structure will be covered in other tests. Syntactically therefor here is<ul>
 <li>a series of base64url-encoded data concatenated by periods ('.') and tilde ('~'), for compact serialization.</li>
-<li>a JSON object, for JWS JSON serialization.</li>
 </ul>
 </li>
+<li>That the JWS JSON serialization ([RFC9901] section 8) is not used with the <code>dc+sd-jwt</code> Credential Format Identifier is stated in OpenID4VP 1.1 (Editor's draft), Appendix B.3.6.</li>
 </ul>
 <!-- END INCLUDE -->
 <h5 id="ws_rp_ms_protocolmessages_127d">WS_RP_MS_ProtocolMessages_127d<a class="headerlink" href="#ws_rp_ms_protocolmessages_127d" title="Link to this section">&para;</a></h5>
@@ -17938,15 +17938,15 @@ Credential in mdoc format</p>
 <p>Verify that the Wallet includes a key binding JWT with an acceptable signature algorithm, if a presented credential in SD-JWT VC format is key bound.</p>
 <h6 id="references_503">References<a class="headerlink" href="#references_503" title="Link to this section">&para;</a></h6>
 <ul>
+<li>[CIR 2024/2982 amended] Article 5(3)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-05</li>
 <li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
 <li>[HAIP] section 6.1</li>
 <li>[OpenID4VP] section 8, B.3.6</li>
 <li>[SD-JWT VC] section 3.4</li>
-<li>[RFC9901] section 4.1.2, 7.3</li>
+<li>[RFC9901] section 4.3, 7.3</li>
 <li>[RFC7515] section 4.1.1</li>
-<li>[ECCG ACM] section 5.2</li>
 </ul>
 <h6 id="profile-applicability_503">Profile applicability<a class="headerlink" href="#profile-applicability_503" title="Link to this section">&para;</a></h6>
 <p>None</p>
@@ -17970,10 +17970,11 @@ Issuer uses compact serialization of SD-JWT and SD-JWT VC</p>
 </ol>
 <h6 id="expected-results_503">Expected results<a class="headerlink" href="#expected-results_503" title="Link to this section">&para;</a></h6>
 <ol>
-<li>The signature algorithm in <code>alg</code> is on the list of acceptable algorithms [ECCG ACM], and does not have the value <code>none</code>.</li>
+<li>The signature algorithm in <code>alg</code> does not have the value <code>none</code>.</li>
 </ol>
 <h6 id="comments_15">Comments<a class="headerlink" href="#comments_15" title="Link to this section">&para;</a></h6>
 <ul>
+<li>The ARF (high-level requirement OIA_03) expects the signature algorithm to be on the list of acceptable algorithms [ECCG ACM]. No binding requirement applies that list to the KB-JWT, so this test case does not assert it.</li>
 <li>Note that not all acceptable algorithms in [ECCG ACM] are standardized for usage with JOSE. See IANA registry on JOSE algorithms for standardized algorithm identifiers and their specifications.</li>
 </ul>
 <!-- END INCLUDE -->
@@ -18024,6 +18025,7 @@ Issuer uses compact serialization of SD-JWT and SD-JWT VC</p>
 <p>Verify that the Wallet contains a key binding JWT bound to the presented SD-JWT VC, if a presented credential in SD-JWT VC format is key bound.</p>
 <h6 id="references_505">References<a class="headerlink" href="#references_505" title="Link to this section">&para;</a></h6>
 <ul>
+<li>[CIR 2024/2982 amended] Article 5(3)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-05</li>
 <li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
@@ -18055,7 +18057,7 @@ Issuer uses compact serialization of SD-JWT and SD-JWT VC</p>
 </ol>
 <h6 id="expected-results_505">Expected results<a class="headerlink" href="#expected-results_505" title="Link to this section">&para;</a></h6>
 <ol>
-<li>The value of <code>sd_hash</code> claim of the KB-JWT is equal to the base64url-encoded digest over the presented SD-JWT.</li>
+<li>The value of <code>sd_hash</code> claim of the KB-JWT is equal to the base64url-encoded digest over the presented SD-JWT, calculated with the hash algorithm of the <code>_sd_alg</code> claim of the SD-JWT, or <code>sha-256</code> if that claim is absent.</li>
 </ol>
 <!-- END INCLUDE -->
 
@@ -19942,6 +19944,7 @@ Encrypted response ('direct_post.jwt')</p>
 <p>Verify that the Wallet encrypts the Authorization Response using an appropriate encryption algorithm, when presenting (a) credential(s) using OpenID4VP.</p>
 <h6 id="references_565">References<a class="headerlink" href="#references_565" title="Link to this section">&para;</a></h6>
 <ul>
+<li>[CIR 2024/2982 amended] Article 5(2)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
 <li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
 <li>[HAIP] section 5</li>
@@ -19957,7 +19960,7 @@ Encrypted response ('direct_post.jwt')</p>
 <ol class="precond-alpha">
 <li>Wallet is set to 'default_configuration_1'</li>
 <li>Wallet and Verifier are engaged, and a presentation using OpenID4VP has been triggered.</li>
-<li>The Verifier shared an emphemeral key as part of the Authorization Request</li>
+<li>The Verifier shared an ephemeral key as part of the Authorization Request: its <code>client_metadata</code> <code>jwks</code> provides a single encryption key with <code>kty</code> <code>EC</code>, <code>crv</code> <code>P-256</code>, <code>use</code> <code>enc</code>, <code>alg</code> <code>ECDH-ES</code>, and a unique <code>kid</code>, and its <code>client_metadata</code> lists both <code>A128GCM</code> and <code>A256GCM</code> in <code>encrypted_response_enc_values_supported</code>.</li>
 <li>The Wallet successfully transmitted an Authorization Response to the Verifier in response to the Authorization Request.</li>
 <li>The Wallet provided a correctly serialized encrypted Authorization Response.</li>
 </ol>
@@ -19975,6 +19978,7 @@ Encrypted response ('direct_post.jwt')</p>
 <p>Verify that the Wallet encrypts the Authorization Response using an appropriate algorithm to encrypt or determine the value of the CEK, when presenting (a) credential(s) using OpenID4VP.</p>
 <h6 id="references_566">References<a class="headerlink" href="#references_566" title="Link to this section">&para;</a></h6>
 <ul>
+<li>[CIR 2024/2982 amended] Article 5(2)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
 <li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
 <li>[HAIP] section 5</li>
@@ -19990,7 +19994,7 @@ Encrypted response ('direct_post.jwt')</p>
 <ol class="precond-alpha">
 <li>Wallet is set to 'default_configuration_1'</li>
 <li>Wallet and Verifier are engaged, and a presentation using OpenID4VP has been triggered.</li>
-<li>The Verifier shared an emphemeral key as part of the Authorization Request</li>
+<li>The Verifier shared an ephemeral key as part of the Authorization Request: its <code>client_metadata</code> <code>jwks</code> provides a single encryption key with <code>kty</code> <code>EC</code>, <code>crv</code> <code>P-256</code>, <code>use</code> <code>enc</code>, <code>alg</code> <code>ECDH-ES</code>, and a unique <code>kid</code>, and its <code>client_metadata</code> lists both <code>A128GCM</code> and <code>A256GCM</code> in <code>encrypted_response_enc_values_supported</code>.</li>
 <li>The Wallet successfully transmitted an Authorization Response to the Verifier in response to the Authorization Request.</li>
 <li>The Wallet provided a correctly serialized encrypted Authorization Response.</li>
 </ol>
@@ -20008,12 +20012,12 @@ Encrypted response ('direct_post.jwt')</p>
 <p>Verify that the Wallet encrypts the Authorization Response using an appropriate encryption curve, when presenting (a) credential(s) using OpenID4VP.</p>
 <h6 id="references_567">References<a class="headerlink" href="#references_567" title="Link to this section">&para;</a></h6>
 <ul>
+<li>[CIR 2024/2982 amended] Article 5(2)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
 <li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
 <li>[HAIP] section 5</li>
 <li>[OpenID4VP] section 8.3</li>
-<li>[RFC7516] section XXX</li>
-<li>[RFC7518] section XYZ</li>
+<li>[RFC7518] section 4.6.1.1, 6.2.1.1</li>
 </ul>
 <h6 id="profile-applicability_567">Profile applicability<a class="headerlink" href="#profile-applicability_567" title="Link to this section">&para;</a></h6>
 <p>None</p>
@@ -20023,18 +20027,18 @@ Encrypted response ('direct_post.jwt')</p>
 <ol class="precond-alpha">
 <li>Wallet is set to 'default_configuration_1'</li>
 <li>Wallet and Verifier are engaged, and a presentation using OpenID4VP has been triggered.</li>
-<li>The Verifier shared an emphemeral key as part of the Authorization Request</li>
+<li>The Verifier shared an ephemeral key as part of the Authorization Request: its <code>client_metadata</code> <code>jwks</code> provides a single encryption key with <code>kty</code> <code>EC</code>, <code>crv</code> <code>P-256</code>, <code>use</code> <code>enc</code>, <code>alg</code> <code>ECDH-ES</code>, and a unique <code>kid</code>, and its <code>client_metadata</code> lists both <code>A128GCM</code> and <code>A256GCM</code> in <code>encrypted_response_enc_values_supported</code>.</li>
 <li>The Wallet successfully transmitted an Authorization Response to the Verifier in response to the Authorization Request.</li>
 <li>The Wallet provided a correctly serialized encrypted Authorization Response.</li>
-<li>The Wallet uses an appropriate algorithm to encrypt or determine encrypt or determine the value of the CEK of the encrypted Authorization Response.</li>
+<li>The Wallet uses an appropriate algorithm to encrypt or determine the value of the CEK of the encrypted Authorization Response.</li>
 </ol>
 <h6 id="test-scenario_567">Test Scenario<a class="headerlink" href="#test-scenario_567" title="Link to this section">&para;</a></h6>
 <ol>
-<li>Verify the encryption curve used for the key used to encrypt the encrypted Authorization Response. TODO</li>
+<li>Verify the <code>epk</code> header parameter of the encrypted Authorization Response.</li>
 </ol>
 <h6 id="expected-results_567">Expected results<a class="headerlink" href="#expected-results_567" title="Link to this section">&para;</a></h6>
 <ol>
-<li>The key is on the P-256 curve. TODO</li>
+<li>The JWE header contains the ephemeral public key (<code>epk</code>) on curve <code>P-256</code>.</li>
 </ol>
 <!-- END INCLUDE -->
 <h5 id="ws_rp_sm_sessionencryption_001e">WS_RP_SM_SessionEncryption_001e<a class="headerlink" href="#ws_rp_sm_sessionencryption_001e" title="Link to this section">&para;</a></h5>
@@ -20042,6 +20046,7 @@ Encrypted response ('direct_post.jwt')</p>
 <p>Verify that the encrypted Authorization Response from the Wallet can be decrypted, when presenting (a) credential(s) using OpenID4VP.</p>
 <h6 id="references_568">References<a class="headerlink" href="#references_568" title="Link to this section">&para;</a></h6>
 <ul>
+<li>[CIR 2024/2982 amended] Article 5(2)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
 <li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
 <li>[HAIP] section 5</li>
@@ -20057,11 +20062,11 @@ Encrypted response ('direct_post.jwt')</p>
 <ol class="precond-alpha">
 <li>Wallet is set to 'default_configuration_1'</li>
 <li>Wallet and Verifier are engaged, and a presentation using OpenID4VP has been triggered.</li>
-<li>The Verifier provided an emphemeral key as part of (client metadata of) the Authorization Request.</li>
+<li>The Verifier provided an ephemeral key as part of (client metadata of) the Authorization Request: its <code>client_metadata</code> <code>jwks</code> provides a single encryption key with <code>kty</code> <code>EC</code>, <code>crv</code> <code>P-256</code>, <code>use</code> <code>enc</code>, <code>alg</code> <code>ECDH-ES</code>, and a unique <code>kid</code>, and its <code>client_metadata</code> lists both <code>A128GCM</code> and <code>A256GCM</code> in <code>encrypted_response_enc_values_supported</code>.</li>
 <li>The Wallet successfully transmitted an Authorization Response to the Verifier in response to the Authorization Request.</li>
 <li>The Wallet provided a correctly serialized encrypted Authorization Response.</li>
-<li>The Wallet uses an appropriate algorithm to encrypt or determine encrypt or determine the value of the CEK of the encrypted Authorization Response.</li>
-<li>TODO check curve.</li>
+<li>The Wallet uses an appropriate algorithm to encrypt or determine the value of the CEK of the encrypted Authorization Response.</li>
+<li>The JWE header of the encrypted Authorization Response contains the ephemeral public key (<code>epk</code>) on curve <code>P-256</code>.</li>
 <li>The Wallet uses an appropriate encryption algorithm for encryption of the encrypted Authorization Response.</li>
 </ol>
 <h6 id="test-scenario_568">Test Scenario<a class="headerlink" href="#test-scenario_568" title="Link to this section">&para;</a></h6>
@@ -20070,14 +20075,15 @@ Encrypted response ('direct_post.jwt')</p>
 </ol>
 <h6 id="expected-results_568">Expected results<a class="headerlink" href="#expected-results_568" title="Link to this section">&para;</a></h6>
 <ol>
-<li>The Authorization Response can be decrypted, using the emphemeral key of the Authorization Request.</li>
+<li>The Authorization Response can be decrypted, using the ephemeral key of the Authorization Request.</li>
 </ol>
 <!-- END INCLUDE -->
 <h5 id="ws_rp_sm_sessionencryption_001f">WS_RP_SM_SessionEncryption_001f<a class="headerlink" href="#ws_rp_sm_sessionencryption_001f" title="Link to this section">&para;</a></h5>
 <h6 id="objective_569">Objective<a class="headerlink" href="#objective_569" title="Link to this section">&para;</a></h6>
-<p>Verify that the Wallet correctly encrypted the Authorization Response as an unsigned JWT, when presenting (a) credential(s) using OpenID4VP.</p>
+<p>Verify that the decrypted Authorization Response of the Wallet is valid JSON, when presenting (a) credential(s) using OpenID4VP.</p>
 <h6 id="references_569">References<a class="headerlink" href="#references_569" title="Link to this section">&para;</a></h6>
 <ul>
+<li>[CIR 2024/2982 amended] Article 5(2)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
 <li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
 <li>[HAIP] section 5</li>
@@ -20115,13 +20121,14 @@ Encrypted response ('direct_post.jwt')</p>
 <p>Verify that the Wallet includes only valid disclosures when presenting an SD-JWT VC, using OpenID4VP.</p>
 <h6 id="references_570">References<a class="headerlink" href="#references_570" title="Link to this section">&para;</a></h6>
 <ul>
+<li>[CIR 2024/2982 amended] Article 5(4)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-05</li>
 <li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
 <li>[HAIP] section 6, 8</li>
 <li>[OpenID4VP] section 8</li>
 <li>[SD-JWT VC] section 4</li>
-<li>[SD-JWT] section 4.1.1, 4.2.3, 7.1</li>
+<li>[RFC9901] section 4.1.1, 4.2.3, 7.1</li>
 </ul>
 <h6 id="profile-applicability_570">Profile applicability<a class="headerlink" href="#profile-applicability_570" title="Link to this section">&para;</a></h6>
 <p>None</p>
@@ -20144,11 +20151,10 @@ Issuer uses compact serialization of SD-JWT and SD-JWT VC</p>
 <h6 id="test-scenario_570">Test Scenario<a class="headerlink" href="#test-scenario_570" title="Link to this section">&para;</a></h6>
 <ol>
 <li>Select the disclosure digest algorithm from <code>_sd_alg</code> in the SD-JWT of the presentation.</li>
-<li>Find all selective disclosures in the SD-JWT (see [RFC9901] section 7.1, step 3 b).
-       NOTE: apply recursion on substep 2 and 3 above, as described in [RFC9901] section 7.1, step 3 b and c, when applicable.</li>
+<li>Find all embedded digests in the SD-JWT (see [RFC9901] section 7.1, step 3 b).</li>
 <li>Verify each Disclosure value. That is:<ol>
 <li>Calculate the digest over the Disclosure. That is apply the disclosure digest algorithm to the base64url-encoded value of the disclosure.</li>
-<li>Check the digest value of a selective disclosure in the SD-JWT matches one of the selective disclosures found in the SD-JWT.</li>
+<li>Check that the digest calculated in step 3.1 matches one of the embedded digests found in step 2.</li>
 <li>Process the Disclosure as in [RFC9901] section 7.1, step 3. c. step ii and iii). If the Disclosure needs to be rejected, fail this test case.
    NOTE: apply recursion on substep 2 and 3 above, as described in [RFC9901] section 7.1, step 3 b and c, when applicable.</li>
 </ol>
@@ -20157,8 +20163,8 @@ Issuer uses compact serialization of SD-JWT and SD-JWT VC</p>
 <h6 id="expected-results_570">Expected results<a class="headerlink" href="#expected-results_570" title="Link to this section">&para;</a></h6>
 <ol>
 <li>The selective disclosure algorithm is available for processing next test steps.</li>
-<li>Selective disclosures in the SD-JWT exist.</li>
-<li>All Disclosures have a matching selective disclosure in the SD-JWT.</li>
+<li>The embedded digests are available for processing next test steps.</li>
+<li>All Disclosures have a matching embedded digest in the SD-JWT.</li>
 </ol>
 <!-- END INCLUDE -->
 

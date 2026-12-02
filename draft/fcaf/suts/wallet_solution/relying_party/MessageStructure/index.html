@@ -2922,6 +2922,7 @@ Issuer uses compact serialization of SD-JWT and SD-JWT VC</p>
 <p>Verify that the Wallet correctly serializes the disclosure(s) in a presentation of a credential in SD-JWT VC format, when the issuer is using compact serialization, the credential has key binding and using OpenID4VP.</p>
 <h5 id="references_35">References<a class="headerlink" href="#references_35" title="Link to this section">&para;</a></h5>
 <ul>
+<li>[CIR 2024/2982 amended] Article 5(4)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-05</li>
 <li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
@@ -2947,15 +2948,15 @@ Issuer uses compact serialization of SD-JWT and SD-JWT VC</p>
 </ol>
 <h5 id="test-scenario_35">Test Scenario<a class="headerlink" href="#test-scenario_35" title="Link to this section">&para;</a></h5>
 <ol>
-<li>Extract the disclosure part(s) of the presentation value, that is each part  of the presentation delineated by tildes ('~'), consisting of base64url-encoded data.</li>
-<li>Perform all Shared_JSON test cases on each disclosure part.</li>
-<li>Verify each disclosure part is a JSON array.</li>
+<li>Extract the disclosure part(s) of the presentation value, that is each part of the presentation between the first and the last tilde ('~'), consisting of base64url-encoded data.</li>
+<li>Perform all Shared_JSON test cases on each decoded disclosure part.</li>
+<li>Verify each decoded disclosure part is a JSON array.</li>
 </ol>
 <h5 id="expected-results_35">Expected results<a class="headerlink" href="#expected-results_35" title="Link to this section">&para;</a></h5>
 <ol>
-<li>Each disclosure part contains base64url-encoded data and can be base64-decoded.</li>
-<li>All test cases pass, for each disclosure part.</li>
-<li>Each disclosure part is a JSON array, of length 2 or 3.</li>
+<li>Each disclosure part contains base64url-encoded data and can be base64url-decoded.</li>
+<li>All test cases pass, for each decoded disclosure part.</li>
+<li>Each decoded disclosure part is a JSON array, of length 2 or 3.</li>
 </ol>
 <!-- END INCLUDE -->
 <h4 id="ws_rp_ms_credentialformats_045d">WS_RP_MS_CredentialFormats_045d<a class="headerlink" href="#ws_rp_ms_credentialformats_045d" title="Link to this section">&para;</a></h4>
@@ -4926,6 +4927,7 @@ Wallet profile supports JSON serialization and Credential profile requires it</p
 <p>Verify that the Wallet, when interacting using OpenID4VP, does not process an Authorization Request sent as a Request Object where the <code>typ</code> header parameter does not have the value of <code>oauth-authz-req+jwt</code> or <code>application/oauth-authz-req+jwt</code>.</p>
 <h5 id="references_104">References<a class="headerlink" href="#references_104" title="Link to this section">&para;</a></h5>
 <ul>
+<li>[CIR 2024/2982 amended] Article 3(2)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-REDIRECTS-01</li>
 <li>[ETSI TS 119 472-2] section 6.4.1 OIDFVP-HAIP-REDIRECTS-01</li>
 <li>[OpenID4VP] section 5</li>
@@ -4946,7 +4948,7 @@ Wallet profile supports JSON serialization and Credential profile requires it</p
 <li>contains all minimal required parameters to request 'default_credential_A',</li>
 <li>is valid, including a valid signature,</li>
 <li>has a <code>typ</code> header parameter with an invalid value, that is a value other than <code>oauth-authz-req+jwt</code> or <code>application/oauth-authz-req+jwt</code>.
-    Note: the value <code>application/jwt</code> is mentioned in [RFC9101], but not valid according to [OIDF.OIFD4VP].</li>
+    Note: the value <code>application/jwt</code> is mentioned in [RFC9101], but not valid according to [OpenID4VP].</li>
 </ol>
 </li>
 </ol>
@@ -8444,6 +8446,7 @@ Wallet profile supports JSON serialization and Credential profile requires it</p
 <p>Verify that the Wallet's Authorization Response has a syntactically correct <code>vp_token</code>, if presenting (a) credential(s) in response to a request for (a) credential(s), using OpenID4VP.</p>
 <h5 id="references_229">References<a class="headerlink" href="#references_229" title="Link to this section">&para;</a></h5>
 <ul>
+<li>[CIR 2024/2982 amended] Article 5(2)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
 <li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
 <li>[HAIP] section 5</li>
@@ -8470,7 +8473,7 @@ Wallet profile supports JSON serialization and Credential profile requires it</p
 <ol>
 <li>The decrypted Authorization Response contains a <code>vp_token</code> parameter. The <code>vp_token</code> parameter is a JSON object, with:<ol>
 <li>each entry in the object has a key that is a string,</li>
-<li>each entry in the object has a value that is an array.</li>
+<li>each entry in the object has a value that is a non-empty array.</li>
 </ol>
 </li>
 </ol>
@@ -8517,13 +8520,14 @@ Wallet profile supports JSON serialization and Credential profile requires it</p
 <p>Verify that the Wallet's Authorization Response has (a) syntactically correct SD-JWT VC presentation(s) in a <code>vp_token</code>, if presenting (a) credential(s) in response to a request for (a) credential(s), using OpenID4VP and presenting a SD-JWT VC credential.</p>
 <h5 id="references_231">References<a class="headerlink" href="#references_231" title="Link to this section">&para;</a></h5>
 <ul>
+<li>[CIR 2024/2982 amended] Article 5(2)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-05</li>
 <li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
 <li>[HAIP] section 5, 6.1</li>
 <li>[OpenID4VP] section 8.1, B.3.6</li>
 <li>[SD-JWT VC] section 4.1</li>
-<li>[RFC9901] section 4, 8</li>
+<li>[RFC9901] section 4</li>
 </ul>
 <h5 id="profile-applicability_231">Profile applicability<a class="headerlink" href="#profile-applicability_231" title="Link to this section">&para;</a></h5>
 <p>None</p>
@@ -8547,19 +8551,15 @@ Credential in SD-JWT VC format</p>
 </ol>
 <h5 id="expected-results_231">Expected results<a class="headerlink" href="#expected-results_231" title="Link to this section">&para;</a></h5>
 <ol>
-<li>Each value in each presentation in the <code>vp_token</code> parameter of the Authorization Response is either<ol>
-<li>a string, that has as value a syntactically correct compact serialization ([SD-JWT] section 4) of either a SD-JWT or a SD-JWT+KB,</li>
-<li>a JSON object, that is a syntactically correct JWS JSON serialization ([SD-JWT] section 8) of either a SD-JWT or a SD-JWT+KB.</li>
-</ol>
-</li>
+<li>Each value in each presentation in the <code>vp_token</code> parameter of the Authorization Response is a string, that has as value a syntactically correct compact serialization ([RFC9901] section 4) of either a SD-JWT or a SD-JWT+KB.</li>
 </ol>
 <h5 id="comments_13">Comments<a class="headerlink" href="#comments_13" title="Link to this section">&para;</a></h5>
 <ul>
 <li>Note: the syntactically correct here can be limited to basic notation checks, since the contents and its structure will be covered in other tests. Syntactically therefor here is<ul>
 <li>a series of base64url-encoded data concatenated by periods ('.') and tilde ('~'), for compact serialization.</li>
-<li>a JSON object, for JWS JSON serialization.</li>
 </ul>
 </li>
+<li>That the JWS JSON serialization ([RFC9901] section 8) is not used with the <code>dc+sd-jwt</code> Credential Format Identifier is stated in OpenID4VP 1.1 (Editor's draft), Appendix B.3.6.</li>
 </ul>
 <!-- END INCLUDE -->
 <h4 id="ws_rp_ms_protocolmessages_127d">WS_RP_MS_ProtocolMessages_127d<a class="headerlink" href="#ws_rp_ms_protocolmessages_127d" title="Link to this section">&para;</a></h4>

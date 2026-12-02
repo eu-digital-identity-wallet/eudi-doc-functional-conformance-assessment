@@ -1654,6 +1654,7 @@
 <p>Verify that the Wallet correctly serializes the disclosure(s) in a presentation of a credential in SD-JWT VC format, when the issuer is using compact serialization, the credential has key binding and using OpenID4VP.</p>
 <h2 id="references">References<a class="headerlink" href="#references" title="Link to this section">&para;</a></h2>
 <ul>
+<li>[CIR 2024/2982 amended] Article 5(4)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-05</li>
 <li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
@@ -1679,15 +1680,15 @@ Issuer uses compact serialization of SD-JWT and SD-JWT VC</p>
 </ol>
 <h2 id="test-scenario">Test Scenario<a class="headerlink" href="#test-scenario" title="Link to this section">&para;</a></h2>
 <ol>
-<li>Extract the disclosure part(s) of the presentation value, that is each part  of the presentation delineated by tildes ('~'), consisting of base64url-encoded data.</li>
-<li>Perform all Shared_JSON test cases on each disclosure part.</li>
-<li>Verify each disclosure part is a JSON array.</li>
+<li>Extract the disclosure part(s) of the presentation value, that is each part of the presentation between the first and the last tilde ('~'), consisting of base64url-encoded data.</li>
+<li>Perform all Shared_JSON test cases on each decoded disclosure part.</li>
+<li>Verify each decoded disclosure part is a JSON array.</li>
 </ol>
 <h2 id="expected-results">Expected results<a class="headerlink" href="#expected-results" title="Link to this section">&para;</a></h2>
 <ol>
-<li>Each disclosure part contains base64url-encoded data and can be base64-decoded.</li>
-<li>All test cases pass, for each disclosure part.</li>
-<li>Each disclosure part is a JSON array, of length 2 or 3.</li>
+<li>Each disclosure part contains base64url-encoded data and can be base64url-decoded.</li>
+<li>All test cases pass, for each decoded disclosure part.</li>
+<li>Each decoded disclosure part is a JSON array, of length 2 or 3.</li>
 </ol>
 
 

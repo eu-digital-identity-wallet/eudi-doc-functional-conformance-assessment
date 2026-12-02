@@ -1654,13 +1654,14 @@
 <p>Verify that the Wallet includes only valid disclosures when presenting an SD-JWT VC, using OpenID4VP.</p>
 <h2 id="references">References<a class="headerlink" href="#references" title="Link to this section">&para;</a></h2>
 <ul>
+<li>[CIR 2024/2982 amended] Article 5(4)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-05</li>
 <li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
 <li>[HAIP] section 6, 8</li>
 <li>[OpenID4VP] section 8</li>
 <li>[SD-JWT VC] section 4</li>
-<li>[SD-JWT] section 4.1.1, 4.2.3, 7.1</li>
+<li>[RFC9901] section 4.1.1, 4.2.3, 7.1</li>
 </ul>
 <h2 id="profile-applicability">Profile applicability<a class="headerlink" href="#profile-applicability" title="Link to this section">&para;</a></h2>
 <p>None</p>
@@ -1683,11 +1684,10 @@ Issuer uses compact serialization of SD-JWT and SD-JWT VC</p>
 <h2 id="test-scenario">Test Scenario<a class="headerlink" href="#test-scenario" title="Link to this section">&para;</a></h2>
 <ol>
 <li>Select the disclosure digest algorithm from <code>_sd_alg</code> in the SD-JWT of the presentation.</li>
-<li>Find all selective disclosures in the SD-JWT (see [RFC9901] section 7.1, step 3 b).
-       NOTE: apply recursion on substep 2 and 3 above, as described in [RFC9901] section 7.1, step 3 b and c, when applicable.</li>
+<li>Find all embedded digests in the SD-JWT (see [RFC9901] section 7.1, step 3 b).</li>
 <li>Verify each Disclosure value. That is:<ol>
 <li>Calculate the digest over the Disclosure. That is apply the disclosure digest algorithm to the base64url-encoded value of the disclosure.</li>
-<li>Check the digest value of a selective disclosure in the SD-JWT matches one of the selective disclosures found in the SD-JWT.</li>
+<li>Check that the digest calculated in step 3.1 matches one of the embedded digests found in step 2.</li>
 <li>Process the Disclosure as in [RFC9901] section 7.1, step 3. c. step ii and iii). If the Disclosure needs to be rejected, fail this test case.
    NOTE: apply recursion on substep 2 and 3 above, as described in [RFC9901] section 7.1, step 3 b and c, when applicable.</li>
 </ol>
@@ -1696,8 +1696,8 @@ Issuer uses compact serialization of SD-JWT and SD-JWT VC</p>
 <h2 id="expected-results">Expected results<a class="headerlink" href="#expected-results" title="Link to this section">&para;</a></h2>
 <ol>
 <li>The selective disclosure algorithm is available for processing next test steps.</li>
-<li>Selective disclosures in the SD-JWT exist.</li>
-<li>All Disclosures have a matching selective disclosure in the SD-JWT.</li>
+<li>The embedded digests are available for processing next test steps.</li>
+<li>All Disclosures have a matching embedded digest in the SD-JWT.</li>
 </ol>
 
 

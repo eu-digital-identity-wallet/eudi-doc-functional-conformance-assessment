@@ -1654,15 +1654,15 @@
 <p>Verify that the Wallet includes a key binding JWT with an acceptable signature algorithm, if a presented credential in SD-JWT VC format is key bound.</p>
 <h2 id="references">References<a class="headerlink" href="#references" title="Link to this section">&para;</a></h2>
 <ul>
+<li>[CIR 2024/2982 amended] Article 5(3)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-05</li>
 <li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
 <li>[HAIP] section 6.1</li>
 <li>[OpenID4VP] section 8, B.3.6</li>
 <li>[SD-JWT VC] section 3.4</li>
-<li>[RFC9901] section 4.1.2, 7.3</li>
+<li>[RFC9901] section 4.3, 7.3</li>
 <li>[RFC7515] section 4.1.1</li>
-<li>[ECCG ACM] section 5.2</li>
 </ul>
 <h2 id="profile-applicability">Profile applicability<a class="headerlink" href="#profile-applicability" title="Link to this section">&para;</a></h2>
 <p>None</p>
@@ -1686,10 +1686,11 @@ Issuer uses compact serialization of SD-JWT and SD-JWT VC</p>
 </ol>
 <h2 id="expected-results">Expected results<a class="headerlink" href="#expected-results" title="Link to this section">&para;</a></h2>
 <ol>
-<li>The signature algorithm in <code>alg</code> is on the list of acceptable algorithms [ECCG ACM], and does not have the value <code>none</code>.</li>
+<li>The signature algorithm in <code>alg</code> does not have the value <code>none</code>.</li>
 </ol>
 <h2 id="comments">Comments<a class="headerlink" href="#comments" title="Link to this section">&para;</a></h2>
 <ul>
+<li>The ARF (high-level requirement OIA_03) expects the signature algorithm to be on the list of acceptable algorithms [ECCG ACM]. No binding requirement applies that list to the KB-JWT, so this test case does not assert it.</li>
 <li>Note that not all acceptable algorithms in [ECCG ACM] are standardized for usage with JOSE. See IANA registry on JOSE algorithms for standardized algorithm identifiers and their specifications.</li>
 </ul>
 
