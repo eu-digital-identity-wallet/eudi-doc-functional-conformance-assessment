@@ -1656,8 +1656,9 @@
 <p>Verify that the Wallet correctly serializes the Client Attestation as a signed JWT to authenticate at the PAR Endpoint of the selected Authorization Server, when using Pushed Authentication Requests in the Authorization Code Flow for issuance.</p>
 <h4 id="references">References<a class="headerlink" href="#references" title="Link to this section">&para;</a></h4>
 <ul>
-<li>[CIR 2024/2979 amended] annex Ib</li>
-<li>[ETSI TS 119 472-3] section 4.4</li>
+<li>[CIR 2024/2979 amended] annex Ib TR-WIA-3, FR-WIA-1.1</li>
+<li>[CIR 2024/2982 amended] Annex I AUTH-REQ-4.4.2-01</li>
+<li>[ETSI TS 119 472-3] section 4.4.2 AUTH-REQ-4.4.2-01</li>
 <li>[HAIP] section 4.3</li>
 <li>[OpenID4VCI] section 5.1.4, E</li>
 <li>[IETF draft-attestation-based-client-auth] section 5.1</li>
@@ -1678,7 +1679,7 @@
 </ol>
 <h4 id="test-scenario">Test Scenario<a class="headerlink" href="#test-scenario" title="Link to this section">&para;</a></h4>
 <ol>
-<li>For the value of the <code>OAuth-Client-Attestation</code> HTTP Header in the HTTP request, perform all Shared_JWT_JWE test cases.</li>
+<li>For the value of the <code>OAuth-Client-Attestation</code> HTTP Header in the HTTP request, perform all Shared_JWT_JWS test cases.</li>
 </ol>
 <h4 id="expected-results">Expected results<a class="headerlink" href="#expected-results" title="Link to this section">&para;</a></h4>
 <ol>
@@ -1690,8 +1691,9 @@
 <p>Verify that the Wallet correctly serializes the Client Attestation Proof of Possession as a signed JWT to authenticate at the PAR Endpoint of the Authorization Server, when using Pushed Authentication Requests in the Authorization Code Flow for issuance.</p>
 <h4 id="references_1">References<a class="headerlink" href="#references_1" title="Link to this section">&para;</a></h4>
 <ul>
-<li>[CIR 2024/2979 amended] annex Ib</li>
-<li>[ETSI TS 119 472-3] section 4.4</li>
+<li>[CIR 2024/2979 amended] annex Ib TR-WIA-3.1</li>
+<li>[CIR 2024/2982 amended] Annex I AUTH-REQ-4.4.2-02</li>
+<li>[ETSI TS 119 472-3] section 4.4.2 AUTH-REQ-4.4.2-02</li>
 <li>[HAIP] section 4.3</li>
 <li>[OpenID4VCI] section 5.1.4, E</li>
 <li>[IETF draft-attestation-based-client-auth] section 5.2</li>
@@ -1712,7 +1714,7 @@
 </ol>
 <h4 id="test-scenario_1">Test Scenario<a class="headerlink" href="#test-scenario_1" title="Link to this section">&para;</a></h4>
 <ol>
-<li>For the value of the <code>OAuth-Client-Attestation-PoP</code> HTTP Header in the HTTP request, perform all Shared_JWT_JWE test cases.</li>
+<li>For the value of the <code>OAuth-Client-Attestation-PoP</code> HTTP Header in the HTTP request, perform all Shared_JWT_JWS test cases.</li>
 </ol>
 <h4 id="expected-results_1">Expected results<a class="headerlink" href="#expected-results_1" title="Link to this section">&para;</a></h4>
 <ol>
@@ -1724,8 +1726,9 @@
 <p>Verify that the Wallet Provider uses an acceptable signature algorithm for signing the Client Attestation used by the Wallet to authenticate at the PAR Endpoint of the Authorization Server, when using Pushed Authentication Requests in the Authorization Code Flow for issuance.</p>
 <h4 id="references_2">References<a class="headerlink" href="#references_2" title="Link to this section">&para;</a></h4>
 <ul>
-<li>[CIR 2024/2979 amended] annex Ia, Ib</li>
-<li>[ETSI TS 119 472-3] section 4.4</li>
+<li>[CIR 2024/2979 amended] annex Ia, annex Ib SA-1</li>
+<li>[CIR 2024/2982 amended] Annex I AUTH-REQ-4.4.2-01</li>
+<li>[ETSI TS 119 472-3] section 4.4.2 AUTH-REQ-4.4.2-01</li>
 <li>[HAIP] section 4.3</li>
 <li>[OpenID4VCI] section 5.1.4, E</li>
 <li>[IETF draft-attestation-based-client-auth] section 5.1</li>
@@ -1764,8 +1767,9 @@
 <p>Verify that the Wallet Provider correctly signs the Client Attestation used by the Wallet to authenticate at the PAR Endpoint of the Authorization Server, when using Pushed Authentication Requests in the Authorization Code Flow for issuance.</p>
 <h4 id="references_3">References<a class="headerlink" href="#references_3" title="Link to this section">&para;</a></h4>
 <ul>
-<li>[CIR 2024/2979 amended] annex Ib</li>
-<li>[ETSI TS 119 472-3] section 4.4</li>
+<li>[CIR 2024/2979 amended] annex Ib TR-WIA-2, TR-WIA-4</li>
+<li>[CIR 2024/2982 amended] Annex I AUTH-REQ-4.4.2-01</li>
+<li>[ETSI TS 119 472-3] section 4.4.2 AUTH-REQ-4.4.2-01</li>
 <li>[HAIP] section 4.3, 4.4.1</li>
 <li>[OpenID4VCI] section 5.1.4, E</li>
 <li>[IETF draft-attestation-based-client-auth] section 5.1</li>
@@ -1801,8 +1805,9 @@
 <p>Verify that the Wallet uses an acceptable signature algorithm for signing the Client Attestation Proof of Possession used by the Wallet to authenticate at the PAR Endpoint of the Authorization Server, when using Pushed Authentication Requests in the Authorization Code Flow for issuance.</p>
 <h4 id="references_4">References<a class="headerlink" href="#references_4" title="Link to this section">&para;</a></h4>
 <ul>
-<li>[CIR 2024/2979 amended] annex Ia, Ib</li>
-<li>[ETSI TS 119 472-3] section 4.4</li>
+<li>[CIR 2024/2979 amended] annex Ia, annex Ib SA-1</li>
+<li>[CIR 2024/2982 amended] Annex I AUTH-REQ-4.4.2-02</li>
+<li>[ETSI TS 119 472-3] section 4.4.2 AUTH-REQ-4.4.2-02</li>
 <li>[HAIP] section 4.3</li>
 <li>[OpenID4VCI] section 5.1.4, E</li>
 <li>[IETF draft-attestation-based-client-auth] section 5.2</li>
@@ -1841,11 +1846,12 @@
 <p>Verify that the Wallet correctly signs the Client Attestation Proof of Possession used to authenticate at the PAR Endpoint of the Authorization Server, when using Pushed Authentication Requests in the Authorization Code Flow for issuance.</p>
 <h4 id="references_5">References<a class="headerlink" href="#references_5" title="Link to this section">&para;</a></h4>
 <ul>
-<li>[CIR 2024/2979 amended] annex Ib</li>
-<li>[ETSI TS 119 472-3] section 4.4</li>
+<li>[CIR 2024/2979 amended] annex Ib TR-WIA-3.1, TR-WIA-4.3</li>
+<li>[CIR 2024/2982 amended] Annex I AUTH-REQ-4.4.2-02</li>
+<li>[ETSI TS 119 472-3] section 4.4.2 AUTH-REQ-4.4.2-02</li>
 <li>[HAIP] section 4.3</li>
 <li>[OpenID4VCI] section 5.1.4, E</li>
-<li>[IETF draft-attestation-based-client-auth] section 5.1</li>
+<li>[IETF draft-attestation-based-client-auth] section 5.2</li>
 <li>[ECCG ACM] section 5.2</li>
 </ul>
 <h4 id="profile-applicability_5">Profile applicability<a class="headerlink" href="#profile-applicability_5" title="Link to this section">&para;</a></h4>
@@ -1878,8 +1884,9 @@
 <p>Verify that the Wallet sends a correctly serialized JWT as proof with Key Attestation in the Credential Request to the Credential Endpoint of a Credential Issuer, when the <code>jwt</code> Proof Type is used.</p>
 <h4 id="references_6">References<a class="headerlink" href="#references_6" title="Link to this section">&para;</a></h4>
 <ul>
-<li>[CIR 2024/2979 amended] annex Ib</li>
-<li>[ETSI TS 119 472-3] section 4.6.1</li>
+<li>[CIR 2024/2979 amended] annex Ib TR_KA-3, TR_KA_3.1</li>
+<li>[CIR 2024/2982 amended] Annex I CRED-REQ-4.6.1.2-07</li>
+<li>[ETSI TS 119 472-3] section 4.6.1.2 CRED-REQ-4.6.1.2-07</li>
 <li>[HAIP] section 4.5.1</li>
 <li>[OpenID4VCI] section 8.2, F.1</li>
 </ul>
@@ -1913,8 +1920,9 @@
 <p>Verify that the Wallet uses an acceptable algorithm for signing the proof with Key Attestation in the Credential Request to the Credential Endpoint of a Credential Issuer, when the <code>jwt</code> Proof Type is used.</p>
 <h4 id="references_7">References<a class="headerlink" href="#references_7" title="Link to this section">&para;</a></h4>
 <ul>
-<li>[CIR 2024/2979 amended] annex Ia, Ib</li>
-<li>[ETSI TS 119 472-3] section 4.6.1.2</li>
+<li>[CIR 2024/2979 amended] annex Ia, annex Ib SA-1</li>
+<li>[CIR 2024/2982 amended] Annex I CRED-REQ-4.6.1.2-07</li>
+<li>[ETSI TS 119 472-3] section 4.6.1.2 CRED-REQ-4.6.1.2-07</li>
 <li>[HAIP] section 4.5.1</li>
 <li>[OpenID4VCI] section 8.2, F.1</li>
 <li>[ECCG ACM] section 5.2</li>
@@ -1934,6 +1942,7 @@
 <li>Wallet send a syntactically correct Credential Request to the Credential Endpoint of the Credential Issuer.</li>
 <li>Wallet send a syntactically correct <code>proofs</code> parameter in the Credential Request.</li>
 <li>Wallet send a correctly serialized JWT as proof with Key Attestation in the Credential Request.</li>
+<li>Wallet successfully obtained Credential Issuer Metadata, including the <code>proof_signing_alg_values_supported</code> of the <code>jwt</code> proof type for the requested Credential.</li>
 </ol>
 <h4 id="test-scenario_7">Test Scenario<a class="headerlink" href="#test-scenario_7" title="Link to this section">&para;</a></h4>
 <ol>
@@ -1943,20 +1952,20 @@
 <ol>
 <li>The signature algorithm in <code>alg</code>:<ol>
 <li>is on the list of acceptable algorithms [ECCG ACM], and</li>
-<li>is one of <code>ES256</code>, <code>ES384</code>, or <code>ES512</code>.</li>
+<li>is one of <code>ES256</code>, <code>ES384</code>, or <code>ES512</code>, and</li>
+<li>is one of the values of that <code>proof_signing_alg_values_supported</code> parameter.</li>
 </ol>
 </li>
 </ol>
-<h4 id="comments">Comments<a class="headerlink" href="#comments" title="Link to this section">&para;</a></h4>
-<p>TODO consider <code>proof_signing_alg_values_supported</code> as well!</p>
 <!-- END INCLUDE -->
 <h3 id="ws_ap_sm_devicebinding_010c">WS_AP_SM_DeviceBinding_010c<a class="headerlink" href="#ws_ap_sm_devicebinding_010c" title="Link to this section">&para;</a></h3>
 <h4 id="objective_8">Objective<a class="headerlink" href="#objective_8" title="Link to this section">&para;</a></h4>
 <p>Verify that the Wallet uses a valid signature value for signing the proof with Key Attestation in the Credential Request to the Credential Endpoint of a Credential Issuer, when the <code>jwt</code> Proof Type is used.</p>
 <h4 id="references_8">References<a class="headerlink" href="#references_8" title="Link to this section">&para;</a></h4>
 <ul>
-<li>[CIR 2024/2979 amended] annex Ib</li>
-<li>[ETSI TS 119 472-3] section 4.6.1.2</li>
+<li>[CIR 2024/2979 amended] annex Ib TR_KA_3.1</li>
+<li>[CIR 2024/2982 amended] Annex I CRED-REQ-4.6.1.2-07</li>
+<li>[ETSI TS 119 472-3] section 4.6.1.2 CRED-REQ-4.6.1.2-07</li>
 <li>[HAIP] section 4.5.1</li>
 <li>[OpenID4VCI] section 8.2, F.1</li>
 <li>[ECCG ACM] section 5.2</li>
@@ -1992,8 +2001,9 @@
 <p>Verify that the Wallet Provider signs the Key Attestation using an acceptable signature algorithm, when the Wallet uses the <code>jwt</code> Proof Type.</p>
 <h4 id="references_9">References<a class="headerlink" href="#references_9" title="Link to this section">&para;</a></h4>
 <ul>
-<li>[CIR 2024/2979 amended] annex Ib</li>
-<li>[ETSI TS 119 472-3] section 4.6.1.2</li>
+<li>[CIR 2024/2979 amended] annex Ib SA-1</li>
+<li>[CIR 2024/2982 amended] Annex I CRED-REQ-4.6.1.2-04</li>
+<li>[ETSI TS 119 472-3] section 4.6.1.2 CRED-REQ-4.6.1.2-04</li>
 <li>[HAIP] section 4.5.1</li>
 <li>[OpenID4VCI] section F.1</li>
 </ul>
@@ -2031,8 +2041,9 @@
 <p>Verify that the Wallet Provider signs the Key Attestation with a valid signature value, when the Wallet uses the <code>jwt</code> Proof Type.</p>
 <h4 id="references_10">References<a class="headerlink" href="#references_10" title="Link to this section">&para;</a></h4>
 <ul>
-<li>[CIR 2024/2979 amended] annex Ib</li>
-<li>[ETSI TS 119 472-3] section 4.6.1.2</li>
+<li>[CIR 2024/2979 amended] annex Ib TR_KA-2.1, TR_KA-5</li>
+<li>[CIR 2024/2982 amended] Annex I CRED-REQ-4.6.1.2-04</li>
+<li>[ETSI TS 119 472-3] section 4.6.1.2 CRED-REQ-4.6.1.2-04</li>
 <li>[HAIP] section 4.5.1</li>
 <li>[OpenID4VCI] section F.1</li>
 </ul>
@@ -2067,8 +2078,9 @@
 <p>Verify that the Wallet uses the nonce from the Nonce Endpoint of the Credential Issuer to include a nonce in the proof of Key Attestation, when the Wallet uses the <code>jwt</code> Proof Type.</p>
 <h4 id="references_11">References<a class="headerlink" href="#references_11" title="Link to this section">&para;</a></h4>
 <ul>
-<li>[CIR 2024/2979 amended] annex Ib</li>
-<li>[ETSI TS 119 472-3] section 4.6.1.2</li>
+<li>[CIR 2024/2979 amended] annex Ib TR_KA-3, TR_KA-6.1</li>
+<li>[CIR 2024/2982 amended] Annex I CRED-REQ-4.6.1.2-02</li>
+<li>[ETSI TS 119 472-3] section 4.6.1.2 CRED-REQ-4.6.1.2-02</li>
 <li>[HAIP] section 4.5.1</li>
 <li>[OpenID4VCI] section 7, 8.2, F.1</li>
 </ul>
@@ -2077,6 +2089,7 @@
 <h4 id="eudi-wallet-relevancy_11">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_11" title="Link to this section">&para;</a></h4>
 <p>EUDI_specific | EUDI_required</p>
 <h4 id="technology_11">Technology<a class="headerlink" href="#technology_11" title="Link to this section">&para;</a></h4>
+<p>Credential with Key Binding.</p>
 <h4 id="preconditions_11">Preconditions<a class="headerlink" href="#preconditions_11" title="Link to this section">&para;</a></h4>
 <ol class="precond-alpha">
 <li>Wallet is set to 'default_configuration_1'</li>
@@ -2102,8 +2115,9 @@
 <p>Verify that the Wallet uses the nonce from the Nonce Endpoint of the Credential Issuer to include a nonce in the Key Attestation, when the Wallet uses the <code>attestation</code> Proof Type.</p>
 <h4 id="references_12">References<a class="headerlink" href="#references_12" title="Link to this section">&para;</a></h4>
 <ul>
-<li>[CIR 2024/2979 amended] annex Ib</li>
-<li>[ETSI TS 119 472-3] section 4.6.1.3</li>
+<li>[CIR 2024/2979 amended] annex Ib C_KA-2</li>
+<li>[CIR 2024/2982 amended] Annex I CRED-REQ-4.6.1.3-02</li>
+<li>[ETSI TS 119 472-3] section 4.6.1.3 CRED-REQ-4.6.1.3-02</li>
 <li>[HAIP] section 4.5.1</li>
 <li>[OpenID4VCI] section 7, 8.2, F.3</li>
 </ul>

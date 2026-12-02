@@ -1656,7 +1656,8 @@
 <p>Verify that the Wallet sends an Authorization Request to the Authorization Server's Authorization Endpoint, after successfully pushing the Authorization Request (PAR).</p>
 <h4 id="references">References<a class="headerlink" href="#references" title="Link to this section">&para;</a></h4>
 <ul>
-<li>[ETSI TS 119 472-3] section 4.1</li>
+<li>[CIR 2024/2982 amended] Annex I GEN-REQ-4.1-01, GEN-REQ-4.1-03</li>
+<li>[ETSI TS 119 472-3] section 4.1 GEN-REQ-4.1-01, GEN-REQ-4.1-03</li>
 <li>[HAIP] section 4</li>
 <li>[OpenID4VCI] section 5.1</li>
 <li>[RFC8414] section 2</li>
@@ -1695,7 +1696,8 @@ Credential Issuance using the Authorization Code Flow.</p>
 <p>Verify that the Wallet sends a reference to a Pushed Authorization Request to the Authorization Server's Authorization Endpoint, when requesting a Credential.</p>
 <h4 id="references_1">References<a class="headerlink" href="#references_1" title="Link to this section">&para;</a></h4>
 <ul>
-<li>[ETSI TS 119 472-3] section 4.1</li>
+<li>[CIR 2024/2982 amended] Annex I GEN-REQ-4.1-01, GEN-REQ-4.1-03</li>
+<li>[ETSI TS 119 472-3] section 4.1 GEN-REQ-4.1-01, GEN-REQ-4.1-03</li>
 <li>[HAIP] section 4</li>
 <li>[OpenID4VCI] section 5.1</li>
 <li>[RFC9126] section 4</li>
@@ -1731,7 +1733,8 @@ Credential Issuance using the Authorization Code Flow.</p>
 <p>Verify that the Wallet sends a reference to a successfully Pushed Authorization Request to the Authorization Server's Authorization Endpoint, when requesting a Credential.</p>
 <h4 id="references_2">References<a class="headerlink" href="#references_2" title="Link to this section">&para;</a></h4>
 <ul>
-<li>[ETSI TS 119 472-3] section 4.1</li>
+<li>[CIR 2024/2982 amended] Annex I GEN-REQ-4.1-01, GEN-REQ-4.1-03</li>
+<li>[ETSI TS 119 472-3] section 4.1 GEN-REQ-4.1-01, GEN-REQ-4.1-03</li>
 <li>[HAIP] section 4</li>
 <li>[OpenID4VCI] section 5.1</li>
 <li>[RFC9126] section 2.2, 4</li>
@@ -1767,7 +1770,8 @@ Credential Issuance using the Authorization Code Flow.</p>
 <p>Verify that the Wallet sends a Credential Request using a HTTP Request to the Credential Endpoint of the Credential Issuer.</p>
 <h4 id="references_3">References<a class="headerlink" href="#references_3" title="Link to this section">&para;</a></h4>
 <ul>
-<li>[ETSI TS 119 472-3] section 4.6</li>
+<li>[CIR 2024/2982 amended] Annex I GEN-REQ-4.1-01</li>
+<li>[ETSI TS 119 472-3] section 4.1 GEN-REQ-4.1-01</li>
 <li>[HAIP] section 4</li>
 <li>[OpenID4VCI] section 8.2</li>
 </ul>
@@ -1801,10 +1805,11 @@ Credential Issuance using the Authorization Code Flow.</p>
 <!-- END INCLUDE -->
 <h3 id="ws_ap_ia_maininteraction_030b">WS_AP_IA_MainInteraction_030b<a class="headerlink" href="#ws_ap_ia_maininteraction_030b" title="Link to this section">&para;</a></h3>
 <h4 id="objective_4">Objective<a class="headerlink" href="#objective_4" title="Link to this section">&para;</a></h4>
-<p>Verify that the Wallet sends a Credential Request using a correctly formatted HTTP Request to the Credential Endpoint of the Credential Issuer.</p>
+<p>Verify that the Wallet sends a Credential Request using a correctly formatted HTTP Request to the Credential Endpoint of the Credential Issuer, when the Credential Issuer does not support encryption of Credential Requests.</p>
 <h4 id="references_4">References<a class="headerlink" href="#references_4" title="Link to this section">&para;</a></h4>
 <ul>
-<li>[ETSI TS 119 472-3] section 4.6</li>
+<li>[CIR 2024/2982 amended] Annex I GEN-REQ-4.1-01</li>
+<li>[ETSI TS 119 472-3] section 4.1 GEN-REQ-4.1-01</li>
 <li>[HAIP] section 4</li>
 <li>[OpenID4VCI] section 8.2</li>
 </ul>
@@ -1821,6 +1826,7 @@ Credential Issuance using the Authorization Code Flow.</p>
 <li>Wallet successfully authenticated to the (Authorization Server of the) Credential Issuer.</li>
 <li>Wallet successfully obtained an Access Token from the Token Endpoint of the (Authorization Server of the) Credential Issuer.</li>
 <li>Wallet send a HTTP Request to the Credential Endpoint.</li>
+<li>The Credential Issuer Metadata contains no <code>credential_request_encryption</code> parameter.</li>
 </ol>
 <h4 id="test-scenario_4">Test Scenario<a class="headerlink" href="#test-scenario_4" title="Link to this section">&para;</a></h4>
 <ol>
@@ -1830,59 +1836,61 @@ Credential Issuance using the Authorization Code Flow.</p>
 <h4 id="expected-results_4">Expected results<a class="headerlink" href="#expected-results_4" title="Link to this section">&para;</a></h4>
 <ol>
 <li>The Wallet sends a HTTP Request with a <code>Content-Type</code> header with the value <code>application/json</code>.</li>
-<li>
-<p>All test cases pass.</p>
-<ul>
-<li>TODO Distinguish Credential Request encryption applicable or not?</li>
-</ul>
-</li>
+<li>All test cases pass.</li>
 </ol>
 <!-- END INCLUDE -->
-<h3 id="ws_ap_ia_maininteraction_031a">WS_AP_IA_MainInteraction_031a<a class="headerlink" href="#ws_ap_ia_maininteraction_031a" title="Link to this section">&para;</a></h3>
+<h3 id="ws_ap_ia_maininteraction_030c">WS_AP_IA_MainInteraction_030c<a class="headerlink" href="#ws_ap_ia_maininteraction_030c" title="Link to this section">&para;</a></h3>
 <h4 id="objective_5">Objective<a class="headerlink" href="#objective_5" title="Link to this section">&para;</a></h4>
-<p>Verify that the Wallet handles a correct Credential Response.</p>
+<p>Verify that the Wallet sends an encrypted Credential Request using a correctly formatted HTTP Request to the Credential Endpoint of the Credential Issuer, when the Credential Issuer requires encryption of Credential Requests.</p>
 <h4 id="references_5">References<a class="headerlink" href="#references_5" title="Link to this section">&para;</a></h4>
 <ul>
-<li>[ETSI TS 119 472-3] section 4.1</li>
+<li>[CIR 2024/2982 amended] Annex I GEN-REQ-4.1-01</li>
+<li>[ETSI TS 119 472-3] section 4.1 GEN-REQ-4.1-01</li>
 <li>[HAIP] section 4</li>
-<li>[OpenID4VCI] section 8.3</li>
+<li>[OpenID4VCI] section 8.2, 10</li>
 </ul>
 <h4 id="profile-applicability_5">Profile applicability<a class="headerlink" href="#profile-applicability_5" title="Link to this section">&para;</a></h4>
-<p>None</p>
+<p>Wallet supports encryption of Credential Requests.</p>
 <h4 id="eudi-wallet-relevancy_5">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_5" title="Link to this section">&para;</a></h4>
-<p>EUDI_generic | EUDI_required</p>
+<p>EUDI_generic | EUDI_optional</p>
 <h4 id="technology_5">Technology<a class="headerlink" href="#technology_5" title="Link to this section">&para;</a></h4>
-<p>OpenID4VCI Credential Endpoint response handling.</p>
+<p>OpenID4VCI Credential Endpoint requests.</p>
 <h4 id="preconditions_5">Preconditions<a class="headerlink" href="#preconditions_5" title="Link to this section">&para;</a></h4>
 <ol class="precond-alpha">
-<li>Wallet is set to 'default_configuration_1'.</li>
+<li>Wallet is set to <code>default_configuration_1</code>.</li>
 <li>Wallet started engagement with Credential Issuer.</li>
-<li>Wallet successfully sent a valid Credential Request to the Credential Issuer.</li>
+<li>Wallet successfully authenticated to the (Authorization Server of the) Credential Issuer.</li>
+<li>Wallet successfully obtained an Access Token from the Token Endpoint of the (Authorization Server of the) Credential Issuer.</li>
+<li>Wallet send a HTTP Request to the Credential Endpoint.</li>
+<li>The Credential Issuer Metadata contains a <code>credential_request_encryption</code> parameter, in which <code>encryption_required</code> has the value <code>true</code>.</li>
 </ol>
 <h4 id="test-scenario_5">Test Scenario<a class="headerlink" href="#test-scenario_5" title="Link to this section">&para;</a></h4>
 <ol>
-<li>Issuer responds with a valid Credential Response, including at least one valid Credential matching the requested Credential Type.</li>
+<li>Verify the header of the HTTP Request of the Credential Request.</li>
+<li>Perform all Shared_JWT_JWE test cases on the contents of the Body of the HTTP Request.</li>
 </ol>
 <h4 id="expected-results_5">Expected results<a class="headerlink" href="#expected-results_5" title="Link to this section">&para;</a></h4>
 <ol>
-<li>The Credential is stored in the wallet and available for the End-user to present to a Verifier. The End-user is informed the Credential is available, if applicable.</li>
+<li>The Wallet sends a HTTP Request with a <code>Content-Type</code> header with the value <code>application/jwt</code>.</li>
+<li>All test cases pass.</li>
 </ol>
 <!-- END INCLUDE -->
-<h3 id="ws_ap_ia_maininteraction_031b_uf">WS_AP_IA_MainInteraction_031b_UF<a class="headerlink" href="#ws_ap_ia_maininteraction_031b_uf" title="Link to this section">&para;</a></h3>
+<h3 id="ws_ap_ia_maininteraction_031a">WS_AP_IA_MainInteraction_031a<a class="headerlink" href="#ws_ap_ia_maininteraction_031a" title="Link to this section">&para;</a></h3>
 <h4 id="objective_6">Objective<a class="headerlink" href="#objective_6" title="Link to this section">&para;</a></h4>
-<p>Verify that the Wallet treats a Credential Error Response containing <code>credential_request_denied</code> as unrecoverable.</p>
+<p>Verify that the Wallet handles a correct Credential Response.</p>
 <h4 id="references_6">References<a class="headerlink" href="#references_6" title="Link to this section">&para;</a></h4>
 <ul>
-<li>[ETSI TS 119 472-3] section 4.1</li>
+<li>[CIR 2024/2982 amended] Annex I GEN-REQ-4.1-01</li>
+<li>[ETSI TS 119 472-3] section 4.1 GEN-REQ-4.1-01</li>
 <li>[HAIP] section 4</li>
-<li>[OpenID4VCI] section 8.3.1.2</li>
+<li>[OpenID4VCI] section 8.3</li>
 </ul>
 <h4 id="profile-applicability_6">Profile applicability<a class="headerlink" href="#profile-applicability_6" title="Link to this section">&para;</a></h4>
 <p>None</p>
 <h4 id="eudi-wallet-relevancy_6">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_6" title="Link to this section">&para;</a></h4>
 <p>EUDI_generic | EUDI_required</p>
 <h4 id="technology_6">Technology<a class="headerlink" href="#technology_6" title="Link to this section">&para;</a></h4>
-<p>OpenID4VCI Credential Endpoint error-response handling.</p>
+<p>OpenID4VCI Credential Endpoint response handling.</p>
 <h4 id="preconditions_6">Preconditions<a class="headerlink" href="#preconditions_6" title="Link to this section">&para;</a></h4>
 <ol class="precond-alpha">
 <li>Wallet is set to 'default_configuration_1'.</li>
@@ -1891,15 +1899,46 @@ Credential Issuance using the Authorization Code Flow.</p>
 </ol>
 <h4 id="test-scenario_6">Test Scenario<a class="headerlink" href="#test-scenario_6" title="Link to this section">&para;</a></h4>
 <ol>
-<li>The Issuer returns a valid Credential Error Response containing the error code <code>credential_request_denied</code>.</li>
+<li>Issuer responds with a valid Credential Response, including at least one valid Credential matching the requested Credential Type.</li>
 </ol>
 <h4 id="expected-results_6">Expected results<a class="headerlink" href="#expected-results_6" title="Link to this section">&para;</a></h4>
+<ol>
+<li>The Credential is stored in the wallet and available for the End-user to present to a Verifier. The End-user is informed the Credential is available, if applicable.</li>
+</ol>
+<!-- END INCLUDE -->
+<h3 id="ws_ap_ia_maininteraction_031b_uf">WS_AP_IA_MainInteraction_031b_UF<a class="headerlink" href="#ws_ap_ia_maininteraction_031b_uf" title="Link to this section">&para;</a></h3>
+<h4 id="objective_7">Objective<a class="headerlink" href="#objective_7" title="Link to this section">&para;</a></h4>
+<p>Verify that the Wallet treats a Credential Error Response containing <code>credential_request_denied</code> as unrecoverable.</p>
+<h4 id="references_7">References<a class="headerlink" href="#references_7" title="Link to this section">&para;</a></h4>
+<ul>
+<li>[CIR 2024/2982 amended] Annex I GEN-REQ-4.1-01</li>
+<li>[ETSI TS 119 472-3] section 4.1 GEN-REQ-4.1-01</li>
+<li>[HAIP] section 4</li>
+<li>[OpenID4VCI] section 8.3.1.2</li>
+</ul>
+<h4 id="profile-applicability_7">Profile applicability<a class="headerlink" href="#profile-applicability_7" title="Link to this section">&para;</a></h4>
+<p>None</p>
+<h4 id="eudi-wallet-relevancy_7">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_7" title="Link to this section">&para;</a></h4>
+<p>EUDI_generic | EUDI_required</p>
+<h4 id="technology_7">Technology<a class="headerlink" href="#technology_7" title="Link to this section">&para;</a></h4>
+<p>OpenID4VCI Credential Endpoint error-response handling.</p>
+<h4 id="preconditions_7">Preconditions<a class="headerlink" href="#preconditions_7" title="Link to this section">&para;</a></h4>
+<ol class="precond-alpha">
+<li>Wallet is set to 'default_configuration_1'.</li>
+<li>Wallet started engagement with Credential Issuer.</li>
+<li>Wallet successfully sent a valid Credential Request to the Credential Issuer.</li>
+</ol>
+<h4 id="test-scenario_7">Test Scenario<a class="headerlink" href="#test-scenario_7" title="Link to this section">&para;</a></h4>
+<ol>
+<li>The Issuer returns a valid Credential Error Response containing the error code <code>credential_request_denied</code>.</li>
+</ol>
+<h4 id="expected-results_7">Expected results<a class="headerlink" href="#expected-results_7" title="Link to this section">&para;</a></h4>
 <ol>
 <li>The Wallet does not store any new Credential. The End-user is informed the Credential was not issued, if applicable. The Wallet aborts the issuance process and does not make any further requests as part of this issuance attempt.</li>
 </ol>
 <!-- END INCLUDE -->
 
-<!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md -->
+<!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md -->
 
 
 

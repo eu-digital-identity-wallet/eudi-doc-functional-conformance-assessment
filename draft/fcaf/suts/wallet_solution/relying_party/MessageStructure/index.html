@@ -2837,6 +2837,9 @@ Credential with Revocation status information in Token Status List Format</p>
 <p>Verify that the Wallet syntactically correctly serializes a presentation of a credential in SD-JWT VC format, when the issuer is using compact serialization, the credential has key binding and using OpenID4VP.</p>
 <h5 id="references_33">References<a class="headerlink" href="#references_33" title="Link to this section">&para;</a></h5>
 <ul>
+<li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
+<li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-05</li>
+<li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
 <li>[HAIP] section 6.1, 6.1.1.1</li>
 <li>[SD-JWT VC] section 4.1</li>
 <li>[RFC9901] section 4</li>
@@ -2880,6 +2883,9 @@ Issuer uses compact serialization of SD-JWT and SD-JWT VC</p>
 <p>Verify that the Wallet correctly serializes the SD-JWT in a presentation of a credential in SD-JWT VC format, when the issuer is using compact serialization, the credential has key binding and using OpenID4VP.</p>
 <h5 id="references_34">References<a class="headerlink" href="#references_34" title="Link to this section">&para;</a></h5>
 <ul>
+<li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
+<li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-05</li>
+<li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
 <li>[HAIP] section 6.1, 6.1.1.1</li>
 <li>[SD-JWT VC] section 4.1</li>
 <li>[RFC9901] section 4</li>
@@ -2916,6 +2922,9 @@ Issuer uses compact serialization of SD-JWT and SD-JWT VC</p>
 <p>Verify that the Wallet correctly serializes the disclosure(s) in a presentation of a credential in SD-JWT VC format, when the issuer is using compact serialization, the credential has key binding and using OpenID4VP.</p>
 <h5 id="references_35">References<a class="headerlink" href="#references_35" title="Link to this section">&para;</a></h5>
 <ul>
+<li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
+<li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-05</li>
+<li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
 <li>[HAIP] section 6.1, 6.1.1.1</li>
 <li>[SD-JWT VC] section 4.1</li>
 <li>[RFC9901] section 4, 4.2</li>
@@ -2954,6 +2963,9 @@ Issuer uses compact serialization of SD-JWT and SD-JWT VC</p>
 <p>Verify that the Wallet correctly serializes the key binding JWT in a presentation of a credential in SD-JWT VC format, when the issuer is using compact serialization, the credential has key binding and using OpenID4VP.</p>
 <h5 id="references_36">References<a class="headerlink" href="#references_36" title="Link to this section">&para;</a></h5>
 <ul>
+<li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
+<li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-05</li>
+<li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
 <li>[HAIP] section 6.1, 6.1.1.1</li>
 <li>[SD-JWT VC] section 4.1</li>
 <li>[RFC9901] section 4</li>
@@ -4914,6 +4926,8 @@ Wallet profile supports JSON serialization and Credential profile requires it</p
 <p>Verify that the Wallet, when interacting using OpenID4VP, does not process an Authorization Request sent as a Request Object where the <code>typ</code> header parameter does not have the value of <code>oauth-authz-req+jwt</code> or <code>application/oauth-authz-req+jwt</code>.</p>
 <h5 id="references_104">References<a class="headerlink" href="#references_104" title="Link to this section">&para;</a></h5>
 <ul>
+<li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-REDIRECTS-01</li>
+<li>[ETSI TS 119 472-2] section 6.4.1 OIDFVP-HAIP-REDIRECTS-01</li>
 <li>[OpenID4VP] section 5</li>
 <li>[RFC9101]</li>
 </ul>
@@ -4946,6 +4960,8 @@ Wallet profile supports JSON serialization and Credential profile requires it</p
 <p>Verify that the Wallet, when interacting using OpenID4VP, accepts an Authorization Request sent as a Request Object where the <code>typ</code> header parameter has the correct value of <code>oauth-authz-req+jwt</code>.</p>
 <h5 id="references_105">References<a class="headerlink" href="#references_105" title="Link to this section">&para;</a></h5>
 <ul>
+<li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-REDIRECTS-01</li>
+<li>[ETSI TS 119 472-2] section 6.4.1 OIDFVP-HAIP-REDIRECTS-01</li>
 <li>[OpenID4VP] section 5</li>
 <li>[RFC9101]</li>
 </ul>
@@ -8428,11 +8444,13 @@ Wallet profile supports JSON serialization and Credential profile requires it</p
 <p>Verify that the Wallet's Authorization Response has a syntactically correct <code>vp_token</code>, if presenting (a) credential(s) in response to a request for (a) credential(s), using OpenID4VP.</p>
 <h5 id="references_229">References<a class="headerlink" href="#references_229" title="Link to this section">&para;</a></h5>
 <ul>
-<li>[ETSI TS 119 472-2] section 6.3.3</li>
+<li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
+<li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
 <li>[HAIP] section 5</li>
 <li>[OpenID4VP] section 8.1, 8.3</li>
 </ul>
 <h5 id="profile-applicability_229">Profile applicability<a class="headerlink" href="#profile-applicability_229" title="Link to this section">&para;</a></h5>
+<p>None</p>
 <h5 id="eudi-wallet-relevancy_229">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_229" title="Link to this section">&para;</a></h5>
 <p>EUDI_generic | EUDI_required</p>
 <h5 id="technology_24">Technology<a class="headerlink" href="#technology_24" title="Link to this section">&para;</a></h5>
@@ -8462,10 +8480,13 @@ Wallet profile supports JSON serialization and Credential profile requires it</p
 <p>Verify that the Wallet's Authorization Response has syntactically correct presentation(s) in each entry in a <code>vp_token</code>, if presenting (a) credential(s) in response to a request for (a) credential(s), using OpenID4VP.</p>
 <h5 id="references_230">References<a class="headerlink" href="#references_230" title="Link to this section">&para;</a></h5>
 <ul>
+<li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
+<li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
 <li>[HAIP] section 5</li>
 <li>[OpenID4VP] section 8.1, B.2.5, B.3.6</li>
 </ul>
 <h5 id="profile-applicability_230">Profile applicability<a class="headerlink" href="#profile-applicability_230" title="Link to this section">&para;</a></h5>
+<p>None</p>
 <h5 id="eudi-wallet-relevancy_230">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_230" title="Link to this section">&para;</a></h5>
 <p>EUDI_generic | EUDI_required</p>
 <h5 id="technology_25">Technology<a class="headerlink" href="#technology_25" title="Link to this section">&para;</a></h5>
@@ -8496,12 +8517,16 @@ Wallet profile supports JSON serialization and Credential profile requires it</p
 <p>Verify that the Wallet's Authorization Response has (a) syntactically correct SD-JWT VC presentation(s) in a <code>vp_token</code>, if presenting (a) credential(s) in response to a request for (a) credential(s), using OpenID4VP and presenting a SD-JWT VC credential.</p>
 <h5 id="references_231">References<a class="headerlink" href="#references_231" title="Link to this section">&para;</a></h5>
 <ul>
+<li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
+<li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-05</li>
+<li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
 <li>[HAIP] section 5, 6.1</li>
 <li>[OpenID4VP] section 8.1, B.3.6</li>
 <li>[SD-JWT VC] section 4.1</li>
 <li>[RFC9901] section 4, 8</li>
 </ul>
 <h5 id="profile-applicability_231">Profile applicability<a class="headerlink" href="#profile-applicability_231" title="Link to this section">&para;</a></h5>
+<p>None</p>
 <h5 id="eudi-wallet-relevancy_231">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_231" title="Link to this section">&para;</a></h5>
 <p>EUDI_generic | EUDI_required</p>
 <h5 id="technology_26">Technology<a class="headerlink" href="#technology_26" title="Link to this section">&para;</a></h5>
@@ -8542,10 +8567,14 @@ Credential in SD-JWT VC format</p>
 <p>Verify that the Wallet's Authorization Response has (a) syntactically correct mdoc presentation(s) in a <code>vp_token</code>, if presenting (a) credential(s) in response to a request for (a) credential(s), using OpenID4VP and presenting a mdoc credential.</p>
 <h5 id="references_232">References<a class="headerlink" href="#references_232" title="Link to this section">&para;</a></h5>
 <ul>
+<li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
+<li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-04</li>
+<li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
 <li>[HAIP] section 5</li>
 <li>[OpenID4VP] section 8.1, B.2.5</li>
 </ul>
 <h5 id="profile-applicability_232">Profile applicability<a class="headerlink" href="#profile-applicability_232" title="Link to this section">&para;</a></h5>
+<p>None</p>
 <h5 id="eudi-wallet-relevancy_232">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_232" title="Link to this section">&para;</a></h5>
 <p>EUDI_generic | EUDI_required</p>
 <h5 id="technology_27">Technology<a class="headerlink" href="#technology_27" title="Link to this section">&para;</a></h5>

@@ -1656,7 +1656,8 @@
 <p>Verify that the Wallet sends a Pushed Authorization Request (PAR) to the Authorization Server's Pushed Authentication Request Endpoint as a HTTP POST request to the endpoint.</p>
 <h4 id="references">References<a class="headerlink" href="#references" title="Link to this section">&para;</a></h4>
 <ul>
-<li>[ETSI TS 119 472-3] section 4.1</li>
+<li>[CIR 2024/2982 amended] Annex I GEN-REQ-4.1-01, GEN-REQ-4.1-03</li>
+<li>[ETSI TS 119 472-3] section 4.1 GEN-REQ-4.1-01, GEN-REQ-4.1-03</li>
 <li>[HAIP] section 4</li>
 <li>[OpenID4VCI] section 5.1.4</li>
 <li>[RFC9126] section 2</li>
@@ -1694,7 +1695,8 @@ Credential Issuance using the Authorization Code Flow.</p>
 <p>Verify that the Wallet can handle an correct response when submitting a Pushed Authorization Request (PAR) to the Authorization Server's Pushed Authentication Request Endpoint.</p>
 <h4 id="references_1">References<a class="headerlink" href="#references_1" title="Link to this section">&para;</a></h4>
 <ul>
-<li>[ETSI TS 119 472-3] section 4.1</li>
+<li>[CIR 2024/2982 amended] Annex I GEN-REQ-4.1-01, GEN-REQ-4.1-03</li>
+<li>[ETSI TS 119 472-3] section 4.1 GEN-REQ-4.1-01, GEN-REQ-4.1-03</li>
 <li>[HAIP] section 4</li>
 <li>[OpenID4VCI] section 5.1.4</li>
 <li>[RFC9126] section 2</li>
@@ -1728,7 +1730,7 @@ Credential Issuance using the Authorization Code Flow.</p>
 </ol>
 <h4 id="expected-results_1">Expected results<a class="headerlink" href="#expected-results_1" title="Link to this section">&para;</a></h4>
 <ol>
-<li>The subsequent Authorization Request sent through the User-agent contains the exact <code>request_uri</code> value returned by the Authorization Server.</li>
+<li>Wallet sends an Authorization Request to the Authorization Server's Authorization Endpoint.</li>
 </ol>
 <!-- END INCLUDE -->
 <h3 id="ws_ap_ia_supportive_011b_uf">WS_AP_IA_Supportive_011b_UF<a class="headerlink" href="#ws_ap_ia_supportive_011b_uf" title="Link to this section">&para;</a></h3>
@@ -1736,7 +1738,8 @@ Credential Issuance using the Authorization Code Flow.</p>
 <p>Verify that the Wallet can handle an incorrect response when submitting a Pushed Authorization Request (PAR) to the Authorization Server's Pushed Authentication Request Endpoint, when the response is omitting a <code>request_uri</code>.</p>
 <h4 id="references_2">References<a class="headerlink" href="#references_2" title="Link to this section">&para;</a></h4>
 <ul>
-<li>[ETSI TS 119 472-3] section 4.1</li>
+<li>[CIR 2024/2982 amended] Annex I GEN-REQ-4.1-01, GEN-REQ-4.1-03</li>
+<li>[ETSI TS 119 472-3] section 4.1 GEN-REQ-4.1-01, GEN-REQ-4.1-03</li>
 <li>[HAIP] section 4</li>
 <li>[OpenID4VCI] section 5.1.4</li>
 <li>[RFC9126] section 2</li>
@@ -1758,7 +1761,7 @@ Credential Issuance using the Authorization Code Flow.</p>
 </ol>
 <h4 id="test-scenario_2">Test Scenario<a class="headerlink" href="#test-scenario_2" title="Link to this section">&para;</a></h4>
 <ol>
-<li>Issuer responds with a invalid PAR Response, with the <code>response_uri</code> omitted. That is a HTTP Response:<ol>
+<li>Issuer responds with a invalid PAR Response, with the <code>request_uri</code> omitted. That is a HTTP Response:<ol>
 <li>with a HTTP Header <code>Content-Type</code> with value <code>application/json</code>, containing:</li>
 <li>with the HTTP Response Body in JSON format:<ol>
 <li>contains a <code>expires_in</code></li>

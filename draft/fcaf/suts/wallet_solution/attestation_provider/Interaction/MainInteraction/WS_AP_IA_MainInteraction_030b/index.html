@@ -1651,10 +1651,11 @@
 
 <h1 id="ws_ap_ia_maininteraction_030b">WS_AP_IA_MainInteraction_030b<a class="headerlink" href="#ws_ap_ia_maininteraction_030b" title="Link to this section">&para;</a></h1>
 <h2 id="objective">Objective<a class="headerlink" href="#objective" title="Link to this section">&para;</a></h2>
-<p>Verify that the Wallet sends a Credential Request using a correctly formatted HTTP Request to the Credential Endpoint of the Credential Issuer.</p>
+<p>Verify that the Wallet sends a Credential Request using a correctly formatted HTTP Request to the Credential Endpoint of the Credential Issuer, when the Credential Issuer does not support encryption of Credential Requests.</p>
 <h2 id="references">References<a class="headerlink" href="#references" title="Link to this section">&para;</a></h2>
 <ul>
-<li>[ETSI TS 119 472-3] section 4.6</li>
+<li>[CIR 2024/2982 amended] Annex I GEN-REQ-4.1-01</li>
+<li>[ETSI TS 119 472-3] section 4.1 GEN-REQ-4.1-01</li>
 <li>[HAIP] section 4</li>
 <li>[OpenID4VCI] section 8.2</li>
 </ul>
@@ -1671,6 +1672,7 @@
 <li>Wallet successfully authenticated to the (Authorization Server of the) Credential Issuer.</li>
 <li>Wallet successfully obtained an Access Token from the Token Endpoint of the (Authorization Server of the) Credential Issuer.</li>
 <li>Wallet send a HTTP Request to the Credential Endpoint.</li>
+<li>The Credential Issuer Metadata contains no <code>credential_request_encryption</code> parameter.</li>
 </ol>
 <h2 id="test-scenario">Test Scenario<a class="headerlink" href="#test-scenario" title="Link to this section">&para;</a></h2>
 <ol>
@@ -1680,12 +1682,7 @@
 <h2 id="expected-results">Expected results<a class="headerlink" href="#expected-results" title="Link to this section">&para;</a></h2>
 <ol>
 <li>The Wallet sends a HTTP Request with a <code>Content-Type</code> header with the value <code>application/json</code>.</li>
-<li>
-<p>All test cases pass.</p>
-<ul>
-<li>TODO Distinguish Credential Request encryption applicable or not?</li>
-</ul>
-</li>
+<li>All test cases pass.</li>
 </ol>
 
 

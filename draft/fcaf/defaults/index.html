@@ -882,6 +882,56 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#default-issuers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Default issuers
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Default issuers">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#issuer-a" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Issuer A
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#issuer-b" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Issuer B
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#issuer-c" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Issuer C
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#default-credentials" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2030,6 +2080,14 @@ These definitions are intentionally logical rather than physical: they describe 
 </tr>
 </tbody>
 </table>
+<h2 id="default-issuers">Default issuers<a class="headerlink" href="#default-issuers" title="Link to this section">&para;</a></h2>
+<p>One Attestation Provider is defined for each of <code>default_credential_A</code>, <code>default_credential_B</code> and <code>default_credential_C</code>. Every other default Credential names the one of them that issues it. Each is a distinct entity with its own identifier and signing keys, and, where a test needs the Wallet Unit to trust the issuer, it is trusted by the Wallet Unit, for example through the test trusted list or List of Trusted Entities (LoTE) the Wallet Unit is configured with (see Test trust establishment).</p>
+<h3 id="issuer-a"><code>Issuer A</code><a class="headerlink" href="#issuer-a" title="Link to this section">&para;</a></h3>
+<p>Issues <code>default_credential_A</code>. Its JWT VC Issuer Metadata is <code>default_jwt_vc_issuer_metadata_A</code>.</p>
+<h3 id="issuer-b"><code>Issuer B</code><a class="headerlink" href="#issuer-b" title="Link to this section">&para;</a></h3>
+<p>Issues <code>default_credential_B</code>.</p>
+<h3 id="issuer-c"><code>Issuer C</code><a class="headerlink" href="#issuer-c" title="Link to this section">&para;</a></h3>
+<p>Issues <code>default_credential_C</code>.</p>
 <h2 id="default-credentials">Default credentials<a class="headerlink" href="#default-credentials" title="Link to this section">&para;</a></h2>
 <p>Unless a test case states a deviation, the SD-JWT VC variant of every default credential carries the issuer's signing certificate and its chain, excluding the trust anchor, in the <code>x5c</code> header parameter ([HAIP] clause 6.1.1, applied through [CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-05); where the Credential is a QEAA or a PuB-EAA, the protected header also carries <code>x5u</code> and <code>x5t#S256</code> ([ETSI TS 119 472-1] QEAA-5.6.2-02 and PuB-EAA-5.6.3-02). The mdoc variant carries the MSO signing certificate in the <code>x5chain</code> element of the <code>IssuerAuth</code> header ([ISO/IEC 18013-5]). A Credential that deviates from this is a named default item (<code>default_credential_F</code>), never an unnamed variation in a test step.</p>
 <h3 id="default_credential_a"><code>default_credential_A</code><a class="headerlink" href="#default_credential_a" title="Link to this section">&para;</a></h3>
@@ -2062,7 +2120,7 @@ These definitions are intentionally logical rather than physical: they describe 
 </tbody>
 </table>
 <h3 id="default_credential_b"><code>default_credential_B</code><a class="headerlink" href="#default_credential_b" title="Link to this section">&para;</a></h3>
-<p><em>To be defined</em> TODO</p>
+<p>A Credential, specifically an EAA, in both mdoc and SD-JWT VC format, issued by <code>Issuer B</code>. It is of a type distinct from <code>default_credential_A</code>, identified by its own mdoc <code>doctype</code> or SD-JWT VC <code>vct</code>.</p>
 <p>The Credential has at least the following Attributes:</p>
 <table>
 <thead>
@@ -2074,14 +2132,24 @@ These definitions are intentionally logical rather than physical: they describe 
 </thead>
 <tbody>
 <tr>
-<td></td>
-<td></td>
-<td></td>
+<td><code>attribute_A</code></td>
+<td>numerical</td>
+<td>positive number, different from the value in <code>default_credential_A</code></td>
+</tr>
+<tr>
+<td><code>attribute_B</code></td>
+<td>string</td>
+<td>non-empty string consisting of Latin-1 characters, with a maximum length of 64 characters, different from the value in <code>default_credential_A</code></td>
+</tr>
+<tr>
+<td><code>attribute_C</code></td>
+<td>date</td>
+<td>valid date in the past</td>
 </tr>
 </tbody>
 </table>
 <h3 id="default_credential_c"><code>default_credential_C</code><a class="headerlink" href="#default_credential_c" title="Link to this section">&para;</a></h3>
-<p><em>To be defined</em> TODO</p>
+<p>A Credential, specifically an EAA, in both mdoc and SD-JWT VC format, issued by <code>Issuer C</code>. It is of a type distinct from <code>default_credential_A</code> and <code>default_credential_B</code>, identified by its own mdoc <code>doctype</code> or SD-JWT VC <code>vct</code>, and its presentation exceeds 8192 bytes.</p>
 <p>The Credential has at least the following Attributes:</p>
 <table>
 <thead>
@@ -2093,9 +2161,19 @@ These definitions are intentionally logical rather than physical: they describe 
 </thead>
 <tbody>
 <tr>
-<td></td>
-<td></td>
-<td></td>
+<td><code>attribute_A</code></td>
+<td>numerical</td>
+<td>positive number</td>
+</tr>
+<tr>
+<td><code>attribute_B</code></td>
+<td>string</td>
+<td>non-empty string consisting of Latin-1 characters, with a maximum length of 64 characters</td>
+</tr>
+<tr>
+<td><code>attribute_L</code></td>
+<td>string</td>
+<td>string of at least 8192 Latin-1 characters</td>
 </tr>
 </tbody>
 </table>
