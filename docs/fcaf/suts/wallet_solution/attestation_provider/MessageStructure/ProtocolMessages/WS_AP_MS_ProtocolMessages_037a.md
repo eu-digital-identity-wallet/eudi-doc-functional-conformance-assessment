@@ -7,6 +7,7 @@ Verify that the Wallet sends a syntactically correct body of the Wallet Instance
 ## References
 
 - [CIR 2024/2979 amended] annex Ib TR-WIA-3, C_WIA-1, C_WIA-2
+- [CIR 2024/2982 amended] Annex I AUTH-REQ-4.4.2-01
 - [ETSI TS 119 472-3] section 4.4.2 AUTH-REQ-4.4.2-01
 - [HAIP] section 4.3
 - [OpenID4VCI] section E

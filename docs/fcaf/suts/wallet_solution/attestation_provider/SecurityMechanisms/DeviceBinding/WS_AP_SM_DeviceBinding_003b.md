@@ -7,6 +7,7 @@ Verify that the Wallet correctly signs the Client Attestation Proof of Possessio
 ## References
 
 - [CIR 2024/2979 amended] annex Ib TR-WIA-3.1, TR-WIA-4.3
+- [CIR 2024/2982 amended] Annex I AUTH-REQ-4.4.2-02
 - [ETSI TS 119 472-3] section 4.4.2 AUTH-REQ-4.4.2-02
 - [HAIP] section 4.3
 - [OpenID4VCI] section 5.1.4, E

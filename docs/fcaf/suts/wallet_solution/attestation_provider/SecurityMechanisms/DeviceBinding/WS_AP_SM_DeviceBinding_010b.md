@@ -7,6 +7,7 @@ Verify that the Wallet uses an acceptable algorithm for signing the proof with K
 ## References
 
 - [CIR 2024/2979 amended] annex Ia, annex Ib SA-1
+- [CIR 2024/2982 amended] Annex I CRED-REQ-4.6.1.2-07
 - [ETSI TS 119 472-3] section 4.6.1.2 CRED-REQ-4.6.1.2-07
 - [HAIP] section 4.5.1
 - [OpenID4VCI] section 8.2, F.1

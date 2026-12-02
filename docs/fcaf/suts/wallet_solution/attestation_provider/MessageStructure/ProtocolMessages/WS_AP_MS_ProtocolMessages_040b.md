@@ -6,6 +6,7 @@ Verify that the Wallet sends a correct Pushed Authorization Request, when authen
 
 ## References
 
+- [CIR 2024/2982 amended] Annex I GEN-REQ-4.1-01, GEN-REQ-4.1-03
 - [ETSI TS 119 472-3] section 4.1 GEN-REQ-4.1-01, GEN-REQ-4.1-03
 - [HAIP] section 4.3
 - [OpenID4VCI] section 5.1.2
