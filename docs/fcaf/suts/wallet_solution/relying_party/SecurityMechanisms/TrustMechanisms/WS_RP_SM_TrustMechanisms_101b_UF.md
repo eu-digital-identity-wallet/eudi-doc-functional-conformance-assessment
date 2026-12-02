@@ -1,4 +1,4 @@
-# WS_RP_SM_TrustMechanisms__101b_UF
+# WS_RP_SM_TrustMechanisms_101b_UF
 
 ## Objective
 
