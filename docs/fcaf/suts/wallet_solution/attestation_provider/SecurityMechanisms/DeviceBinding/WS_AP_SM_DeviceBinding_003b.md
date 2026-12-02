@@ -6,11 +6,11 @@ Verify that the Wallet correctly signs the Client Attestation Proof of Possessio
 
 ## References
 
-- [CIR 2024/2979 amended] annex Ib
-- [ETSI TS 119 472-3] section 4.4
+- [CIR 2024/2979 amended] annex Ib TR-WIA-3.1, TR-WIA-4.3
+- [ETSI TS 119 472-3] section 4.4.2 AUTH-REQ-4.4.2-02
 - [HAIP] section 4.3
 - [OpenID4VCI] section 5.1.4, E
-- [IETF draft-attestation-based-client-auth] section 5.1
+- [IETF draft-attestation-based-client-auth] section 5.2
 - [ECCG ACM] section 5.2
 
 ## Profile applicability

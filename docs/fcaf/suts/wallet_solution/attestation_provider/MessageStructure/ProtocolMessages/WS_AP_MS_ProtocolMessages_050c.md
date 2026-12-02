@@ -6,7 +6,7 @@ Verify that the Wallet sends a correct `credential_configuration_id` parameter i
 
 ## References
 
-- [ETSI TS 119 472-3] section 4.6
+- [ETSI TS 119 472-3] section 4.1 GEN-REQ-4.1-01
 - [HAIP] section 4.5
 - [OpenID4VCI] section 8.2
 

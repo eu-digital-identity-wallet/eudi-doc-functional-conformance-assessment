@@ -6,11 +6,14 @@ Verify that the Wallet accepts a valid Wallet Relying Party Registration Certifi
 
 ## References
 
-- [ETSI TS 119 472-2] section 6.3.2.2
+- [CIR 2024/2982 amended] Annex II OIDFVP-HAIP-COMMON-REQ-RO-13
+- [ETSI TS 119 472-2] section 6.3.2.2 OIDFVP-HAIP-COMMON-REQ-RO-13
 - [ETSI TS 119 475] section 5.1.3, 5.2.4
 - [OpenID4VP] sections 5.1 and 5.11.1
 
 ## Profile applicability
+
+None
 
 ## EUDI-wallet relevancy
 

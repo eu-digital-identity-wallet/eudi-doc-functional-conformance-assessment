@@ -6,8 +6,8 @@ Verify that the Wallet correctly serializes the Client Attestation Proof of Poss
 
 ## References
 
-- [CIR 2024/2979 amended] annex Ib
-- [ETSI TS 119 472-3] section 4.4
+- [CIR 2024/2979 amended] annex Ib TR-WIA-3.1
+- [ETSI TS 119 472-3] section 4.4.2 AUTH-REQ-4.4.2-02
 - [HAIP] section 4.3
 - [OpenID4VCI] section 5.1.4, E
 - [IETF draft-attestation-based-client-auth] section 5.2
@@ -34,7 +34,7 @@ Credential Issuance using the Authorization Code Flow.
 
 ## Test Scenario
 
-1. For the value of the `OAuth-Client-Attestation-PoP` HTTP Header in the HTTP request, perform all Shared_JWT_JWE test cases.
+1. For the value of the `OAuth-Client-Attestation-PoP` HTTP Header in the HTTP request, perform all Shared_JWT_JWS test cases.
 
 ## Expected results
 

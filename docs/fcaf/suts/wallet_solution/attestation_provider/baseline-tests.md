@@ -1,6 +1,6 @@
 # Attestation Provider baseline tests
 
-The following 58 Attestation Provider test cases form the baseline test set.
+The following 56 Attestation Provider test cases form the baseline test set.
 
 - [WS_AP_IA_Engagement_007a](Interaction/Engagement/WS_AP_IA_Engagement_007a.md)
 - [WS_AP_IA_Engagement_007b](Interaction/Engagement/WS_AP_IA_Engagement_007b.md)
@@ -9,9 +9,6 @@ The following 58 Attestation Provider test cases form the baseline test set.
 - [WS_AP_MS_ProtocolMessages_033c_UF](MessageStructure/ProtocolMessages/WS_AP_MS_ProtocolMessages_033c_UF.md)
 - [WS_AP_IA_Supportive_010a](Interaction/Supportive/WS_AP_IA_Supportive_010a.md)
 - [WS_AP_MS_ProtocolMessages_034a](MessageStructure/ProtocolMessages/WS_AP_MS_ProtocolMessages_034a.md)
-- [WS_AP_MS_ProtocolMessages_034b](MessageStructure/ProtocolMessages/WS_AP_MS_ProtocolMessages_034b.md)
-- [WS_AP_MS_ProtocolMessages_034c](MessageStructure/ProtocolMessages/WS_AP_MS_ProtocolMessages_034c.md)
-- [WS_AP_MS_ProtocolMessages_034d](MessageStructure/ProtocolMessages/WS_AP_MS_ProtocolMessages_034d.md)
 - [WS_AP_MS_ProtocolMessages_035a](MessageStructure/ProtocolMessages/WS_AP_MS_ProtocolMessages_035a.md)
 - [WS_AP_MS_ProtocolMessages_035b](MessageStructure/ProtocolMessages/WS_AP_MS_ProtocolMessages_035b.md)
 - [WS_AP_MS_ProtocolMessages_036a](MessageStructure/ProtocolMessages/WS_AP_MS_ProtocolMessages_036a.md)
@@ -37,6 +34,7 @@ The following 58 Attestation Provider test cases form the baseline test set.
 - [WS_AP_MS_ProtocolMessages_040b](MessageStructure/ProtocolMessages/WS_AP_MS_ProtocolMessages_040b.md)
 - [WS_AP_IA_MainInteraction_030a](Interaction/MainInteraction/WS_AP_IA_MainInteraction_030a.md)
 - [WS_AP_IA_MainInteraction_030b](Interaction/MainInteraction/WS_AP_IA_MainInteraction_030b.md)
+- [WS_AP_IA_MainInteraction_030c](Interaction/MainInteraction/WS_AP_IA_MainInteraction_030c.md)
 - [WS_AP_MS_ProtocolMessages_050a](MessageStructure/ProtocolMessages/WS_AP_MS_ProtocolMessages_050a.md)
 - [WS_AP_MS_ProtocolMessages_050b](MessageStructure/ProtocolMessages/WS_AP_MS_ProtocolMessages_050b.md)
 - [WS_AP_MS_ProtocolMessages_050c](MessageStructure/ProtocolMessages/WS_AP_MS_ProtocolMessages_050c.md)

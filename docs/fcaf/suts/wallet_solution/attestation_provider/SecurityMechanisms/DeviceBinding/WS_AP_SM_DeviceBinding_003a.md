@@ -6,8 +6,8 @@ Verify that the Wallet uses an acceptable signature algorithm for signing the Cl
 
 ## References
 
-- [CIR 2024/2979 amended] annex Ia, Ib
-- [ETSI TS 119 472-3] section 4.4
+- [CIR 2024/2979 amended] annex Ia, annex Ib SA-1
+- [ETSI TS 119 472-3] section 4.4.2 AUTH-REQ-4.4.2-02
 - [HAIP] section 4.3
 - [OpenID4VCI] section 5.1.4, E
 - [IETF draft-attestation-based-client-auth] section 5.2

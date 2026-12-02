@@ -6,12 +6,17 @@ Verify that the Wallet's Authorization Response has (a) syntactically correct SD
 
 ## References
 
+- [CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01
+- [CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-05
+- [ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01
 - [HAIP] section 5, 6.1
 - [OpenID4VP] section 8.1, B.3.6
 - [SD-JWT VC] section 4.1
 - [RFC9901] section 4, 8
 
 ## Profile applicability
+
+None
 
 ## EUDI-wallet relevancy
 

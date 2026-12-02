@@ -6,7 +6,7 @@ Verify that the Wallet handles a correct Credential Response.
 
 ## References
 
-- [ETSI TS 119 472-3] section 4.1
+- [ETSI TS 119 472-3] section 4.1 GEN-REQ-4.1-01
 - [HAIP] section 4
 - [OpenID4VCI] section 8.3
 

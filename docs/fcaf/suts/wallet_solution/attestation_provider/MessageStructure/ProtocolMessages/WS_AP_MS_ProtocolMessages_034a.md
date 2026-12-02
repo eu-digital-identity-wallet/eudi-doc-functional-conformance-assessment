@@ -6,7 +6,7 @@ Verify that the Wallet sends the HTTP Request Body in the correct format when se
 
 ## References
 
-- [ETSI TS 119 472-3] section 4.4
+- [ETSI TS 119 472-3] section 4.1 GEN-REQ-4.1-01, GEN-REQ-4.1-03
 - [HAIP] section 4.3
 - [OpenID4VCI] section 5.1.4
 - [RFC9126] section 2

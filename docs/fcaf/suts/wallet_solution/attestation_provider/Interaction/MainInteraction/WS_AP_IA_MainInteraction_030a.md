@@ -6,7 +6,7 @@ Verify that the Wallet sends a Credential Request using a HTTP Request to the Cr
 
 ## References
 
-- [ETSI TS 119 472-3] section 4.6
+- [ETSI TS 119 472-3] section 4.1 GEN-REQ-4.1-01
 - [HAIP] section 4
 - [OpenID4VCI] section 8.2
 
