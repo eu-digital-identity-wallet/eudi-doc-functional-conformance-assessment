@@ -8,9 +8,11 @@ Verify that the Wallet, in the presentation flow via DC API using OpenID4VP, doe
 
 - [CIR 2024/2982 amended] Article 5(1), 5(2)
 - [CIR 2024/2982 amended] Annex II OIDFVP-HAIP-SUPPORT-02
+- [CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01
+- [ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01
 - [CIR 2024/2982 amended] Annex II OIDFVP-HAIP-API-01
 - [ETSI TS 119 472-2] section 6.5.1 OIDFVP-HAIP-API-01
-- [HAIP] section 5.2
+- [HAIP] section 5, 5.2
 - [OpenID4VP] section 8.5, A.2
 
 ## Profile applicability

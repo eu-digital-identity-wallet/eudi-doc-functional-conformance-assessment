@@ -71,6 +71,12 @@ The Credential has at least the following Attributes:
 | `attribute_A` | numerical | positive number |
 | `attribute_B` | string | non-empty string consisting of Latin-1 characters, with a maximum length of 64 characters |
 | `attribute_C` | date | valid date in the past |
+| `attribute_E` | array | at least two elements, each a non-empty string |
+| `attribute_F` | object | at least two properties, each with a non-empty string as value |
+
+In the SD-JWT VC variant every Attribute is a top-level claim. `attribute_A`, `attribute_B` and `attribute_C`, each element of `attribute_E` and each property of `attribute_F` are selectively disclosable; `attribute_E` and `attribute_F` themselves are not.
+
+The Credential carries status information that refers to a Token Status List: the `status` claim in the SD-JWT VC variant, and the `status` element of the MSO in the mdoc variant.
 
 ### `default_credential_B`
 

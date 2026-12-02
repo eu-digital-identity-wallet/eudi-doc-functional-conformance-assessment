@@ -10,7 +10,7 @@ Verify that the Wallet does not present a credential in response to a DCQL-query
 - [CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01
 - [CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-05
 - [ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01
-- [OpenID4VP] section 7.1
+- [OpenID4VP] section 6.4, 6.4.1, 7.1, 8.5
 
 ## Profile applicability
 
@@ -37,7 +37,6 @@ Credential in SD-JWT VC format
         1. one object containing a `path` property whose value is an array containing one element that is a string, with the name of a top-level claim that is selectively disclosable in 'default_credential_A'.
         2. one object containing a `path` property whose value is an array containing one element that is a string, with a value that is not the name of any claim in 'default_credential_A'.
     3. the `meta` property, containing a `vct_values` property whose value is an array containing one element that is a string with as value the verifiable credential type of 'default_credential_A'.
-2. Verify the received presentation.
 
 ## Expected results
 

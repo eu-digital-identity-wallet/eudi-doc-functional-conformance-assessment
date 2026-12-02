@@ -35,10 +35,18 @@ Same-device flow
 
 1. The Verifier provides an invocation URL for a OID4VP request via redirects using Request Object by reference (i.e. `eu-eaap://` link), with
     1. a valid HTTPS link as value for the `request_uri` parameter,
-    2. an invalid value, i.e. anything other than `get` or `post`, for the `request_uri_method` parameter.
+    2. an invalid value, i.e. anything other than `get` or `post`, for the `request_uri_method` parameter,
+    3. the `client_id` parameter with the Client Identifier of the Verifier.
 2. End-user triggers the provided link to be followed.
+    NOTE: If the Wallet requests the Request Object, the Verifier responds at the `request_uri` endpoint with a valid Signed Request Object requesting 'default_credential_A'.
 
 ## Expected results
 
 1. User-agent presents option to End-user to engage presentation.
-2. The Wallet is invoked and does not engage with the Verifier, i.e. no request is received at the endpoint stated in `request_uri`, informing the User on the invalid link provided, if applicable.
+2. The Wallet is invoked and does not complete the presentation interaction, and
+    1. informs, if applicable, the user of the invalid link provided, and
+    2. aborting the interaction with the Verifier, either by
+        1. responding with an error `invalid_request_uri_method`, or
+        2. responding by returning an error without any details, or
+        3. discontinuing the interaction, e.g. by closing the communication channel, if applicable.
+    3. if any response is shared to the Verifier, the response does not include a `vp_token`.

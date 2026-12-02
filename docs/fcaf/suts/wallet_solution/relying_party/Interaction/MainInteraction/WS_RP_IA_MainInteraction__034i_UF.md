@@ -10,7 +10,7 @@ Verify that the Wallet does not present a credential in response to a DCQL-query
 - [CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01
 - [CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-04
 - [ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01
-- [OpenID4VP] section 7.2
+- [OpenID4VP] section 6.4, 6.4.1, 7.2, 8.5
 
 ## Profile applicability
 
@@ -37,7 +37,6 @@ Credential in mdoc format
         1. one object containing a `path` property whose value is an array containing two elements that are a string, with as values the namespace and identifier of a data element in 'default_credential_A'.
         2. one object containing a `path` property whose value is an array containing two elements that are a string, with as values the namespace and identifier of a data element not present in 'default_credential_A'.
     3. the `meta` property, containing a `doctype_value` property that is a string with as value the doctype of 'default_credential_A'.
-2. Verify the received presentation.
 
 ## Expected results
 

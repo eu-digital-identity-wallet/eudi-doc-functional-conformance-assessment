@@ -6,7 +6,8 @@ Verify that the Wallet includes a correctly formatted `status_list` status mecha
 
 ## References
 
-- [ETSI TS 119 472-1] section 5.2.10
+- [CIR 2024/2979 amended] Article 8
+- [CIR 2024/2979 amended] Annex II EAA-5.2.10.1-06
 - [Token Status List] section 6.2
 - [RFC8259]
 
