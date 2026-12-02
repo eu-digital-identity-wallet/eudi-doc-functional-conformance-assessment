@@ -45,7 +45,7 @@ The following 64 Relying Party test cases form the baseline test set.
 - [WS_RP_MS_CredentialFormats_045b](MessageStructure/CredentialFormats/WS_RP_MS_CredentialFormats_045b.md)
 - [WS_RP_MS_CredentialFormats_045c](MessageStructure/CredentialFormats/WS_RP_MS_CredentialFormats_045c.md)
 - [WS_RP_MS_CredentialFormats_045d](MessageStructure/CredentialFormats/WS_RP_MS_CredentialFormats_045d.md)
-- [WS_RP_SM_SessionEncryption_013](SecurityMechanisms/SessionEncryption/WS_RP_SM_SessionEncryption_013.md)
+- [WS_RP_SM_IssuerIntegrity_002](SecurityMechanisms/IssuerIntegrity/WS_RP_SM_IssuerIntegrity_002.md)
 - [WS_RP_SM_DeviceBinding_012a](SecurityMechanisms/DeviceBinding/WS_RP_SM_DeviceBinding_012a.md)
 - [WS_RP_SM_DeviceBinding_012b](SecurityMechanisms/DeviceBinding/WS_RP_SM_DeviceBinding_012b.md)
 - [WS_RP_SM_DeviceBinding_012c](SecurityMechanisms/DeviceBinding/WS_RP_SM_DeviceBinding_012c.md)
