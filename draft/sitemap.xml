@@ -205,6 +205,38 @@
          <lastmod>2026-12-02</lastmod>
     </url>
     <url>
+         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/attestation_provider/Interaction/ProtocolFlow/</loc>
+         <lastmod>2026-12-02</lastmod>
+    </url>
+    <url>
+         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/attestation_provider/Interaction/ProtocolFlow/WS_AP_IA_ProtocolFlow_010a/</loc>
+         <lastmod>2026-12-02</lastmod>
+    </url>
+    <url>
+         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/attestation_provider/Interaction/ProtocolFlow/WS_AP_IA_ProtocolFlow_010b/</loc>
+         <lastmod>2026-12-02</lastmod>
+    </url>
+    <url>
+         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/attestation_provider/Interaction/ProtocolFlow/WS_AP_IA_ProtocolFlow_010c/</loc>
+         <lastmod>2026-12-02</lastmod>
+    </url>
+    <url>
+         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/attestation_provider/Interaction/ProtocolFlow/WS_AP_IA_ProtocolFlow_010d/</loc>
+         <lastmod>2026-12-02</lastmod>
+    </url>
+    <url>
+         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/attestation_provider/Interaction/ProtocolFlow/WS_AP_IA_ProtocolFlow_010e_UF/</loc>
+         <lastmod>2026-12-02</lastmod>
+    </url>
+    <url>
+         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/attestation_provider/Interaction/ProtocolFlow/WS_AP_IA_ProtocolFlow_010f_UF/</loc>
+         <lastmod>2026-12-02</lastmod>
+    </url>
+    <url>
+         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/attestation_provider/Interaction/ProtocolFlow/WS_AP_IA_ProtocolFlow_010g_UF/</loc>
+         <lastmod>2026-12-02</lastmod>
+    </url>
+    <url>
          <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/attestation_provider/Interaction/Supportive/</loc>
          <lastmod>2026-12-02</lastmod>
     </url>
