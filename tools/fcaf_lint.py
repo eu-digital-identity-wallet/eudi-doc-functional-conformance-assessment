@@ -50,6 +50,12 @@ from collections import Counter, defaultdict
 #   normalisation pass; FC103 rests on a heuristic and must stay a warning.
 # Permanently advisory (large, judgement-bound backlogs):
 #   FC100 CIR/ETSI anchor, FC101/FC102 ICS vocabulary, FC011/FC013 identifiers.
+# Warnings on the regulation behind a test case, reported since December 2026.
+# They stay warnings while pull requests written before them are open:
+#   FC105 an ETSI TS 119 472 item without the CIR item whose annex applies it,
+#   FC106 a requirement identifier that stands on the ETSI line only, FC107 an
+#   ETSI TS 119 472 item cited by clause without a requirement identifier,
+#   FC108 a CIR item without the article of its main part.
 ENFORCED = {
     "FC001",  # required section missing
     "FC002",  # sections not in the canonical order
@@ -113,6 +119,28 @@ ISSUE_REF_RE = re.compile(r"#\d+|https?://\S*/issues/\d+")
 TOKEN_RE = re.compile(r"\[([^\]\[]{1,60})\](?!\()")
 ANCHOR_RE = re.compile(r"\[(EU )?CIR \d{4}/\d+( amended)?\]|\[ETSI[^\]]*\]")
 DEFAULT_RE = re.compile(r"default_[A-Za-z0-9_]+")
+
+# An ETSI TS 119 472 profile applies to the EUDI Wallet through the annex of a
+# Commission Implementing Regulation, so a test case that cites the profile
+# cites that regulation too and repeats the requirement identifier on its line.
+# The regulation is cited with the article of its main part: the article names
+# the Wallet function the test case checks, the annex carries the technical
+# part. Per profile: the regulation, and an identifier to show in the message.
+ETSI_PROFILE = {
+    "119 472-1": ("2024/2979", "EAA-5.1-01"),
+    "119 472-2": ("2024/2982", "OIDFVP-HAIP-GEN-01"),
+    "119 472-3": ("2024/2982", "GEN-REQ-4.1-01"),
+}
+# The regulations whose articles state the functions of a Wallet.
+FUNCTION_CIRS = ("2024/2977", "2024/2979", "2024/2982")
+CIR_ITEM_RE = re.compile(r"\[(?:EU )?CIR (\d{4}/\d+)(?: amended)?\]")
+ETSI_ITEM_RE = re.compile(r"\[ETSI[^\]]*\]")
+# A requirement identifier, recognised by shape: an upper-case start, hyphenated
+# parts and a number at the end, such as EAA-5.2.1.2-03 or OIDFVP-HAIP-GEN-01.
+_REQ_L = r"(?<![A-Za-z0-9_/.-])"
+_REQ_R = r"(?![A-Za-z0-9_/-]|\.\d)"
+REQ_ID_RE = re.compile(_REQ_L + r"[A-Z][A-Za-z0-9_/]*(?:-[A-Za-z0-9_/.]+)*?-\d+(?:\.\d+)*" + _REQ_R)
+ARTICLE_RE = re.compile(r"\bArticles? \d")
 PSEUDO_MARKER_RE = re.compile(r"^\s*(?:\d+[a-z]|[a-z]\d)[.)]\s+\S", re.M)
 LIST_ITEM_RE = re.compile(r"^(\d+)[.)]\s")
 
@@ -418,6 +446,41 @@ def check_file(path: pathlib.Path, root: pathlib.Path, ctx):
     if refs.strip() and not ANCHOR_RE.search(refs) and not path.stem.startswith("Shared_"):
         add(lineno.get("References", 1), "FC100",
             "no [EU CIR ...] or [ETSI ...] item anchors this test in the EUDI profile")
+    # The regulation behind an ETSI profile, and the article that names the
+    # Wallet function. Shared test cases are exempt, as for FC100.
+    if not path.stem.startswith("Shared_"):
+        ref_lines = content("References")
+        cir_lines = [(ln, line) for ln, line in ref_lines if CIR_ITEM_RE.search(line)]
+        cited = {c for _, line in cir_lines for c in CIR_ITEM_RE.findall(line)}
+        cir_text = "\n".join(line for _, line in cir_lines)
+        for ln, line in ref_lines:
+            for item in ETSI_ITEM_RE.findall(line):
+                profile = next((v for part, v in ETSI_PROFILE.items() if part in item), None)
+                if profile is None:
+                    continue
+                cir, example = profile
+                idents = REQ_ID_RE.findall(line.split(item, 1)[1])
+                if cir not in cited:
+                    add(ln, "FC105",
+                        f"{item} is cited without [CIR {cir} amended], the regulation "
+                        "whose annex applies it")
+                if not idents:
+                    add(ln, "FC107",
+                        f"{item} is cited by clause only, name the requirement "
+                        f"identifier, for example {example}")
+                elif cir in cited:
+                    for ident in idents:
+                        if not re.search(_REQ_L + re.escape(ident) + _REQ_R, cir_text):
+                            add(ln, "FC106",
+                                f"requirement {ident} stands on the ETSI line only, "
+                                f"repeat it on a line of [CIR {cir} amended]")
+        for cir in FUNCTION_CIRS:
+            lines_of = [(ln, line) for ln, line in cir_lines if cir in CIR_ITEM_RE.findall(line)]
+            if lines_of and not any(ARTICLE_RE.search(line) for _, line in lines_of):
+                add(lines_of[0][0], "FC108",
+                    f"[CIR {cir} amended] is cited without the article and paragraph "
+                    "of its main part that states the Wallet function, for example "
+                    "'Article 5(2)'")
 
     # --- defaults, placeholders, links ---------------------------------------
     for name in sorted(set(DEFAULT_RE.findall(text))):
