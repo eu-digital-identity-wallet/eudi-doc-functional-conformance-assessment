@@ -2797,6 +2797,10 @@
          <lastmod>2026-12-02</lastmod>
     </url>
     <url>
+         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/SecurityMechanisms/IssuerIntegrity/WS_RP_SM_IssuerIntegrity_002/</loc>
+         <lastmod>2026-12-02</lastmod>
+    </url>
+    <url>
          <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/SecurityMechanisms/IssuerIntegrity/WS_RP_SM_IssuerIntegrity__012/</loc>
          <lastmod>2026-12-02</lastmod>
     </url>
@@ -3062,10 +3066,6 @@
     </url>
     <url>
          <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/SecurityMechanisms/SessionEncryption/WS_RP_SM_SessionEncryption_012/</loc>
-         <lastmod>2026-12-02</lastmod>
-    </url>
-    <url>
-         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/SecurityMechanisms/SessionEncryption/WS_RP_SM_SessionEncryption_013/</loc>
          <lastmod>2026-12-02</lastmod>
     </url>
     <url>

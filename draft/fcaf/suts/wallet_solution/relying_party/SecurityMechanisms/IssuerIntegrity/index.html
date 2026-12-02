@@ -1683,29 +1683,80 @@
 <li>The signature is valid.</li>
 </ol>
 <!-- END INCLUDE -->
-<h3 id="ws_rp_sm_issuerintegrity_012">WS_RP_SM_IssuerIntegrity_012<a class="headerlink" href="#ws_rp_sm_issuerintegrity_012" title="Link to this section">&para;</a></h3>
+<h3 id="ws_rp_sm_issuerintegrity_002">WS_RP_SM_IssuerIntegrity_002<a class="headerlink" href="#ws_rp_sm_issuerintegrity_002" title="Link to this section">&para;</a></h3>
 <h4 id="objective_1">Objective<a class="headerlink" href="#objective_1" title="Link to this section">&para;</a></h4>
-<p>Verify that Wallet uses MSO revocation mechanism following requirements defined in ISO/IEC 18013-5 ([ISO.18013-5.second.edition]).</p>
+<p>Verify that the Wallet includes only valid disclosures when presenting an SD-JWT VC, using OpenID4VP.</p>
 <h4 id="references_1">References<a class="headerlink" href="#references_1" title="Link to this section">&para;</a></h4>
+<ul>
+<li>[CIR 2024/2982 amended] Article 5(4)</li>
+<li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
+<li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-05</li>
+<li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
+<li>[HAIP] section 6, 8</li>
+<li>[OpenID4VP] section 8</li>
+<li>[SD-JWT VC] section 4</li>
+<li>[RFC9901] section 4.1.1, 4.2.3, 7.1</li>
+</ul>
+<h4 id="profile-applicability_1">Profile applicability<a class="headerlink" href="#profile-applicability_1" title="Link to this section">&para;</a></h4>
+<p>None</p>
+<h4 id="eudi-wallet-relevancy_1">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_1" title="Link to this section">&para;</a></h4>
+<p>EUDI_generic | EUDI_required</p>
+<h4 id="technology_1">Technology<a class="headerlink" href="#technology_1" title="Link to this section">&para;</a></h4>
+<p>Presentation using OpenID4VP
+Credential in SD-JWT VC format
+Issuer uses compact serialization of SD-JWT and SD-JWT VC</p>
+<h4 id="preconditions_1">Preconditions<a class="headerlink" href="#preconditions_1" title="Link to this section">&para;</a></h4>
+<ol class="precond-alpha">
+<li>Wallet is set to 'default_configuration_1'.</li>
+<li>Verifier requested a credential to be presented, using a valid, trusted request for 'default_credential_A' and requesting presentation in SD-JWT VC format of all claims.</li>
+<li>The Wallet transmitted a syntactically correct presentation in the <code>vp_token</code> of the Authorization Response.</li>
+<li>The presentation value of the credential is a syntactically correct serialization in compact serialization format of an SD-JWT VC.</li>
+<li>The presentation value of the credential contains a correctly serialized SD-JWT.</li>
+<li>The presentation value of the credential contains correctly serialized disclosures.</li>
+<li>The SD-JWT contains a <code>_sd_alg</code> valid and acceptable.</li>
+</ol>
+<h4 id="test-scenario_1">Test Scenario<a class="headerlink" href="#test-scenario_1" title="Link to this section">&para;</a></h4>
+<ol>
+<li>Select the disclosure digest algorithm from <code>_sd_alg</code> in the SD-JWT of the presentation.</li>
+<li>Find all embedded digests in the SD-JWT (see [RFC9901] section 7.1, step 3 b).</li>
+<li>Verify each Disclosure value. That is:<ol>
+<li>Calculate the digest over the Disclosure. That is apply the disclosure digest algorithm to the base64url-encoded value of the disclosure.</li>
+<li>Check that the digest calculated in step 3.1 matches one of the embedded digests found in step 2.</li>
+<li>Process the Disclosure as in [RFC9901] section 7.1, step 3. c. step ii and iii). If the Disclosure needs to be rejected, fail this test case.
+   NOTE: apply recursion on substep 2 and 3 above, as described in [RFC9901] section 7.1, step 3 b and c, when applicable.</li>
+</ol>
+</li>
+</ol>
+<h4 id="expected-results_1">Expected results<a class="headerlink" href="#expected-results_1" title="Link to this section">&para;</a></h4>
+<ol>
+<li>The selective disclosure algorithm is available for processing next test steps.</li>
+<li>The embedded digests are available for processing next test steps.</li>
+<li>All Disclosures have a matching embedded digest in the SD-JWT.</li>
+</ol>
+<!-- END INCLUDE -->
+<h3 id="ws_rp_sm_issuerintegrity_012">WS_RP_SM_IssuerIntegrity_012<a class="headerlink" href="#ws_rp_sm_issuerintegrity_012" title="Link to this section">&para;</a></h3>
+<h4 id="objective_2">Objective<a class="headerlink" href="#objective_2" title="Link to this section">&para;</a></h4>
+<p>Verify that Wallet uses MSO revocation mechanism following requirements defined in ISO/IEC 18013-5 ([ISO.18013-5.second.edition]).</p>
+<h4 id="references_2">References<a class="headerlink" href="#references_2" title="Link to this section">&para;</a></h4>
 <ul>
 <li>[HAIP] Section 5.3.1</li>
 <li>TODO: [ISO/IEC 18013-5] MSO revocation</li>
 </ul>
-<h4 id="profile-applicability_1">Profile applicability<a class="headerlink" href="#profile-applicability_1" title="Link to this section">&para;</a></h4>
+<h4 id="profile-applicability_2">Profile applicability<a class="headerlink" href="#profile-applicability_2" title="Link to this section">&para;</a></h4>
 <p>Wallet supports ISO mdoc</p>
-<h4 id="eudi-wallet-relevancy_1">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_1" title="Link to this section">&para;</a></h4>
+<h4 id="eudi-wallet-relevancy_2">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_2" title="Link to this section">&para;</a></h4>
 <p>EUDI_generic | EUDI_required</p>
-<h4 id="preconditions_1">Preconditions<a class="headerlink" href="#preconditions_1" title="Link to this section">&para;</a></h4>
+<h4 id="preconditions_2">Preconditions<a class="headerlink" href="#preconditions_2" title="Link to this section">&para;</a></h4>
 <ol class="precond-alpha">
 <li>The mdoc's status is set to revoked.</li>
 </ol>
-<h4 id="test-scenario_1">Test Scenario<a class="headerlink" href="#test-scenario_1" title="Link to this section">&para;</a></h4>
+<h4 id="test-scenario_2">Test Scenario<a class="headerlink" href="#test-scenario_2" title="Link to this section">&para;</a></h4>
 <ol>
 <li>Wallet and verifier engage.</li>
 <li>Verifier sends request for a revoked MSO.</li>
 <li>Wallet sends response.</li>
 </ol>
-<h4 id="expected-results_1">Expected results<a class="headerlink" href="#expected-results_1" title="Link to this section">&para;</a></h4>
+<h4 id="expected-results_2">Expected results<a class="headerlink" href="#expected-results_2" title="Link to this section">&para;</a></h4>
 <ol>
 <li>Wallet and verifier successfully engage.</li>
 <li>Wallet processes request.</li>
@@ -1713,36 +1764,8 @@
 </ol>
 <!-- END INCLUDE -->
 <h3 id="ws_rp_sm_issuerintegrity_013">WS_RP_SM_IssuerIntegrity_013<a class="headerlink" href="#ws_rp_sm_issuerintegrity_013" title="Link to this section">&para;</a></h3>
-<h4 id="objective_2">Objective<a class="headerlink" href="#objective_2" title="Link to this section">&para;</a></h4>
-<p>Verify that Wallet supports X.509 certificate-based key resolution to validate the issuer signature of an SD-JWT VC.</p>
-<h4 id="references_2">References<a class="headerlink" href="#references_2" title="Link to this section">&para;</a></h4>
-<ul>
-<li>[HAIP] Section 6.1.1</li>
-</ul>
-<h4 id="profile-applicability_2">Profile applicability<a class="headerlink" href="#profile-applicability_2" title="Link to this section">&para;</a></h4>
-<p>Wallet supports IETF SD-JWT VC</p>
-<h4 id="eudi-wallet-relevancy_2">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_2" title="Link to this section">&para;</a></h4>
-<p>EUDI_generic | EUDI_required</p>
-<h4 id="preconditions_2">Preconditions<a class="headerlink" href="#preconditions_2" title="Link to this section">&para;</a></h4>
-<p>None</p>
-<h4 id="test-scenario_2">Test Scenario<a class="headerlink" href="#test-scenario_2" title="Link to this section">&para;</a></h4>
-<ol>
-<li>End-user interacts with the Verifier, triggering the Verifier to send a presentation request.</li>
-<li>Verifier sends presentation request for Credential in IETF SD-JWT VC format.</li>
-<li>Verify if Wallet presents the Credential in IETF SD-JWT VC format.</li>
-<li>Check header's content from Credential presented by the Wallet.</li>
-</ol>
-<h4 id="expected-results_2">Expected results<a class="headerlink" href="#expected-results_2" title="Link to this section">&para;</a></h4>
-<ol>
-<li>This is the case.</li>
-<li>Wallet presents the Credential in IETF SD-JWT VC format.</li>
-<li>Wallet passes the headers properly and unmodified around. That is Credential's header Wallet received from the Credential Issuer are passed to the Verifier without any modification.</li>
-<li>Wallet verifies the header's content from Credential</li>
-</ol>
-<!-- END INCLUDE -->
-<h3 id="ws_rp_sm_issuerintegrity_014">WS_RP_SM_IssuerIntegrity_014<a class="headerlink" href="#ws_rp_sm_issuerintegrity_014" title="Link to this section">&para;</a></h3>
 <h4 id="objective_3">Objective<a class="headerlink" href="#objective_3" title="Link to this section">&para;</a></h4>
-<p>Verify that when Wallet is presenting the Credential in IETF SD-JWT VC format, the X.509 certificate of the trust anchor is not included in the <code>x5c</code> JOSE header of the SD-JWT VC.</p>
+<p>Verify that Wallet supports X.509 certificate-based key resolution to validate the issuer signature of an SD-JWT VC.</p>
 <h4 id="references_3">References<a class="headerlink" href="#references_3" title="Link to this section">&para;</a></h4>
 <ul>
 <li>[HAIP] Section 6.1.1</li>
@@ -1756,10 +1779,38 @@
 <h4 id="test-scenario_3">Test Scenario<a class="headerlink" href="#test-scenario_3" title="Link to this section">&para;</a></h4>
 <ol>
 <li>End-user interacts with the Verifier, triggering the Verifier to send a presentation request.</li>
+<li>Verifier sends presentation request for Credential in IETF SD-JWT VC format.</li>
+<li>Verify if Wallet presents the Credential in IETF SD-JWT VC format.</li>
+<li>Check header's content from Credential presented by the Wallet.</li>
+</ol>
+<h4 id="expected-results_3">Expected results<a class="headerlink" href="#expected-results_3" title="Link to this section">&para;</a></h4>
+<ol>
+<li>This is the case.</li>
+<li>Wallet presents the Credential in IETF SD-JWT VC format.</li>
+<li>Wallet passes the headers properly and unmodified around. That is Credential's header Wallet received from the Credential Issuer are passed to the Verifier without any modification.</li>
+<li>Wallet verifies the header's content from Credential</li>
+</ol>
+<!-- END INCLUDE -->
+<h3 id="ws_rp_sm_issuerintegrity_014">WS_RP_SM_IssuerIntegrity_014<a class="headerlink" href="#ws_rp_sm_issuerintegrity_014" title="Link to this section">&para;</a></h3>
+<h4 id="objective_4">Objective<a class="headerlink" href="#objective_4" title="Link to this section">&para;</a></h4>
+<p>Verify that when Wallet is presenting the Credential in IETF SD-JWT VC format, the X.509 certificate of the trust anchor is not included in the <code>x5c</code> JOSE header of the SD-JWT VC.</p>
+<h4 id="references_4">References<a class="headerlink" href="#references_4" title="Link to this section">&para;</a></h4>
+<ul>
+<li>[HAIP] Section 6.1.1</li>
+</ul>
+<h4 id="profile-applicability_4">Profile applicability<a class="headerlink" href="#profile-applicability_4" title="Link to this section">&para;</a></h4>
+<p>Wallet supports IETF SD-JWT VC</p>
+<h4 id="eudi-wallet-relevancy_4">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_4" title="Link to this section">&para;</a></h4>
+<p>EUDI_generic | EUDI_required</p>
+<h4 id="preconditions_4">Preconditions<a class="headerlink" href="#preconditions_4" title="Link to this section">&para;</a></h4>
+<p>None</p>
+<h4 id="test-scenario_4">Test Scenario<a class="headerlink" href="#test-scenario_4" title="Link to this section">&para;</a></h4>
+<ol>
+<li>End-user interacts with the Verifier, triggering the Verifier to send a presentation request.</li>
 <li>Wallet receives a presentation request for a Credential in IETF SD-JWT VC format.</li>
 <li>Wallet presents the Credential in IETF SD-JWT VC format.</li>
 </ol>
-<h4 id="expected-results_3">Expected results<a class="headerlink" href="#expected-results_3" title="Link to this section">&para;</a></h4>
+<h4 id="expected-results_4">Expected results<a class="headerlink" href="#expected-results_4" title="Link to this section">&para;</a></h4>
 <ol>
 <li>Wallet and verifier interact.</li>
 <li>Wallet processes the presentation request for a Credential in IETF SD-JWT VC format.</li>
@@ -1767,7 +1818,7 @@
 </ol>
 <!-- END INCLUDE -->
 
-<!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md -->
+<!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md -->
 
 
 
