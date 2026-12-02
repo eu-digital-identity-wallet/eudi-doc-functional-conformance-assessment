@@ -9,12 +9,13 @@ Verify that, in a presentation flow via Redirects, the Wallet can be invoked thr
 - [CIR 2024/2982 amended] Article 5(1)
 - [CIR 2024/2982 amended] Annex II OIDFVP-HAIP-REDIRECTS-02
 - [ETSI TS 119 472-2] section 6.4.1 OIDFVP-HAIP-REDIRECTS-02
+- [CIR 2024/2982 amended] Annex II OIDFVP-HAIP-SUPPORT-03
 - [HAIP] section 5.1
 - [OpenID4VP] section 9
 
 ## Profile applicability
 
-Wallet supports to be invoked through the custom URL scheme `haip-vp://`.
+Wallet supports invocation through the custom URL scheme `haip-vp://`.
 
 ## EUDI-wallet relevancy
 

@@ -27,7 +27,7 @@ EUDI_generic | EUDI_required
 
 ## Test Scenario
 
-1. Verifier sends an Authorization Request containing a Signed Request Object, where the Request Object:
+1. Verifier sends an Authorization Request via redirects using a Signed Request Object by reference (`request_uri` parameter), where the Request Object:
     1. contains all minimal required parameters to request 'default_credential_A',
     2. is valid, including a valid signature,
     3. has a `typ` header parameter with an invalid value, that is a value other than `oauth-authz-req+jwt` or `application/oauth-authz-req+jwt`.

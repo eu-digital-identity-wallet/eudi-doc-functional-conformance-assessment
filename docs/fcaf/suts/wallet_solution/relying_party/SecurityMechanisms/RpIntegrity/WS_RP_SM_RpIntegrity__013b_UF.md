@@ -15,9 +15,9 @@ Verify that the Wallet does not process a signed Request Object, when using Open
 - [ETSI TS 119 472-2] section 6.3.2.2 OIDFVP-HAIP-COMMON-REQ-RO-23
 - [ETSI TS 119 472-2] section 6.4.2 OIDFVP-HAIP-REDIRECTS_RO-01
 - [ETSI TS 119 472-2] section 6.4.2 OIDFVP-HAIP-REDIRECTS_RO-02
-- [HAIP] section 5.1
-- [OpenID4VP] section 5
-- [RFC9101]
+- [HAIP] section 5.1, 7
+- [OpenID4VP] section 5, 5.9.3
+- [RFC9101] section 6.2
 
 ## Profile applicability
 
@@ -42,7 +42,7 @@ Presentation via Redirects
 1. Verifier sends a Request Object to the Wallet upon Wallet requesting the Request Object. The Request Object:
     1. Contains all required parameters with valid values to request 'default_credential_A'.
     2. Is signed using the private key corresponding the Verifier's WRPAC.
-    3. Is signed using an acceptable ([ECCG ACM] approved) algorithm.
+    3. Is signed using the `ES256` algorithm.
     4. Is in JAR format, which is also a JWT.
     5. Has a signature of which the signature value is invalid (e.g. using a XOR pattern on a valid signature value).
 

@@ -9,6 +9,7 @@ Verify that, in a presentation flow via Redirects, the Wallet can be invoked thr
 - [CIR 2024/2982 amended] Article 5(1)
 - [CIR 2024/2982 amended] Annex II OIDFVP-HAIP-REDIRECTS-03
 - [ETSI TS 119 472-2] section 6.4.1 OIDFVP-HAIP-REDIRECTS-03
+- [CIR 2024/2982 amended] Annex II OIDFVP-HAIP-SUPPORT-03
 - [HAIP] section 5.1
 - [OpenID4VP] section 9
 
@@ -23,7 +24,6 @@ EUDI_specific | EUDI_required
 ## Technology
 
 Presentation via Redirects
-Wallet supports to be invoked through the custom URL scheme "eu-eaap://".
 
 ## Preconditions
 

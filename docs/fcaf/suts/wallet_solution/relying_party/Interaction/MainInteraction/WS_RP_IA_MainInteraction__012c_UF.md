@@ -30,7 +30,7 @@ EUDI_generic | EUDI_required
 
 1. Verifier sends a request with a valid DCQL query, with a `credentials` property that is an array containing one object with the following properties:
     1. the `format` property with the value `dc+sd-jwt`.
-    2. the `claims` property, as an array with one object containing a `path` property with as value an array containing one element that is a string with a value that is not a name of any top-level selectively disclosable claim in 'default_credential_A'.
+    2. the `claims` property, as an array with one object containing a `path` property with as value an array containing one element that is a string with a value that is not the name of any claim in 'default_credential_A'.
     3. the `meta` property, containing a `vct_values` property with as value an array containing one element that is a string with the verifiable credential type of 'default_credential_A'.
 
 ## Expected results

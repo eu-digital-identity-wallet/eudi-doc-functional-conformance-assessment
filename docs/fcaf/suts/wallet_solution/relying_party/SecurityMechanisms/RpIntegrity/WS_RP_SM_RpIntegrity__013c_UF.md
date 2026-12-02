@@ -2,7 +2,7 @@
 
 ## Objective
 
-Verify that the Wallet does not process a signed Request Object, when using OpenID4VP presentation via redirects and Request Object by reference, if the request signature is invalid due to an unacceptable algorithm being used.
+Verify that the Wallet does not process a signed Request Object, when using OpenID4VP presentation via redirects and Request Object by reference, if the request is signed using an algorithm that the Wallet does not support.
 
 ## References
 
@@ -16,13 +16,12 @@ Verify that the Wallet does not process a signed Request Object, when using Open
 - [ETSI TS 119 472-2] section 6.4.2 OIDFVP-HAIP-REDIRECTS_RO-01
 - [ETSI TS 119 472-2] section 6.4.2 OIDFVP-HAIP-REDIRECTS_RO-02
 - [HAIP] section 5.1
-- [OpenID4VP] section 5
+- [OpenID4VP] section 5, 5.9.3
 - [RFC9101] section 6.2
-- [ECCG ACM] section 5.2
 
 ## Profile applicability
 
-None
+Wallet does not support `PS384` (RSASSA-PSS using SHA-384 and MGF1 with SHA-384) for validating signed presentation requests.
 
 ## EUDI-wallet relevancy
 
@@ -43,7 +42,7 @@ Presentation via Redirects
 1. Verifier sends a Request Object to the Wallet upon Wallet requesting the Request Object. The Request Object:
     1. Contains all required parameters with valid values to request 'default_credential_A'.
     2. Is signed using the private key corresponding the Verifier's WRPAC.
-    3. Is signed using a *not* acceptable (not [ECCG ACM] approved) algorithm (e.g. EdDSA).
+    3. Is signed using the `PS384` algorithm.
     4. Is in JAR format, which is also a JWT.
     5. Has a signature of which the signature value is valid.
 

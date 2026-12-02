@@ -2,12 +2,15 @@
 
 ## Objective
 
-Verify that the Wallet includes a correctly formatted `uri` claim in the `status_list` status mechanism in the `status` claim in a SD-JWT VC presentation, when the issuer included the status information in the credential in Token Staus List format.
+Verify that the Wallet includes a correctly formatted `uri` claim in the `status_list` status mechanism in the `status` claim in a SD-JWT VC presentation, when the issuer included the status information in the credential in Token Status List format.
 
 ## References
 
+- [CIR 2024/2979 amended] Article 8
+- [CIR 2024/2979 amended] Annex II EAA-5.2.10.1-06
 - [ETSI TS 119 472-1] section 5.2.10
 - [Token Status List] section 6.2
+- [RFC3986] section 3
 
 ## Profile applicability
 

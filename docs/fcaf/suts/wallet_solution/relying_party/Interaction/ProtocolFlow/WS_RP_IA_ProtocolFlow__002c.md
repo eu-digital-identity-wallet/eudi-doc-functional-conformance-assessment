@@ -35,7 +35,8 @@ Same-device flow
 
 1. The Verifier provides an invocation URL for a OID4VP request via redirects using Request Object by reference (i.e. `eu-eaap://` link), with
     1. a valid HTTPS link as value for the `request_uri` parameter,
-    2. omitting the `request_uri_method` parameter.
+    2. omitting the `request_uri_method` parameter,
+    3. the `client_id` parameter with the Client Identifier of the Verifier.
 2. End-user triggers the provided link to be followed.
 3. Verify the request made to the `request_uri` endpoint.
 4. The Verifier responds to the HTTP request at the `request_uri` endpoint with a valid Signed Request Object requesting 'default_credential_A'.
@@ -47,5 +48,5 @@ Same-device flow
 3. Wallet makes a HTTP request at the Verifier's endpoint, using a TLS connection. The HTTP request:
     1. Uses the GET method.
     2. Has the 'hostname', and 'port-number' if applicable, of the provided `request_uri` as `Host` header.
-    3. Requests the 'path' of the `request_uri`, without a query or fragment part.
+    3. Requests the 'path' and, if present, the 'query' of the `request_uri`, without a fragment part.
 4. Wallet responds with a presentation of 'default_credential_A'.

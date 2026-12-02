@@ -10,7 +10,7 @@ Verify that the Wallet responds to a DCQL-query for two data elements with both 
 - [CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01
 - [CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-04
 - [ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01
-- [OpenID4VP] section 7.2
+- [OpenID4VP] section 6.4, 6.4.1, 7.2
 
 ## Profile applicability
 
