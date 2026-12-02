@@ -6,6 +6,7 @@ Verify that the Wallet's Authorization Response has a syntactically correct `vp_
 
 ## References
 
+- [CIR 2024/2982 amended] Article 5(2)
 - [CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01
 - [ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01
 - [HAIP] section 5
@@ -38,4 +39,4 @@ Presentation using OpenID4VP
 
 1. The decrypted Authorization Response contains a `vp_token` parameter. The `vp_token` parameter is a JSON object, with:
     1. each entry in the object has a key that is a string,
-    2. each entry in the object has a value that is an array.
+    2. each entry in the object has a value that is a non-empty array.

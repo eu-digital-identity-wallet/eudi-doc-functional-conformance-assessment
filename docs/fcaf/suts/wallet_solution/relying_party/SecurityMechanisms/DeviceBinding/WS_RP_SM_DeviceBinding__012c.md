@@ -6,6 +6,7 @@ Verify that the Wallet contains a key binding JWT bound to the presented SD-JWT 
 
 ## References
 
+- [CIR 2024/2982 amended] Article 5(3)
 - [CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01
 - [CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-05
 - [ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01
@@ -43,4 +44,4 @@ Issuer uses compact serialization of SD-JWT and SD-JWT VC
 
 ## Expected results
 
-1. The value of `sd_hash` claim of the KB-JWT is equal to the base64url-encoded digest over the presented SD-JWT.
+1. The value of `sd_hash` claim of the KB-JWT is equal to the base64url-encoded digest over the presented SD-JWT, calculated with the hash algorithm of the `_sd_alg` claim of the SD-JWT, or `sha-256` if that claim is absent.

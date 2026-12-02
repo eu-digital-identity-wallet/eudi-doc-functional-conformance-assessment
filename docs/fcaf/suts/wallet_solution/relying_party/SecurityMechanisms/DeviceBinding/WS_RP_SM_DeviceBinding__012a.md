@@ -6,15 +6,15 @@ Verify that the Wallet includes a key binding JWT with an acceptable signature a
 
 ## References
 
+- [CIR 2024/2982 amended] Article 5(3)
 - [CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01
 - [CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-05
 - [ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01
 - [HAIP] section 6.1
 - [OpenID4VP] section 8, B.3.6
 - [SD-JWT VC] section 3.4
-- [RFC9901] section 4.1.2, 7.3
+- [RFC9901] section 4.3, 7.3
 - [RFC7515] section 4.1.1
-- [ECCG ACM] section 5.2
 
 ## Profile applicability
 
@@ -44,8 +44,9 @@ Issuer uses compact serialization of SD-JWT and SD-JWT VC
 
 ## Expected results
 
-1. The signature algorithm in `alg` is on the list of acceptable algorithms [ECCG ACM], and does not have the value `none`.
+1. The signature algorithm in `alg` does not have the value `none`.
 
 ## Comments
 
+- The ARF (high-level requirement OIA_03) expects the signature algorithm to be on the list of acceptable algorithms [ECCG ACM]. No binding requirement applies that list to the KB-JWT, so this test case does not assert it.
 - Note that not all acceptable algorithms in [ECCG ACM] are standardized for usage with JOSE. See IANA registry on JOSE algorithms for standardized algorithm identifiers and their specifications.
