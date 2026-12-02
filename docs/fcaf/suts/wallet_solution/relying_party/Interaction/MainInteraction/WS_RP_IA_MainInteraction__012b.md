@@ -6,6 +6,9 @@ Verify that the Wallet responds to a DCQL-query for a single claim with disclosu
 
 ## References
 
+- [CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01
+- [CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-04
+- [ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01
 - [HAIP] section 5, 5.3.1
 - [OpenID4VP] section 6.1, 6.3, B.2.3
 

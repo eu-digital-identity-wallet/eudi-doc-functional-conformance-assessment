@@ -6,6 +6,8 @@ Verify that, in the presentation flow via Redirects, a non-"Request URI method `
 
 ## References
 
+- [CIR 2024/2982 amended] Annex II OIDFVP-HAIP-REDIRECTS-01
+- [ETSI TS 119 472-2] section 6.4.1 OIDFVP-HAIP-REDIRECTS-01
 - [HAIP] section 5.1
 - [OpenID4VP] section 5, 5.1
 - [RFC9101] section 5

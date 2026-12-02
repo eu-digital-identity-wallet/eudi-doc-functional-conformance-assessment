@@ -6,6 +6,9 @@ Verify that the Wallet does not present a credential in response to a DCQL-query
 
 ## References
 
+- [CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01
+- [CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-04
+- [ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01
 - [HAIP] section 5, 5.3.1
 - [OpenID4VP] section 6.1, 6.3, 6.4, 8.5, B.2.3
 

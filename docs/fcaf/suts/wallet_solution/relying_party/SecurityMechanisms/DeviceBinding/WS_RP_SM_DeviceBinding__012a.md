@@ -6,6 +6,9 @@ Verify that the Wallet includes a key binding JWT with an acceptable signature a
 
 ## References
 
+- [CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01
+- [CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-05
+- [ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01
 - [HAIP] section 6.1
 - [OpenID4VP] section 8, B.3.6
 - [SD-JWT VC] section 3.4

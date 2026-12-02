@@ -6,7 +6,9 @@ Verify that the Wallet sends a correctly formatted `proofs` parameter in the Cre
 
 ## References
 
-- [ETSI TS 119 472-3] section 4.6
+- [CIR 2024/2979 amended] annex Ib TR_KA-3
+- [CIR 2024/2982 amended] Annex I CRED-REQ-4.6.1.1-01
+- [ETSI TS 119 472-3] section 4.6.1.1 CRED-REQ-4.6.1.1-01
 - [HAIP] section 4.5
 - [OpenID4VCI] section 8.2
 

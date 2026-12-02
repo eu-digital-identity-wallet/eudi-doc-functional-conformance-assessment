@@ -40,6 +40,22 @@ As `default_configuration_1`, with one difference:
 | --- | --- |
 | Stored credentials | The Wallet Unit has been issued `default_credential_A`, `default_credential_B`, `default_credential_C` and `default_credential_G`, and these Credentials remain valid. |
 
+## Default issuers
+
+One Attestation Provider is defined for each of `default_credential_A`, `default_credential_B` and `default_credential_C`. Every other default Credential names the one of them that issues it. Each is a distinct entity with its own identifier and signing keys, and, where a test needs the Wallet Unit to trust the issuer, it is trusted by the Wallet Unit, for example through the test trusted list or List of Trusted Entities (LoTE) the Wallet Unit is configured with (see Test trust establishment).
+
+### `Issuer A`
+
+Issues `default_credential_A`. Its JWT VC Issuer Metadata is `default_jwt_vc_issuer_metadata_A`.
+
+### `Issuer B`
+
+Issues `default_credential_B`.
+
+### `Issuer C`
+
+Issues `default_credential_C`.
+
 ## Default credentials
 
 Unless a test case states a deviation, the SD-JWT VC variant of every default credential carries the issuer's signing certificate and its chain, excluding the trust anchor, in the `x5c` header parameter ([HAIP] clause 6.1.1, applied through [CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-05); where the Credential is a QEAA or a PuB-EAA, the protected header also carries `x5u` and `x5t#S256` ([ETSI TS 119 472-1] QEAA-5.6.2-02 and PuB-EAA-5.6.3-02). The mdoc variant carries the MSO signing certificate in the `x5chain` element of the `IssuerAuth` header ([ISO/IEC 18013-5]). A Credential that deviates from this is a named default item (`default_credential_F`), never an unnamed variation in a test step.
@@ -58,21 +74,27 @@ The Credential has at least the following Attributes:
 
 ### `default_credential_B`
 
-*To be defined* TODO
+A Credential, specifically an EAA, in both mdoc and SD-JWT VC format, issued by `Issuer B`. It is of a type distinct from `default_credential_A`, identified by its own mdoc `doctype` or SD-JWT VC `vct`.
 
 The Credential has at least the following Attributes:
 
 | Attribute | Type | Value |
 | --- | --- | --- |
+| `attribute_A` | numerical | positive number, different from the value in `default_credential_A` |
+| `attribute_B` | string | non-empty string consisting of Latin-1 characters, with a maximum length of 64 characters, different from the value in `default_credential_A` |
+| `attribute_C` | date | valid date in the past |
 
 ### `default_credential_C`
 
-*To be defined* TODO
+A Credential, specifically an EAA, in both mdoc and SD-JWT VC format, issued by `Issuer C`. It is of a type distinct from `default_credential_A` and `default_credential_B`, identified by its own mdoc `doctype` or SD-JWT VC `vct`, and its presentation exceeds 8192 bytes.
 
 The Credential has at least the following Attributes:
 
 | Attribute | Type | Value |
 | --- | --- | --- |
+| `attribute_A` | numerical | positive number |
+| `attribute_B` | string | non-empty string consisting of Latin-1 characters, with a maximum length of 64 characters |
+| `attribute_L` | string | string of at least 8192 Latin-1 characters |
 
 ### `default_credential_E`
 

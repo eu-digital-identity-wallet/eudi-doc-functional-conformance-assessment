@@ -6,7 +6,8 @@ Verify that the encrypted Authorization Response from the Wallet can be decrypte
 
 ## References
 
-- [ETSI TS 119 472-2] section 6.3.3
+- [CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01
+- [ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01
 - [HAIP] section 5
 - [OpenID4VP] section 8.3
 - [RFC7516] section 5.2

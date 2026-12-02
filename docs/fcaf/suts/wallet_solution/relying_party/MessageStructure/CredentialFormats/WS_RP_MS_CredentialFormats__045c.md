@@ -6,6 +6,9 @@ Verify that the Wallet correctly serializes the disclosure(s) in a presentation 
 
 ## References
 
+- [CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01
+- [CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-05
+- [ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01
 - [HAIP] section 6.1, 6.1.1.1
 - [SD-JWT VC] section 4.1
 - [RFC9901] section 4, 4.2

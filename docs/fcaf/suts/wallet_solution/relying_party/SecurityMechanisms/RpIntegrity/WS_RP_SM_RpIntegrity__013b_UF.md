@@ -6,7 +6,14 @@ Verify that the Wallet does not process a signed Request Object, when using Open
 
 ## References
 
-- [ETSI TS 119 472-2] section 6.4.2
+- [CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01
+- [ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01
+- [CIR 2024/2982 amended] Annex II OIDFVP-HAIP-COMMON-REQ-RO-23
+- [CIR 2024/2982 amended] Annex II OIDFVP-HAIP-REDIRECTS_RO-01
+- [CIR 2024/2982 amended] Annex II OIDFVP-HAIP-REDIRECTS_RO-02
+- [ETSI TS 119 472-2] section 6.3.2.2 OIDFVP-HAIP-COMMON-REQ-RO-23
+- [ETSI TS 119 472-2] section 6.4.2 OIDFVP-HAIP-REDIRECTS_RO-01
+- [ETSI TS 119 472-2] section 6.4.2 OIDFVP-HAIP-REDIRECTS_RO-02
 - [HAIP] section 5.1
 - [OpenID4VP] section 5
 - [RFC9101]
