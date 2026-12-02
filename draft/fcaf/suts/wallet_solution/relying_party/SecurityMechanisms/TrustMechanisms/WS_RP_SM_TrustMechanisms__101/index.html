@@ -1657,6 +1657,7 @@
 <li>[CIR 2024/2982 amended] Article 3(4)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-COMMON-REQ-RO-13</li>
 <li>[ETSI TS 119 472-2] section 6.3.2.2 OIDFVP-HAIP-COMMON-REQ-RO-13</li>
+<li>[CIR 2024/2982 amended] Annex II WRP-VALIDATION-01</li>
 <li>[ETSI TS 119 475] section 5.1.3, 5.2.4</li>
 <li>[OpenID4VP] sections 5.1 and 5.11.1</li>
 </ul>
@@ -1679,11 +1680,12 @@
 <li>contains all required parameters with valid values to request 'default_credential_A'.</li>
 <li>has a valid WRPAC.</li>
 <li>is signed by the Verifier using the private key corresponding to the public key in the valid WRPAC.</li>
-<li>contains a <code>verifier_info</code> property, with the following properties:<ol>
+<li>contains a <code>verifier_info</code> property that is an array containing one object with the following properties:<ol>
 <li>has a <code>format</code> property with the value <code>registration_cert</code>,</li>
 <li>has a <code>data</code> property with as value a string with the base64url encoding of a valid WRPRC, where<ol>
 <li>the WRPRC's <code>sub</code> field has the same value as the WRPAC's <code>organizationIdentifier</code>.</li>
-<li>the WRPRC does not contain a <code>usesIntermediary</code> field.</li>
+<li>the WRPRC does not contain an <code>intermediary</code> field.</li>
+<li>the WRPRC's <code>credentials</code> field covers 'default_credential_A' and the requested attributes.</li>
 </ol>
 </li>
 </ol>

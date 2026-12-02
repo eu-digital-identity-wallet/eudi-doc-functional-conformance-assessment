@@ -1677,12 +1677,13 @@ Same-device flow</p>
 <ol>
 <li>The Verifier provides an invocation URL for a OID4VP request via redirects using Request Object by reference (i.e. <code>eu-eaap://</code> link), with<ol>
 <li>a valid HTTPS link as value for the <code>request_uri</code> parameter,</li>
-<li>the value <code>post</code> for the <code>request_uri_method</code> parameter.</li>
+<li>the value <code>post</code> for the <code>request_uri_method</code> parameter,</li>
+<li>the <code>client_id</code> parameter with the Client Identifier of the Verifier.</li>
 </ol>
 </li>
 <li>End-user triggers the provided link to be followed.</li>
 <li>Verify the request made to the <code>request_uri</code> endpoint.</li>
-<li>The Verifier responds to the HTTP request at the <code>request_uri</code> endpoint with a valid Signed Request Object requesting 'default_credential_A'.</li>
+<li>The Verifier responds to the HTTP request at the <code>request_uri</code> endpoint with a valid Signed Request Object requesting 'default_credential_A', which contains the <code>wallet_nonce</code> the Wallet sent, if any.</li>
 </ol>
 <h2 id="expected-results">Expected results<a class="headerlink" href="#expected-results" title="Link to this section">&para;</a></h2>
 <ol>
@@ -1691,7 +1692,7 @@ Same-device flow</p>
 <li>Wallet makes a HTTP request at the Verifier's endpoint, using a TLS connection. The HTTP request:<ol>
 <li>Uses the POST method.</li>
 <li>Has the 'hostname', and 'port-number' if applicable, of the provided <code>request_uri</code> as <code>Host</code> header.</li>
-<li>Requests the 'path' of the <code>request_uri</code>, without a query or fragment part.</li>
+<li>Requests the 'path' and, if present, the 'query' of the <code>request_uri</code>, without a fragment part.</li>
 </ol>
 </li>
 <li>Wallet responds to the request with a presentation of 'default_credential_A'.</li>

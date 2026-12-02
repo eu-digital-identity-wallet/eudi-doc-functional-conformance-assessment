@@ -2927,9 +2927,9 @@ Issuer uses compact serialization of SD-JWT and SD-JWT VC</p>
 <li>[ETSI TS 119 472-2] section 6.3.2.2 OIDFVP-HAIP-COMMON-REQ-RO-23</li>
 <li>[ETSI TS 119 472-2] section 6.4.2 OIDFVP-HAIP-REDIRECTS_RO-01</li>
 <li>[ETSI TS 119 472-2] section 6.4.2 OIDFVP-HAIP-REDIRECTS_RO-02</li>
-<li>[HAIP] section 5.1</li>
-<li>[OpenID4VP] section 5</li>
-<li>[RFC9101]</li>
+<li>[HAIP] section 5.1, 7</li>
+<li>[OpenID4VP] section 5, 5.9.3</li>
+<li>[RFC9101] section 6.2</li>
 </ul>
 <h5 id="profile-applicability_39">Profile applicability<a class="headerlink" href="#profile-applicability_39" title="Link to this section">&para;</a></h5>
 <p>None</p>
@@ -2948,7 +2948,7 @@ Issuer uses compact serialization of SD-JWT and SD-JWT VC</p>
 <li>Verifier sends a Request Object to the Wallet upon Wallet requesting the Request Object. The Request Object:<ol>
 <li>Contains all required parameters with valid values to request 'default_credential_A'.</li>
 <li>Is signed using the private key corresponding the Verifier's WRPAC.</li>
-<li>Is signed using an acceptable ([ECCG ACM] approved) algorithm.</li>
+<li>Is signed using the <code>ES256</code> algorithm.</li>
 <li>Is in JAR format, which is also a JWT.</li>
 <li>Has a valid signature.</li>
 </ol>
@@ -2973,9 +2973,9 @@ Issuer uses compact serialization of SD-JWT and SD-JWT VC</p>
 <li>[ETSI TS 119 472-2] section 6.3.2.2 OIDFVP-HAIP-COMMON-REQ-RO-23</li>
 <li>[ETSI TS 119 472-2] section 6.4.2 OIDFVP-HAIP-REDIRECTS_RO-01</li>
 <li>[ETSI TS 119 472-2] section 6.4.2 OIDFVP-HAIP-REDIRECTS_RO-02</li>
-<li>[HAIP] section 5.1</li>
-<li>[OpenID4VP] section 5</li>
-<li>[RFC9101]</li>
+<li>[HAIP] section 5.1, 7</li>
+<li>[OpenID4VP] section 5, 5.9.3</li>
+<li>[RFC9101] section 6.2</li>
 </ul>
 <h5 id="profile-applicability_40">Profile applicability<a class="headerlink" href="#profile-applicability_40" title="Link to this section">&para;</a></h5>
 <p>None</p>
@@ -2994,7 +2994,7 @@ Issuer uses compact serialization of SD-JWT and SD-JWT VC</p>
 <li>Verifier sends a Request Object to the Wallet upon Wallet requesting the Request Object. The Request Object:<ol>
 <li>Contains all required parameters with valid values to request 'default_credential_A'.</li>
 <li>Is signed using the private key corresponding the Verifier's WRPAC.</li>
-<li>Is signed using an acceptable ([ECCG ACM] approved) algorithm.</li>
+<li>Is signed using the <code>ES256</code> algorithm.</li>
 <li>Is in JAR format, which is also a JWT.</li>
 <li>Has a signature of which the signature value is invalid (e.g. using a XOR pattern on a valid signature value).</li>
 </ol>
@@ -3007,7 +3007,7 @@ Issuer uses compact serialization of SD-JWT and SD-JWT VC</p>
 <!-- END INCLUDE -->
 <h4 id="ws_rp_sm_rpintegrity_013c_uf">WS_RP_SM_RpIntegrity_013c_UF<a class="headerlink" href="#ws_rp_sm_rpintegrity_013c_uf" title="Link to this section">&para;</a></h4>
 <h5 id="objective_41">Objective<a class="headerlink" href="#objective_41" title="Link to this section">&para;</a></h5>
-<p>Verify that the Wallet does not process a signed Request Object, when using OpenID4VP presentation via redirects and Request Object by reference, if the request signature is invalid due to an unacceptable algorithm being used.</p>
+<p>Verify that the Wallet does not process a signed Request Object, when using OpenID4VP presentation via redirects and Request Object by reference, if the request is signed using an algorithm that the Wallet does not support.</p>
 <h5 id="references_41">References<a class="headerlink" href="#references_41" title="Link to this section">&para;</a></h5>
 <ul>
 <li>[CIR 2024/2982 amended] Article 3(3)</li>
@@ -3020,12 +3020,11 @@ Issuer uses compact serialization of SD-JWT and SD-JWT VC</p>
 <li>[ETSI TS 119 472-2] section 6.4.2 OIDFVP-HAIP-REDIRECTS_RO-01</li>
 <li>[ETSI TS 119 472-2] section 6.4.2 OIDFVP-HAIP-REDIRECTS_RO-02</li>
 <li>[HAIP] section 5.1</li>
-<li>[OpenID4VP] section 5</li>
+<li>[OpenID4VP] section 5, 5.9.3</li>
 <li>[RFC9101] section 6.2</li>
-<li>[ECCG ACM] section 5.2</li>
 </ul>
 <h5 id="profile-applicability_41">Profile applicability<a class="headerlink" href="#profile-applicability_41" title="Link to this section">&para;</a></h5>
-<p>None</p>
+<p>Wallet does not support <code>PS384</code> (RSASSA-PSS using SHA-384 and MGF1 with SHA-384) for validating signed presentation requests.</p>
 <h5 id="eudi-wallet-relevancy_41">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_41" title="Link to this section">&para;</a></h5>
 <p>EUDI_generic | EUDI_required</p>
 <h5 id="technology_12">Technology<a class="headerlink" href="#technology_12" title="Link to this section">&para;</a></h5>
@@ -3041,7 +3040,7 @@ Issuer uses compact serialization of SD-JWT and SD-JWT VC</p>
 <li>Verifier sends a Request Object to the Wallet upon Wallet requesting the Request Object. The Request Object:<ol>
 <li>Contains all required parameters with valid values to request 'default_credential_A'.</li>
 <li>Is signed using the private key corresponding the Verifier's WRPAC.</li>
-<li>Is signed using a <em>not</em> acceptable (not [ECCG ACM] approved) algorithm (e.g. EdDSA).</li>
+<li>Is signed using the <code>PS384</code> algorithm.</li>
 <li>Is in JAR format, which is also a JWT.</li>
 <li>Has a signature of which the signature value is valid.</li>
 </ol>
@@ -4714,6 +4713,7 @@ Issuer uses compact serialization of SD-JWT and SD-JWT VC</p>
 <li>[CIR 2024/2982 amended] Article 3(4)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-COMMON-REQ-RO-13</li>
 <li>[ETSI TS 119 472-2] section 6.3.2.2 OIDFVP-HAIP-COMMON-REQ-RO-13</li>
+<li>[CIR 2024/2982 amended] Annex II WRP-VALIDATION-01</li>
 <li>[ETSI TS 119 475] section 5.1.3, 5.2.4</li>
 <li>[OpenID4VP] sections 5.1 and 5.11.1</li>
 </ul>
@@ -4736,11 +4736,12 @@ Issuer uses compact serialization of SD-JWT and SD-JWT VC</p>
 <li>contains all required parameters with valid values to request 'default_credential_A'.</li>
 <li>has a valid WRPAC.</li>
 <li>is signed by the Verifier using the private key corresponding to the public key in the valid WRPAC.</li>
-<li>contains a <code>verifier_info</code> property, with the following properties:<ol>
+<li>contains a <code>verifier_info</code> property that is an array containing one object with the following properties:<ol>
 <li>has a <code>format</code> property with the value <code>registration_cert</code>,</li>
 <li>has a <code>data</code> property with as value a string with the base64url encoding of a valid WRPRC, where<ol>
 <li>the WRPRC's <code>sub</code> field has the same value as the WRPAC's <code>organizationIdentifier</code>.</li>
-<li>the WRPRC does not contain a <code>usesIntermediary</code> field.</li>
+<li>the WRPRC does not contain an <code>intermediary</code> field.</li>
+<li>the WRPRC's <code>credentials</code> field covers 'default_credential_A' and the requested attributes.</li>
 </ol>
 </li>
 </ol>
@@ -4755,12 +4756,15 @@ Issuer uses compact serialization of SD-JWT and SD-JWT VC</p>
 <!-- END INCLUDE -->
 <h4 id="ws_rp_sm_trustmechanisms__101b_uf">WS_RP_SM_TrustMechanisms__101b_UF<a class="headerlink" href="#ws_rp_sm_trustmechanisms__101b_uf" title="Link to this section">&para;</a></h4>
 <h5 id="objective_94">Objective<a class="headerlink" href="#objective_94" title="Link to this section">&para;</a></h5>
-<p>Verify that the Wallet does not present a credential to a Relying Party, if a Wallet Relying Party Registration Certificate with an invalid signature is used, when using OpenID4VP presentation.</p>
+<p>Verify that the Wallet warns the user and does not present a credential to a Relying Party without the user's approval, if a Wallet Relying Party Registration Certificate with an invalid signature is used, when using OpenID4VP presentation.</p>
 <h5 id="references_94">References<a class="headerlink" href="#references_94" title="Link to this section">&para;</a></h5>
 <ul>
 <li>[CIR 2024/2982 amended] Article 3(4)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-COMMON-REQ-RO-13</li>
 <li>[ETSI TS 119 472-2] section 6.3.2.2 OIDFVP-HAIP-COMMON-REQ-RO-13</li>
+<li>[CIR 2024/2982 amended] Annex II WRP-VALIDATION-01</li>
+<li>[CIR 2024/2982 amended] Annex II WRP-VALIDATION-02</li>
+<li>[CIR 2024/2982 amended] Annex II WRP-VALIDATION-03</li>
 <li>[ETSI TS 119 475] section 5.1.3, 5.2.4</li>
 <li>[OpenID4VP] sections 5.1 and 5.11.1</li>
 </ul>
@@ -4783,25 +4787,26 @@ Issuer uses compact serialization of SD-JWT and SD-JWT VC</p>
 <li>contains all required parameters with valid values to request 'default_credential_A'.</li>
 <li>has a valid WRPAC.</li>
 <li>is signed by the Verifier using the private key corresponding to the public key in the valid WRPAC.</li>
-<li>contains a <code>verifier_info</code> property, with the following properties:<ol>
+<li>contains a <code>verifier_info</code> property that is an array containing one object with the following properties:<ol>
 <li>has a <code>format</code> property with the value <code>registration_cert</code>,</li>
 <li>has a <code>data</code> property with as value a string with the base64url encoding of a WRPRC, where<ol>
 <li>the WRPRC has an invalid signature value (e.g. using a XOR pattern on a valid signature value).</li>
 <li>the WRPRC's <code>sub</code> field has the same value as the WRPAC's <code>organizationIdentifier</code>.</li>
-<li>the WRPRC does not contain a <code>usesIntermediary</code> field.</li>
+<li>the WRPRC does not contain an <code>intermediary</code> field.</li>
 </ol>
 </li>
 </ol>
 </li>
 </ol>
 </li>
+<li>The user heeds the warning and does not approve the request.</li>
 </ol>
 <h5 id="expected-results_94">Expected results<a class="headerlink" href="#expected-results_94" title="Link to this section">&para;</a></h5>
 <ol>
+<li>Wallet warns the user that the Relying Party could not be validated, and does not show the request as successfully validated.</li>
 <li>Wallet does not complete the presentation interaction, and<ol>
-<li>informs, if applicable, the user of not having the requested credential, and</li>
 <li>aborting the interaction with the Verifier, either by<ol>
-<li>responding with an error <code>invalid_request</code>, or</li>
+<li>responding with an error <code>invalid_request</code> or <code>access_denied</code>, or</li>
 <li>responding by returning an error without any details, or</li>
 <li>discontinuing the interaction, e.g. by closing the communication channel, if applicable.</li>
 </ol>
@@ -4813,12 +4818,15 @@ Issuer uses compact serialization of SD-JWT and SD-JWT VC</p>
 <!-- END INCLUDE -->
 <h4 id="ws_rp_sm_trustmechanisms__101c_uf">WS_RP_SM_TrustMechanisms__101c_UF<a class="headerlink" href="#ws_rp_sm_trustmechanisms__101c_uf" title="Link to this section">&para;</a></h4>
 <h5 id="objective_95">Objective<a class="headerlink" href="#objective_95" title="Link to this section">&para;</a></h5>
-<p>Verify that the Wallet does not present a credential to a Relying Party, if a Wallet Relying Party Registration Certificate is used that does not match to the same organization of the WRPAC used, when using OpenID4VP presentation.</p>
+<p>Verify that the Wallet warns the user and does not present a credential to a Relying Party without the user's approval, if a Wallet Relying Party Registration Certificate is used that does not match to the same organization of the WRPAC used, when using OpenID4VP presentation.</p>
 <h5 id="references_95">References<a class="headerlink" href="#references_95" title="Link to this section">&para;</a></h5>
 <ul>
 <li>[CIR 2024/2982 amended] Article 3(4)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-COMMON-REQ-RO-13</li>
 <li>[ETSI TS 119 472-2] section 6.3.2.2 OIDFVP-HAIP-COMMON-REQ-RO-13</li>
+<li>[CIR 2024/2982 amended] Annex II WRP-VALIDATION-01</li>
+<li>[CIR 2024/2982 amended] Annex II WRP-VALIDATION-02</li>
+<li>[CIR 2024/2982 amended] Annex II WRP-VALIDATION-03</li>
 <li>[ETSI TS 119 475] section 5.1.3, 5.2.4</li>
 <li>[OpenID4VP] sections 5.1 and 5.11.1</li>
 </ul>
@@ -4841,24 +4849,25 @@ Issuer uses compact serialization of SD-JWT and SD-JWT VC</p>
 <li>contains all required parameters with valid values to request 'default_credential_A'.</li>
 <li>has a valid WRPAC.</li>
 <li>is signed by the Verifier using the private key corresponding to the public key in the valid WRPAC.</li>
-<li>contains a <code>verifier_info</code> property, with the following properties:<ol>
+<li>contains a <code>verifier_info</code> property that is an array containing one object with the following properties:<ol>
 <li>has a <code>format</code> property with the value <code>registration_cert</code>,</li>
 <li>has a <code>data</code> property with as value a string with the base64url encoding of a valid WRPRC, where<ol>
 <li>the WRPRC's <code>sub</code> field has a different value from the WRPAC's <code>organizationIdentifier</code>.</li>
-<li>the WRPRC does not contain a <code>usesIntermediary</code> field.</li>
+<li>the WRPRC does not contain an <code>intermediary</code> field.</li>
 </ol>
 </li>
 </ol>
 </li>
 </ol>
 </li>
+<li>The user heeds the warning and does not approve the request.</li>
 </ol>
 <h5 id="expected-results_95">Expected results<a class="headerlink" href="#expected-results_95" title="Link to this section">&para;</a></h5>
 <ol>
+<li>Wallet warns the user that the Relying Party could not be validated, and does not show the request as successfully validated.</li>
 <li>Wallet does not complete the presentation interaction, and<ol>
-<li>informs, if applicable, the user of not having the requested credential, and</li>
 <li>aborting the interaction with the Verifier, either by<ol>
-<li>responding with an error <code>invalid_request</code>, or</li>
+<li>responding with an error <code>invalid_request</code> or <code>access_denied</code>, or</li>
 <li>responding by returning an error without any details, or</li>
 <li>discontinuing the interaction, e.g. by closing the communication channel, if applicable.</li>
 </ol>

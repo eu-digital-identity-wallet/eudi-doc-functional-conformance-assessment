@@ -6862,11 +6862,12 @@ Note that <code>resident_postal_code</code> is the Attribute Identifier in ISO-m
 <li>[CIR 2024/2982 amended] Article 5(1)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-REDIRECTS-02</li>
 <li>[ETSI TS 119 472-2] section 6.4.1 OIDFVP-HAIP-REDIRECTS-02</li>
+<li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-SUPPORT-03</li>
 <li>[HAIP] section 5.1</li>
 <li>[OpenID4VP] section 9</li>
 </ul>
 <h6 id="profile-applicability_143">Profile applicability<a class="headerlink" href="#profile-applicability_143" title="Link to this section">&para;</a></h6>
-<p>Wallet supports to be invoked through the custom URL scheme <code>haip-vp://</code>.</p>
+<p>Wallet supports invocation through the custom URL scheme <code>haip-vp://</code>.</p>
 <h6 id="eudi-wallet-relevancy_143">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_143" title="Link to this section">&para;</a></h6>
 <p>EUDI_generic | EUDI_optional</p>
 <h6 id="technology">Technology<a class="headerlink" href="#technology" title="Link to this section">&para;</a></h6>
@@ -6895,6 +6896,7 @@ Note that <code>resident_postal_code</code> is the Attribute Identifier in ISO-m
 <li>[CIR 2024/2982 amended] Article 5(1)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-REDIRECTS-03</li>
 <li>[ETSI TS 119 472-2] section 6.4.1 OIDFVP-HAIP-REDIRECTS-03</li>
+<li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-SUPPORT-03</li>
 <li>[HAIP] section 5.1</li>
 <li>[OpenID4VP] section 9</li>
 </ul>
@@ -6903,8 +6905,7 @@ Note that <code>resident_postal_code</code> is the Attribute Identifier in ISO-m
 <h6 id="eudi-wallet-relevancy_144">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_144" title="Link to this section">&para;</a></h6>
 <p>EUDI_specific | EUDI_required</p>
 <h6 id="technology_1">Technology<a class="headerlink" href="#technology_1" title="Link to this section">&para;</a></h6>
-<p>Presentation via Redirects
-Wallet supports to be invoked through the custom URL scheme "eu-eaap://".</p>
+<p>Presentation via Redirects</p>
 <h6 id="preconditions_144">Preconditions<a class="headerlink" href="#preconditions_144" title="Link to this section">&para;</a></h6>
 <ol class="precond-alpha">
 <li>The End-user is engaging with a Verifier using a User-agent.</li>
@@ -6927,6 +6928,7 @@ Wallet supports to be invoked through the custom URL scheme "eu-eaap://".</p>
 <h6 id="references_145">References<a class="headerlink" href="#references_145" title="Link to this section">&para;</a></h6>
 <ul>
 <li>[CIR 2024/2982 amended] Article 5(1)</li>
+<li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-SUPPORT-02</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-API-01</li>
 <li>[ETSI TS 119 472-2] section 6.5.1 OIDFVP-HAIP-API-01</li>
 <li>[HAIP] section 5.2</li>
@@ -7712,7 +7714,7 @@ Presentation via Redirects</p>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-05</li>
 <li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
 <li>[HAIP] section 5, 5.3.2</li>
-<li>[OpenID4VP] section 6.1, 6.3, B.3.5</li>
+<li>[OpenID4VP] section 6.1, 6.3, 6.4, 6.4.1, B.3.5</li>
 </ul>
 <h6 id="profile-applicability_168">Profile applicability<a class="headerlink" href="#profile-applicability_168" title="Link to this section">&para;</a></h6>
 <p>None</p>
@@ -7754,7 +7756,7 @@ Presentation via Redirects</p>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-04</li>
 <li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
 <li>[HAIP] section 5, 5.3.1</li>
-<li>[OpenID4VP] section 6.1, 6.3, B.2.3</li>
+<li>[OpenID4VP] section 6.1, 6.3, 6.4, 6.4.1, B.2.3</li>
 </ul>
 <h6 id="profile-applicability_169">Profile applicability<a class="headerlink" href="#profile-applicability_169" title="Link to this section">&para;</a></h6>
 <p>None</p>
@@ -7811,7 +7813,7 @@ Presentation via Redirects</p>
 <ol>
 <li>Verifier sends a request with a valid DCQL query, with a <code>credentials</code> property that is an array containing one object with the following properties:<ol>
 <li>the <code>format</code> property with the value <code>dc+sd-jwt</code>.</li>
-<li>the <code>claims</code> property, as an array with one object containing a <code>path</code> property with as value an array containing one element that is a string with a value that is not a name of any top-level selectively disclosable claim in 'default_credential_A'.</li>
+<li>the <code>claims</code> property, as an array with one object containing a <code>path</code> property with as value an array containing one element that is a string with a value that is not the name of any claim in 'default_credential_A'.</li>
 <li>the <code>meta</code> property, containing a <code>vct_values</code> property with as value an array containing one element that is a string with the verifiable credential type of 'default_credential_A'.</li>
 </ol>
 </li>
@@ -8487,7 +8489,7 @@ Presentation via Redirects</p>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-05</li>
 <li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
-<li>[OpenID4VP] section 7.1</li>
+<li>[OpenID4VP] section 6.4, 6.4.1, 7.1</li>
 </ul>
 <h6 id="profile-applicability_194">Profile applicability<a class="headerlink" href="#profile-applicability_194" title="Link to this section">&para;</a></h6>
 <p>None</p>
@@ -8534,7 +8536,7 @@ Presentation via Redirects</p>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-04</li>
 <li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
-<li>[OpenID4VP] section 7.2</li>
+<li>[OpenID4VP] section 6.4, 6.4.1, 7.2</li>
 </ul>
 <h6 id="profile-applicability_195">Profile applicability<a class="headerlink" href="#profile-applicability_195" title="Link to this section">&para;</a></h6>
 <p>None</p>
@@ -8581,7 +8583,7 @@ Presentation via Redirects</p>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-05</li>
 <li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
-<li>[OpenID4VP] section 7.1</li>
+<li>[OpenID4VP] section 6.4, 6.4.1, 7.1</li>
 </ul>
 <h6 id="profile-applicability_196">Profile applicability<a class="headerlink" href="#profile-applicability_196" title="Link to this section">&para;</a></h6>
 <p>None</p>
@@ -8628,7 +8630,7 @@ Presentation via Redirects</p>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-05</li>
 <li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
-<li>[OpenID4VP] section 7.1</li>
+<li>[OpenID4VP] section 6.4, 6.4.1, 7.1</li>
 </ul>
 <h6 id="profile-applicability_197">Profile applicability<a class="headerlink" href="#profile-applicability_197" title="Link to this section">&para;</a></h6>
 <p>None</p>
@@ -8675,7 +8677,7 @@ Presentation via Redirects</p>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-05</li>
 <li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
-<li>[OpenID4VP] section 7.1</li>
+<li>[OpenID4VP] section 6.4, 6.4.1, 7.1</li>
 </ul>
 <h6 id="profile-applicability_198">Profile applicability<a class="headerlink" href="#profile-applicability_198" title="Link to this section">&para;</a></h6>
 <p>None</p>
@@ -8722,7 +8724,7 @@ Presentation via Redirects</p>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-05</li>
 <li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
-<li>[OpenID4VP] section 7.1</li>
+<li>[OpenID4VP] section 6.4, 6.4.1, 7.1</li>
 </ul>
 <h6 id="profile-applicability_199">Profile applicability<a class="headerlink" href="#profile-applicability_199" title="Link to this section">&para;</a></h6>
 <p>None</p>
@@ -8769,7 +8771,7 @@ Presentation via Redirects</p>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-05</li>
 <li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
-<li>[OpenID4VP] section 7.1</li>
+<li>[OpenID4VP] section 6.4, 6.4.1, 7.1</li>
 </ul>
 <h6 id="profile-applicability_200">Profile applicability<a class="headerlink" href="#profile-applicability_200" title="Link to this section">&para;</a></h6>
 <p>None</p>
@@ -8816,7 +8818,7 @@ Presentation via Redirects</p>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-05</li>
 <li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
-<li>[OpenID4VP] section 7.1</li>
+<li>[OpenID4VP] section 6.4, 6.4.1, 7.1, 8.5</li>
 </ul>
 <h6 id="profile-applicability_201">Profile applicability<a class="headerlink" href="#profile-applicability_201" title="Link to this section">&para;</a></h6>
 <p>None</p>
@@ -8841,7 +8843,6 @@ Presentation via Redirects</p>
 <li>the <code>meta</code> property, containing a <code>vct_values</code> property whose value is an array containing one element that is a string with as value the verifiable credential type of 'default_credential_A'.</li>
 </ol>
 </li>
-<li>Verify the received presentation.</li>
 </ol>
 <h6 id="expected-results_201">Expected results<a class="headerlink" href="#expected-results_201" title="Link to this section">&para;</a></h6>
 <ol>
@@ -8867,7 +8868,7 @@ Presentation via Redirects</p>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-04</li>
 <li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
-<li>[OpenID4VP] section 7.2</li>
+<li>[OpenID4VP] section 6.4, 6.4.1, 7.2, 8.5</li>
 </ul>
 <h6 id="profile-applicability_202">Profile applicability<a class="headerlink" href="#profile-applicability_202" title="Link to this section">&para;</a></h6>
 <p>None</p>
@@ -8892,7 +8893,6 @@ Presentation via Redirects</p>
 <li>the <code>meta</code> property, containing a <code>doctype_value</code> property that is a string with as value the doctype of 'default_credential_A'.</li>
 </ol>
 </li>
-<li>Verify the received presentation.</li>
 </ol>
 <h6 id="expected-results_202">Expected results<a class="headerlink" href="#expected-results_202" title="Link to this section">&para;</a></h6>
 <ol>
@@ -9368,7 +9368,8 @@ Same-device flow</p>
 <ol>
 <li>The Verifier provides an invocation URL for a OID4VP request via redirects using Request Object by reference (i.e. <code>eu-eaap://</code> link), with<ol>
 <li>a valid HTTPS link as value for the <code>request_uri</code> parameter,</li>
-<li>the value <code>get</code> for the <code>request_uri_method</code> parameter.</li>
+<li>the value <code>get</code> for the <code>request_uri_method</code> parameter,</li>
+<li>the <code>client_id</code> parameter with the Client Identifier of the Verifier.</li>
 </ol>
 </li>
 <li>End-user triggers the provided link to be followed.</li>
@@ -9382,7 +9383,7 @@ Same-device flow</p>
 <li>Wallet makes a HTTP request at the Verifier's endpoint, using a TLS connection. The HTTP request:<ol>
 <li>Uses the GET method.</li>
 <li>Has the 'hostname', and 'port-number' if applicable, of the provided <code>request_uri</code> as <code>Host</code> header.</li>
-<li>Requests the 'path' of the <code>request_uri</code>, without a query or fragment part.</li>
+<li>Requests the 'path' and, if present, the 'query' of the <code>request_uri</code>, without a fragment part.</li>
 </ol>
 </li>
 <li>Wallet responds with a presentation of 'default_credential_A'.</li>
@@ -9416,12 +9417,13 @@ Same-device flow</p>
 <ol>
 <li>The Verifier provides an invocation URL for a OID4VP request via redirects using Request Object by reference (i.e. <code>eu-eaap://</code> link), with<ol>
 <li>a valid HTTPS link as value for the <code>request_uri</code> parameter,</li>
-<li>the value <code>post</code> for the <code>request_uri_method</code> parameter.</li>
+<li>the value <code>post</code> for the <code>request_uri_method</code> parameter,</li>
+<li>the <code>client_id</code> parameter with the Client Identifier of the Verifier.</li>
 </ol>
 </li>
 <li>End-user triggers the provided link to be followed.</li>
 <li>Verify the request made to the <code>request_uri</code> endpoint.</li>
-<li>The Verifier responds to the HTTP request at the <code>request_uri</code> endpoint with a valid Signed Request Object requesting 'default_credential_A'.</li>
+<li>The Verifier responds to the HTTP request at the <code>request_uri</code> endpoint with a valid Signed Request Object requesting 'default_credential_A', which contains the <code>wallet_nonce</code> the Wallet sent, if any.</li>
 </ol>
 <h6 id="expected-results_219">Expected results<a class="headerlink" href="#expected-results_219" title="Link to this section">&para;</a></h6>
 <ol>
@@ -9430,7 +9432,7 @@ Same-device flow</p>
 <li>Wallet makes a HTTP request at the Verifier's endpoint, using a TLS connection. The HTTP request:<ol>
 <li>Uses the POST method.</li>
 <li>Has the 'hostname', and 'port-number' if applicable, of the provided <code>request_uri</code> as <code>Host</code> header.</li>
-<li>Requests the 'path' of the <code>request_uri</code>, without a query or fragment part.</li>
+<li>Requests the 'path' and, if present, the 'query' of the <code>request_uri</code>, without a fragment part.</li>
 </ol>
 </li>
 <li>Wallet responds to the request with a presentation of 'default_credential_A'.</li>
@@ -9464,7 +9466,8 @@ Same-device flow</p>
 <ol>
 <li>The Verifier provides an invocation URL for a OID4VP request via redirects using Request Object by reference (i.e. <code>eu-eaap://</code> link), with<ol>
 <li>a valid HTTPS link as value for the <code>request_uri</code> parameter,</li>
-<li>omitting the <code>request_uri_method</code> parameter.</li>
+<li>omitting the <code>request_uri_method</code> parameter,</li>
+<li>the <code>client_id</code> parameter with the Client Identifier of the Verifier.</li>
 </ol>
 </li>
 <li>End-user triggers the provided link to be followed.</li>
@@ -9478,7 +9481,7 @@ Same-device flow</p>
 <li>Wallet makes a HTTP request at the Verifier's endpoint, using a TLS connection. The HTTP request:<ol>
 <li>Uses the GET method.</li>
 <li>Has the 'hostname', and 'port-number' if applicable, of the provided <code>request_uri</code> as <code>Host</code> header.</li>
-<li>Requests the 'path' of the <code>request_uri</code>, without a query or fragment part.</li>
+<li>Requests the 'path' and, if present, the 'query' of the <code>request_uri</code>, without a fragment part.</li>
 </ol>
 </li>
 <li>Wallet responds with a presentation of 'default_credential_A'.</li>
@@ -9497,7 +9500,7 @@ Same-device flow</p>
 <li>[RFC9101] section 5</li>
 </ul>
 <h6 id="profile-applicability_221">Profile applicability<a class="headerlink" href="#profile-applicability_221" title="Link to this section">&para;</a></h6>
-<p>Wallet does not support the Request URI Method <code>post</code></p>
+<p>Wallet does not support the Request URI Method <code>post</code>.</p>
 <h6 id="eudi-wallet-relevancy_221">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_221" title="Link to this section">&para;</a></h6>
 <p>EUDI_generic | EUDI_optional</p>
 <h6 id="technology_29">Technology<a class="headerlink" href="#technology_29" title="Link to this section">&para;</a></h6>
@@ -9512,7 +9515,8 @@ Same-device flow</p>
 <ol>
 <li>The Verifier provides an invocation URL for a OID4VP request via redirects using Request Object by reference (i.e. <code>eu-eaap://</code> link), with<ol>
 <li>a valid HTTPS link as value for the <code>request_uri</code> parameter,</li>
-<li>the value <code>post</code> for the <code>request_uri_method</code> parameter.</li>
+<li>the value <code>post</code> for the <code>request_uri_method</code> parameter,</li>
+<li>the <code>client_id</code> parameter with the Client Identifier of the Verifier.</li>
 </ol>
 </li>
 <li>End-user triggers the provided link to be followed.</li>
@@ -9526,7 +9530,7 @@ Same-device flow</p>
 <li>Wallet makes a HTTP request at the Verifier's endpoint, using a TLS connection. The HTTP request:<ol>
 <li>Uses the GET method.</li>
 <li>Has the 'hostname', and 'port-number' if applicable, of the provided <code>request_uri</code> as <code>Host</code> header.</li>
-<li>Requests the 'path' of the <code>request_uri</code>, without a query or fragment part.</li>
+<li>Requests the 'path' and, if present, the 'query' of the <code>request_uri</code>, without a fragment part.</li>
 </ol>
 </li>
 <li>Wallet responds to the request with a presentation of 'default_credential_A'.</li>
@@ -9560,15 +9564,27 @@ Same-device flow</p>
 <ol>
 <li>The Verifier provides an invocation URL for a OID4VP request via redirects using Request Object by reference (i.e. <code>eu-eaap://</code> link), with<ol>
 <li>a valid HTTPS link as value for the <code>request_uri</code> parameter,</li>
-<li>an invalid value, i.e. anything other than <code>get</code> or <code>post</code>, for the <code>request_uri_method</code> parameter.</li>
+<li>an invalid value, i.e. anything other than <code>get</code> or <code>post</code>, for the <code>request_uri_method</code> parameter,</li>
+<li>the <code>client_id</code> parameter with the Client Identifier of the Verifier.</li>
 </ol>
 </li>
-<li>End-user triggers the provided link to be followed.</li>
+<li>End-user triggers the provided link to be followed.
+    NOTE: If the Wallet requests the Request Object, the Verifier responds at the <code>request_uri</code> endpoint with a valid Signed Request Object requesting 'default_credential_A'.</li>
 </ol>
 <h6 id="expected-results_222">Expected results<a class="headerlink" href="#expected-results_222" title="Link to this section">&para;</a></h6>
 <ol>
 <li>User-agent presents option to End-user to engage presentation.</li>
-<li>The Wallet is invoked and does not engage with the Verifier, i.e. no request is received at the endpoint stated in <code>request_uri</code>, informing the User on the invalid link provided, if applicable.</li>
+<li>The Wallet is invoked and does not complete the presentation interaction, and<ol>
+<li>informs, if applicable, the user of the invalid link provided, and</li>
+<li>aborting the interaction with the Verifier, either by<ol>
+<li>responding with an error <code>invalid_request_uri_method</code>, or</li>
+<li>responding by returning an error without any details, or</li>
+<li>discontinuing the interaction, e.g. by closing the communication channel, if applicable.</li>
+</ol>
+</li>
+<li>if any response is shared to the Verifier, the response does not include a <code>vp_token</code>.</li>
+</ol>
+</li>
 </ol>
 <!-- END INCLUDE -->
 <h5 id="ws_rp_ia_protocolflow_003a">WS_RP_IA_ProtocolFlow_003a<a class="headerlink" href="#ws_rp_ia_protocolflow_003a" title="Link to this section">&para;</a></h5>
@@ -9625,9 +9641,11 @@ Presentation using OpenID4VP</p>
 <ul>
 <li>[CIR 2024/2982 amended] Article 5(1), 5(2)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-SUPPORT-02</li>
+<li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
+<li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-API-01</li>
 <li>[ETSI TS 119 472-2] section 6.5.1 OIDFVP-HAIP-API-01</li>
-<li>[HAIP] section 5.2</li>
+<li>[HAIP] section 5, 5.2</li>
 <li>[OpenID4VP] section 8.5, A.2</li>
 </ul>
 <h6 id="profile-applicability_224">Profile applicability<a class="headerlink" href="#profile-applicability_224" title="Link to this section">&para;</a></h6>
@@ -9909,7 +9927,9 @@ Presentation via Redirects</p>
 <p>Verify that the Wallet includes the <code>status</code> claim in a SD-JWT VC presentation, when the issuer included the status information in the credential.</p>
 <h6 id="references_231">References<a class="headerlink" href="#references_231" title="Link to this section">&para;</a></h6>
 <ul>
-<li>[ETSI TS 119 472-1] section 5.2.10</li>
+<li>[CIR 2024/2979 amended] Article 8</li>
+<li>[CIR 2024/2979 amended] Annex II EAA-5.2.10.1-02</li>
+<li>[ETSI TS 119 472-1] section 5.2.10.1 EAA-5.2.10.1-02</li>
 <li>[Token Status List] section 6.2</li>
 </ul>
 <h6 id="profile-applicability_231">Profile applicability<a class="headerlink" href="#profile-applicability_231" title="Link to this section">&para;</a></h6>
@@ -9940,7 +9960,9 @@ Credential with revocation status information</p>
 <p>Verify that the Wallet includes a correctly formatted <code>status</code> claim in a SD-JWT VC presentation, when the issuer included the status information in the credential.</p>
 <h6 id="references_232">References<a class="headerlink" href="#references_232" title="Link to this section">&para;</a></h6>
 <ul>
-<li>[ETSI TS 119 472-1] section 5.2.10</li>
+<li>[CIR 2024/2979 amended] Article 8</li>
+<li>[CIR 2024/2979 amended] Annex II EAA-5.2.10.1-03</li>
+<li>[ETSI TS 119 472-1] section 5.2.10.1 EAA-5.2.10.1-03</li>
 <li>[Token Status List] section 6.2</li>
 <li>[RFC8259]</li>
 </ul>
@@ -9977,7 +9999,11 @@ Credential with revocation status information</p>
 <p>Verify that the Wallet includes the <code>status_list</code> status mechanism in the <code>status</code> claim in a SD-JWT VC presentation, when the issuer included the status information in the credential.</p>
 <h6 id="references_233">References<a class="headerlink" href="#references_233" title="Link to this section">&para;</a></h6>
 <ul>
-<li>[ETSI TS 119 472-1] section 5.2.10</li>
+<li>[CIR 2024/2979 amended] Article 8</li>
+<li>[CIR 2024/2982 amended] Article 5(2)</li>
+<li>[CIR 2024/2979 amended] Annex II EAA-5.2.10.1-06</li>
+<li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-05</li>
+<li>[HAIP] section 6.1</li>
 <li>[Token Status List] section 6.2</li>
 </ul>
 <h6 id="profile-applicability_233">Profile applicability<a class="headerlink" href="#profile-applicability_233" title="Link to this section">&para;</a></h6>
@@ -10013,7 +10039,8 @@ Credential with revocation status information</p>
 <p>Verify that the Wallet includes a correctly formatted <code>status_list</code> status mechanism in the <code>status</code> claim in a SD-JWT VC presentation, when the issuer included the status information in the credential in Token Status List format.</p>
 <h6 id="references_234">References<a class="headerlink" href="#references_234" title="Link to this section">&para;</a></h6>
 <ul>
-<li>[ETSI TS 119 472-1] section 5.2.10</li>
+<li>[CIR 2024/2979 amended] Article 8</li>
+<li>[CIR 2024/2979 amended] Annex II EAA-5.2.10.1-06</li>
 <li>[Token Status List] section 6.2</li>
 <li>[RFC8259]</li>
 </ul>
@@ -10052,7 +10079,8 @@ Credential with revocation status information in Token Status List Format</p>
 <p>Verify that the Wallet includes all relevant claims in the <code>status_list</code> status mechanism in the <code>status</code> claim in a SD-JWT VC presentation, when the issuer included the status information in the credential in Token Status List format.</p>
 <h6 id="references_235">References<a class="headerlink" href="#references_235" title="Link to this section">&para;</a></h6>
 <ul>
-<li>[ETSI TS 119 472-1] section 5.2.10</li>
+<li>[CIR 2024/2979 amended] Article 8</li>
+<li>[CIR 2024/2979 amended] Annex II EAA-5.2.10.1-06</li>
 <li>[Token Status List] section 6.2</li>
 </ul>
 <h6 id="profile-applicability_235">Profile applicability<a class="headerlink" href="#profile-applicability_235" title="Link to this section">&para;</a></h6>
@@ -10090,7 +10118,8 @@ Credential with revocation status information in Token Status List Format</p>
 <p>Verify that the Wallet includes a correctly formatted <code>idx</code> claim in the <code>status_list</code> status mechanism in the <code>status</code> claim in a SD-JWT VC presentation, when the issuer included the status information in the credential in Token Status List format.</p>
 <h6 id="references_236">References<a class="headerlink" href="#references_236" title="Link to this section">&para;</a></h6>
 <ul>
-<li>[ETSI TS 119 472-1] section 5.2.10</li>
+<li>[CIR 2024/2979 amended] Article 8</li>
+<li>[CIR 2024/2979 amended] Annex II EAA-5.2.10.1-06</li>
 <li>[Token Status List] section 6.2</li>
 </ul>
 <h6 id="profile-applicability_236">Profile applicability<a class="headerlink" href="#profile-applicability_236" title="Link to this section">&para;</a></h6>
@@ -10125,11 +10154,13 @@ Credential with revocation status information in Token Status List Format</p>
 <!-- END INCLUDE -->
 <h5 id="ws_rp_ms_credentialformats_029g">WS_RP_MS_CredentialFormats_029g<a class="headerlink" href="#ws_rp_ms_credentialformats_029g" title="Link to this section">&para;</a></h5>
 <h6 id="objective_237">Objective<a class="headerlink" href="#objective_237" title="Link to this section">&para;</a></h6>
-<p>Verify that the Wallet includes a correctly formatted <code>uri</code> claim in the <code>status_list</code> status mechanism in the <code>status</code> claim in a SD-JWT VC presentation, when the issuer included the status information in the credential in Token Staus List format.</p>
+<p>Verify that the Wallet includes a correctly formatted <code>uri</code> claim in the <code>status_list</code> status mechanism in the <code>status</code> claim in a SD-JWT VC presentation, when the issuer included the status information in the credential in Token Status List format.</p>
 <h6 id="references_237">References<a class="headerlink" href="#references_237" title="Link to this section">&para;</a></h6>
 <ul>
-<li>[ETSI TS 119 472-1] section 5.2.10</li>
+<li>[CIR 2024/2979 amended] Article 8</li>
+<li>[CIR 2024/2979 amended] Annex II EAA-5.2.10.1-06</li>
 <li>[Token Status List] section 6.2</li>
+<li>[RFC3986] section 3</li>
 </ul>
 <h6 id="profile-applicability_237">Profile applicability<a class="headerlink" href="#profile-applicability_237" title="Link to this section">&para;</a></h6>
 <p>None</p>
@@ -10277,8 +10308,8 @@ Credential with revocation status information</p>
 <p>Verify that the Wallet includes the <code>status</code> element in a mdoc presentation, when the issuer included the status information in the credential.</p>
 <h6 id="references_242">References<a class="headerlink" href="#references_242" title="Link to this section">&para;</a></h6>
 <ul>
-<li>[CIR 2024/2982 amended] annex II</li>
-<li>[ETSI TS 119 472-1] section 6.2.10</li>
+<li>[CIR 2024/2979 amended] Article 8</li>
+<li>[CIR 2024/2979 amended] Annex II EAA-6.2.10.1-01</li>
 <li>[Token Status List] section 6.3</li>
 </ul>
 <h6 id="profile-applicability_242">Profile applicability<a class="headerlink" href="#profile-applicability_242" title="Link to this section">&para;</a></h6>
@@ -10309,8 +10340,8 @@ Credential with revocation status information</p>
 <p>Verify that the Wallet includes a correctly formatted <code>status</code> claim in a mdoc presentation, when the issuer included the status information in the credential.</p>
 <h6 id="references_243">References<a class="headerlink" href="#references_243" title="Link to this section">&para;</a></h6>
 <ul>
-<li>[CIR 2024/2982 amended] annex II</li>
-<li>[ETSI TS 119 472-1] section 6.2.10</li>
+<li>[CIR 2024/2979 amended] Article 8</li>
+<li>[CIR 2024/2979 amended] Annex II EAA-6.2.10.1-17</li>
 <li>[Token Status List] section 6.3</li>
 <li>[RFC8949] section 3.1</li>
 </ul>
@@ -10347,8 +10378,8 @@ Credential with revocation status information</p>
 <p>Verify that the Wallet includes the <code>status_list</code> in the <code>status</code> element in a mdoc presentation, when the issuer included the status information in the credential in Token Status List format.</p>
 <h6 id="references_244">References<a class="headerlink" href="#references_244" title="Link to this section">&para;</a></h6>
 <ul>
-<li>[CIR 2024/2982 amended] annex II</li>
-<li>[ETSI TS 119 472-1] section 6.2.10</li>
+<li>[CIR 2024/2979 amended] Article 8</li>
+<li>[CIR 2024/2979 amended] Annex II EAA-6.2.10.1-01.2</li>
 <li>[Token Status List] section 6.3</li>
 </ul>
 <h6 id="profile-applicability_244">Profile applicability<a class="headerlink" href="#profile-applicability_244" title="Link to this section">&para;</a></h6>
@@ -10365,7 +10396,7 @@ Credential with Revocation status information in Token Status List Format</p>
 <li>Verifier requested a credential to be presented, using a valid, trusted request for 'default_credential_A' and requesting presentation in mdoc of all data elements.</li>
 <li>The presentation value of the credential is a syntactically correct presentation of a mdoc.</li>
 <li>The presentation value of the credential contains a valid signed MSO.</li>
-<li>The MSO of the presented mdoc credential contains a correctly formatted value <code>status</code> element.</li>
+<li>The MSO of the presented mdoc credential contains a correctly formatted <code>status</code> element.</li>
 </ol>
 <h6 id="test-scenario_244">Test Scenario<a class="headerlink" href="#test-scenario_244" title="Link to this section">&para;</a></h6>
 <ol>
@@ -10385,8 +10416,8 @@ Credential with Revocation status information in Token Status List Format</p>
 <p>Verify that the Wallet includes a correctly formatted <code>status_list</code> element in the <code>status</code> element in a mdoc presentation, when the issuer included the status information in the credential in Token Status List format.</p>
 <h6 id="references_245">References<a class="headerlink" href="#references_245" title="Link to this section">&para;</a></h6>
 <ul>
-<li>[CIR 2024/2982 amended] annex II</li>
-<li>[ETSI TS 119 472-1] section 6.2.10</li>
+<li>[CIR 2024/2979 amended] Article 8</li>
+<li>[CIR 2024/2979 amended] Annex II EAA-6.2.10.1-13.1</li>
 <li>[Token Status List] section 6.3</li>
 <li>[RFC8949] section 3.1</li>
 </ul>
@@ -10425,8 +10456,8 @@ Credential with Revocation status information in Token Status List Format</p>
 <p>Verify that the Wallet includes all relevant elements in the <code>status_list</code> revocation mechanism in the <code>status</code> element in a mdoc presentation, when the issuer included the status information in the credential in Token Status List format.</p>
 <h6 id="references_246">References<a class="headerlink" href="#references_246" title="Link to this section">&para;</a></h6>
 <ul>
-<li>[CIR 2024/2982 amended] annex II</li>
-<li>[ETSI TS 119 472-1] section 6.2.10</li>
+<li>[CIR 2024/2979 amended] Article 8</li>
+<li>[CIR 2024/2979 amended] Annex II EAA-6.2.10.1-13.1</li>
 <li>[Token Status List] section 6.3</li>
 </ul>
 <h6 id="profile-applicability_246">Profile applicability<a class="headerlink" href="#profile-applicability_246" title="Link to this section">&para;</a></h6>
@@ -10464,8 +10495,8 @@ Credential with Revocation status information in Token Status List Format</p>
 <p>Verify that the Wallet includes a correctly formatted <code>idx</code> element in the <code>status_list</code> revocation mechanism in the <code>status</code> element in a mdoc presentation, when the issuer included the status information in the credential in Token Status List format.</p>
 <h6 id="references_247">References<a class="headerlink" href="#references_247" title="Link to this section">&para;</a></h6>
 <ul>
-<li>[CIR 2024/2982 amended] annex II</li>
-<li>[ETSI TS 119 472-1] section 6.2.10</li>
+<li>[CIR 2024/2979 amended] Article 8</li>
+<li>[CIR 2024/2979 amended] Annex II EAA-6.2.10.1-13.1</li>
 <li>[Token Status List] section 6.3</li>
 <li>[RFC8949] section 3.1</li>
 </ul>
@@ -10504,8 +10535,8 @@ Credential with Revocation status information in Token Status List Format</p>
 <p>Verify that the Wallet includes a correctly formatted <code>uri</code> element in the <code>status_list</code> revocation mechanism in the <code>status</code> element in a mdoc presentation, when the issuer included the status information in the credential in Token Status List format.</p>
 <h6 id="references_248">References<a class="headerlink" href="#references_248" title="Link to this section">&para;</a></h6>
 <ul>
-<li>[CIR 2024/2982 amended] annex II</li>
-<li>[ETSI TS 119 472-1] section 6.2.10</li>
+<li>[CIR 2024/2979 amended] Article 8</li>
+<li>[CIR 2024/2979 amended] Annex II EAA-6.2.10.1-13.1</li>
 <li>[Token Status List] section 6.3</li>
 <li>[RFC8949] section 3.1</li>
 </ul>
@@ -10544,8 +10575,8 @@ Credential with Revocation status information in Token Status List Format</p>
 <p>Verify that the Wallet includes a correctly formatted value of the <code>uri</code> element in the <code>status_list</code> revocation mechanism in the <code>status</code> element in a mdoc presentation, when the issuer included the status information in the credential in Token Status List format.</p>
 <h6 id="references_249">References<a class="headerlink" href="#references_249" title="Link to this section">&para;</a></h6>
 <ul>
-<li>[CIR 2024/2982 amended] annex II</li>
-<li>[ETSI TS 119 472-1] section 6.2.10</li>
+<li>[CIR 2024/2979 amended] Article 8</li>
+<li>[CIR 2024/2979 amended] Annex II EAA-6.2.10.1-13.1</li>
 <li>[Token Status List] section 6.3</li>
 <li>[RFC3986] section 3</li>
 </ul>
@@ -13051,7 +13082,7 @@ Wallet profile supports JSON serialization and Credential profile requires it</p
 </ol>
 <h6 id="test-scenario_331">Test Scenario<a class="headerlink" href="#test-scenario_331" title="Link to this section">&para;</a></h6>
 <ol>
-<li>Verifier sends an Authorization Request containing a Signed Request Object, where the Request Object:<ol>
+<li>Verifier sends an Authorization Request via redirects using a Signed Request Object by reference (<code>request_uri</code> parameter), where the Request Object:<ol>
 <li>contains all minimal required parameters to request 'default_credential_A',</li>
 <li>is valid, including a valid signature,</li>
 <li>has a <code>typ</code> header parameter with an invalid value, that is a value other than <code>oauth-authz-req+jwt</code> or <code>application/oauth-authz-req+jwt</code>.
@@ -13086,7 +13117,7 @@ Wallet profile supports JSON serialization and Credential profile requires it</p
 </ol>
 <h6 id="test-scenario_332">Test Scenario<a class="headerlink" href="#test-scenario_332" title="Link to this section">&para;</a></h6>
 <ol>
-<li>Verifier sends an Authorization Request containing a Signed Request Object, where the Request Object:<ol>
+<li>Verifier sends an Authorization Request via redirects using a Signed Request Object by reference (<code>request_uri</code> parameter), where the Request Object:<ol>
 <li>contains all minimal required parameters to request 'default_credential_A',</li>
 <li>is valid, including a valid signature,</li>
 <li>has a <code>typ</code> header parameter with the value <code>oauth-authz-req+jwt</code>.</li>
@@ -18900,9 +18931,9 @@ Issuer uses compact serialization of SD-JWT and SD-JWT VC</p>
 <li>[ETSI TS 119 472-2] section 6.3.2.2 OIDFVP-HAIP-COMMON-REQ-RO-23</li>
 <li>[ETSI TS 119 472-2] section 6.4.2 OIDFVP-HAIP-REDIRECTS_RO-01</li>
 <li>[ETSI TS 119 472-2] section 6.4.2 OIDFVP-HAIP-REDIRECTS_RO-02</li>
-<li>[HAIP] section 5.1</li>
-<li>[OpenID4VP] section 5</li>
-<li>[RFC9101]</li>
+<li>[HAIP] section 5.1, 7</li>
+<li>[OpenID4VP] section 5, 5.9.3</li>
+<li>[RFC9101] section 6.2</li>
 </ul>
 <h6 id="profile-applicability_531">Profile applicability<a class="headerlink" href="#profile-applicability_531" title="Link to this section">&para;</a></h6>
 <p>None</p>
@@ -18921,7 +18952,7 @@ Issuer uses compact serialization of SD-JWT and SD-JWT VC</p>
 <li>Verifier sends a Request Object to the Wallet upon Wallet requesting the Request Object. The Request Object:<ol>
 <li>Contains all required parameters with valid values to request 'default_credential_A'.</li>
 <li>Is signed using the private key corresponding the Verifier's WRPAC.</li>
-<li>Is signed using an acceptable ([ECCG ACM] approved) algorithm.</li>
+<li>Is signed using the <code>ES256</code> algorithm.</li>
 <li>Is in JAR format, which is also a JWT.</li>
 <li>Has a valid signature.</li>
 </ol>
@@ -18946,9 +18977,9 @@ Issuer uses compact serialization of SD-JWT and SD-JWT VC</p>
 <li>[ETSI TS 119 472-2] section 6.3.2.2 OIDFVP-HAIP-COMMON-REQ-RO-23</li>
 <li>[ETSI TS 119 472-2] section 6.4.2 OIDFVP-HAIP-REDIRECTS_RO-01</li>
 <li>[ETSI TS 119 472-2] section 6.4.2 OIDFVP-HAIP-REDIRECTS_RO-02</li>
-<li>[HAIP] section 5.1</li>
-<li>[OpenID4VP] section 5</li>
-<li>[RFC9101]</li>
+<li>[HAIP] section 5.1, 7</li>
+<li>[OpenID4VP] section 5, 5.9.3</li>
+<li>[RFC9101] section 6.2</li>
 </ul>
 <h6 id="profile-applicability_532">Profile applicability<a class="headerlink" href="#profile-applicability_532" title="Link to this section">&para;</a></h6>
 <p>None</p>
@@ -18967,7 +18998,7 @@ Issuer uses compact serialization of SD-JWT and SD-JWT VC</p>
 <li>Verifier sends a Request Object to the Wallet upon Wallet requesting the Request Object. The Request Object:<ol>
 <li>Contains all required parameters with valid values to request 'default_credential_A'.</li>
 <li>Is signed using the private key corresponding the Verifier's WRPAC.</li>
-<li>Is signed using an acceptable ([ECCG ACM] approved) algorithm.</li>
+<li>Is signed using the <code>ES256</code> algorithm.</li>
 <li>Is in JAR format, which is also a JWT.</li>
 <li>Has a signature of which the signature value is invalid (e.g. using a XOR pattern on a valid signature value).</li>
 </ol>
@@ -18980,7 +19011,7 @@ Issuer uses compact serialization of SD-JWT and SD-JWT VC</p>
 <!-- END INCLUDE -->
 <h5 id="ws_rp_sm_rpintegrity_013c_uf">WS_RP_SM_RpIntegrity_013c_UF<a class="headerlink" href="#ws_rp_sm_rpintegrity_013c_uf" title="Link to this section">&para;</a></h5>
 <h6 id="objective_533">Objective<a class="headerlink" href="#objective_533" title="Link to this section">&para;</a></h6>
-<p>Verify that the Wallet does not process a signed Request Object, when using OpenID4VP presentation via redirects and Request Object by reference, if the request signature is invalid due to an unacceptable algorithm being used.</p>
+<p>Verify that the Wallet does not process a signed Request Object, when using OpenID4VP presentation via redirects and Request Object by reference, if the request is signed using an algorithm that the Wallet does not support.</p>
 <h6 id="references_533">References<a class="headerlink" href="#references_533" title="Link to this section">&para;</a></h6>
 <ul>
 <li>[CIR 2024/2982 amended] Article 3(3)</li>
@@ -18993,12 +19024,11 @@ Issuer uses compact serialization of SD-JWT and SD-JWT VC</p>
 <li>[ETSI TS 119 472-2] section 6.4.2 OIDFVP-HAIP-REDIRECTS_RO-01</li>
 <li>[ETSI TS 119 472-2] section 6.4.2 OIDFVP-HAIP-REDIRECTS_RO-02</li>
 <li>[HAIP] section 5.1</li>
-<li>[OpenID4VP] section 5</li>
+<li>[OpenID4VP] section 5, 5.9.3</li>
 <li>[RFC9101] section 6.2</li>
-<li>[ECCG ACM] section 5.2</li>
 </ul>
 <h6 id="profile-applicability_533">Profile applicability<a class="headerlink" href="#profile-applicability_533" title="Link to this section">&para;</a></h6>
-<p>None</p>
+<p>Wallet does not support <code>PS384</code> (RSASSA-PSS using SHA-384 and MGF1 with SHA-384) for validating signed presentation requests.</p>
 <h6 id="eudi-wallet-relevancy_533">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_533" title="Link to this section">&para;</a></h6>
 <p>EUDI_generic | EUDI_required</p>
 <h6 id="technology_74">Technology<a class="headerlink" href="#technology_74" title="Link to this section">&para;</a></h6>
@@ -19014,7 +19044,7 @@ Issuer uses compact serialization of SD-JWT and SD-JWT VC</p>
 <li>Verifier sends a Request Object to the Wallet upon Wallet requesting the Request Object. The Request Object:<ol>
 <li>Contains all required parameters with valid values to request 'default_credential_A'.</li>
 <li>Is signed using the private key corresponding the Verifier's WRPAC.</li>
-<li>Is signed using a <em>not</em> acceptable (not [ECCG ACM] approved) algorithm (e.g. EdDSA).</li>
+<li>Is signed using the <code>PS384</code> algorithm.</li>
 <li>Is in JAR format, which is also a JWT.</li>
 <li>Has a signature of which the signature value is valid.</li>
 </ol>
@@ -20687,6 +20717,7 @@ Issuer uses compact serialization of SD-JWT and SD-JWT VC</p>
 <li>[CIR 2024/2982 amended] Article 3(4)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-COMMON-REQ-RO-13</li>
 <li>[ETSI TS 119 472-2] section 6.3.2.2 OIDFVP-HAIP-COMMON-REQ-RO-13</li>
+<li>[CIR 2024/2982 amended] Annex II WRP-VALIDATION-01</li>
 <li>[ETSI TS 119 475] section 5.1.3, 5.2.4</li>
 <li>[OpenID4VP] sections 5.1 and 5.11.1</li>
 </ul>
@@ -20709,11 +20740,12 @@ Issuer uses compact serialization of SD-JWT and SD-JWT VC</p>
 <li>contains all required parameters with valid values to request 'default_credential_A'.</li>
 <li>has a valid WRPAC.</li>
 <li>is signed by the Verifier using the private key corresponding to the public key in the valid WRPAC.</li>
-<li>contains a <code>verifier_info</code> property, with the following properties:<ol>
+<li>contains a <code>verifier_info</code> property that is an array containing one object with the following properties:<ol>
 <li>has a <code>format</code> property with the value <code>registration_cert</code>,</li>
 <li>has a <code>data</code> property with as value a string with the base64url encoding of a valid WRPRC, where<ol>
 <li>the WRPRC's <code>sub</code> field has the same value as the WRPAC's <code>organizationIdentifier</code>.</li>
-<li>the WRPRC does not contain a <code>usesIntermediary</code> field.</li>
+<li>the WRPRC does not contain an <code>intermediary</code> field.</li>
+<li>the WRPRC's <code>credentials</code> field covers 'default_credential_A' and the requested attributes.</li>
 </ol>
 </li>
 </ol>
@@ -20728,12 +20760,15 @@ Issuer uses compact serialization of SD-JWT and SD-JWT VC</p>
 <!-- END INCLUDE -->
 <h5 id="ws_rp_sm_trustmechanisms__101b_uf">WS_RP_SM_TrustMechanisms__101b_UF<a class="headerlink" href="#ws_rp_sm_trustmechanisms__101b_uf" title="Link to this section">&para;</a></h5>
 <h6 id="objective_586">Objective<a class="headerlink" href="#objective_586" title="Link to this section">&para;</a></h6>
-<p>Verify that the Wallet does not present a credential to a Relying Party, if a Wallet Relying Party Registration Certificate with an invalid signature is used, when using OpenID4VP presentation.</p>
+<p>Verify that the Wallet warns the user and does not present a credential to a Relying Party without the user's approval, if a Wallet Relying Party Registration Certificate with an invalid signature is used, when using OpenID4VP presentation.</p>
 <h6 id="references_586">References<a class="headerlink" href="#references_586" title="Link to this section">&para;</a></h6>
 <ul>
 <li>[CIR 2024/2982 amended] Article 3(4)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-COMMON-REQ-RO-13</li>
 <li>[ETSI TS 119 472-2] section 6.3.2.2 OIDFVP-HAIP-COMMON-REQ-RO-13</li>
+<li>[CIR 2024/2982 amended] Annex II WRP-VALIDATION-01</li>
+<li>[CIR 2024/2982 amended] Annex II WRP-VALIDATION-02</li>
+<li>[CIR 2024/2982 amended] Annex II WRP-VALIDATION-03</li>
 <li>[ETSI TS 119 475] section 5.1.3, 5.2.4</li>
 <li>[OpenID4VP] sections 5.1 and 5.11.1</li>
 </ul>
@@ -20756,25 +20791,26 @@ Issuer uses compact serialization of SD-JWT and SD-JWT VC</p>
 <li>contains all required parameters with valid values to request 'default_credential_A'.</li>
 <li>has a valid WRPAC.</li>
 <li>is signed by the Verifier using the private key corresponding to the public key in the valid WRPAC.</li>
-<li>contains a <code>verifier_info</code> property, with the following properties:<ol>
+<li>contains a <code>verifier_info</code> property that is an array containing one object with the following properties:<ol>
 <li>has a <code>format</code> property with the value <code>registration_cert</code>,</li>
 <li>has a <code>data</code> property with as value a string with the base64url encoding of a WRPRC, where<ol>
 <li>the WRPRC has an invalid signature value (e.g. using a XOR pattern on a valid signature value).</li>
 <li>the WRPRC's <code>sub</code> field has the same value as the WRPAC's <code>organizationIdentifier</code>.</li>
-<li>the WRPRC does not contain a <code>usesIntermediary</code> field.</li>
+<li>the WRPRC does not contain an <code>intermediary</code> field.</li>
 </ol>
 </li>
 </ol>
 </li>
 </ol>
 </li>
+<li>The user heeds the warning and does not approve the request.</li>
 </ol>
 <h6 id="expected-results_586">Expected results<a class="headerlink" href="#expected-results_586" title="Link to this section">&para;</a></h6>
 <ol>
+<li>Wallet warns the user that the Relying Party could not be validated, and does not show the request as successfully validated.</li>
 <li>Wallet does not complete the presentation interaction, and<ol>
-<li>informs, if applicable, the user of not having the requested credential, and</li>
 <li>aborting the interaction with the Verifier, either by<ol>
-<li>responding with an error <code>invalid_request</code>, or</li>
+<li>responding with an error <code>invalid_request</code> or <code>access_denied</code>, or</li>
 <li>responding by returning an error without any details, or</li>
 <li>discontinuing the interaction, e.g. by closing the communication channel, if applicable.</li>
 </ol>
@@ -20786,12 +20822,15 @@ Issuer uses compact serialization of SD-JWT and SD-JWT VC</p>
 <!-- END INCLUDE -->
 <h5 id="ws_rp_sm_trustmechanisms__101c_uf">WS_RP_SM_TrustMechanisms__101c_UF<a class="headerlink" href="#ws_rp_sm_trustmechanisms__101c_uf" title="Link to this section">&para;</a></h5>
 <h6 id="objective_587">Objective<a class="headerlink" href="#objective_587" title="Link to this section">&para;</a></h6>
-<p>Verify that the Wallet does not present a credential to a Relying Party, if a Wallet Relying Party Registration Certificate is used that does not match to the same organization of the WRPAC used, when using OpenID4VP presentation.</p>
+<p>Verify that the Wallet warns the user and does not present a credential to a Relying Party without the user's approval, if a Wallet Relying Party Registration Certificate is used that does not match to the same organization of the WRPAC used, when using OpenID4VP presentation.</p>
 <h6 id="references_587">References<a class="headerlink" href="#references_587" title="Link to this section">&para;</a></h6>
 <ul>
 <li>[CIR 2024/2982 amended] Article 3(4)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-COMMON-REQ-RO-13</li>
 <li>[ETSI TS 119 472-2] section 6.3.2.2 OIDFVP-HAIP-COMMON-REQ-RO-13</li>
+<li>[CIR 2024/2982 amended] Annex II WRP-VALIDATION-01</li>
+<li>[CIR 2024/2982 amended] Annex II WRP-VALIDATION-02</li>
+<li>[CIR 2024/2982 amended] Annex II WRP-VALIDATION-03</li>
 <li>[ETSI TS 119 475] section 5.1.3, 5.2.4</li>
 <li>[OpenID4VP] sections 5.1 and 5.11.1</li>
 </ul>
@@ -20814,24 +20853,25 @@ Issuer uses compact serialization of SD-JWT and SD-JWT VC</p>
 <li>contains all required parameters with valid values to request 'default_credential_A'.</li>
 <li>has a valid WRPAC.</li>
 <li>is signed by the Verifier using the private key corresponding to the public key in the valid WRPAC.</li>
-<li>contains a <code>verifier_info</code> property, with the following properties:<ol>
+<li>contains a <code>verifier_info</code> property that is an array containing one object with the following properties:<ol>
 <li>has a <code>format</code> property with the value <code>registration_cert</code>,</li>
 <li>has a <code>data</code> property with as value a string with the base64url encoding of a valid WRPRC, where<ol>
 <li>the WRPRC's <code>sub</code> field has a different value from the WRPAC's <code>organizationIdentifier</code>.</li>
-<li>the WRPRC does not contain a <code>usesIntermediary</code> field.</li>
+<li>the WRPRC does not contain an <code>intermediary</code> field.</li>
 </ol>
 </li>
 </ol>
 </li>
 </ol>
 </li>
+<li>The user heeds the warning and does not approve the request.</li>
 </ol>
 <h6 id="expected-results_587">Expected results<a class="headerlink" href="#expected-results_587" title="Link to this section">&para;</a></h6>
 <ol>
+<li>Wallet warns the user that the Relying Party could not be validated, and does not show the request as successfully validated.</li>
 <li>Wallet does not complete the presentation interaction, and<ol>
-<li>informs, if applicable, the user of not having the requested credential, and</li>
 <li>aborting the interaction with the Verifier, either by<ol>
-<li>responding with an error <code>invalid_request</code>, or</li>
+<li>responding with an error <code>invalid_request</code> or <code>access_denied</code>, or</li>
 <li>responding by returning an error without any details, or</li>
 <li>discontinuing the interaction, e.g. by closing the communication channel, if applicable.</li>
 </ol>

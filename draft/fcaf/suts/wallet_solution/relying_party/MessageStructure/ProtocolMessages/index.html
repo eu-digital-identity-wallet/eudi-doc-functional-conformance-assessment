@@ -1724,7 +1724,7 @@
 </ol>
 <h4 id="test-scenario_2">Test Scenario<a class="headerlink" href="#test-scenario_2" title="Link to this section">&para;</a></h4>
 <ol>
-<li>Verifier sends an Authorization Request containing a Signed Request Object, where the Request Object:<ol>
+<li>Verifier sends an Authorization Request via redirects using a Signed Request Object by reference (<code>request_uri</code> parameter), where the Request Object:<ol>
 <li>contains all minimal required parameters to request 'default_credential_A',</li>
 <li>is valid, including a valid signature,</li>
 <li>has a <code>typ</code> header parameter with an invalid value, that is a value other than <code>oauth-authz-req+jwt</code> or <code>application/oauth-authz-req+jwt</code>.
@@ -1759,7 +1759,7 @@
 </ol>
 <h4 id="test-scenario_3">Test Scenario<a class="headerlink" href="#test-scenario_3" title="Link to this section">&para;</a></h4>
 <ol>
-<li>Verifier sends an Authorization Request containing a Signed Request Object, where the Request Object:<ol>
+<li>Verifier sends an Authorization Request via redirects using a Signed Request Object by reference (<code>request_uri</code> parameter), where the Request Object:<ol>
 <li>contains all minimal required parameters to request 'default_credential_A',</li>
 <li>is valid, including a valid signature,</li>
 <li>has a <code>typ</code> header parameter with the value <code>oauth-authz-req+jwt</code>.</li>

@@ -1685,11 +1685,12 @@
 <li>[CIR 2024/2982 amended] Article 5(1)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-REDIRECTS-02</li>
 <li>[ETSI TS 119 472-2] section 6.4.1 OIDFVP-HAIP-REDIRECTS-02</li>
+<li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-SUPPORT-03</li>
 <li>[HAIP] section 5.1</li>
 <li>[OpenID4VP] section 9</li>
 </ul>
 <h5 id="profile-applicability_1">Profile applicability<a class="headerlink" href="#profile-applicability_1" title="Link to this section">&para;</a></h5>
-<p>Wallet supports to be invoked through the custom URL scheme <code>haip-vp://</code>.</p>
+<p>Wallet supports invocation through the custom URL scheme <code>haip-vp://</code>.</p>
 <h5 id="eudi-wallet-relevancy_1">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_1" title="Link to this section">&para;</a></h5>
 <p>EUDI_generic | EUDI_optional</p>
 <h5 id="technology">Technology<a class="headerlink" href="#technology" title="Link to this section">&para;</a></h5>
@@ -1718,6 +1719,7 @@
 <li>[CIR 2024/2982 amended] Article 5(1)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-REDIRECTS-03</li>
 <li>[ETSI TS 119 472-2] section 6.4.1 OIDFVP-HAIP-REDIRECTS-03</li>
+<li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-SUPPORT-03</li>
 <li>[HAIP] section 5.1</li>
 <li>[OpenID4VP] section 9</li>
 </ul>
@@ -1726,8 +1728,7 @@
 <h5 id="eudi-wallet-relevancy_2">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_2" title="Link to this section">&para;</a></h5>
 <p>EUDI_specific | EUDI_required</p>
 <h5 id="technology_1">Technology<a class="headerlink" href="#technology_1" title="Link to this section">&para;</a></h5>
-<p>Presentation via Redirects
-Wallet supports to be invoked through the custom URL scheme "eu-eaap://".</p>
+<p>Presentation via Redirects</p>
 <h5 id="preconditions_2">Preconditions<a class="headerlink" href="#preconditions_2" title="Link to this section">&para;</a></h5>
 <ol class="precond-alpha">
 <li>The End-user is engaging with a Verifier using a User-agent.</li>
@@ -1750,6 +1751,7 @@ Wallet supports to be invoked through the custom URL scheme "eu-eaap://".</p>
 <h5 id="references_3">References<a class="headerlink" href="#references_3" title="Link to this section">&para;</a></h5>
 <ul>
 <li>[CIR 2024/2982 amended] Article 5(1)</li>
+<li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-SUPPORT-02</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-API-01</li>
 <li>[ETSI TS 119 472-2] section 6.5.1 OIDFVP-HAIP-API-01</li>
 <li>[HAIP] section 5.2</li>
@@ -2535,7 +2537,7 @@ Presentation via Redirects</p>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-05</li>
 <li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
 <li>[HAIP] section 5, 5.3.2</li>
-<li>[OpenID4VP] section 6.1, 6.3, B.3.5</li>
+<li>[OpenID4VP] section 6.1, 6.3, 6.4, 6.4.1, B.3.5</li>
 </ul>
 <h5 id="profile-applicability_26">Profile applicability<a class="headerlink" href="#profile-applicability_26" title="Link to this section">&para;</a></h5>
 <p>None</p>
@@ -2577,7 +2579,7 @@ Presentation via Redirects</p>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-04</li>
 <li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
 <li>[HAIP] section 5, 5.3.1</li>
-<li>[OpenID4VP] section 6.1, 6.3, B.2.3</li>
+<li>[OpenID4VP] section 6.1, 6.3, 6.4, 6.4.1, B.2.3</li>
 </ul>
 <h5 id="profile-applicability_27">Profile applicability<a class="headerlink" href="#profile-applicability_27" title="Link to this section">&para;</a></h5>
 <p>None</p>
@@ -2634,7 +2636,7 @@ Presentation via Redirects</p>
 <ol>
 <li>Verifier sends a request with a valid DCQL query, with a <code>credentials</code> property that is an array containing one object with the following properties:<ol>
 <li>the <code>format</code> property with the value <code>dc+sd-jwt</code>.</li>
-<li>the <code>claims</code> property, as an array with one object containing a <code>path</code> property with as value an array containing one element that is a string with a value that is not a name of any top-level selectively disclosable claim in 'default_credential_A'.</li>
+<li>the <code>claims</code> property, as an array with one object containing a <code>path</code> property with as value an array containing one element that is a string with a value that is not the name of any claim in 'default_credential_A'.</li>
 <li>the <code>meta</code> property, containing a <code>vct_values</code> property with as value an array containing one element that is a string with the verifiable credential type of 'default_credential_A'.</li>
 </ol>
 </li>
@@ -3310,7 +3312,7 @@ Presentation via Redirects</p>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-05</li>
 <li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
-<li>[OpenID4VP] section 7.1</li>
+<li>[OpenID4VP] section 6.4, 6.4.1, 7.1</li>
 </ul>
 <h5 id="profile-applicability_52">Profile applicability<a class="headerlink" href="#profile-applicability_52" title="Link to this section">&para;</a></h5>
 <p>None</p>
@@ -3357,7 +3359,7 @@ Presentation via Redirects</p>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-04</li>
 <li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
-<li>[OpenID4VP] section 7.2</li>
+<li>[OpenID4VP] section 6.4, 6.4.1, 7.2</li>
 </ul>
 <h5 id="profile-applicability_53">Profile applicability<a class="headerlink" href="#profile-applicability_53" title="Link to this section">&para;</a></h5>
 <p>None</p>
@@ -3404,7 +3406,7 @@ Presentation via Redirects</p>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-05</li>
 <li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
-<li>[OpenID4VP] section 7.1</li>
+<li>[OpenID4VP] section 6.4, 6.4.1, 7.1</li>
 </ul>
 <h5 id="profile-applicability_54">Profile applicability<a class="headerlink" href="#profile-applicability_54" title="Link to this section">&para;</a></h5>
 <p>None</p>
@@ -3451,7 +3453,7 @@ Presentation via Redirects</p>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-05</li>
 <li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
-<li>[OpenID4VP] section 7.1</li>
+<li>[OpenID4VP] section 6.4, 6.4.1, 7.1</li>
 </ul>
 <h5 id="profile-applicability_55">Profile applicability<a class="headerlink" href="#profile-applicability_55" title="Link to this section">&para;</a></h5>
 <p>None</p>
@@ -3498,7 +3500,7 @@ Presentation via Redirects</p>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-05</li>
 <li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
-<li>[OpenID4VP] section 7.1</li>
+<li>[OpenID4VP] section 6.4, 6.4.1, 7.1</li>
 </ul>
 <h5 id="profile-applicability_56">Profile applicability<a class="headerlink" href="#profile-applicability_56" title="Link to this section">&para;</a></h5>
 <p>None</p>
@@ -3545,7 +3547,7 @@ Presentation via Redirects</p>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-05</li>
 <li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
-<li>[OpenID4VP] section 7.1</li>
+<li>[OpenID4VP] section 6.4, 6.4.1, 7.1</li>
 </ul>
 <h5 id="profile-applicability_57">Profile applicability<a class="headerlink" href="#profile-applicability_57" title="Link to this section">&para;</a></h5>
 <p>None</p>
@@ -3592,7 +3594,7 @@ Presentation via Redirects</p>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-05</li>
 <li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
-<li>[OpenID4VP] section 7.1</li>
+<li>[OpenID4VP] section 6.4, 6.4.1, 7.1</li>
 </ul>
 <h5 id="profile-applicability_58">Profile applicability<a class="headerlink" href="#profile-applicability_58" title="Link to this section">&para;</a></h5>
 <p>None</p>
@@ -3639,7 +3641,7 @@ Presentation via Redirects</p>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-05</li>
 <li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
-<li>[OpenID4VP] section 7.1</li>
+<li>[OpenID4VP] section 6.4, 6.4.1, 7.1, 8.5</li>
 </ul>
 <h5 id="profile-applicability_59">Profile applicability<a class="headerlink" href="#profile-applicability_59" title="Link to this section">&para;</a></h5>
 <p>None</p>
@@ -3664,7 +3666,6 @@ Presentation via Redirects</p>
 <li>the <code>meta</code> property, containing a <code>vct_values</code> property whose value is an array containing one element that is a string with as value the verifiable credential type of 'default_credential_A'.</li>
 </ol>
 </li>
-<li>Verify the received presentation.</li>
 </ol>
 <h5 id="expected-results_59">Expected results<a class="headerlink" href="#expected-results_59" title="Link to this section">&para;</a></h5>
 <ol>
@@ -3690,7 +3691,7 @@ Presentation via Redirects</p>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-04</li>
 <li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
-<li>[OpenID4VP] section 7.2</li>
+<li>[OpenID4VP] section 6.4, 6.4.1, 7.2, 8.5</li>
 </ul>
 <h5 id="profile-applicability_60">Profile applicability<a class="headerlink" href="#profile-applicability_60" title="Link to this section">&para;</a></h5>
 <p>None</p>
@@ -3715,7 +3716,6 @@ Presentation via Redirects</p>
 <li>the <code>meta</code> property, containing a <code>doctype_value</code> property that is a string with as value the doctype of 'default_credential_A'.</li>
 </ol>
 </li>
-<li>Verify the received presentation.</li>
 </ol>
 <h5 id="expected-results_60">Expected results<a class="headerlink" href="#expected-results_60" title="Link to this section">&para;</a></h5>
 <ol>
@@ -4191,7 +4191,8 @@ Same-device flow</p>
 <ol>
 <li>The Verifier provides an invocation URL for a OID4VP request via redirects using Request Object by reference (i.e. <code>eu-eaap://</code> link), with<ol>
 <li>a valid HTTPS link as value for the <code>request_uri</code> parameter,</li>
-<li>the value <code>get</code> for the <code>request_uri_method</code> parameter.</li>
+<li>the value <code>get</code> for the <code>request_uri_method</code> parameter,</li>
+<li>the <code>client_id</code> parameter with the Client Identifier of the Verifier.</li>
 </ol>
 </li>
 <li>End-user triggers the provided link to be followed.</li>
@@ -4205,7 +4206,7 @@ Same-device flow</p>
 <li>Wallet makes a HTTP request at the Verifier's endpoint, using a TLS connection. The HTTP request:<ol>
 <li>Uses the GET method.</li>
 <li>Has the 'hostname', and 'port-number' if applicable, of the provided <code>request_uri</code> as <code>Host</code> header.</li>
-<li>Requests the 'path' of the <code>request_uri</code>, without a query or fragment part.</li>
+<li>Requests the 'path' and, if present, the 'query' of the <code>request_uri</code>, without a fragment part.</li>
 </ol>
 </li>
 <li>Wallet responds with a presentation of 'default_credential_A'.</li>
@@ -4239,12 +4240,13 @@ Same-device flow</p>
 <ol>
 <li>The Verifier provides an invocation URL for a OID4VP request via redirects using Request Object by reference (i.e. <code>eu-eaap://</code> link), with<ol>
 <li>a valid HTTPS link as value for the <code>request_uri</code> parameter,</li>
-<li>the value <code>post</code> for the <code>request_uri_method</code> parameter.</li>
+<li>the value <code>post</code> for the <code>request_uri_method</code> parameter,</li>
+<li>the <code>client_id</code> parameter with the Client Identifier of the Verifier.</li>
 </ol>
 </li>
 <li>End-user triggers the provided link to be followed.</li>
 <li>Verify the request made to the <code>request_uri</code> endpoint.</li>
-<li>The Verifier responds to the HTTP request at the <code>request_uri</code> endpoint with a valid Signed Request Object requesting 'default_credential_A'.</li>
+<li>The Verifier responds to the HTTP request at the <code>request_uri</code> endpoint with a valid Signed Request Object requesting 'default_credential_A', which contains the <code>wallet_nonce</code> the Wallet sent, if any.</li>
 </ol>
 <h5 id="expected-results_77">Expected results<a class="headerlink" href="#expected-results_77" title="Link to this section">&para;</a></h5>
 <ol>
@@ -4253,7 +4255,7 @@ Same-device flow</p>
 <li>Wallet makes a HTTP request at the Verifier's endpoint, using a TLS connection. The HTTP request:<ol>
 <li>Uses the POST method.</li>
 <li>Has the 'hostname', and 'port-number' if applicable, of the provided <code>request_uri</code> as <code>Host</code> header.</li>
-<li>Requests the 'path' of the <code>request_uri</code>, without a query or fragment part.</li>
+<li>Requests the 'path' and, if present, the 'query' of the <code>request_uri</code>, without a fragment part.</li>
 </ol>
 </li>
 <li>Wallet responds to the request with a presentation of 'default_credential_A'.</li>
@@ -4287,7 +4289,8 @@ Same-device flow</p>
 <ol>
 <li>The Verifier provides an invocation URL for a OID4VP request via redirects using Request Object by reference (i.e. <code>eu-eaap://</code> link), with<ol>
 <li>a valid HTTPS link as value for the <code>request_uri</code> parameter,</li>
-<li>omitting the <code>request_uri_method</code> parameter.</li>
+<li>omitting the <code>request_uri_method</code> parameter,</li>
+<li>the <code>client_id</code> parameter with the Client Identifier of the Verifier.</li>
 </ol>
 </li>
 <li>End-user triggers the provided link to be followed.</li>
@@ -4301,7 +4304,7 @@ Same-device flow</p>
 <li>Wallet makes a HTTP request at the Verifier's endpoint, using a TLS connection. The HTTP request:<ol>
 <li>Uses the GET method.</li>
 <li>Has the 'hostname', and 'port-number' if applicable, of the provided <code>request_uri</code> as <code>Host</code> header.</li>
-<li>Requests the 'path' of the <code>request_uri</code>, without a query or fragment part.</li>
+<li>Requests the 'path' and, if present, the 'query' of the <code>request_uri</code>, without a fragment part.</li>
 </ol>
 </li>
 <li>Wallet responds with a presentation of 'default_credential_A'.</li>
@@ -4320,7 +4323,7 @@ Same-device flow</p>
 <li>[RFC9101] section 5</li>
 </ul>
 <h5 id="profile-applicability_79">Profile applicability<a class="headerlink" href="#profile-applicability_79" title="Link to this section">&para;</a></h5>
-<p>Wallet does not support the Request URI Method <code>post</code></p>
+<p>Wallet does not support the Request URI Method <code>post</code>.</p>
 <h5 id="eudi-wallet-relevancy_79">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_79" title="Link to this section">&para;</a></h5>
 <p>EUDI_generic | EUDI_optional</p>
 <h5 id="technology_29">Technology<a class="headerlink" href="#technology_29" title="Link to this section">&para;</a></h5>
@@ -4335,7 +4338,8 @@ Same-device flow</p>
 <ol>
 <li>The Verifier provides an invocation URL for a OID4VP request via redirects using Request Object by reference (i.e. <code>eu-eaap://</code> link), with<ol>
 <li>a valid HTTPS link as value for the <code>request_uri</code> parameter,</li>
-<li>the value <code>post</code> for the <code>request_uri_method</code> parameter.</li>
+<li>the value <code>post</code> for the <code>request_uri_method</code> parameter,</li>
+<li>the <code>client_id</code> parameter with the Client Identifier of the Verifier.</li>
 </ol>
 </li>
 <li>End-user triggers the provided link to be followed.</li>
@@ -4349,7 +4353,7 @@ Same-device flow</p>
 <li>Wallet makes a HTTP request at the Verifier's endpoint, using a TLS connection. The HTTP request:<ol>
 <li>Uses the GET method.</li>
 <li>Has the 'hostname', and 'port-number' if applicable, of the provided <code>request_uri</code> as <code>Host</code> header.</li>
-<li>Requests the 'path' of the <code>request_uri</code>, without a query or fragment part.</li>
+<li>Requests the 'path' and, if present, the 'query' of the <code>request_uri</code>, without a fragment part.</li>
 </ol>
 </li>
 <li>Wallet responds to the request with a presentation of 'default_credential_A'.</li>
@@ -4383,15 +4387,27 @@ Same-device flow</p>
 <ol>
 <li>The Verifier provides an invocation URL for a OID4VP request via redirects using Request Object by reference (i.e. <code>eu-eaap://</code> link), with<ol>
 <li>a valid HTTPS link as value for the <code>request_uri</code> parameter,</li>
-<li>an invalid value, i.e. anything other than <code>get</code> or <code>post</code>, for the <code>request_uri_method</code> parameter.</li>
+<li>an invalid value, i.e. anything other than <code>get</code> or <code>post</code>, for the <code>request_uri_method</code> parameter,</li>
+<li>the <code>client_id</code> parameter with the Client Identifier of the Verifier.</li>
 </ol>
 </li>
-<li>End-user triggers the provided link to be followed.</li>
+<li>End-user triggers the provided link to be followed.
+    NOTE: If the Wallet requests the Request Object, the Verifier responds at the <code>request_uri</code> endpoint with a valid Signed Request Object requesting 'default_credential_A'.</li>
 </ol>
 <h5 id="expected-results_80">Expected results<a class="headerlink" href="#expected-results_80" title="Link to this section">&para;</a></h5>
 <ol>
 <li>User-agent presents option to End-user to engage presentation.</li>
-<li>The Wallet is invoked and does not engage with the Verifier, i.e. no request is received at the endpoint stated in <code>request_uri</code>, informing the User on the invalid link provided, if applicable.</li>
+<li>The Wallet is invoked and does not complete the presentation interaction, and<ol>
+<li>informs, if applicable, the user of the invalid link provided, and</li>
+<li>aborting the interaction with the Verifier, either by<ol>
+<li>responding with an error <code>invalid_request_uri_method</code>, or</li>
+<li>responding by returning an error without any details, or</li>
+<li>discontinuing the interaction, e.g. by closing the communication channel, if applicable.</li>
+</ol>
+</li>
+<li>if any response is shared to the Verifier, the response does not include a <code>vp_token</code>.</li>
+</ol>
+</li>
 </ol>
 <!-- END INCLUDE -->
 <h4 id="ws_rp_ia_protocolflow_003a">WS_RP_IA_ProtocolFlow_003a<a class="headerlink" href="#ws_rp_ia_protocolflow_003a" title="Link to this section">&para;</a></h4>
@@ -4448,9 +4464,11 @@ Presentation using OpenID4VP</p>
 <ul>
 <li>[CIR 2024/2982 amended] Article 5(1), 5(2)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-SUPPORT-02</li>
+<li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
+<li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-API-01</li>
 <li>[ETSI TS 119 472-2] section 6.5.1 OIDFVP-HAIP-API-01</li>
-<li>[HAIP] section 5.2</li>
+<li>[HAIP] section 5, 5.2</li>
 <li>[OpenID4VP] section 8.5, A.2</li>
 </ul>
 <h5 id="profile-applicability_82">Profile applicability<a class="headerlink" href="#profile-applicability_82" title="Link to this section">&para;</a></h5>

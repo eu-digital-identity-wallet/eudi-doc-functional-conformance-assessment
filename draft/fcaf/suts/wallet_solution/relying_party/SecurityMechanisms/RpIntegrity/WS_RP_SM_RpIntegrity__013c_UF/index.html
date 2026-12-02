@@ -1651,7 +1651,7 @@
 
 <h1 id="ws_rp_sm_rpintegrity_013c_uf">WS_RP_SM_RpIntegrity_013c_UF<a class="headerlink" href="#ws_rp_sm_rpintegrity_013c_uf" title="Link to this section">&para;</a></h1>
 <h2 id="objective">Objective<a class="headerlink" href="#objective" title="Link to this section">&para;</a></h2>
-<p>Verify that the Wallet does not process a signed Request Object, when using OpenID4VP presentation via redirects and Request Object by reference, if the request signature is invalid due to an unacceptable algorithm being used.</p>
+<p>Verify that the Wallet does not process a signed Request Object, when using OpenID4VP presentation via redirects and Request Object by reference, if the request is signed using an algorithm that the Wallet does not support.</p>
 <h2 id="references">References<a class="headerlink" href="#references" title="Link to this section">&para;</a></h2>
 <ul>
 <li>[CIR 2024/2982 amended] Article 3(3)</li>
@@ -1664,12 +1664,11 @@
 <li>[ETSI TS 119 472-2] section 6.4.2 OIDFVP-HAIP-REDIRECTS_RO-01</li>
 <li>[ETSI TS 119 472-2] section 6.4.2 OIDFVP-HAIP-REDIRECTS_RO-02</li>
 <li>[HAIP] section 5.1</li>
-<li>[OpenID4VP] section 5</li>
+<li>[OpenID4VP] section 5, 5.9.3</li>
 <li>[RFC9101] section 6.2</li>
-<li>[ECCG ACM] section 5.2</li>
 </ul>
 <h2 id="profile-applicability">Profile applicability<a class="headerlink" href="#profile-applicability" title="Link to this section">&para;</a></h2>
-<p>None</p>
+<p>Wallet does not support <code>PS384</code> (RSASSA-PSS using SHA-384 and MGF1 with SHA-384) for validating signed presentation requests.</p>
 <h2 id="eudi-wallet-relevancy">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy" title="Link to this section">&para;</a></h2>
 <p>EUDI_generic | EUDI_required</p>
 <h2 id="technology">Technology<a class="headerlink" href="#technology" title="Link to this section">&para;</a></h2>
@@ -1685,7 +1684,7 @@
 <li>Verifier sends a Request Object to the Wallet upon Wallet requesting the Request Object. The Request Object:<ol>
 <li>Contains all required parameters with valid values to request 'default_credential_A'.</li>
 <li>Is signed using the private key corresponding the Verifier's WRPAC.</li>
-<li>Is signed using a <em>not</em> acceptable (not [ECCG ACM] approved) algorithm (e.g. EdDSA).</li>
+<li>Is signed using the <code>PS384</code> algorithm.</li>
 <li>Is in JAR format, which is also a JWT.</li>
 <li>Has a signature of which the signature value is valid.</li>
 </ol>

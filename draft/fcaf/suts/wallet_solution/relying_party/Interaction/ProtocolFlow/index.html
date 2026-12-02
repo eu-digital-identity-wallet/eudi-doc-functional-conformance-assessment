@@ -1744,7 +1744,8 @@ Same-device flow</p>
 <ol>
 <li>The Verifier provides an invocation URL for a OID4VP request via redirects using Request Object by reference (i.e. <code>eu-eaap://</code> link), with<ol>
 <li>a valid HTTPS link as value for the <code>request_uri</code> parameter,</li>
-<li>the value <code>get</code> for the <code>request_uri_method</code> parameter.</li>
+<li>the value <code>get</code> for the <code>request_uri_method</code> parameter,</li>
+<li>the <code>client_id</code> parameter with the Client Identifier of the Verifier.</li>
 </ol>
 </li>
 <li>End-user triggers the provided link to be followed.</li>
@@ -1758,7 +1759,7 @@ Same-device flow</p>
 <li>Wallet makes a HTTP request at the Verifier's endpoint, using a TLS connection. The HTTP request:<ol>
 <li>Uses the GET method.</li>
 <li>Has the 'hostname', and 'port-number' if applicable, of the provided <code>request_uri</code> as <code>Host</code> header.</li>
-<li>Requests the 'path' of the <code>request_uri</code>, without a query or fragment part.</li>
+<li>Requests the 'path' and, if present, the 'query' of the <code>request_uri</code>, without a fragment part.</li>
 </ol>
 </li>
 <li>Wallet responds with a presentation of 'default_credential_A'.</li>
@@ -1792,12 +1793,13 @@ Same-device flow</p>
 <ol>
 <li>The Verifier provides an invocation URL for a OID4VP request via redirects using Request Object by reference (i.e. <code>eu-eaap://</code> link), with<ol>
 <li>a valid HTTPS link as value for the <code>request_uri</code> parameter,</li>
-<li>the value <code>post</code> for the <code>request_uri_method</code> parameter.</li>
+<li>the value <code>post</code> for the <code>request_uri_method</code> parameter,</li>
+<li>the <code>client_id</code> parameter with the Client Identifier of the Verifier.</li>
 </ol>
 </li>
 <li>End-user triggers the provided link to be followed.</li>
 <li>Verify the request made to the <code>request_uri</code> endpoint.</li>
-<li>The Verifier responds to the HTTP request at the <code>request_uri</code> endpoint with a valid Signed Request Object requesting 'default_credential_A'.</li>
+<li>The Verifier responds to the HTTP request at the <code>request_uri</code> endpoint with a valid Signed Request Object requesting 'default_credential_A', which contains the <code>wallet_nonce</code> the Wallet sent, if any.</li>
 </ol>
 <h4 id="expected-results_3">Expected results<a class="headerlink" href="#expected-results_3" title="Link to this section">&para;</a></h4>
 <ol>
@@ -1806,7 +1808,7 @@ Same-device flow</p>
 <li>Wallet makes a HTTP request at the Verifier's endpoint, using a TLS connection. The HTTP request:<ol>
 <li>Uses the POST method.</li>
 <li>Has the 'hostname', and 'port-number' if applicable, of the provided <code>request_uri</code> as <code>Host</code> header.</li>
-<li>Requests the 'path' of the <code>request_uri</code>, without a query or fragment part.</li>
+<li>Requests the 'path' and, if present, the 'query' of the <code>request_uri</code>, without a fragment part.</li>
 </ol>
 </li>
 <li>Wallet responds to the request with a presentation of 'default_credential_A'.</li>
@@ -1840,7 +1842,8 @@ Same-device flow</p>
 <ol>
 <li>The Verifier provides an invocation URL for a OID4VP request via redirects using Request Object by reference (i.e. <code>eu-eaap://</code> link), with<ol>
 <li>a valid HTTPS link as value for the <code>request_uri</code> parameter,</li>
-<li>omitting the <code>request_uri_method</code> parameter.</li>
+<li>omitting the <code>request_uri_method</code> parameter,</li>
+<li>the <code>client_id</code> parameter with the Client Identifier of the Verifier.</li>
 </ol>
 </li>
 <li>End-user triggers the provided link to be followed.</li>
@@ -1854,7 +1857,7 @@ Same-device flow</p>
 <li>Wallet makes a HTTP request at the Verifier's endpoint, using a TLS connection. The HTTP request:<ol>
 <li>Uses the GET method.</li>
 <li>Has the 'hostname', and 'port-number' if applicable, of the provided <code>request_uri</code> as <code>Host</code> header.</li>
-<li>Requests the 'path' of the <code>request_uri</code>, without a query or fragment part.</li>
+<li>Requests the 'path' and, if present, the 'query' of the <code>request_uri</code>, without a fragment part.</li>
 </ol>
 </li>
 <li>Wallet responds with a presentation of 'default_credential_A'.</li>
@@ -1873,7 +1876,7 @@ Same-device flow</p>
 <li>[RFC9101] section 5</li>
 </ul>
 <h4 id="profile-applicability_5">Profile applicability<a class="headerlink" href="#profile-applicability_5" title="Link to this section">&para;</a></h4>
-<p>Wallet does not support the Request URI Method <code>post</code></p>
+<p>Wallet does not support the Request URI Method <code>post</code>.</p>
 <h4 id="eudi-wallet-relevancy_5">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_5" title="Link to this section">&para;</a></h4>
 <p>EUDI_generic | EUDI_optional</p>
 <h4 id="technology_3">Technology<a class="headerlink" href="#technology_3" title="Link to this section">&para;</a></h4>
@@ -1888,7 +1891,8 @@ Same-device flow</p>
 <ol>
 <li>The Verifier provides an invocation URL for a OID4VP request via redirects using Request Object by reference (i.e. <code>eu-eaap://</code> link), with<ol>
 <li>a valid HTTPS link as value for the <code>request_uri</code> parameter,</li>
-<li>the value <code>post</code> for the <code>request_uri_method</code> parameter.</li>
+<li>the value <code>post</code> for the <code>request_uri_method</code> parameter,</li>
+<li>the <code>client_id</code> parameter with the Client Identifier of the Verifier.</li>
 </ol>
 </li>
 <li>End-user triggers the provided link to be followed.</li>
@@ -1902,7 +1906,7 @@ Same-device flow</p>
 <li>Wallet makes a HTTP request at the Verifier's endpoint, using a TLS connection. The HTTP request:<ol>
 <li>Uses the GET method.</li>
 <li>Has the 'hostname', and 'port-number' if applicable, of the provided <code>request_uri</code> as <code>Host</code> header.</li>
-<li>Requests the 'path' of the <code>request_uri</code>, without a query or fragment part.</li>
+<li>Requests the 'path' and, if present, the 'query' of the <code>request_uri</code>, without a fragment part.</li>
 </ol>
 </li>
 <li>Wallet responds to the request with a presentation of 'default_credential_A'.</li>
@@ -1936,15 +1940,27 @@ Same-device flow</p>
 <ol>
 <li>The Verifier provides an invocation URL for a OID4VP request via redirects using Request Object by reference (i.e. <code>eu-eaap://</code> link), with<ol>
 <li>a valid HTTPS link as value for the <code>request_uri</code> parameter,</li>
-<li>an invalid value, i.e. anything other than <code>get</code> or <code>post</code>, for the <code>request_uri_method</code> parameter.</li>
+<li>an invalid value, i.e. anything other than <code>get</code> or <code>post</code>, for the <code>request_uri_method</code> parameter,</li>
+<li>the <code>client_id</code> parameter with the Client Identifier of the Verifier.</li>
 </ol>
 </li>
-<li>End-user triggers the provided link to be followed.</li>
+<li>End-user triggers the provided link to be followed.
+    NOTE: If the Wallet requests the Request Object, the Verifier responds at the <code>request_uri</code> endpoint with a valid Signed Request Object requesting 'default_credential_A'.</li>
 </ol>
 <h4 id="expected-results_6">Expected results<a class="headerlink" href="#expected-results_6" title="Link to this section">&para;</a></h4>
 <ol>
 <li>User-agent presents option to End-user to engage presentation.</li>
-<li>The Wallet is invoked and does not engage with the Verifier, i.e. no request is received at the endpoint stated in <code>request_uri</code>, informing the User on the invalid link provided, if applicable.</li>
+<li>The Wallet is invoked and does not complete the presentation interaction, and<ol>
+<li>informs, if applicable, the user of the invalid link provided, and</li>
+<li>aborting the interaction with the Verifier, either by<ol>
+<li>responding with an error <code>invalid_request_uri_method</code>, or</li>
+<li>responding by returning an error without any details, or</li>
+<li>discontinuing the interaction, e.g. by closing the communication channel, if applicable.</li>
+</ol>
+</li>
+<li>if any response is shared to the Verifier, the response does not include a <code>vp_token</code>.</li>
+</ol>
+</li>
 </ol>
 <!-- END INCLUDE -->
 <h3 id="ws_rp_ia_protocolflow_003a">WS_RP_IA_ProtocolFlow_003a<a class="headerlink" href="#ws_rp_ia_protocolflow_003a" title="Link to this section">&para;</a></h3>
@@ -2001,9 +2017,11 @@ Presentation using OpenID4VP</p>
 <ul>
 <li>[CIR 2024/2982 amended] Article 5(1), 5(2)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-SUPPORT-02</li>
+<li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
+<li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-API-01</li>
 <li>[ETSI TS 119 472-2] section 6.5.1 OIDFVP-HAIP-API-01</li>
-<li>[HAIP] section 5.2</li>
+<li>[HAIP] section 5, 5.2</li>
 <li>[OpenID4VP] section 8.5, A.2</li>
 </ul>
 <h4 id="profile-applicability_8">Profile applicability<a class="headerlink" href="#profile-applicability_8" title="Link to this section">&para;</a></h4>

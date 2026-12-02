@@ -2117,8 +2117,20 @@ These definitions are intentionally logical rather than physical: they describe 
 <td>date</td>
 <td>valid date in the past</td>
 </tr>
+<tr>
+<td><code>attribute_E</code></td>
+<td>array</td>
+<td>at least two elements, each a non-empty string</td>
+</tr>
+<tr>
+<td><code>attribute_F</code></td>
+<td>object</td>
+<td>at least two properties, each with a non-empty string as value</td>
+</tr>
 </tbody>
 </table>
+<p>In the SD-JWT VC variant every Attribute is a top-level claim. <code>attribute_A</code>, <code>attribute_B</code> and <code>attribute_C</code>, each element of <code>attribute_E</code> and each property of <code>attribute_F</code> are selectively disclosable; <code>attribute_E</code> and <code>attribute_F</code> themselves are not.</p>
+<p>The Credential carries status information that refers to a Token Status List: the <code>status</code> claim in the SD-JWT VC variant, and the <code>status</code> element of the MSO in the mdoc variant.</p>
 <h3 id="default_credential_b"><code>default_credential_B</code><a class="headerlink" href="#default_credential_b" title="Link to this section">&para;</a></h3>
 <p>A Credential, specifically an EAA, in both mdoc and SD-JWT VC format, issued by <code>Issuer B</code>. It is of a type distinct from <code>default_credential_A</code>, identified by its own mdoc <code>doctype</code> or SD-JWT VC <code>vct</code>.</p>
 <p>The Credential has at least the following Attributes:</p>
