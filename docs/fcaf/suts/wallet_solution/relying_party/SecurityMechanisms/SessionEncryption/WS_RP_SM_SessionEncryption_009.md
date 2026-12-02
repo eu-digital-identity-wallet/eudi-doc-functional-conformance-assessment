@@ -6,7 +6,9 @@ Verify that a Wallet supporting both A128GCM and A256GCM selects `A256GCM` for t
 
 ## References
 
+- [CIR 2024/2982 amended] Article 5(2)
 - [CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01
+- [CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-02
 - [ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01
 - [ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-02
 - [OpenID4VP] section 8.3

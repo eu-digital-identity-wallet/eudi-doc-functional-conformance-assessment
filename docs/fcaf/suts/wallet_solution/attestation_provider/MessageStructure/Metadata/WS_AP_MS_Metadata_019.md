@@ -6,7 +6,8 @@ When processing an issued SD-JWT VC, verify that the wallet rejects an SD-JWT VC
 
 ## References
 
-- [CIR 2024/2979 amended] Article 8, Annex II
+- [CIR 2024/2979 amended] Article 8
+- [CIR 2024/2979 amended] Annex II EAA-5.2.1.2-01
 - [ETSI TS 119 472-1] clause 5.2.1.2 EAA-5.2.1.2-01
 - [SD-JWT VC] sections 3.2.2.1, 3.2.2.2 and 3.4
 - [RFC9901] sections 7.1 and 7.2

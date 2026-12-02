@@ -6,6 +6,7 @@ Verify that, when encrypting the Authorization Response, the Wallet returns the 
 
 ## References
 
+- [CIR 2024/2982 amended] Article 5(2)
 - [CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01
 - [ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01
 - [OpenID4VP] section 8.3, 8.3.1

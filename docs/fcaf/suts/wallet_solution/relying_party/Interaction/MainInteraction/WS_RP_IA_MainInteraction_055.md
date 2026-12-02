@@ -6,6 +6,8 @@ Verify that the Wallet returns an `invalid_request` Authorization Error Response
 
 ## References
 
+- [CIR 2024/2982 amended] Article 3(3), 5(2)
+- [CIR 2024/2982 amended] Annex II OIDFVP-HAIP-REDIRECTS-01
 - [OpenID4VP] section 8.2, 8.5
 - [HAIP] section 5.1
 - [ETSI TS 119 472-2] section 6.4.1 OIDFVP-HAIP-REDIRECTS-01

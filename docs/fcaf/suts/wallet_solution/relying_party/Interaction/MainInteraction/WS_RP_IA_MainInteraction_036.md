@@ -6,6 +6,7 @@ Test that the `vp_token` parameter returned by the Wallet must be a JSON-encoded
 
 ## References
 
+- [CIR 2024/2982 amended] Article 5(2)
 - [CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01
 - [ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01
 - [OpenID4VP] section 8.1, 8.3

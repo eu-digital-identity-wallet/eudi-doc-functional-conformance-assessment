@@ -6,6 +6,7 @@ When presenting an SD-JWT VC that contains no selectively disclosable claims, ve
 
 ## References
 
+- [CIR 2024/2982 amended] Article 5(2)
 - [CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-05
 - [SD-JWT VC] sections 3.2 and 3.2.2.4
 - [RFC9901] section 4

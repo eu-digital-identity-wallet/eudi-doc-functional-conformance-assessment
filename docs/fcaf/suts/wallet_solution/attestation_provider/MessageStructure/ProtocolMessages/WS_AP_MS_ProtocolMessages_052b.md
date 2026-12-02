@@ -6,6 +6,8 @@ Verify that the Wallet sends a correctly formatted `typ` header of the proof wit
 
 ## References
 
+- [CIR 2024/2982 amended] Article 4(1), 4(3)(b)
+- [CIR 2024/2979 amended] Article 6(2)
 - [CIR 2024/2979 amended] annex Ib TR_KA-3
 - [CIR 2024/2982 amended] Annex I GEN-REQ-4.1-01
 - [ETSI TS 119 472-3] section 4.1 GEN-REQ-4.1-01

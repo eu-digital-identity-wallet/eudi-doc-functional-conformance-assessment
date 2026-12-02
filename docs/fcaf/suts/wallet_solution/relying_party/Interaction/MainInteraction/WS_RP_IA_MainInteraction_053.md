@@ -6,6 +6,7 @@ Verify that the Wallet rejects an Authorization Request that uses `response_mode
 
 ## References
 
+- [CIR 2024/2982 amended] Article 3(3), 5(2)
 - [CIR 2024/2982 amended] Annex II OIDFVP-HAIP-REDIRECTS-01
 - [ETSI TS 119 472-2] section 6.4.1 OIDFVP-HAIP-REDIRECTS-01
 - [OpenID4VP] Sections 8.2, 8.3.1, 8.5

@@ -6,6 +6,7 @@ Verify that the Wallet, when interacting using OpenID4VP, accepts an Authorizati
 
 ## References
 
+- [CIR 2024/2982 amended] Article 3(3)
 - [CIR 2024/2982 amended] Annex II OIDFVP-HAIP-REDIRECTS-01
 - [ETSI TS 119 472-2] section 6.4.1 OIDFVP-HAIP-REDIRECTS-01
 - [OpenID4VP] section 5

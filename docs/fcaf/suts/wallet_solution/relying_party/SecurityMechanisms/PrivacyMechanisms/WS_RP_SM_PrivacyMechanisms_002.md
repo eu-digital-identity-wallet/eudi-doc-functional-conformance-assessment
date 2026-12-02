@@ -6,7 +6,8 @@ When an SD-JWT VC is issued and presented whose `cnf` claim contains a JWK with 
 
 ## References
 
-- [CIR 2024/2979 amended] Article 8, Annex II
+- [CIR 2024/2979 amended] Article 8
+- [CIR 2024/2979 amended] Annex II EAA-5.5-03, EAA-5.5-04
 - [ETSI TS 119 472-1] clause 5.5 EAA-5.5-03, EAA-5.5-04
 - [SD-JWT VC] section 11.3
 - [RFC7517] section 4.6

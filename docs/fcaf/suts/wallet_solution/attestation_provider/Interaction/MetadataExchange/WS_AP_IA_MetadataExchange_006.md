@@ -6,7 +6,8 @@ When processing an SD-JWT VC and retrieving its Type Metadata, verify that the w
 
 ## References
 
-- [CIR 2024/2979 amended] Article 8, Annex II
+- [CIR 2024/2979 amended] Article 8
+- [CIR 2024/2979 amended] Annex II EAA-5.2.1.2-01, EAA-5.2.1.2-02, EAA-5.2.1.2-03
 - [ETSI TS 119 472-1] clause 5.2.1.2 EAA-5.2.1.2-01, EAA-5.2.1.2-02, EAA-5.2.1.2-03
 - [SD-JWT VC] section 6.3.4
 

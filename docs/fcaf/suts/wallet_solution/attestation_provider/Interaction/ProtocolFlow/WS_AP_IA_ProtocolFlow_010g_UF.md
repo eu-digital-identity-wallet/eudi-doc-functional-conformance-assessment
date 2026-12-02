@@ -6,7 +6,8 @@ Verify that the Wallet aborts the transaction, when the `proof_types_supported` 
 
 ## References
 
-- [CIR 2024/2982 amended] Article 4(3)(b)
+- [CIR 2024/2982 amended] Article 4(1), 4(3)(b)
+- [CIR 2024/2979 amended] Article 6(2)
 - [CIR 2024/2979 amended] annex Ib TR_KA-3
 - [CIR 2024/2982 amended] Annex I CRED-REQ-4.6.1.1-01, CRED-REQ-4.6.1.1-02
 - [ETSI TS 119 472-3] section 4.6.1 CRED-REQ-4.6.1.1-01, CRED-REQ-4.6.1.1-02

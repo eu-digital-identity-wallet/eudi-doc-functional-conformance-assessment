@@ -6,7 +6,8 @@ When an SD-JWT VC contains claim values with overly long text and with special c
 
 ## References
 
-- [CIR 2024/2979 amended] Article 8, Annex II
+- [CIR 2024/2979 amended] Article 8
+- [CIR 2024/2979 amended] Annex II EAA-5.1-01
 - [ETSI TS 119 472-1] clause 5.1 EAA-5.1-01
 - [SD-JWT VC] section 10.5
 

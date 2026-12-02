@@ -6,6 +6,7 @@ When an SD-JWT VC is presented to a Verifier, verify that the Issuer signature o
 
 ## References
 
+- [CIR 2024/2982 amended] Article 5(2)
 - [CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-05
 - [HAIP] section 6.1.1
 - [SD-JWT VC] sections 3.4 and 3.5
