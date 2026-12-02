@@ -1651,74 +1651,107 @@
 
 <h1 id="interaction-protocol-flow">Interaction - Protocol Flow<a class="headerlink" href="#interaction-protocol-flow" title="Link to this section">&para;</a></h1>
 <!-- BEGIN INCLUDE ./[A-Z]*.md -->
-<h3 id="ws_rp_ia_protocolflow_001">WS_RP_IA_ProtocolFlow_001<a class="headerlink" href="#ws_rp_ia_protocolflow_001" title="Link to this section">&para;</a></h3>
+<h3 id="ws_rp_ia_protocolflow_002a">WS_RP_IA_ProtocolFlow_002a<a class="headerlink" href="#ws_rp_ia_protocolflow_002a" title="Link to this section">&para;</a></h3>
 <h4 id="objective">Objective<a class="headerlink" href="#objective" title="Link to this section">&para;</a></h4>
-<p>Verify that when the Wallet receives a Request Object via the Request URI flow, it extracts the set of Authorization Request parameters from the Request Object and uses them for further processing.</p>
+<p>Verify that, in the presentation flow via Redirects, the Wallet supports receiving a Signed Authorization Request using JWT-Secured Authorization Request (JAR, [RFC9101]) through the <code>request_uri</code> parameter, when the <code>request_uri_method</code> parameter has value <code>get</code>.</p>
 <h4 id="references">References<a class="headerlink" href="#references" title="Link to this section">&para;</a></h4>
 <ul>
-<li>[OpenID4VP] Section 5.10.1</li>
+<li>[CIR 2024/2982 amended] Article 5(1)</li>
+<li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-REDIRECTS-01</li>
+<li>[ETSI TS 119 472-2] section 6.4.1 OIDFVP-HAIP-REDIRECTS-01</li>
+<li>[HAIP] section 5.1</li>
+<li>[OpenID4VP] section 5, 5.1</li>
+<li>[RFC9101] section 5</li>
 </ul>
 <h4 id="profile-applicability">Profile applicability<a class="headerlink" href="#profile-applicability" title="Link to this section">&para;</a></h4>
 <p>None</p>
 <h4 id="eudi-wallet-relevancy">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy" title="Link to this section">&para;</a></h4>
 <p>EUDI_generic | EUDI_required</p>
+<h4 id="technology">Technology<a class="headerlink" href="#technology" title="Link to this section">&para;</a></h4>
+<p>Presentation via Redirects
+Same-device flow</p>
 <h4 id="preconditions">Preconditions<a class="headerlink" href="#preconditions" title="Link to this section">&para;</a></h4>
-<p>None</p>
+<ol class="precond-alpha">
+<li>Wallet is set to 'default_configuration_1'</li>
+<li>End-user interacts with Verifier using a User-agent.</li>
+</ol>
 <h4 id="test-scenario">Test Scenario<a class="headerlink" href="#test-scenario" title="Link to this section">&para;</a></h4>
 <ol>
-<li>Engage wallet-verifier interaction (e.g. click link / scan QR code).</li>
-<li>Wallet receives an Authorization Request with request_uri_method = post.</li>
-<li>Wallet sends a POST request and receives a Request Object containing all required Authorization Request parameters.</li>
-<li>The Wallet processes the request and sends an Authorization Response to the Verifier.</li>
+<li>The Verifier provides an invocation URL for a OID4VP request via redirects using Request Object by reference (i.e. <code>eu-eaap://</code> link), with<ol>
+<li>a valid HTTPS link as value for the <code>request_uri</code> parameter,</li>
+<li>the value <code>get</code> for the <code>request_uri_method</code> parameter,</li>
+<li>the <code>client_id</code> parameter with the Client Identifier of the Verifier.</li>
+</ol>
+</li>
+<li>End-user triggers the provided link to be followed.</li>
+<li>Verify the request made to the <code>request_uri</code> endpoint.</li>
+<li>The Verifier responds to the HTTP request at the <code>request_uri</code> endpoint with a valid Signed Request Object requesting 'default_credential_A'.</li>
 </ol>
 <h4 id="expected-results">Expected results<a class="headerlink" href="#expected-results" title="Link to this section">&para;</a></h4>
 <ol>
-<li>Wallet-verifier interaction is successfully initiated.</li>
-<li>Wallet successfully receives the Authorization Request.</li>
-<li>Wallet successfully receives the Request Object.</li>
-<li>The Authorization Response sent by the Wallet is consistent with the parameter values from the Request Object.</li>
+<li>User-agent presents an option to the End-user to engage the presentation.</li>
+<li>The Wallet is invoked.</li>
+<li>Wallet makes a HTTP request at the Verifier's endpoint, using a TLS connection. The HTTP request:<ol>
+<li>Uses the GET method.</li>
+<li>Has the 'hostname', and 'port-number' if applicable, of the provided <code>request_uri</code> as <code>Host</code> header.</li>
+<li>Requests the 'path' and, if present, the 'query' of the <code>request_uri</code>, without a fragment part.</li>
+</ol>
+</li>
+<li>Wallet responds with a presentation of 'default_credential_A'.</li>
 </ol>
 <!-- END INCLUDE -->
-<h3 id="ws_rp_ia_protocolflow_002">WS_RP_IA_ProtocolFlow_002<a class="headerlink" href="#ws_rp_ia_protocolflow_002" title="Link to this section">&para;</a></h3>
+<h3 id="ws_rp_ia_protocolflow_002b">WS_RP_IA_ProtocolFlow_002b<a class="headerlink" href="#ws_rp_ia_protocolflow_002b" title="Link to this section">&para;</a></h3>
 <h4 id="objective_1">Objective<a class="headerlink" href="#objective_1" title="Link to this section">&para;</a></h4>
-<p>Verify that, in the presentation flow via Redirects, the Wallet supports receiving a Signed Authorization Request using JWT-Secured Authorization Request (JAR) [RFC9101] with the <code>request_uri</code> parameter.</p>
+<p>Verify that, in the presentation flow via Redirects, a "Request URI method <code>post</code>"-supporting Wallet supports receiving a Signed Authorization Request using JWT-Secured Authorization Request (JAR, [RFC9101]) through the <code>request_uri</code> parameter, when the <code>request_uri_method</code> parameter has value <code>post</code>.</p>
 <h4 id="references_1">References<a class="headerlink" href="#references_1" title="Link to this section">&para;</a></h4>
 <ul>
-<li>[HAIP] Section 5.1</li>
-<li>[RFC9101] Section 5</li>
+<li>[CIR 2024/2982 amended] Article 5(1)</li>
+<li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-REDIRECTS-01</li>
+<li>[ETSI TS 119 472-2] section 6.4.1 OIDFVP-HAIP-REDIRECTS-01</li>
+<li>[HAIP] section 5.1</li>
+<li>[OpenID4VP] section 5, 5.1, 5.10</li>
+<li>[RFC9101] section 5</li>
 </ul>
 <h4 id="profile-applicability_1">Profile applicability<a class="headerlink" href="#profile-applicability_1" title="Link to this section">&para;</a></h4>
-<p>Presentations via Redirects</p>
+<p>Wallet supports the Request URI Method <code>post</code>.</p>
 <h4 id="eudi-wallet-relevancy_1">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_1" title="Link to this section">&para;</a></h4>
-<p>EUDI_generic | EUDI_required</p>
+<p>EUDI_generic | EUDI_optional</p>
+<h4 id="technology_1">Technology<a class="headerlink" href="#technology_1" title="Link to this section">&para;</a></h4>
+<p>Presentation via Redirects
+Same-device flow</p>
 <h4 id="preconditions_1">Preconditions<a class="headerlink" href="#preconditions_1" title="Link to this section">&para;</a></h4>
 <ol class="precond-alpha">
-<li>Signature from authorization request is authentic.</li>
+<li>Wallet is set to 'default_configuration_1'</li>
+<li>End-user interacts with Verifier using a User-agent.</li>
 </ol>
 <h4 id="test-scenario_1">Test Scenario<a class="headerlink" href="#test-scenario_1" title="Link to this section">&para;</a></h4>
 <ol>
-<li>End-user interacts with the Verifier, triggering the Verifier to send a presentation request.</li>
-<li>Verifier sends Signed Authorization Request using JWT-Secured Authorization Request (JAR) [RFC9101] with the <code>request_uri</code> parameter, and signature is authentic.</li>
-<li>Verify if the Wallet obtains the request object from the <code>request_uri</code>.</li>
-<li>Wallet checks signature on the request object.</li>
-<li>Verify if Wallet asks for user consent to present the Credential.</li>
-<li>User gives consent.</li>
-<li>Verify if Wallet answers successfully (presents the Credential) without rejecting transaction.</li>
+<li>The Verifier provides an invocation URL for a OID4VP request via redirects using Request Object by reference (i.e. <code>eu-eaap://</code> link), with<ol>
+<li>a valid HTTPS link as value for the <code>request_uri</code> parameter,</li>
+<li>the value <code>post</code> for the <code>request_uri_method</code> parameter,</li>
+<li>the <code>client_id</code> parameter with the Client Identifier of the Verifier.</li>
+</ol>
+</li>
+<li>End-user triggers the provided link to be followed.</li>
+<li>Verify the request made to the <code>request_uri</code> endpoint.</li>
+<li>The Verifier responds to the HTTP request at the <code>request_uri</code> endpoint with a valid Signed Request Object requesting 'default_credential_A', which contains the <code>wallet_nonce</code> the Wallet sent, if any.</li>
 </ol>
 <h4 id="expected-results_1">Expected results<a class="headerlink" href="#expected-results_1" title="Link to this section">&para;</a></h4>
 <ol>
-<li>This is the case.</li>
-<li>This is the case.</li>
-<li>Wallet obtains the request object from the <code>request_uri</code>.</li>
-<li>Wallet authenticates successfully request object signature.</li>
-<li>Wallet asks for user consent.</li>
-<li>This is the case.</li>
-<li>Wallet answers successfully (presents the Credential) without rejecting transaction.</li>
+<li>User-agent presents an option to the End-user to engage the presentation.</li>
+<li>The Wallet is invoked.</li>
+<li>Wallet makes a HTTP request at the Verifier's endpoint, using a TLS connection. The HTTP request:<ol>
+<li>Uses the POST method.</li>
+<li>Has the 'hostname', and 'port-number' if applicable, of the provided <code>request_uri</code> as <code>Host</code> header.</li>
+<li>Requests the 'path' and, if present, the 'query' of the <code>request_uri</code>, without a fragment part.</li>
+</ol>
+</li>
+<li>Wallet responds to the request with a presentation of 'default_credential_A'.</li>
 </ol>
 <!-- END INCLUDE -->
-<h3 id="ws_rp_ia_protocolflow_002a">WS_RP_IA_ProtocolFlow_002a<a class="headerlink" href="#ws_rp_ia_protocolflow_002a" title="Link to this section">&para;</a></h3>
+<h3 id="ws_rp_ia_protocolflow_002c">WS_RP_IA_ProtocolFlow_002c<a class="headerlink" href="#ws_rp_ia_protocolflow_002c" title="Link to this section">&para;</a></h3>
 <h4 id="objective_2">Objective<a class="headerlink" href="#objective_2" title="Link to this section">&para;</a></h4>
-<p>Verify that, in the presentation flow via Redirects, the Wallet supports receiving a Signed Authorization Request using JWT-Secured Authorization Request (JAR, [RFC9101]) through the <code>request_uri</code> parameter, when the <code>request_uri_method</code> parameter has value <code>get</code>.</p>
+<p>Verify that, in the presentation flow via Redirects, the Wallet supports receiving a Signed Authorization Request using JWT-Secured Authorization Request (JAR, [RFC9101]) through the <code>request_uri</code> parameter, when the <code>request_uri_method</code> parameter is omitted.</p>
 <h4 id="references_2">References<a class="headerlink" href="#references_2" title="Link to this section">&para;</a></h4>
 <ul>
 <li>[CIR 2024/2982 amended] Article 5(1)</li>
@@ -1732,7 +1765,7 @@
 <p>None</p>
 <h4 id="eudi-wallet-relevancy_2">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_2" title="Link to this section">&para;</a></h4>
 <p>EUDI_generic | EUDI_required</p>
-<h4 id="technology">Technology<a class="headerlink" href="#technology" title="Link to this section">&para;</a></h4>
+<h4 id="technology_2">Technology<a class="headerlink" href="#technology_2" title="Link to this section">&para;</a></h4>
 <p>Presentation via Redirects
 Same-device flow</p>
 <h4 id="preconditions_2">Preconditions<a class="headerlink" href="#preconditions_2" title="Link to this section">&para;</a></h4>
@@ -1744,7 +1777,7 @@ Same-device flow</p>
 <ol>
 <li>The Verifier provides an invocation URL for a OID4VP request via redirects using Request Object by reference (i.e. <code>eu-eaap://</code> link), with<ol>
 <li>a valid HTTPS link as value for the <code>request_uri</code> parameter,</li>
-<li>the value <code>get</code> for the <code>request_uri_method</code> parameter,</li>
+<li>omitting the <code>request_uri_method</code> parameter,</li>
 <li>the <code>client_id</code> parameter with the Client Identifier of the Verifier.</li>
 </ol>
 </li>
@@ -1765,23 +1798,23 @@ Same-device flow</p>
 <li>Wallet responds with a presentation of 'default_credential_A'.</li>
 </ol>
 <!-- END INCLUDE -->
-<h3 id="ws_rp_ia_protocolflow_002b">WS_RP_IA_ProtocolFlow_002b<a class="headerlink" href="#ws_rp_ia_protocolflow_002b" title="Link to this section">&para;</a></h3>
+<h3 id="ws_rp_ia_protocolflow_002d">WS_RP_IA_ProtocolFlow_002d<a class="headerlink" href="#ws_rp_ia_protocolflow_002d" title="Link to this section">&para;</a></h3>
 <h4 id="objective_3">Objective<a class="headerlink" href="#objective_3" title="Link to this section">&para;</a></h4>
-<p>Verify that, in the presentation flow via Redirects, a "Request URI method <code>post</code>"-supporting Wallet supports receiving a Signed Authorization Request using JWT-Secured Authorization Request (JAR, [RFC9101]) through the <code>request_uri</code> parameter, when the <code>request_uri_method</code> parameter has value <code>post</code>.</p>
+<p>Verify that, in the presentation flow via Redirects, a non-"Request URI method <code>post</code>"-supporting Wallet supports receiving a Signed Authorization Request using JWT-Secured Authorization Request (JAR, [RFC9101]) through the <code>request_uri</code> parameter, when the <code>request_uri_method</code> parameter has value <code>post</code>.</p>
 <h4 id="references_3">References<a class="headerlink" href="#references_3" title="Link to this section">&para;</a></h4>
 <ul>
 <li>[CIR 2024/2982 amended] Article 5(1)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-REDIRECTS-01</li>
 <li>[ETSI TS 119 472-2] section 6.4.1 OIDFVP-HAIP-REDIRECTS-01</li>
 <li>[HAIP] section 5.1</li>
-<li>[OpenID4VP] section 5, 5.1, 5.10</li>
+<li>[OpenID4VP] section 5, 5.1</li>
 <li>[RFC9101] section 5</li>
 </ul>
 <h4 id="profile-applicability_3">Profile applicability<a class="headerlink" href="#profile-applicability_3" title="Link to this section">&para;</a></h4>
-<p>Wallet supports the Request URI Method <code>post</code>.</p>
+<p>Wallet does not support the Request URI Method <code>post</code>.</p>
 <h4 id="eudi-wallet-relevancy_3">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_3" title="Link to this section">&para;</a></h4>
 <p>EUDI_generic | EUDI_optional</p>
-<h4 id="technology_1">Technology<a class="headerlink" href="#technology_1" title="Link to this section">&para;</a></h4>
+<h4 id="technology_3">Technology<a class="headerlink" href="#technology_3" title="Link to this section">&para;</a></h4>
 <p>Presentation via Redirects
 Same-device flow</p>
 <h4 id="preconditions_3">Preconditions<a class="headerlink" href="#preconditions_3" title="Link to this section">&para;</a></h4>
@@ -1799,107 +1832,9 @@ Same-device flow</p>
 </li>
 <li>End-user triggers the provided link to be followed.</li>
 <li>Verify the request made to the <code>request_uri</code> endpoint.</li>
-<li>The Verifier responds to the HTTP request at the <code>request_uri</code> endpoint with a valid Signed Request Object requesting 'default_credential_A', which contains the <code>wallet_nonce</code> the Wallet sent, if any.</li>
+<li>The Verifier responds to the HTTP request at the <code>request_uri</code> endpoint with a valid Signed Request Object requesting 'default_credential_A'.</li>
 </ol>
 <h4 id="expected-results_3">Expected results<a class="headerlink" href="#expected-results_3" title="Link to this section">&para;</a></h4>
-<ol>
-<li>User-agent presents an option to the End-user to engage the presentation.</li>
-<li>The Wallet is invoked.</li>
-<li>Wallet makes a HTTP request at the Verifier's endpoint, using a TLS connection. The HTTP request:<ol>
-<li>Uses the POST method.</li>
-<li>Has the 'hostname', and 'port-number' if applicable, of the provided <code>request_uri</code> as <code>Host</code> header.</li>
-<li>Requests the 'path' and, if present, the 'query' of the <code>request_uri</code>, without a fragment part.</li>
-</ol>
-</li>
-<li>Wallet responds to the request with a presentation of 'default_credential_A'.</li>
-</ol>
-<!-- END INCLUDE -->
-<h3 id="ws_rp_ia_protocolflow_002c">WS_RP_IA_ProtocolFlow_002c<a class="headerlink" href="#ws_rp_ia_protocolflow_002c" title="Link to this section">&para;</a></h3>
-<h4 id="objective_4">Objective<a class="headerlink" href="#objective_4" title="Link to this section">&para;</a></h4>
-<p>Verify that, in the presentation flow via Redirects, the Wallet supports receiving a Signed Authorization Request using JWT-Secured Authorization Request (JAR, [RFC9101]) through the <code>request_uri</code> parameter, when the <code>request_uri_method</code> parameter is omitted.</p>
-<h4 id="references_4">References<a class="headerlink" href="#references_4" title="Link to this section">&para;</a></h4>
-<ul>
-<li>[CIR 2024/2982 amended] Article 5(1)</li>
-<li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-REDIRECTS-01</li>
-<li>[ETSI TS 119 472-2] section 6.4.1 OIDFVP-HAIP-REDIRECTS-01</li>
-<li>[HAIP] section 5.1</li>
-<li>[OpenID4VP] section 5, 5.1</li>
-<li>[RFC9101] section 5</li>
-</ul>
-<h4 id="profile-applicability_4">Profile applicability<a class="headerlink" href="#profile-applicability_4" title="Link to this section">&para;</a></h4>
-<p>None</p>
-<h4 id="eudi-wallet-relevancy_4">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_4" title="Link to this section">&para;</a></h4>
-<p>EUDI_generic | EUDI_required</p>
-<h4 id="technology_2">Technology<a class="headerlink" href="#technology_2" title="Link to this section">&para;</a></h4>
-<p>Presentation via Redirects
-Same-device flow</p>
-<h4 id="preconditions_4">Preconditions<a class="headerlink" href="#preconditions_4" title="Link to this section">&para;</a></h4>
-<ol class="precond-alpha">
-<li>Wallet is set to 'default_configuration_1'</li>
-<li>End-user interacts with Verifier using a User-agent.</li>
-</ol>
-<h4 id="test-scenario_4">Test Scenario<a class="headerlink" href="#test-scenario_4" title="Link to this section">&para;</a></h4>
-<ol>
-<li>The Verifier provides an invocation URL for a OID4VP request via redirects using Request Object by reference (i.e. <code>eu-eaap://</code> link), with<ol>
-<li>a valid HTTPS link as value for the <code>request_uri</code> parameter,</li>
-<li>omitting the <code>request_uri_method</code> parameter,</li>
-<li>the <code>client_id</code> parameter with the Client Identifier of the Verifier.</li>
-</ol>
-</li>
-<li>End-user triggers the provided link to be followed.</li>
-<li>Verify the request made to the <code>request_uri</code> endpoint.</li>
-<li>The Verifier responds to the HTTP request at the <code>request_uri</code> endpoint with a valid Signed Request Object requesting 'default_credential_A'.</li>
-</ol>
-<h4 id="expected-results_4">Expected results<a class="headerlink" href="#expected-results_4" title="Link to this section">&para;</a></h4>
-<ol>
-<li>User-agent presents an option to the End-user to engage the presentation.</li>
-<li>The Wallet is invoked.</li>
-<li>Wallet makes a HTTP request at the Verifier's endpoint, using a TLS connection. The HTTP request:<ol>
-<li>Uses the GET method.</li>
-<li>Has the 'hostname', and 'port-number' if applicable, of the provided <code>request_uri</code> as <code>Host</code> header.</li>
-<li>Requests the 'path' and, if present, the 'query' of the <code>request_uri</code>, without a fragment part.</li>
-</ol>
-</li>
-<li>Wallet responds with a presentation of 'default_credential_A'.</li>
-</ol>
-<!-- END INCLUDE -->
-<h3 id="ws_rp_ia_protocolflow_002d">WS_RP_IA_ProtocolFlow_002d<a class="headerlink" href="#ws_rp_ia_protocolflow_002d" title="Link to this section">&para;</a></h3>
-<h4 id="objective_5">Objective<a class="headerlink" href="#objective_5" title="Link to this section">&para;</a></h4>
-<p>Verify that, in the presentation flow via Redirects, a non-"Request URI method <code>post</code>"-supporting Wallet supports receiving a Signed Authorization Request using JWT-Secured Authorization Request (JAR, [RFC9101]) through the <code>request_uri</code> parameter, when the <code>request_uri_method</code> parameter has value <code>post</code>.</p>
-<h4 id="references_5">References<a class="headerlink" href="#references_5" title="Link to this section">&para;</a></h4>
-<ul>
-<li>[CIR 2024/2982 amended] Article 5(1)</li>
-<li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-REDIRECTS-01</li>
-<li>[ETSI TS 119 472-2] section 6.4.1 OIDFVP-HAIP-REDIRECTS-01</li>
-<li>[HAIP] section 5.1</li>
-<li>[OpenID4VP] section 5, 5.1</li>
-<li>[RFC9101] section 5</li>
-</ul>
-<h4 id="profile-applicability_5">Profile applicability<a class="headerlink" href="#profile-applicability_5" title="Link to this section">&para;</a></h4>
-<p>Wallet does not support the Request URI Method <code>post</code>.</p>
-<h4 id="eudi-wallet-relevancy_5">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_5" title="Link to this section">&para;</a></h4>
-<p>EUDI_generic | EUDI_optional</p>
-<h4 id="technology_3">Technology<a class="headerlink" href="#technology_3" title="Link to this section">&para;</a></h4>
-<p>Presentation via Redirects
-Same-device flow</p>
-<h4 id="preconditions_5">Preconditions<a class="headerlink" href="#preconditions_5" title="Link to this section">&para;</a></h4>
-<ol class="precond-alpha">
-<li>Wallet is set to 'default_configuration_1'</li>
-<li>End-user interacts with Verifier using a User-agent.</li>
-</ol>
-<h4 id="test-scenario_5">Test Scenario<a class="headerlink" href="#test-scenario_5" title="Link to this section">&para;</a></h4>
-<ol>
-<li>The Verifier provides an invocation URL for a OID4VP request via redirects using Request Object by reference (i.e. <code>eu-eaap://</code> link), with<ol>
-<li>a valid HTTPS link as value for the <code>request_uri</code> parameter,</li>
-<li>the value <code>post</code> for the <code>request_uri_method</code> parameter,</li>
-<li>the <code>client_id</code> parameter with the Client Identifier of the Verifier.</li>
-</ol>
-</li>
-<li>End-user triggers the provided link to be followed.</li>
-<li>Verify the request made to the <code>request_uri</code> endpoint.</li>
-<li>The Verifier responds to the HTTP request at the <code>request_uri</code> endpoint with a valid Signed Request Object requesting 'default_credential_A'.</li>
-</ol>
-<h4 id="expected-results_5">Expected results<a class="headerlink" href="#expected-results_5" title="Link to this section">&para;</a></h4>
 <ol>
 <li>User-agent presents an option to the End-user to engage the presentation.</li>
 <li>The Wallet is invoked.</li>
@@ -1913,9 +1848,9 @@ Same-device flow</p>
 </ol>
 <!-- END INCLUDE -->
 <h3 id="ws_rp_ia_protocolflow_002e_uf">WS_RP_IA_ProtocolFlow_002e_UF<a class="headerlink" href="#ws_rp_ia_protocolflow_002e_uf" title="Link to this section">&para;</a></h3>
-<h4 id="objective_6">Objective<a class="headerlink" href="#objective_6" title="Link to this section">&para;</a></h4>
+<h4 id="objective_4">Objective<a class="headerlink" href="#objective_4" title="Link to this section">&para;</a></h4>
 <p>Verify that, in the presentation flow via Redirects, the Wallet rejects receiving a Signed Authorization Request using JWT-Secured Authorization Request (JAR, [RFC9101]) through the <code>request_uri</code> parameter, when the <code>request_uri_method</code> parameter has an invalid value.</p>
-<h4 id="references_6">References<a class="headerlink" href="#references_6" title="Link to this section">&para;</a></h4>
+<h4 id="references_4">References<a class="headerlink" href="#references_4" title="Link to this section">&para;</a></h4>
 <ul>
 <li>[CIR 2024/2982 amended] Article 3(3)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-REDIRECTS-01</li>
@@ -1924,19 +1859,19 @@ Same-device flow</p>
 <li>[OpenID4VP] section 5, 5.1, 8.5</li>
 <li>[RFC9101] section 5</li>
 </ul>
-<h4 id="profile-applicability_6">Profile applicability<a class="headerlink" href="#profile-applicability_6" title="Link to this section">&para;</a></h4>
+<h4 id="profile-applicability_4">Profile applicability<a class="headerlink" href="#profile-applicability_4" title="Link to this section">&para;</a></h4>
 <p>Wallet supports the Request URI Method <code>post</code>.</p>
-<h4 id="eudi-wallet-relevancy_6">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_6" title="Link to this section">&para;</a></h4>
+<h4 id="eudi-wallet-relevancy_4">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_4" title="Link to this section">&para;</a></h4>
 <p>EUDI_generic | EUDI_required</p>
 <h4 id="technology_4">Technology<a class="headerlink" href="#technology_4" title="Link to this section">&para;</a></h4>
 <p>Presentation via Redirects
 Same-device flow</p>
-<h4 id="preconditions_6">Preconditions<a class="headerlink" href="#preconditions_6" title="Link to this section">&para;</a></h4>
+<h4 id="preconditions_4">Preconditions<a class="headerlink" href="#preconditions_4" title="Link to this section">&para;</a></h4>
 <ol class="precond-alpha">
 <li>Wallet is set to 'default_configuration_1'</li>
 <li>End-user interacts with Verifier using a User-agent.</li>
 </ol>
-<h4 id="test-scenario_6">Test Scenario<a class="headerlink" href="#test-scenario_6" title="Link to this section">&para;</a></h4>
+<h4 id="test-scenario_4">Test Scenario<a class="headerlink" href="#test-scenario_4" title="Link to this section">&para;</a></h4>
 <ol>
 <li>The Verifier provides an invocation URL for a OID4VP request via redirects using Request Object by reference (i.e. <code>eu-eaap://</code> link), with<ol>
 <li>a valid HTTPS link as value for the <code>request_uri</code> parameter,</li>
@@ -1947,7 +1882,7 @@ Same-device flow</p>
 <li>End-user triggers the provided link to be followed.
     NOTE: If the Wallet requests the Request Object, the Verifier responds at the <code>request_uri</code> endpoint with a valid Signed Request Object requesting 'default_credential_A'.</li>
 </ol>
-<h4 id="expected-results_6">Expected results<a class="headerlink" href="#expected-results_6" title="Link to this section">&para;</a></h4>
+<h4 id="expected-results_4">Expected results<a class="headerlink" href="#expected-results_4" title="Link to this section">&para;</a></h4>
 <ol>
 <li>User-agent presents option to End-user to engage presentation.</li>
 <li>The Wallet is invoked and does not complete the presentation interaction, and<ol>
@@ -1964,9 +1899,9 @@ Same-device flow</p>
 </ol>
 <!-- END INCLUDE -->
 <h3 id="ws_rp_ia_protocolflow_003a">WS_RP_IA_ProtocolFlow_003a<a class="headerlink" href="#ws_rp_ia_protocolflow_003a" title="Link to this section">&para;</a></h3>
-<h4 id="objective_7">Objective<a class="headerlink" href="#objective_7" title="Link to this section">&para;</a></h4>
+<h4 id="objective_5">Objective<a class="headerlink" href="#objective_5" title="Link to this section">&para;</a></h4>
 <p>Verify that the Wallet, in the presentation flow via DC API using OpenID4VP, supports the Response mode <code>dc_api.jwt</code>.</p>
-<h4 id="references_7">References<a class="headerlink" href="#references_7" title="Link to this section">&para;</a></h4>
+<h4 id="references_5">References<a class="headerlink" href="#references_5" title="Link to this section">&para;</a></h4>
 <ul>
 <li>[CIR 2024/2982 amended] Article 5(1), 5(2)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-SUPPORT-02</li>
@@ -1975,19 +1910,19 @@ Same-device flow</p>
 <li>[HAIP] section 5.2</li>
 <li>[OpenID4VP] section 8.3, A.2</li>
 </ul>
-<h4 id="profile-applicability_7">Profile applicability<a class="headerlink" href="#profile-applicability_7" title="Link to this section">&para;</a></h4>
+<h4 id="profile-applicability_5">Profile applicability<a class="headerlink" href="#profile-applicability_5" title="Link to this section">&para;</a></h4>
 <p>None</p>
-<h4 id="eudi-wallet-relevancy_7">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_7" title="Link to this section">&para;</a></h4>
+<h4 id="eudi-wallet-relevancy_5">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_5" title="Link to this section">&para;</a></h4>
 <p>EUDI_generic | EUDI_required</p>
 <h4 id="technology_5">Technology<a class="headerlink" href="#technology_5" title="Link to this section">&para;</a></h4>
 <p>Presentation via the W3C Digital Credentials API or equivalent platform API.
 Presentation using OpenID4VP</p>
-<h4 id="preconditions_7">Preconditions<a class="headerlink" href="#preconditions_7" title="Link to this section">&para;</a></h4>
+<h4 id="preconditions_5">Preconditions<a class="headerlink" href="#preconditions_5" title="Link to this section">&para;</a></h4>
 <ol class="precond-alpha">
 <li>Wallet is set to 'default_configuration_1'</li>
 <li>End-user interacts with Verifier using a User-agent.</li>
 </ol>
-<h4 id="test-scenario_7">Test Scenario<a class="headerlink" href="#test-scenario_7" title="Link to this section">&para;</a></h4>
+<h4 id="test-scenario_5">Test Scenario<a class="headerlink" href="#test-scenario_5" title="Link to this section">&para;</a></h4>
 <ol>
 <li>The Verifier provides a OpenID4VP Request Object to the User-agent for usage with the W3C DC API or equivalent platform API, where the Request Object:<ol>
 <li>is requesting presentation of <code>default_credential_A</code>,</li>
@@ -1999,7 +1934,7 @@ Presentation using OpenID4VP</p>
 <li>End-user triggers the mediating API to initiate the provided Request Object.</li>
 <li>Verify the Authorization Response received.</li>
 </ol>
-<h4 id="expected-results_7">Expected results<a class="headerlink" href="#expected-results_7" title="Link to this section">&para;</a></h4>
+<h4 id="expected-results_5">Expected results<a class="headerlink" href="#expected-results_5" title="Link to this section">&para;</a></h4>
 <ol>
 <li>User-agent presents option to End-user to engage presentation.</li>
 <li>The Wallet is invoked.</li>
@@ -2010,10 +1945,10 @@ Presentation using OpenID4VP</p>
 <li>Note: validation of the encrypted JWT itself as Authorization Response, is done in other test cases.</li>
 </ul>
 <!-- END INCLUDE -->
-<h3 id="ws_rp_ia_protocolflow_003b">WS_RP_IA_ProtocolFlow_003b<a class="headerlink" href="#ws_rp_ia_protocolflow_003b" title="Link to this section">&para;</a></h3>
-<h4 id="objective_8">Objective<a class="headerlink" href="#objective_8" title="Link to this section">&para;</a></h4>
+<h3 id="ws_rp_ia_protocolflow_003b_uf">WS_RP_IA_ProtocolFlow_003b_UF<a class="headerlink" href="#ws_rp_ia_protocolflow_003b_uf" title="Link to this section">&para;</a></h3>
+<h4 id="objective_6">Objective<a class="headerlink" href="#objective_6" title="Link to this section">&para;</a></h4>
 <p>Verify that the Wallet, in the presentation flow via DC API using OpenID4VP, does not provide a response with the Response mode <code>dc_api</code>.</p>
-<h4 id="references_8">References<a class="headerlink" href="#references_8" title="Link to this section">&para;</a></h4>
+<h4 id="references_6">References<a class="headerlink" href="#references_6" title="Link to this section">&para;</a></h4>
 <ul>
 <li>[CIR 2024/2982 amended] Article 5(1), 5(2)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-SUPPORT-02</li>
@@ -2024,19 +1959,19 @@ Presentation using OpenID4VP</p>
 <li>[HAIP] section 5, 5.2</li>
 <li>[OpenID4VP] section 8.5, A.2</li>
 </ul>
-<h4 id="profile-applicability_8">Profile applicability<a class="headerlink" href="#profile-applicability_8" title="Link to this section">&para;</a></h4>
+<h4 id="profile-applicability_6">Profile applicability<a class="headerlink" href="#profile-applicability_6" title="Link to this section">&para;</a></h4>
 <p>None</p>
-<h4 id="eudi-wallet-relevancy_8">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_8" title="Link to this section">&para;</a></h4>
+<h4 id="eudi-wallet-relevancy_6">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_6" title="Link to this section">&para;</a></h4>
 <p>EUDI_generic | EUDI_required</p>
 <h4 id="technology_6">Technology<a class="headerlink" href="#technology_6" title="Link to this section">&para;</a></h4>
 <p>Presentation via the W3C Digital Credentials API or equivalent platform API.
 Presentation using OpenID4VP</p>
-<h4 id="preconditions_8">Preconditions<a class="headerlink" href="#preconditions_8" title="Link to this section">&para;</a></h4>
+<h4 id="preconditions_6">Preconditions<a class="headerlink" href="#preconditions_6" title="Link to this section">&para;</a></h4>
 <ol class="precond-alpha">
 <li>Wallet is set to 'default_configuration_1'</li>
 <li>End-user interacts with Verifier using a User-agent.</li>
 </ol>
-<h4 id="test-scenario_8">Test Scenario<a class="headerlink" href="#test-scenario_8" title="Link to this section">&para;</a></h4>
+<h4 id="test-scenario_6">Test Scenario<a class="headerlink" href="#test-scenario_6" title="Link to this section">&para;</a></h4>
 <ol>
 <li>The Verifier provides a OpenID4VP Request Object to the User-agent for usage with the W3C DC API or equivalent platform API, where the Request Object:<ol>
 <li>is requesting presentation of <code>default_credential_A</code>,</li>
@@ -2048,7 +1983,7 @@ Presentation using OpenID4VP</p>
 <li>End-user triggers the mediating API to initiate the provided Request Object.</li>
 <li>Verify the Authorization Response received.</li>
 </ol>
-<h4 id="expected-results_8">Expected results<a class="headerlink" href="#expected-results_8" title="Link to this section">&para;</a></h4>
+<h4 id="expected-results_6">Expected results<a class="headerlink" href="#expected-results_6" title="Link to this section">&para;</a></h4>
 <ol>
 <li>User-agent presents option to End-user to engage presentation.</li>
 <li>The Wallet is invoked.</li>
@@ -2063,6 +1998,71 @@ Presentation using OpenID4VP</p>
 <li>if any response is shared to the Verifier, the response does not include a <code>vp_token</code>.</li>
 </ol>
 </li>
+</ol>
+<!-- END INCLUDE -->
+<h3 id="ws_rp_ia_protocolflow_001">WS_RP_IA_ProtocolFlow_001<a class="headerlink" href="#ws_rp_ia_protocolflow_001" title="Link to this section">&para;</a></h3>
+<h4 id="objective_7">Objective<a class="headerlink" href="#objective_7" title="Link to this section">&para;</a></h4>
+<p>Verify that when the Wallet receives a Request Object via the Request URI flow, it extracts the set of Authorization Request parameters from the Request Object and uses them for further processing.</p>
+<h4 id="references_7">References<a class="headerlink" href="#references_7" title="Link to this section">&para;</a></h4>
+<ul>
+<li>[OpenID4VP] Section 5.10.1</li>
+</ul>
+<h4 id="profile-applicability_7">Profile applicability<a class="headerlink" href="#profile-applicability_7" title="Link to this section">&para;</a></h4>
+<p>None</p>
+<h4 id="eudi-wallet-relevancy_7">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_7" title="Link to this section">&para;</a></h4>
+<p>EUDI_generic | EUDI_required</p>
+<h4 id="preconditions_7">Preconditions<a class="headerlink" href="#preconditions_7" title="Link to this section">&para;</a></h4>
+<p>None</p>
+<h4 id="test-scenario_7">Test Scenario<a class="headerlink" href="#test-scenario_7" title="Link to this section">&para;</a></h4>
+<ol>
+<li>Engage wallet-verifier interaction (e.g. click link / scan QR code).</li>
+<li>Wallet receives an Authorization Request with request_uri_method = post.</li>
+<li>Wallet sends a POST request and receives a Request Object containing all required Authorization Request parameters.</li>
+<li>The Wallet processes the request and sends an Authorization Response to the Verifier.</li>
+</ol>
+<h4 id="expected-results_7">Expected results<a class="headerlink" href="#expected-results_7" title="Link to this section">&para;</a></h4>
+<ol>
+<li>Wallet-verifier interaction is successfully initiated.</li>
+<li>Wallet successfully receives the Authorization Request.</li>
+<li>Wallet successfully receives the Request Object.</li>
+<li>The Authorization Response sent by the Wallet is consistent with the parameter values from the Request Object.</li>
+</ol>
+<!-- END INCLUDE -->
+<h3 id="ws_rp_ia_protocolflow_002">WS_RP_IA_ProtocolFlow_002<a class="headerlink" href="#ws_rp_ia_protocolflow_002" title="Link to this section">&para;</a></h3>
+<h4 id="objective_8">Objective<a class="headerlink" href="#objective_8" title="Link to this section">&para;</a></h4>
+<p>Verify that, in the presentation flow via Redirects, the Wallet supports receiving a Signed Authorization Request using JWT-Secured Authorization Request (JAR) [RFC9101] with the <code>request_uri</code> parameter.</p>
+<h4 id="references_8">References<a class="headerlink" href="#references_8" title="Link to this section">&para;</a></h4>
+<ul>
+<li>[HAIP] Section 5.1</li>
+<li>[RFC9101] Section 5</li>
+</ul>
+<h4 id="profile-applicability_8">Profile applicability<a class="headerlink" href="#profile-applicability_8" title="Link to this section">&para;</a></h4>
+<p>Presentations via Redirects</p>
+<h4 id="eudi-wallet-relevancy_8">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_8" title="Link to this section">&para;</a></h4>
+<p>EUDI_generic | EUDI_required</p>
+<h4 id="preconditions_8">Preconditions<a class="headerlink" href="#preconditions_8" title="Link to this section">&para;</a></h4>
+<ol class="precond-alpha">
+<li>Signature from authorization request is authentic.</li>
+</ol>
+<h4 id="test-scenario_8">Test Scenario<a class="headerlink" href="#test-scenario_8" title="Link to this section">&para;</a></h4>
+<ol>
+<li>End-user interacts with the Verifier, triggering the Verifier to send a presentation request.</li>
+<li>Verifier sends Signed Authorization Request using JWT-Secured Authorization Request (JAR) [RFC9101] with the <code>request_uri</code> parameter, and signature is authentic.</li>
+<li>Verify if the Wallet obtains the request object from the <code>request_uri</code>.</li>
+<li>Wallet checks signature on the request object.</li>
+<li>Verify if Wallet asks for user consent to present the Credential.</li>
+<li>User gives consent.</li>
+<li>Verify if Wallet answers successfully (presents the Credential) without rejecting transaction.</li>
+</ol>
+<h4 id="expected-results_8">Expected results<a class="headerlink" href="#expected-results_8" title="Link to this section">&para;</a></h4>
+<ol>
+<li>This is the case.</li>
+<li>This is the case.</li>
+<li>Wallet obtains the request object from the <code>request_uri</code>.</li>
+<li>Wallet authenticates successfully request object signature.</li>
+<li>Wallet asks for user consent.</li>
+<li>This is the case.</li>
+<li>Wallet answers successfully (presents the Credential) without rejecting transaction.</li>
 </ol>
 <!-- END INCLUDE -->
 

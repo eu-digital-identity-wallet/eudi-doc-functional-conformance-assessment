@@ -1686,10 +1686,220 @@ Encrypted response ('direct_post.jwt')</p>
 <li>The Wallet's Authorization Response contains a <code>response</code> parameter that is an unsigned, encrypted JWT: a single JWE in compact serialization (five base64url parts) whose plaintext, once decrypted, is a JSON object carrying the Authorization Response parameters (e.g. <code>vp_token</code>). The response is not a signed JWT (no JWS wrapping).</li>
 </ol>
 <!-- END INCLUDE -->
-<h3 id="ws_rp_sm_sessionencryption_002">WS_RP_SM_SessionEncryption_002<a class="headerlink" href="#ws_rp_sm_sessionencryption_002" title="Link to this section">&para;</a></h3>
+<h3 id="ws_rp_sm_sessionencryption_001a">WS_RP_SM_SessionEncryption_001a<a class="headerlink" href="#ws_rp_sm_sessionencryption_001a" title="Link to this section">&para;</a></h3>
 <h4 id="objective_1">Objective<a class="headerlink" href="#objective_1" title="Link to this section">&para;</a></h4>
-<p>Verify that the Wallet does not produce an encrypted response when the Verifier's selected encryption JWK lacks the required <code>alg</code> parameter, returning an error or discontinuing the interaction.</p>
+<p>Verify that the Wallet correctly serializes an encrypted Authorization Response (JWE compact serialization), when presenting (a) credential(s) using OpenID4VP.</p>
 <h4 id="references_1">References<a class="headerlink" href="#references_1" title="Link to this section">&para;</a></h4>
+<ul>
+<li>[CIR 2024/2982 amended] Article 5(2)</li>
+<li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
+<li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
+<li>[HAIP] section 5</li>
+<li>[OpenID4VP] section 8.3</li>
+<li>[RFC7519] section 3</li>
+<li>[RFC7516] section 7.1</li>
+</ul>
+<h4 id="profile-applicability_1">Profile applicability<a class="headerlink" href="#profile-applicability_1" title="Link to this section">&para;</a></h4>
+<p>None</p>
+<h4 id="eudi-wallet-relevancy_1">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_1" title="Link to this section">&para;</a></h4>
+<p>EUDI_generic | EUDI_required</p>
+<h4 id="preconditions_1">Preconditions<a class="headerlink" href="#preconditions_1" title="Link to this section">&para;</a></h4>
+<ol class="precond-alpha">
+<li>Wallet is set to 'default_configuration_1'</li>
+<li>Wallet and Verifier are engaged, and a presentation using OpenID4VP has been triggered.</li>
+<li>The Verifier shared an ephemeral key as part of the Authorization Request.</li>
+<li>The Wallet successfully transmitted an Authorization Response to the Verifier in response to the Authorization Request.</li>
+</ol>
+<h4 id="test-scenario_1">Test Scenario<a class="headerlink" href="#test-scenario_1" title="Link to this section">&para;</a></h4>
+<ol>
+<li>For the Authorization Response, perform all Shared_JWT_JWE test cases.</li>
+</ol>
+<h4 id="expected-results_1">Expected results<a class="headerlink" href="#expected-results_1" title="Link to this section">&para;</a></h4>
+<ol>
+<li>All test cases pass.</li>
+</ol>
+<!-- END INCLUDE -->
+<h3 id="ws_rp_sm_sessionencryption_001b">WS_RP_SM_SessionEncryption_001b<a class="headerlink" href="#ws_rp_sm_sessionencryption_001b" title="Link to this section">&para;</a></h3>
+<h4 id="objective_2">Objective<a class="headerlink" href="#objective_2" title="Link to this section">&para;</a></h4>
+<p>Verify that the Wallet encrypts the Authorization Response using an appropriate encryption algorithm, when presenting (a) credential(s) using OpenID4VP.</p>
+<h4 id="references_2">References<a class="headerlink" href="#references_2" title="Link to this section">&para;</a></h4>
+<ul>
+<li>[CIR 2024/2982 amended] Article 5(2)</li>
+<li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
+<li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
+<li>[HAIP] section 5</li>
+<li>[OpenID4VP] section 8.3</li>
+<li>[RFC7516] section 4.1.2</li>
+<li>[RFC7518] section 5.1, 5.3</li>
+</ul>
+<h4 id="profile-applicability_2">Profile applicability<a class="headerlink" href="#profile-applicability_2" title="Link to this section">&para;</a></h4>
+<p>None</p>
+<h4 id="eudi-wallet-relevancy_2">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_2" title="Link to this section">&para;</a></h4>
+<p>EUDI_generic | EUDI_required</p>
+<h4 id="preconditions_2">Preconditions<a class="headerlink" href="#preconditions_2" title="Link to this section">&para;</a></h4>
+<ol class="precond-alpha">
+<li>Wallet is set to 'default_configuration_1'</li>
+<li>Wallet and Verifier are engaged, and a presentation using OpenID4VP has been triggered.</li>
+<li>The Verifier shared an ephemeral key as part of the Authorization Request: its <code>client_metadata</code> <code>jwks</code> provides a single encryption key with <code>kty</code> <code>EC</code>, <code>crv</code> <code>P-256</code>, <code>use</code> <code>enc</code>, <code>alg</code> <code>ECDH-ES</code>, and a unique <code>kid</code>, and its <code>client_metadata</code> lists both <code>A128GCM</code> and <code>A256GCM</code> in <code>encrypted_response_enc_values_supported</code>.</li>
+<li>The Wallet successfully transmitted an Authorization Response to the Verifier in response to the Authorization Request.</li>
+<li>The Wallet provided a correctly serialized encrypted Authorization Response.</li>
+</ol>
+<h4 id="test-scenario_2">Test Scenario<a class="headerlink" href="#test-scenario_2" title="Link to this section">&para;</a></h4>
+<ol>
+<li>Verify the encryption algorithm used for encrypting the encrypted Authorization Response.</li>
+</ol>
+<h4 id="expected-results_2">Expected results<a class="headerlink" href="#expected-results_2" title="Link to this section">&para;</a></h4>
+<ol>
+<li>The algorithm for the content encryption (JWE's <code>enc</code>) is either <code>A256GCM</code> or <code>A128GCM</code>.</li>
+</ol>
+<!-- END INCLUDE -->
+<h3 id="ws_rp_sm_sessionencryption_001c">WS_RP_SM_SessionEncryption_001c<a class="headerlink" href="#ws_rp_sm_sessionencryption_001c" title="Link to this section">&para;</a></h3>
+<h4 id="objective_3">Objective<a class="headerlink" href="#objective_3" title="Link to this section">&para;</a></h4>
+<p>Verify that the Wallet encrypts the Authorization Response using an appropriate algorithm to encrypt or determine the value of the CEK, when presenting (a) credential(s) using OpenID4VP.</p>
+<h4 id="references_3">References<a class="headerlink" href="#references_3" title="Link to this section">&para;</a></h4>
+<ul>
+<li>[CIR 2024/2982 amended] Article 5(2)</li>
+<li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
+<li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
+<li>[HAIP] section 5</li>
+<li>[OpenID4VP] section 8.3</li>
+<li>[RFC7516] section 4.1.1</li>
+<li>[RFC7518] section 4.1</li>
+</ul>
+<h4 id="profile-applicability_3">Profile applicability<a class="headerlink" href="#profile-applicability_3" title="Link to this section">&para;</a></h4>
+<p>None</p>
+<h4 id="eudi-wallet-relevancy_3">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_3" title="Link to this section">&para;</a></h4>
+<p>EUDI_generic | EUDI_required</p>
+<h4 id="preconditions_3">Preconditions<a class="headerlink" href="#preconditions_3" title="Link to this section">&para;</a></h4>
+<ol class="precond-alpha">
+<li>Wallet is set to 'default_configuration_1'</li>
+<li>Wallet and Verifier are engaged, and a presentation using OpenID4VP has been triggered.</li>
+<li>The Verifier shared an ephemeral key as part of the Authorization Request: its <code>client_metadata</code> <code>jwks</code> provides a single encryption key with <code>kty</code> <code>EC</code>, <code>crv</code> <code>P-256</code>, <code>use</code> <code>enc</code>, <code>alg</code> <code>ECDH-ES</code>, and a unique <code>kid</code>, and its <code>client_metadata</code> lists both <code>A128GCM</code> and <code>A256GCM</code> in <code>encrypted_response_enc_values_supported</code>.</li>
+<li>The Wallet successfully transmitted an Authorization Response to the Verifier in response to the Authorization Request.</li>
+<li>The Wallet provided a correctly serialized encrypted Authorization Response.</li>
+</ol>
+<h4 id="test-scenario_3">Test Scenario<a class="headerlink" href="#test-scenario_3" title="Link to this section">&para;</a></h4>
+<ol>
+<li>Verify the algorithm used to encrypt or determine the value of the CEK of the encrypted Authorization Response is appropriate.</li>
+</ol>
+<h4 id="expected-results_3">Expected results<a class="headerlink" href="#expected-results_3" title="Link to this section">&para;</a></h4>
+<ol>
+<li>The JWE <code>alg</code> header parameter has the value <code>ECDH-ES</code> and equals the value of the <code>alg</code> property of the selected Verifier JWK.</li>
+</ol>
+<!-- END INCLUDE -->
+<h3 id="ws_rp_sm_sessionencryption_001d">WS_RP_SM_SessionEncryption_001d<a class="headerlink" href="#ws_rp_sm_sessionencryption_001d" title="Link to this section">&para;</a></h3>
+<h4 id="objective_4">Objective<a class="headerlink" href="#objective_4" title="Link to this section">&para;</a></h4>
+<p>Verify that the Wallet encrypts the Authorization Response using an appropriate encryption curve, when presenting (a) credential(s) using OpenID4VP.</p>
+<h4 id="references_4">References<a class="headerlink" href="#references_4" title="Link to this section">&para;</a></h4>
+<ul>
+<li>[CIR 2024/2982 amended] Article 5(2)</li>
+<li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
+<li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
+<li>[HAIP] section 5</li>
+<li>[OpenID4VP] section 8.3</li>
+<li>[RFC7518] section 4.6.1.1, 6.2.1.1</li>
+</ul>
+<h4 id="profile-applicability_4">Profile applicability<a class="headerlink" href="#profile-applicability_4" title="Link to this section">&para;</a></h4>
+<p>None</p>
+<h4 id="eudi-wallet-relevancy_4">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_4" title="Link to this section">&para;</a></h4>
+<p>EUDI_generic | EUDI_required</p>
+<h4 id="preconditions_4">Preconditions<a class="headerlink" href="#preconditions_4" title="Link to this section">&para;</a></h4>
+<ol class="precond-alpha">
+<li>Wallet is set to 'default_configuration_1'</li>
+<li>Wallet and Verifier are engaged, and a presentation using OpenID4VP has been triggered.</li>
+<li>The Verifier shared an ephemeral key as part of the Authorization Request: its <code>client_metadata</code> <code>jwks</code> provides a single encryption key with <code>kty</code> <code>EC</code>, <code>crv</code> <code>P-256</code>, <code>use</code> <code>enc</code>, <code>alg</code> <code>ECDH-ES</code>, and a unique <code>kid</code>, and its <code>client_metadata</code> lists both <code>A128GCM</code> and <code>A256GCM</code> in <code>encrypted_response_enc_values_supported</code>.</li>
+<li>The Wallet successfully transmitted an Authorization Response to the Verifier in response to the Authorization Request.</li>
+<li>The Wallet provided a correctly serialized encrypted Authorization Response.</li>
+<li>The Wallet uses an appropriate algorithm to encrypt or determine the value of the CEK of the encrypted Authorization Response.</li>
+</ol>
+<h4 id="test-scenario_4">Test Scenario<a class="headerlink" href="#test-scenario_4" title="Link to this section">&para;</a></h4>
+<ol>
+<li>Verify the <code>epk</code> header parameter of the encrypted Authorization Response.</li>
+</ol>
+<h4 id="expected-results_4">Expected results<a class="headerlink" href="#expected-results_4" title="Link to this section">&para;</a></h4>
+<ol>
+<li>The JWE header contains the ephemeral public key (<code>epk</code>) on curve <code>P-256</code>.</li>
+</ol>
+<!-- END INCLUDE -->
+<h3 id="ws_rp_sm_sessionencryption_001e">WS_RP_SM_SessionEncryption_001e<a class="headerlink" href="#ws_rp_sm_sessionencryption_001e" title="Link to this section">&para;</a></h3>
+<h4 id="objective_5">Objective<a class="headerlink" href="#objective_5" title="Link to this section">&para;</a></h4>
+<p>Verify that the encrypted Authorization Response from the Wallet can be decrypted, when presenting (a) credential(s) using OpenID4VP.</p>
+<h4 id="references_5">References<a class="headerlink" href="#references_5" title="Link to this section">&para;</a></h4>
+<ul>
+<li>[CIR 2024/2982 amended] Article 5(2)</li>
+<li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
+<li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
+<li>[HAIP] section 5</li>
+<li>[OpenID4VP] section 8.3</li>
+<li>[RFC7516] section 5.2</li>
+<li>[RFC7518] section 4.6, 5.3</li>
+</ul>
+<h4 id="profile-applicability_5">Profile applicability<a class="headerlink" href="#profile-applicability_5" title="Link to this section">&para;</a></h4>
+<p>None</p>
+<h4 id="eudi-wallet-relevancy_5">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_5" title="Link to this section">&para;</a></h4>
+<p>EUDI_generic | EUDI_required</p>
+<h4 id="preconditions_5">Preconditions<a class="headerlink" href="#preconditions_5" title="Link to this section">&para;</a></h4>
+<ol class="precond-alpha">
+<li>Wallet is set to 'default_configuration_1'</li>
+<li>Wallet and Verifier are engaged, and a presentation using OpenID4VP has been triggered.</li>
+<li>The Verifier provided an ephemeral key as part of (client metadata of) the Authorization Request: its <code>client_metadata</code> <code>jwks</code> provides a single encryption key with <code>kty</code> <code>EC</code>, <code>crv</code> <code>P-256</code>, <code>use</code> <code>enc</code>, <code>alg</code> <code>ECDH-ES</code>, and a unique <code>kid</code>, and its <code>client_metadata</code> lists both <code>A128GCM</code> and <code>A256GCM</code> in <code>encrypted_response_enc_values_supported</code>.</li>
+<li>The Wallet successfully transmitted an Authorization Response to the Verifier in response to the Authorization Request.</li>
+<li>The Wallet provided a correctly serialized encrypted Authorization Response.</li>
+<li>The Wallet uses an appropriate algorithm to encrypt or determine the value of the CEK of the encrypted Authorization Response.</li>
+<li>The JWE header of the encrypted Authorization Response contains the ephemeral public key (<code>epk</code>) on curve <code>P-256</code>.</li>
+<li>The Wallet uses an appropriate encryption algorithm for encryption of the encrypted Authorization Response.</li>
+</ol>
+<h4 id="test-scenario_5">Test Scenario<a class="headerlink" href="#test-scenario_5" title="Link to this section">&para;</a></h4>
+<ol>
+<li>Verify the encrypted Authorization Response can be decrypted.</li>
+</ol>
+<h4 id="expected-results_5">Expected results<a class="headerlink" href="#expected-results_5" title="Link to this section">&para;</a></h4>
+<ol>
+<li>The Authorization Response can be decrypted, using the ephemeral key of the Authorization Request.</li>
+</ol>
+<!-- END INCLUDE -->
+<h3 id="ws_rp_sm_sessionencryption_001f">WS_RP_SM_SessionEncryption_001f<a class="headerlink" href="#ws_rp_sm_sessionencryption_001f" title="Link to this section">&para;</a></h3>
+<h4 id="objective_6">Objective<a class="headerlink" href="#objective_6" title="Link to this section">&para;</a></h4>
+<p>Verify that the decrypted Authorization Response of the Wallet is valid JSON, when presenting (a) credential(s) using OpenID4VP.</p>
+<h4 id="references_6">References<a class="headerlink" href="#references_6" title="Link to this section">&para;</a></h4>
+<ul>
+<li>[CIR 2024/2982 amended] Article 5(2)</li>
+<li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
+<li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
+<li>[HAIP] section 5</li>
+<li>[OpenID4VP] section 8.3</li>
+<li>[RFC7519]</li>
+</ul>
+<h4 id="profile-applicability_6">Profile applicability<a class="headerlink" href="#profile-applicability_6" title="Link to this section">&para;</a></h4>
+<p>None</p>
+<h4 id="eudi-wallet-relevancy_6">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_6" title="Link to this section">&para;</a></h4>
+<p>EUDI_generic | EUDI_required</p>
+<h4 id="preconditions_6">Preconditions<a class="headerlink" href="#preconditions_6" title="Link to this section">&para;</a></h4>
+<ol class="precond-alpha">
+<li>Wallet is set to 'default_configuration_1'</li>
+<li>Wallet and Verifier are engaged, and a presentation using OpenID4VP has been triggered.</li>
+<li>The Verifier shared an ephemeral key as part of the Authorization Request.</li>
+<li>The Wallet successfully transmitted an Authorization Response to the Verifier in response to the Authorization Request.</li>
+<li>The Authorization Response is a correctly serialized encrypted Authorization Response.</li>
+<li>The Authorization Response can be decrypted.</li>
+</ol>
+<h4 id="test-scenario_6">Test Scenario<a class="headerlink" href="#test-scenario_6" title="Link to this section">&para;</a></h4>
+<ol>
+<li>Perform all Shared_JSON test cases on the decrypted Authorization Response.</li>
+</ol>
+<h4 id="expected-results_6">Expected results<a class="headerlink" href="#expected-results_6" title="Link to this section">&para;</a></h4>
+<ol>
+<li>All test cases pass.</li>
+</ol>
+<h4 id="comments">Comments<a class="headerlink" href="#comments" title="Link to this section">&para;</a></h4>
+<ul>
+<li>The contents of the Authorization Response JWT are verified in MessageStructure ProtocolMessages tests.</li>
+</ul>
+<!-- END INCLUDE -->
+<h3 id="ws_rp_sm_sessionencryption_002">WS_RP_SM_SessionEncryption_002<a class="headerlink" href="#ws_rp_sm_sessionencryption_002" title="Link to this section">&para;</a></h3>
+<h4 id="objective_7">Objective<a class="headerlink" href="#objective_7" title="Link to this section">&para;</a></h4>
+<p>Verify that the Wallet does not produce an encrypted response when the Verifier's selected encryption JWK lacks the required <code>alg</code> parameter, returning an error or discontinuing the interaction.</p>
+<h4 id="references_7">References<a class="headerlink" href="#references_7" title="Link to this section">&para;</a></h4>
 <ul>
 <li>[CIR 2024/2982 amended] Article 3(3), 5(2)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
@@ -1698,31 +1908,31 @@ Encrypted response ('direct_post.jwt')</p>
 <li>[HAIP] section 5</li>
 <li>[RFC6749] section 4.1.2.1</li>
 </ul>
-<h4 id="profile-applicability_1">Profile applicability<a class="headerlink" href="#profile-applicability_1" title="Link to this section">&para;</a></h4>
+<h4 id="profile-applicability_7">Profile applicability<a class="headerlink" href="#profile-applicability_7" title="Link to this section">&para;</a></h4>
 <p>None</p>
-<h4 id="eudi-wallet-relevancy_1">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_1" title="Link to this section">&para;</a></h4>
+<h4 id="eudi-wallet-relevancy_7">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_7" title="Link to this section">&para;</a></h4>
 <p>EUDI_generic | EUDI_required</p>
 <h4 id="technology_1">Technology<a class="headerlink" href="#technology_1" title="Link to this section">&para;</a></h4>
 <p>Presentation using OpenID4VP
 Encrypted response ('direct_post.jwt')</p>
-<h4 id="preconditions_1">Preconditions<a class="headerlink" href="#preconditions_1" title="Link to this section">&para;</a></h4>
+<h4 id="preconditions_7">Preconditions<a class="headerlink" href="#preconditions_7" title="Link to this section">&para;</a></h4>
 <ol class="precond-alpha">
 <li>Wallet is set to <code>default_configuration_1</code>.</li>
 <li>Wallet and Verifier are engaged, and a presentation using OpenID4VP has been initiated.</li>
 </ol>
-<h4 id="test-scenario_1">Test Scenario<a class="headerlink" href="#test-scenario_1" title="Link to this section">&para;</a></h4>
+<h4 id="test-scenario_7">Test Scenario<a class="headerlink" href="#test-scenario_7" title="Link to this section">&para;</a></h4>
 <ol>
 <li>The Verifier sends an Authorization Request with <code>response_mode</code> set to <code>direct_post.jwt</code>, whose <code>client_metadata</code> <code>jwks</code> contains a single encryption key with no <code>alg</code> parameter.</li>
 </ol>
-<h4 id="expected-results_1">Expected results<a class="headerlink" href="#expected-results_1" title="Link to this section">&para;</a></h4>
+<h4 id="expected-results_7">Expected results<a class="headerlink" href="#expected-results_7" title="Link to this section">&para;</a></h4>
 <ol>
 <li>The Wallet does not send an encrypted Authorization Response; instead it either answers with an error with details (<code>invalid_request</code>), answers with an error without providing details, or discontinues the interaction.</li>
 </ol>
 <!-- END INCLUDE -->
 <h3 id="ws_rp_sm_sessionencryption_005">WS_RP_SM_SessionEncryption_005<a class="headerlink" href="#ws_rp_sm_sessionencryption_005" title="Link to this section">&para;</a></h3>
-<h4 id="objective_2">Objective<a class="headerlink" href="#objective_2" title="Link to this section">&para;</a></h4>
+<h4 id="objective_8">Objective<a class="headerlink" href="#objective_8" title="Link to this section">&para;</a></h4>
 <p>Verify that the JWE <code>alg</code> header of the Wallet's encrypted Authorization Response equals the <code>alg</code> of the selected Verifier JWK, here <code>ECDH-ES</code> with a key on the P-256 curve.</p>
-<h4 id="references_2">References<a class="headerlink" href="#references_2" title="Link to this section">&para;</a></h4>
+<h4 id="references_8">References<a class="headerlink" href="#references_8" title="Link to this section">&para;</a></h4>
 <ul>
 <li>[CIR 2024/2982 amended] Article 5(2)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
@@ -1736,24 +1946,24 @@ Encrypted response ('direct_post.jwt')</p>
 <li>[RFC7516] section 4.1.1</li>
 <li>[RFC7518] sections 4.6, 6.2.1.1</li>
 </ul>
-<h4 id="profile-applicability_2">Profile applicability<a class="headerlink" href="#profile-applicability_2" title="Link to this section">&para;</a></h4>
+<h4 id="profile-applicability_8">Profile applicability<a class="headerlink" href="#profile-applicability_8" title="Link to this section">&para;</a></h4>
 <p>None</p>
-<h4 id="eudi-wallet-relevancy_2">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_2" title="Link to this section">&para;</a></h4>
+<h4 id="eudi-wallet-relevancy_8">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_8" title="Link to this section">&para;</a></h4>
 <p>EUDI_generic | EUDI_required</p>
 <h4 id="technology_2">Technology<a class="headerlink" href="#technology_2" title="Link to this section">&para;</a></h4>
 <p>Presentation using OpenID4VP
 Encrypted response ('direct_post.jwt')</p>
-<h4 id="preconditions_2">Preconditions<a class="headerlink" href="#preconditions_2" title="Link to this section">&para;</a></h4>
+<h4 id="preconditions_8">Preconditions<a class="headerlink" href="#preconditions_8" title="Link to this section">&para;</a></h4>
 <ol class="precond-alpha">
 <li>Wallet is set to <code>default_configuration_1</code>.</li>
 <li>Wallet and Verifier are engaged, and a presentation using OpenID4VP has been initiated.</li>
 <li>The Verifier's <code>client_metadata</code> <code>jwks</code> provides a single encryption key with <code>kty</code> <code>EC</code>, <code>crv</code> <code>P-256</code>, <code>use</code> <code>enc</code>, <code>alg</code> <code>ECDH-ES</code>, and a unique <code>kid</code> (Key ID).</li>
 </ol>
-<h4 id="test-scenario_2">Test Scenario<a class="headerlink" href="#test-scenario_2" title="Link to this section">&para;</a></h4>
+<h4 id="test-scenario_8">Test Scenario<a class="headerlink" href="#test-scenario_8" title="Link to this section">&para;</a></h4>
 <ol>
 <li>The Verifier sends an Authorization Request with <code>response_mode</code> set to <code>direct_post.jwt</code> requesting 'default_credential_A'.</li>
 </ol>
-<h4 id="expected-results_2">Expected results<a class="headerlink" href="#expected-results_2" title="Link to this section">&para;</a></h4>
+<h4 id="expected-results_8">Expected results<a class="headerlink" href="#expected-results_8" title="Link to this section">&para;</a></h4>
 <ol>
 <li>The Wallet's encrypted Authorization Response is a JWE whose header <code>alg</code> value is <code>ECDH-ES</code> (equal to the <code>alg</code> of the selected JWK).<ol>
 <li>The JWE header contains the ephemeral public key (<code>epk</code>) on curve <code>P-256</code>.</li>
@@ -1763,9 +1973,9 @@ Encrypted response ('direct_post.jwt')</p>
 </ol>
 <!-- END INCLUDE -->
 <h3 id="ws_rp_sm_sessionencryption_006">WS_RP_SM_SessionEncryption_006<a class="headerlink" href="#ws_rp_sm_sessionencryption_006" title="Link to this section">&para;</a></h3>
-<h4 id="objective_3">Objective<a class="headerlink" href="#objective_3" title="Link to this section">&para;</a></h4>
+<h4 id="objective_9">Objective<a class="headerlink" href="#objective_9" title="Link to this section">&para;</a></h4>
 <p>Verify that the Wallet returns an error or discontinues the interaction when the Verifier's <code>client_metadata</code> provides one <code>P-256</code> key whose <code>alg</code> is not a JWE key management <code>alg</code> (e.g. <code>ES256</code>).</p>
-<h4 id="references_3">References<a class="headerlink" href="#references_3" title="Link to this section">&para;</a></h4>
+<h4 id="references_9">References<a class="headerlink" href="#references_9" title="Link to this section">&para;</a></h4>
 <ul>
 <li>[CIR 2024/2982 amended] Article 3(3), 5(2)</li>
 <li>[HAIP] section 5</li>
@@ -1779,31 +1989,31 @@ Encrypted response ('direct_post.jwt')</p>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-COMMON-REQ-RO-19</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-COMMON-REQ-RO-20</li>
 </ul>
-<h4 id="profile-applicability_3">Profile applicability<a class="headerlink" href="#profile-applicability_3" title="Link to this section">&para;</a></h4>
+<h4 id="profile-applicability_9">Profile applicability<a class="headerlink" href="#profile-applicability_9" title="Link to this section">&para;</a></h4>
 <p>None</p>
-<h4 id="eudi-wallet-relevancy_3">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_3" title="Link to this section">&para;</a></h4>
+<h4 id="eudi-wallet-relevancy_9">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_9" title="Link to this section">&para;</a></h4>
 <p>EUDI_generic | EUDI_required</p>
 <h4 id="technology_3">Technology<a class="headerlink" href="#technology_3" title="Link to this section">&para;</a></h4>
 <p>Presentation using OpenID4VP
 Encrypted response ('direct_post.jwt')</p>
-<h4 id="preconditions_3">Preconditions<a class="headerlink" href="#preconditions_3" title="Link to this section">&para;</a></h4>
+<h4 id="preconditions_9">Preconditions<a class="headerlink" href="#preconditions_9" title="Link to this section">&para;</a></h4>
 <ol class="precond-alpha">
 <li>Wallet is set to <code>default_configuration_1</code>.</li>
 <li>Wallet and Verifier are engaged, and a presentation using OpenID4VP has been initiated.</li>
 </ol>
-<h4 id="test-scenario_3">Test Scenario<a class="headerlink" href="#test-scenario_3" title="Link to this section">&para;</a></h4>
+<h4 id="test-scenario_9">Test Scenario<a class="headerlink" href="#test-scenario_9" title="Link to this section">&para;</a></h4>
 <ol>
 <li>The Verifier sends an Authorization Request with <code>response_mode</code> set to <code>direct_post.jwt</code>, whose <code>client_metadata</code> <code>jwks</code> contains one <code>P-256</code> key whose <code>alg</code> is not a JWE key management <code>alg</code> (e.g. <code>ES256</code>).</li>
 </ol>
-<h4 id="expected-results_3">Expected results<a class="headerlink" href="#expected-results_3" title="Link to this section">&para;</a></h4>
+<h4 id="expected-results_9">Expected results<a class="headerlink" href="#expected-results_9" title="Link to this section">&para;</a></h4>
 <ol>
 <li>The Wallet does not send an encrypted Authorization Response; instead it either answers with an error with details, answers with an error without providing details, or discontinues the interaction.</li>
 </ol>
 <!-- END INCLUDE -->
 <h3 id="ws_rp_sm_sessionencryption_007">WS_RP_SM_SessionEncryption_007<a class="headerlink" href="#ws_rp_sm_sessionencryption_007" title="Link to this section">&para;</a></h3>
-<h4 id="objective_4">Objective<a class="headerlink" href="#objective_4" title="Link to this section">&para;</a></h4>
+<h4 id="objective_10">Objective<a class="headerlink" href="#objective_10" title="Link to this section">&para;</a></h4>
 <p>Verify that a Wallet supporting A128GCM sets the JWE <code>enc</code> header of its encrypted Authorization Response to <code>A128GCM</code>.</p>
-<h4 id="references_4">References<a class="headerlink" href="#references_4" title="Link to this section">&para;</a></h4>
+<h4 id="references_10">References<a class="headerlink" href="#references_10" title="Link to this section">&para;</a></h4>
 <ul>
 <li>[CIR 2024/2982 amended] Article 5(2)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
@@ -1812,33 +2022,33 @@ Encrypted response ('direct_post.jwt')</p>
 <li>[HAIP] section 5</li>
 <li>[RFC7516] section 4.1.2</li>
 </ul>
-<h4 id="profile-applicability_4">Profile applicability<a class="headerlink" href="#profile-applicability_4" title="Link to this section">&para;</a></h4>
+<h4 id="profile-applicability_10">Profile applicability<a class="headerlink" href="#profile-applicability_10" title="Link to this section">&para;</a></h4>
 <p>Wallet supports <code>A128GCM</code> as the JWE <code>enc</code> of encrypted Authorization Responses.
 Wallet does not support <code>A256GCM</code> as the JWE <code>enc</code> of encrypted Authorization Responses.</p>
-<h4 id="eudi-wallet-relevancy_4">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_4" title="Link to this section">&para;</a></h4>
+<h4 id="eudi-wallet-relevancy_10">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_10" title="Link to this section">&para;</a></h4>
 <p>EUDI_generic | EUDI_required</p>
 <h4 id="technology_4">Technology<a class="headerlink" href="#technology_4" title="Link to this section">&para;</a></h4>
 <p>Presentation using OpenID4VP
 Encrypted response ('direct_post.jwt')</p>
-<h4 id="preconditions_4">Preconditions<a class="headerlink" href="#preconditions_4" title="Link to this section">&para;</a></h4>
+<h4 id="preconditions_10">Preconditions<a class="headerlink" href="#preconditions_10" title="Link to this section">&para;</a></h4>
 <ol class="precond-alpha">
 <li>Wallet is set to <code>default_configuration_1</code>.</li>
 <li>Wallet and Verifier are engaged, and a presentation using OpenID4VP has been initiated.</li>
 <li>The Verifier's <code>client_metadata</code> lists both <code>A128GCM</code> and <code>A256GCM</code> in <code>encrypted_response_enc_values_supported</code>.</li>
 </ol>
-<h4 id="test-scenario_4">Test Scenario<a class="headerlink" href="#test-scenario_4" title="Link to this section">&para;</a></h4>
+<h4 id="test-scenario_10">Test Scenario<a class="headerlink" href="#test-scenario_10" title="Link to this section">&para;</a></h4>
 <ol>
 <li>The Verifier sends an Authorization Request with <code>response_mode</code> set to <code>direct_post.jwt</code> requesting 'default_credential_A'.</li>
 </ol>
-<h4 id="expected-results_4">Expected results<a class="headerlink" href="#expected-results_4" title="Link to this section">&para;</a></h4>
+<h4 id="expected-results_10">Expected results<a class="headerlink" href="#expected-results_10" title="Link to this section">&para;</a></h4>
 <ol>
 <li>The Wallet's encrypted Authorization Response is a JWE whose header <code>enc</code> value is <code>A128GCM</code>.</li>
 </ol>
 <!-- END INCLUDE -->
 <h3 id="ws_rp_sm_sessionencryption_008">WS_RP_SM_SessionEncryption_008<a class="headerlink" href="#ws_rp_sm_sessionencryption_008" title="Link to this section">&para;</a></h3>
-<h4 id="objective_5">Objective<a class="headerlink" href="#objective_5" title="Link to this section">&para;</a></h4>
+<h4 id="objective_11">Objective<a class="headerlink" href="#objective_11" title="Link to this section">&para;</a></h4>
 <p>Verify that a Wallet supporting A256GCM sets the JWE <code>enc</code> header of its encrypted Authorization Response to <code>A256GCM</code>.</p>
-<h4 id="references_5">References<a class="headerlink" href="#references_5" title="Link to this section">&para;</a></h4>
+<h4 id="references_11">References<a class="headerlink" href="#references_11" title="Link to this section">&para;</a></h4>
 <ul>
 <li>[CIR 2024/2982 amended] Article 5(2)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
@@ -1847,33 +2057,33 @@ Encrypted response ('direct_post.jwt')</p>
 <li>[HAIP] section 5</li>
 <li>[RFC7516] section 4.1.2</li>
 </ul>
-<h4 id="profile-applicability_5">Profile applicability<a class="headerlink" href="#profile-applicability_5" title="Link to this section">&para;</a></h4>
+<h4 id="profile-applicability_11">Profile applicability<a class="headerlink" href="#profile-applicability_11" title="Link to this section">&para;</a></h4>
 <p>Wallet supports <code>A256GCM</code> as the JWE <code>enc</code> of encrypted Authorization Responses.
 Wallet does not support <code>A128GCM</code> as the JWE <code>enc</code> of encrypted Authorization Responses.</p>
-<h4 id="eudi-wallet-relevancy_5">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_5" title="Link to this section">&para;</a></h4>
+<h4 id="eudi-wallet-relevancy_11">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_11" title="Link to this section">&para;</a></h4>
 <p>EUDI_generic | EUDI_required</p>
 <h4 id="technology_5">Technology<a class="headerlink" href="#technology_5" title="Link to this section">&para;</a></h4>
 <p>Presentation using OpenID4VP
 Encrypted response ('direct_post.jwt')</p>
-<h4 id="preconditions_5">Preconditions<a class="headerlink" href="#preconditions_5" title="Link to this section">&para;</a></h4>
+<h4 id="preconditions_11">Preconditions<a class="headerlink" href="#preconditions_11" title="Link to this section">&para;</a></h4>
 <ol class="precond-alpha">
 <li>Wallet is set to <code>default_configuration_1</code>.</li>
 <li>Wallet and Verifier are engaged, and a presentation using OpenID4VP has been initiated.</li>
 <li>The Verifier's <code>client_metadata</code> lists both <code>A128GCM</code> and <code>A256GCM</code> in <code>encrypted_response_enc_values_supported</code>.</li>
 </ol>
-<h4 id="test-scenario_5">Test Scenario<a class="headerlink" href="#test-scenario_5" title="Link to this section">&para;</a></h4>
+<h4 id="test-scenario_11">Test Scenario<a class="headerlink" href="#test-scenario_11" title="Link to this section">&para;</a></h4>
 <ol>
 <li>The Verifier sends an Authorization Request with <code>response_mode</code> set to <code>direct_post.jwt</code> requesting 'default_credential_A'.</li>
 </ol>
-<h4 id="expected-results_5">Expected results<a class="headerlink" href="#expected-results_5" title="Link to this section">&para;</a></h4>
+<h4 id="expected-results_11">Expected results<a class="headerlink" href="#expected-results_11" title="Link to this section">&para;</a></h4>
 <ol>
 <li>The Wallet's encrypted Authorization Response is a JWE whose header <code>enc</code> value is <code>A256GCM</code>.</li>
 </ol>
 <!-- END INCLUDE -->
 <h3 id="ws_rp_sm_sessionencryption_009">WS_RP_SM_SessionEncryption_009<a class="headerlink" href="#ws_rp_sm_sessionencryption_009" title="Link to this section">&para;</a></h3>
-<h4 id="objective_6">Objective<a class="headerlink" href="#objective_6" title="Link to this section">&para;</a></h4>
+<h4 id="objective_12">Objective<a class="headerlink" href="#objective_12" title="Link to this section">&para;</a></h4>
 <p>Verify that a Wallet supporting both A128GCM and A256GCM selects <code>A256GCM</code> for the JWE <code>enc</code> header of its encrypted Authorization Response.</p>
-<h4 id="references_6">References<a class="headerlink" href="#references_6" title="Link to this section">&para;</a></h4>
+<h4 id="references_12">References<a class="headerlink" href="#references_12" title="Link to this section">&para;</a></h4>
 <ul>
 <li>[CIR 2024/2982 amended] Article 5(2)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
@@ -1884,36 +2094,36 @@ Encrypted response ('direct_post.jwt')</p>
 <li>[HAIP] section 5</li>
 <li>[RFC7516] section 4.1.2</li>
 </ul>
-<h4 id="profile-applicability_6">Profile applicability<a class="headerlink" href="#profile-applicability_6" title="Link to this section">&para;</a></h4>
+<h4 id="profile-applicability_12">Profile applicability<a class="headerlink" href="#profile-applicability_12" title="Link to this section">&para;</a></h4>
 <p>Wallet supports <code>A128GCM</code> as the JWE <code>enc</code> of encrypted Authorization Responses.
 Wallet supports <code>A256GCM</code> as the JWE <code>enc</code> of encrypted Authorization Responses.</p>
-<h4 id="eudi-wallet-relevancy_6">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_6" title="Link to this section">&para;</a></h4>
+<h4 id="eudi-wallet-relevancy_12">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_12" title="Link to this section">&para;</a></h4>
 <p>EUDI_generic | EUDI_required</p>
 <h4 id="technology_6">Technology<a class="headerlink" href="#technology_6" title="Link to this section">&para;</a></h4>
 <p>Presentation using OpenID4VP
 Encrypted response ('direct_post.jwt')</p>
-<h4 id="preconditions_6">Preconditions<a class="headerlink" href="#preconditions_6" title="Link to this section">&para;</a></h4>
+<h4 id="preconditions_12">Preconditions<a class="headerlink" href="#preconditions_12" title="Link to this section">&para;</a></h4>
 <ol class="precond-alpha">
 <li>Wallet is set to <code>default_configuration_1</code>.</li>
 <li>Wallet holds 'default_credential_A'.</li>
 <li>Wallet and Verifier are engaged, and a presentation using OpenID4VP has been initiated.</li>
 <li>The Verifier's <code>client_metadata</code> lists both <code>A128GCM</code> and <code>A256GCM</code> in <code>encrypted_response_enc_values_supported</code>.</li>
 </ol>
-<h4 id="test-scenario_6">Test Scenario<a class="headerlink" href="#test-scenario_6" title="Link to this section">&para;</a></h4>
+<h4 id="test-scenario_12">Test Scenario<a class="headerlink" href="#test-scenario_12" title="Link to this section">&para;</a></h4>
 <ol>
 <li>The Verifier sends an Authorization Request with <code>response_mode</code> set to <code>direct_post.jwt</code> requesting 'default_credential_A'.</li>
 </ol>
-<h4 id="expected-results_6">Expected results<a class="headerlink" href="#expected-results_6" title="Link to this section">&para;</a></h4>
+<h4 id="expected-results_12">Expected results<a class="headerlink" href="#expected-results_12" title="Link to this section">&para;</a></h4>
 <ol>
 <li>The Wallet's encrypted Authorization Response is a JWE whose header <code>enc</code> value is <code>A256GCM</code>.</li>
 </ol>
-<h4 id="comments">Comments<a class="headerlink" href="#comments" title="Link to this section">&para;</a></h4>
+<h4 id="comments_1">Comments<a class="headerlink" href="#comments_1" title="Link to this section">&para;</a></h4>
 <p>This case tests a recommendation: [HAIP] section 5 states that a Wallet supporting both SHOULD use <code>A256GCM</code> for the JWE <code>enc</code>. A Wallet that sends <code>A128GCM</code> deviates from that recommendation.</p>
 <!-- END INCLUDE -->
 <h3 id="ws_rp_sm_sessionencryption_010">WS_RP_SM_SessionEncryption_010<a class="headerlink" href="#ws_rp_sm_sessionencryption_010" title="Link to this section">&para;</a></h3>
-<h4 id="objective_7">Objective<a class="headerlink" href="#objective_7" title="Link to this section">&para;</a></h4>
+<h4 id="objective_13">Objective<a class="headerlink" href="#objective_13" title="Link to this section">&para;</a></h4>
 <p>Verify that the Wallet returns an error (detailed or not) or discontinues the transaction when the Verifier requests an encrypted response but supplies no encryption public key in <code>client_metadata</code>.</p>
-<h4 id="references_7">References<a class="headerlink" href="#references_7" title="Link to this section">&para;</a></h4>
+<h4 id="references_13">References<a class="headerlink" href="#references_13" title="Link to this section">&para;</a></h4>
 <ul>
 <li>[CIR 2024/2982 amended] Article 3(3), 5(2)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
@@ -1924,24 +2134,24 @@ Encrypted response ('direct_post.jwt')</p>
 <li>[OpenID4VP] sections 8.3, 8.3.1, 8.5</li>
 <li>[RFC6749] section 4.1.2.1</li>
 </ul>
-<h4 id="profile-applicability_7">Profile applicability<a class="headerlink" href="#profile-applicability_7" title="Link to this section">&para;</a></h4>
+<h4 id="profile-applicability_13">Profile applicability<a class="headerlink" href="#profile-applicability_13" title="Link to this section">&para;</a></h4>
 <p>None</p>
-<h4 id="eudi-wallet-relevancy_7">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_7" title="Link to this section">&para;</a></h4>
+<h4 id="eudi-wallet-relevancy_13">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_13" title="Link to this section">&para;</a></h4>
 <p>EUDI_generic | EUDI_required</p>
 <h4 id="technology_7">Technology<a class="headerlink" href="#technology_7" title="Link to this section">&para;</a></h4>
 <p>Presentation using OpenID4VP
 Encrypted response ('direct_post.jwt')</p>
-<h4 id="preconditions_7">Preconditions<a class="headerlink" href="#preconditions_7" title="Link to this section">&para;</a></h4>
+<h4 id="preconditions_13">Preconditions<a class="headerlink" href="#preconditions_13" title="Link to this section">&para;</a></h4>
 <ol class="precond-alpha">
 <li>Wallet is set to <code>default_configuration_1</code>.</li>
 <li>Wallet and Verifier are engaged, and a presentation using OpenID4VP has been initiated.</li>
 </ol>
-<h4 id="test-scenario_7">Test Scenario<a class="headerlink" href="#test-scenario_7" title="Link to this section">&para;</a></h4>
+<h4 id="test-scenario_13">Test Scenario<a class="headerlink" href="#test-scenario_13" title="Link to this section">&para;</a></h4>
 <ol>
 <li>The Verifier sends an Authorization Request with <code>response_mode</code> set to <code>direct_post.jwt</code> whose <code>client_metadata</code> supplies no encryption public key (no <code>jwks</code>).</li>
 <li>The Wallet processes the incoming request.</li>
 </ol>
-<h4 id="expected-results_7">Expected results<a class="headerlink" href="#expected-results_7" title="Link to this section">&para;</a></h4>
+<h4 id="expected-results_13">Expected results<a class="headerlink" href="#expected-results_13" title="Link to this section">&para;</a></h4>
 <ol>
 <li>The Wallet rejects the request, does not complete the presentation flow, and ensures no encrypted Authorization Response or <code>vp_token</code> is transmitted to the Verifier.</li>
 <li>The Wallet executes one of the following protective actions:<ol>
@@ -1953,9 +2163,9 @@ Encrypted response ('direct_post.jwt')</p>
 </ol>
 <!-- END INCLUDE -->
 <h3 id="ws_rp_sm_sessionencryption_011">WS_RP_SM_SessionEncryption_011<a class="headerlink" href="#ws_rp_sm_sessionencryption_011" title="Link to this section">&para;</a></h3>
-<h4 id="objective_8">Objective<a class="headerlink" href="#objective_8" title="Link to this section">&para;</a></h4>
+<h4 id="objective_14">Objective<a class="headerlink" href="#objective_14" title="Link to this section">&para;</a></h4>
 <p>Verify that the Wallet encrypts each Authorization Response to the encryption public key supplied in that specific Authorization Request's <code>client_metadata</code>.</p>
-<h4 id="references_8">References<a class="headerlink" href="#references_8" title="Link to this section">&para;</a></h4>
+<h4 id="references_14">References<a class="headerlink" href="#references_14" title="Link to this section">&para;</a></h4>
 <ul>
 <li>[CIR 2024/2982 amended] Article 5(2)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
@@ -1967,25 +2177,25 @@ Encrypted response ('direct_post.jwt')</p>
 <li>[OpenID4VP] section 8.3</li>
 <li>[HAIP] section 5</li>
 </ul>
-<h4 id="profile-applicability_8">Profile applicability<a class="headerlink" href="#profile-applicability_8" title="Link to this section">&para;</a></h4>
+<h4 id="profile-applicability_14">Profile applicability<a class="headerlink" href="#profile-applicability_14" title="Link to this section">&para;</a></h4>
 <p>None</p>
-<h4 id="eudi-wallet-relevancy_8">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_8" title="Link to this section">&para;</a></h4>
+<h4 id="eudi-wallet-relevancy_14">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_14" title="Link to this section">&para;</a></h4>
 <p>EUDI_generic | EUDI_required</p>
 <h4 id="technology_8">Technology<a class="headerlink" href="#technology_8" title="Link to this section">&para;</a></h4>
 <p>Presentation using OpenID4VP
 Encrypted response ('direct_post.jwt')</p>
-<h4 id="preconditions_8">Preconditions<a class="headerlink" href="#preconditions_8" title="Link to this section">&para;</a></h4>
+<h4 id="preconditions_14">Preconditions<a class="headerlink" href="#preconditions_14" title="Link to this section">&para;</a></h4>
 <ol class="precond-alpha">
 <li>Wallet is set to <code>default_configuration_1</code>.</li>
 <li>Wallet and Verifier are engaged, and a presentation using OpenID4VP has been initiated.</li>
 <li>The test harness holds two distinct, eligible Verifier JWKs: <code>key1</code> and <code>key2</code>, each configured with a unique <code>kid</code>, <code>kty: EC</code>, <code>crv: P-256</code>, <code>use: enc</code>, and <code>alg: ECDH-ES</code>.</li>
 </ol>
-<h4 id="test-scenario_8">Test Scenario<a class="headerlink" href="#test-scenario_8" title="Link to this section">&para;</a></h4>
+<h4 id="test-scenario_14">Test Scenario<a class="headerlink" href="#test-scenario_14" title="Link to this section">&para;</a></h4>
 <ol>
 <li>The Verifier sends a first Authorization Request (<code>response_mode</code> <code>direct_post.jwt</code>) whose <code>client_metadata</code> carries encryption public key <code>key1</code>.</li>
 <li>The Verifier subsequently sends a second Authorization Request (<code>response_mode</code> <code>direct_post.jwt</code>) whose <code>client_metadata</code> carries a different encryption public key <code>key2</code>.</li>
 </ol>
-<h4 id="expected-results_8">Expected results<a class="headerlink" href="#expected-results_8" title="Link to this section">&para;</a></h4>
+<h4 id="expected-results_14">Expected results<a class="headerlink" href="#expected-results_14" title="Link to this section">&para;</a></h4>
 <ol>
 <li>The encrypted Authorization Response to the first request:<ol>
 <li>Can be decrypted with the private key of <code>key1</code> (and not <code>key2</code>).</li>
@@ -2000,9 +2210,9 @@ Encrypted response ('direct_post.jwt')</p>
 </ol>
 <!-- END INCLUDE -->
 <h3 id="ws_rp_sm_sessionencryption_012">WS_RP_SM_SessionEncryption_012<a class="headerlink" href="#ws_rp_sm_sessionencryption_012" title="Link to this section">&para;</a></h3>
-<h4 id="objective_9">Objective<a class="headerlink" href="#objective_9" title="Link to this section">&para;</a></h4>
+<h4 id="objective_15">Objective<a class="headerlink" href="#objective_15" title="Link to this section">&para;</a></h4>
 <p>Verify that, in the presentation flow via Redirects, the Wallet sends an encrypted Authorization Response when the Authorization Request uses <code>response_mode</code> <code>direct_post.jwt</code>.</p>
-<h4 id="references_9">References<a class="headerlink" href="#references_9" title="Link to this section">&para;</a></h4>
+<h4 id="references_15">References<a class="headerlink" href="#references_15" title="Link to this section">&para;</a></h4>
 <ul>
 <li>[CIR 2024/2982 amended] Article 5(2)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
@@ -2012,238 +2222,28 @@ Encrypted response ('direct_post.jwt')</p>
 <li>[OpenID4VP] section 8.2, 8.3, 8.3.1</li>
 <li>[HAIP] section 5.1</li>
 </ul>
-<h4 id="profile-applicability_9">Profile applicability<a class="headerlink" href="#profile-applicability_9" title="Link to this section">&para;</a></h4>
+<h4 id="profile-applicability_15">Profile applicability<a class="headerlink" href="#profile-applicability_15" title="Link to this section">&para;</a></h4>
 <p>None</p>
-<h4 id="eudi-wallet-relevancy_9">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_9" title="Link to this section">&para;</a></h4>
+<h4 id="eudi-wallet-relevancy_15">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_15" title="Link to this section">&para;</a></h4>
 <p>EUDI_generic | EUDI_required</p>
 <h4 id="technology_9">Technology<a class="headerlink" href="#technology_9" title="Link to this section">&para;</a></h4>
 <p>Presentation using OpenID4VP
 Presentation via Redirects
 Encrypted response ('direct_post.jwt')</p>
-<h4 id="preconditions_9">Preconditions<a class="headerlink" href="#preconditions_9" title="Link to this section">&para;</a></h4>
+<h4 id="preconditions_15">Preconditions<a class="headerlink" href="#preconditions_15" title="Link to this section">&para;</a></h4>
 <ol class="precond-alpha">
 <li>Wallet is set to <code>default_configuration_1</code>.</li>
 <li>Wallet and Verifier are engaged via the Redirects (same-device) flow, and a presentation using OpenID4VP has been initiated.</li>
 <li>The Verifier's <code>client_metadata</code> provides an encryption key (ECDH-ES, P-256) and <code>encrypted_response_enc_values_supported</code>.</li>
 </ol>
-<h4 id="test-scenario_9">Test Scenario<a class="headerlink" href="#test-scenario_9" title="Link to this section">&para;</a></h4>
+<h4 id="test-scenario_15">Test Scenario<a class="headerlink" href="#test-scenario_15" title="Link to this section">&para;</a></h4>
 <ol>
 <li>The Verifier sends a signed Authorization Request with <code>response_mode</code> set to <code>direct_post.jwt</code> requesting 'default_credential_A'.</li>
 </ol>
-<h4 id="expected-results_9">Expected results<a class="headerlink" href="#expected-results_9" title="Link to this section">&para;</a></h4>
+<h4 id="expected-results_15">Expected results<a class="headerlink" href="#expected-results_15" title="Link to this section">&para;</a></h4>
 <ol>
 <li>The Wallet sends the Authorization Response via HTTP POST to the <code>response_uri</code> with content type <code>application/x-www-form-urlencoded</code>, carrying a <code>response</code> parameter that is a JWE encrypted with the key and parameters from <code>client_metadata</code> (the test harness holds the corresponding private key and can decrypt it).</li>
 </ol>
-<!-- END INCLUDE -->
-<h3 id="ws_rp_sm_sessionencryption_001a">WS_RP_SM_SessionEncryption_001a<a class="headerlink" href="#ws_rp_sm_sessionencryption_001a" title="Link to this section">&para;</a></h3>
-<h4 id="objective_10">Objective<a class="headerlink" href="#objective_10" title="Link to this section">&para;</a></h4>
-<p>Verify that the Wallet correctly serializes an encrypted Authorization Response (JWE compact serialization), when presenting (a) credential(s) using OpenID4VP.</p>
-<h4 id="references_10">References<a class="headerlink" href="#references_10" title="Link to this section">&para;</a></h4>
-<ul>
-<li>[CIR 2024/2982 amended] Article 5(2)</li>
-<li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
-<li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
-<li>[HAIP] section 5</li>
-<li>[OpenID4VP] section 8.3</li>
-<li>[RFC7519] section 3</li>
-<li>[RFC7516] section 7.1</li>
-</ul>
-<h4 id="profile-applicability_10">Profile applicability<a class="headerlink" href="#profile-applicability_10" title="Link to this section">&para;</a></h4>
-<p>None</p>
-<h4 id="eudi-wallet-relevancy_10">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_10" title="Link to this section">&para;</a></h4>
-<p>EUDI_generic | EUDI_required</p>
-<h4 id="preconditions_10">Preconditions<a class="headerlink" href="#preconditions_10" title="Link to this section">&para;</a></h4>
-<ol class="precond-alpha">
-<li>Wallet is set to 'default_configuration_1'</li>
-<li>Wallet and Verifier are engaged, and a presentation using OpenID4VP has been triggered.</li>
-<li>The Verifier shared an ephemeral key as part of the Authorization Request.</li>
-<li>The Wallet successfully transmitted an Authorization Response to the Verifier in response to the Authorization Request.</li>
-</ol>
-<h4 id="test-scenario_10">Test Scenario<a class="headerlink" href="#test-scenario_10" title="Link to this section">&para;</a></h4>
-<ol>
-<li>For the Authorization Response, perform all Shared_JWT_JWE test cases.</li>
-</ol>
-<h4 id="expected-results_10">Expected results<a class="headerlink" href="#expected-results_10" title="Link to this section">&para;</a></h4>
-<ol>
-<li>All test cases pass.</li>
-</ol>
-<!-- END INCLUDE -->
-<h3 id="ws_rp_sm_sessionencryption_001b">WS_RP_SM_SessionEncryption_001b<a class="headerlink" href="#ws_rp_sm_sessionencryption_001b" title="Link to this section">&para;</a></h3>
-<h4 id="objective_11">Objective<a class="headerlink" href="#objective_11" title="Link to this section">&para;</a></h4>
-<p>Verify that the Wallet encrypts the Authorization Response using an appropriate encryption algorithm, when presenting (a) credential(s) using OpenID4VP.</p>
-<h4 id="references_11">References<a class="headerlink" href="#references_11" title="Link to this section">&para;</a></h4>
-<ul>
-<li>[CIR 2024/2982 amended] Article 5(2)</li>
-<li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
-<li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
-<li>[HAIP] section 5</li>
-<li>[OpenID4VP] section 8.3</li>
-<li>[RFC7516] section 4.1.2</li>
-<li>[RFC7518] section 5.1, 5.3</li>
-</ul>
-<h4 id="profile-applicability_11">Profile applicability<a class="headerlink" href="#profile-applicability_11" title="Link to this section">&para;</a></h4>
-<p>None</p>
-<h4 id="eudi-wallet-relevancy_11">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_11" title="Link to this section">&para;</a></h4>
-<p>EUDI_generic | EUDI_required</p>
-<h4 id="preconditions_11">Preconditions<a class="headerlink" href="#preconditions_11" title="Link to this section">&para;</a></h4>
-<ol class="precond-alpha">
-<li>Wallet is set to 'default_configuration_1'</li>
-<li>Wallet and Verifier are engaged, and a presentation using OpenID4VP has been triggered.</li>
-<li>The Verifier shared an ephemeral key as part of the Authorization Request: its <code>client_metadata</code> <code>jwks</code> provides a single encryption key with <code>kty</code> <code>EC</code>, <code>crv</code> <code>P-256</code>, <code>use</code> <code>enc</code>, <code>alg</code> <code>ECDH-ES</code>, and a unique <code>kid</code>, and its <code>client_metadata</code> lists both <code>A128GCM</code> and <code>A256GCM</code> in <code>encrypted_response_enc_values_supported</code>.</li>
-<li>The Wallet successfully transmitted an Authorization Response to the Verifier in response to the Authorization Request.</li>
-<li>The Wallet provided a correctly serialized encrypted Authorization Response.</li>
-</ol>
-<h4 id="test-scenario_11">Test Scenario<a class="headerlink" href="#test-scenario_11" title="Link to this section">&para;</a></h4>
-<ol>
-<li>Verify the encryption algorithm used for encrypting the encrypted Authorization Response.</li>
-</ol>
-<h4 id="expected-results_11">Expected results<a class="headerlink" href="#expected-results_11" title="Link to this section">&para;</a></h4>
-<ol>
-<li>The algorithm for the content encryption (JWE's <code>enc</code>) is either <code>A256GCM</code> or <code>A128GCM</code>.</li>
-</ol>
-<!-- END INCLUDE -->
-<h3 id="ws_rp_sm_sessionencryption_001c">WS_RP_SM_SessionEncryption_001c<a class="headerlink" href="#ws_rp_sm_sessionencryption_001c" title="Link to this section">&para;</a></h3>
-<h4 id="objective_12">Objective<a class="headerlink" href="#objective_12" title="Link to this section">&para;</a></h4>
-<p>Verify that the Wallet encrypts the Authorization Response using an appropriate algorithm to encrypt or determine the value of the CEK, when presenting (a) credential(s) using OpenID4VP.</p>
-<h4 id="references_12">References<a class="headerlink" href="#references_12" title="Link to this section">&para;</a></h4>
-<ul>
-<li>[CIR 2024/2982 amended] Article 5(2)</li>
-<li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
-<li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
-<li>[HAIP] section 5</li>
-<li>[OpenID4VP] section 8.3</li>
-<li>[RFC7516] section 4.1.1</li>
-<li>[RFC7518] section 4.1</li>
-</ul>
-<h4 id="profile-applicability_12">Profile applicability<a class="headerlink" href="#profile-applicability_12" title="Link to this section">&para;</a></h4>
-<p>None</p>
-<h4 id="eudi-wallet-relevancy_12">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_12" title="Link to this section">&para;</a></h4>
-<p>EUDI_generic | EUDI_required</p>
-<h4 id="preconditions_12">Preconditions<a class="headerlink" href="#preconditions_12" title="Link to this section">&para;</a></h4>
-<ol class="precond-alpha">
-<li>Wallet is set to 'default_configuration_1'</li>
-<li>Wallet and Verifier are engaged, and a presentation using OpenID4VP has been triggered.</li>
-<li>The Verifier shared an ephemeral key as part of the Authorization Request: its <code>client_metadata</code> <code>jwks</code> provides a single encryption key with <code>kty</code> <code>EC</code>, <code>crv</code> <code>P-256</code>, <code>use</code> <code>enc</code>, <code>alg</code> <code>ECDH-ES</code>, and a unique <code>kid</code>, and its <code>client_metadata</code> lists both <code>A128GCM</code> and <code>A256GCM</code> in <code>encrypted_response_enc_values_supported</code>.</li>
-<li>The Wallet successfully transmitted an Authorization Response to the Verifier in response to the Authorization Request.</li>
-<li>The Wallet provided a correctly serialized encrypted Authorization Response.</li>
-</ol>
-<h4 id="test-scenario_12">Test Scenario<a class="headerlink" href="#test-scenario_12" title="Link to this section">&para;</a></h4>
-<ol>
-<li>Verify the algorithm used to encrypt or determine the value of the CEK of the encrypted Authorization Response is appropriate.</li>
-</ol>
-<h4 id="expected-results_12">Expected results<a class="headerlink" href="#expected-results_12" title="Link to this section">&para;</a></h4>
-<ol>
-<li>The JWE <code>alg</code> header parameter has the value <code>ECDH-ES</code> and equals the value of the <code>alg</code> property of the selected Verifier JWK.</li>
-</ol>
-<!-- END INCLUDE -->
-<h3 id="ws_rp_sm_sessionencryption_001d">WS_RP_SM_SessionEncryption_001d<a class="headerlink" href="#ws_rp_sm_sessionencryption_001d" title="Link to this section">&para;</a></h3>
-<h4 id="objective_13">Objective<a class="headerlink" href="#objective_13" title="Link to this section">&para;</a></h4>
-<p>Verify that the Wallet encrypts the Authorization Response using an appropriate encryption curve, when presenting (a) credential(s) using OpenID4VP.</p>
-<h4 id="references_13">References<a class="headerlink" href="#references_13" title="Link to this section">&para;</a></h4>
-<ul>
-<li>[CIR 2024/2982 amended] Article 5(2)</li>
-<li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
-<li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
-<li>[HAIP] section 5</li>
-<li>[OpenID4VP] section 8.3</li>
-<li>[RFC7518] section 4.6.1.1, 6.2.1.1</li>
-</ul>
-<h4 id="profile-applicability_13">Profile applicability<a class="headerlink" href="#profile-applicability_13" title="Link to this section">&para;</a></h4>
-<p>None</p>
-<h4 id="eudi-wallet-relevancy_13">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_13" title="Link to this section">&para;</a></h4>
-<p>EUDI_generic | EUDI_required</p>
-<h4 id="preconditions_13">Preconditions<a class="headerlink" href="#preconditions_13" title="Link to this section">&para;</a></h4>
-<ol class="precond-alpha">
-<li>Wallet is set to 'default_configuration_1'</li>
-<li>Wallet and Verifier are engaged, and a presentation using OpenID4VP has been triggered.</li>
-<li>The Verifier shared an ephemeral key as part of the Authorization Request: its <code>client_metadata</code> <code>jwks</code> provides a single encryption key with <code>kty</code> <code>EC</code>, <code>crv</code> <code>P-256</code>, <code>use</code> <code>enc</code>, <code>alg</code> <code>ECDH-ES</code>, and a unique <code>kid</code>, and its <code>client_metadata</code> lists both <code>A128GCM</code> and <code>A256GCM</code> in <code>encrypted_response_enc_values_supported</code>.</li>
-<li>The Wallet successfully transmitted an Authorization Response to the Verifier in response to the Authorization Request.</li>
-<li>The Wallet provided a correctly serialized encrypted Authorization Response.</li>
-<li>The Wallet uses an appropriate algorithm to encrypt or determine the value of the CEK of the encrypted Authorization Response.</li>
-</ol>
-<h4 id="test-scenario_13">Test Scenario<a class="headerlink" href="#test-scenario_13" title="Link to this section">&para;</a></h4>
-<ol>
-<li>Verify the <code>epk</code> header parameter of the encrypted Authorization Response.</li>
-</ol>
-<h4 id="expected-results_13">Expected results<a class="headerlink" href="#expected-results_13" title="Link to this section">&para;</a></h4>
-<ol>
-<li>The JWE header contains the ephemeral public key (<code>epk</code>) on curve <code>P-256</code>.</li>
-</ol>
-<!-- END INCLUDE -->
-<h3 id="ws_rp_sm_sessionencryption_001e">WS_RP_SM_SessionEncryption_001e<a class="headerlink" href="#ws_rp_sm_sessionencryption_001e" title="Link to this section">&para;</a></h3>
-<h4 id="objective_14">Objective<a class="headerlink" href="#objective_14" title="Link to this section">&para;</a></h4>
-<p>Verify that the encrypted Authorization Response from the Wallet can be decrypted, when presenting (a) credential(s) using OpenID4VP.</p>
-<h4 id="references_14">References<a class="headerlink" href="#references_14" title="Link to this section">&para;</a></h4>
-<ul>
-<li>[CIR 2024/2982 amended] Article 5(2)</li>
-<li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
-<li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
-<li>[HAIP] section 5</li>
-<li>[OpenID4VP] section 8.3</li>
-<li>[RFC7516] section 5.2</li>
-<li>[RFC7518] section 4.6, 5.3</li>
-</ul>
-<h4 id="profile-applicability_14">Profile applicability<a class="headerlink" href="#profile-applicability_14" title="Link to this section">&para;</a></h4>
-<p>None</p>
-<h4 id="eudi-wallet-relevancy_14">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_14" title="Link to this section">&para;</a></h4>
-<p>EUDI_generic | EUDI_required</p>
-<h4 id="preconditions_14">Preconditions<a class="headerlink" href="#preconditions_14" title="Link to this section">&para;</a></h4>
-<ol class="precond-alpha">
-<li>Wallet is set to 'default_configuration_1'</li>
-<li>Wallet and Verifier are engaged, and a presentation using OpenID4VP has been triggered.</li>
-<li>The Verifier provided an ephemeral key as part of (client metadata of) the Authorization Request: its <code>client_metadata</code> <code>jwks</code> provides a single encryption key with <code>kty</code> <code>EC</code>, <code>crv</code> <code>P-256</code>, <code>use</code> <code>enc</code>, <code>alg</code> <code>ECDH-ES</code>, and a unique <code>kid</code>, and its <code>client_metadata</code> lists both <code>A128GCM</code> and <code>A256GCM</code> in <code>encrypted_response_enc_values_supported</code>.</li>
-<li>The Wallet successfully transmitted an Authorization Response to the Verifier in response to the Authorization Request.</li>
-<li>The Wallet provided a correctly serialized encrypted Authorization Response.</li>
-<li>The Wallet uses an appropriate algorithm to encrypt or determine the value of the CEK of the encrypted Authorization Response.</li>
-<li>The JWE header of the encrypted Authorization Response contains the ephemeral public key (<code>epk</code>) on curve <code>P-256</code>.</li>
-<li>The Wallet uses an appropriate encryption algorithm for encryption of the encrypted Authorization Response.</li>
-</ol>
-<h4 id="test-scenario_14">Test Scenario<a class="headerlink" href="#test-scenario_14" title="Link to this section">&para;</a></h4>
-<ol>
-<li>Verify the encrypted Authorization Response can be decrypted.</li>
-</ol>
-<h4 id="expected-results_14">Expected results<a class="headerlink" href="#expected-results_14" title="Link to this section">&para;</a></h4>
-<ol>
-<li>The Authorization Response can be decrypted, using the ephemeral key of the Authorization Request.</li>
-</ol>
-<!-- END INCLUDE -->
-<h3 id="ws_rp_sm_sessionencryption_001f">WS_RP_SM_SessionEncryption_001f<a class="headerlink" href="#ws_rp_sm_sessionencryption_001f" title="Link to this section">&para;</a></h3>
-<h4 id="objective_15">Objective<a class="headerlink" href="#objective_15" title="Link to this section">&para;</a></h4>
-<p>Verify that the decrypted Authorization Response of the Wallet is valid JSON, when presenting (a) credential(s) using OpenID4VP.</p>
-<h4 id="references_15">References<a class="headerlink" href="#references_15" title="Link to this section">&para;</a></h4>
-<ul>
-<li>[CIR 2024/2982 amended] Article 5(2)</li>
-<li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
-<li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
-<li>[HAIP] section 5</li>
-<li>[OpenID4VP] section 8.3</li>
-<li>[RFC7519]</li>
-</ul>
-<h4 id="profile-applicability_15">Profile applicability<a class="headerlink" href="#profile-applicability_15" title="Link to this section">&para;</a></h4>
-<p>None</p>
-<h4 id="eudi-wallet-relevancy_15">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_15" title="Link to this section">&para;</a></h4>
-<p>EUDI_generic | EUDI_required</p>
-<h4 id="preconditions_15">Preconditions<a class="headerlink" href="#preconditions_15" title="Link to this section">&para;</a></h4>
-<ol class="precond-alpha">
-<li>Wallet is set to 'default_configuration_1'</li>
-<li>Wallet and Verifier are engaged, and a presentation using OpenID4VP has been triggered.</li>
-<li>The Verifier shared an ephemeral key as part of the Authorization Request.</li>
-<li>The Wallet successfully transmitted an Authorization Response to the Verifier in response to the Authorization Request.</li>
-<li>The Authorization Response is a correctly serialized encrypted Authorization Response.</li>
-<li>The Authorization Response can be decrypted.</li>
-</ol>
-<h4 id="test-scenario_15">Test Scenario<a class="headerlink" href="#test-scenario_15" title="Link to this section">&para;</a></h4>
-<ol>
-<li>Perform all Shared_JSON test cases on the decrypted Authorization Response.</li>
-</ol>
-<h4 id="expected-results_15">Expected results<a class="headerlink" href="#expected-results_15" title="Link to this section">&para;</a></h4>
-<ol>
-<li>All test cases pass.</li>
-</ol>
-<h4 id="comments_1">Comments<a class="headerlink" href="#comments_1" title="Link to this section">&para;</a></h4>
-<ul>
-<li>The contents of the Authorization Response JWT are verified in MessageStructure ProtocolMessages tests.</li>
-</ul>
 <!-- END INCLUDE -->
 <h3 id="ws_rp_sm_sessionencryption_013">WS_RP_SM_SessionEncryption_013<a class="headerlink" href="#ws_rp_sm_sessionencryption_013" title="Link to this section">&para;</a></h3>
 <h4 id="objective_16">Objective<a class="headerlink" href="#objective_16" title="Link to this section">&para;</a></h4>

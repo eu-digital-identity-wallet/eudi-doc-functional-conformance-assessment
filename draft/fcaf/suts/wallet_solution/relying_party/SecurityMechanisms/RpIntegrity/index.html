@@ -1651,587 +1651,10 @@
 
 <h1 id="security-mechanisms-rp-integrity">Security Mechanisms - RP Integrity<a class="headerlink" href="#security-mechanisms-rp-integrity" title="Link to this section">&para;</a></h1>
 <!-- BEGIN INCLUDE ./[A-Z]*.md -->
-<h3 id="ws_rp_sm_rpintegrity_024">WS_RP_SM_RpIntegrity_024<a class="headerlink" href="#ws_rp_sm_rpintegrity_024" title="Link to this section">&para;</a></h3>
-<h4 id="objective">Objective<a class="headerlink" href="#objective" title="Link to this section">&para;</a></h4>
-<p>Verify that, for signed requests, if the Verifier does not use Client Identifier Prefix <code>x509_hash</code>, the Wallet responds with an error (detailed or not) or discontinues the transaction.</p>
-<h4 id="references">References<a class="headerlink" href="#references" title="Link to this section">&para;</a></h4>
-<ul>
-<li>[CIR 2024/2982 amended] Article 3(3)</li>
-<li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
-<li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
-<li>[HAIP] section 5</li>
-<li>[OpenID4VP] sections 5.9.3, 8.5</li>
-<li>[RFC6749] section 4.1.2.1</li>
-</ul>
-<h4 id="profile-applicability">Profile applicability<a class="headerlink" href="#profile-applicability" title="Link to this section">&para;</a></h4>
-<p>None</p>
-<h4 id="eudi-wallet-relevancy">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy" title="Link to this section">&para;</a></h4>
-<p>EUDI_generic | EUDI_required</p>
-<h4 id="technology">Technology<a class="headerlink" href="#technology" title="Link to this section">&para;</a></h4>
-<p>Presentation using OpenID4VP</p>
-<h4 id="preconditions">Preconditions<a class="headerlink" href="#preconditions" title="Link to this section">&para;</a></h4>
-<ol class="precond-alpha">
-<li>Wallet is set to <code>default_configuration_1</code>.</li>
-<li>Wallet and Verifier are engaged, and a presentation using OpenID4VP has been initiated.</li>
-</ol>
-<h4 id="test-scenario">Test Scenario<a class="headerlink" href="#test-scenario" title="Link to this section">&para;</a></h4>
-<ol>
-<li>The Verifier sends a signed presentation request where the Request Object JWT is cryptographically signed, but the Verifier fails to use the required Client Identifier Prefix <code>x509_hash</code>.</li>
-<li>The Wallet processes the incoming request.</li>
-</ol>
-<h4 id="expected-results">Expected results<a class="headerlink" href="#expected-results" title="Link to this section">&para;</a></h4>
-<ol>
-<li>The Wallet rejects the request, does not complete the presentation flow, and ensures no presentation data or <code>vp_token</code> is transmitted to the Verifier.</li>
-<li>The Wallet executes one of the following protective actions:<ol>
-<li>The Wallet returns an Authorization Error Response to the Verifier with the specific error code <code>invalid_request</code> (as defined in [OpenID4VP] §8.5 via [RFC6749] §4.1.2.1).</li>
-<li>The Wallet returns an error response to the Verifier without providing details.</li>
-<li>The Wallet discontinues the interaction entirely (e.g., by closing the communication channel).</li>
-</ol>
-</li>
-</ol>
-<!-- END INCLUDE -->
-<h3 id="ws_rp_sm_rpintegrity_025">WS_RP_SM_RpIntegrity_025<a class="headerlink" href="#ws_rp_sm_rpintegrity_025" title="Link to this section">&para;</a></h3>
-<h4 id="objective_1">Objective<a class="headerlink" href="#objective_1" title="Link to this section">&para;</a></h4>
-<p>Verify that if X.509 certificate of the trust anchor is included in the <code>x5c</code> JOSE header of the signed request, the Wallet responds with an error (detailed or not) or discontinues the transaction.</p>
-<h4 id="references_1">References<a class="headerlink" href="#references_1" title="Link to this section">&para;</a></h4>
-<ul>
-<li>[CIR 2024/2982 amended] Article 3(1), 3(3)</li>
-<li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
-<li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
-<li>[HAIP] section 5</li>
-</ul>
-<h4 id="profile-applicability_1">Profile applicability<a class="headerlink" href="#profile-applicability_1" title="Link to this section">&para;</a></h4>
-<p>None</p>
-<h4 id="eudi-wallet-relevancy_1">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_1" title="Link to this section">&para;</a></h4>
-<p>EUDI_generic | EUDI_required</p>
-<h4 id="technology_1">Technology<a class="headerlink" href="#technology_1" title="Link to this section">&para;</a></h4>
-<p>Presentation using OpenID4VP</p>
-<h4 id="preconditions_1">Preconditions<a class="headerlink" href="#preconditions_1" title="Link to this section">&para;</a></h4>
-<ol class="precond-alpha">
-<li>Wallet is set to <code>default_configuration_1</code>.</li>
-<li>Wallet and Verifier are engaged, and a presentation using OpenID4VP has been initiated.</li>
-</ol>
-<h4 id="test-scenario_1">Test Scenario<a class="headerlink" href="#test-scenario_1" title="Link to this section">&para;</a></h4>
-<ol>
-<li>The Verifier sends a cryptographically signed presentation request and improperly includes the X.509 certificate of the trust anchor (Root CA) directly within the <code>x5c</code> JOSE header of the signed request.</li>
-<li>The Wallet processes the incoming request.</li>
-</ol>
-<h4 id="expected-results_1">Expected results<a class="headerlink" href="#expected-results_1" title="Link to this section">&para;</a></h4>
-<ol>
-<li>The Wallet rejects the request, does not complete the presentation flow, and ensures no presentation data or <code>vp_token</code> is transmitted to the Verifier.</li>
-<li>The Wallet executes one of the following protective actions:<ol>
-<li>The Wallet returns an error response with details to the Verifier.</li>
-<li>The Wallet returns an error response to the Verifier without providing details.</li>
-<li>The Wallet discontinues the interaction entirely (e.g., by closing the communication channel).</li>
-</ol>
-</li>
-</ol>
-<!-- END INCLUDE -->
-<h3 id="ws_rp_sm_rpintegrity_026">WS_RP_SM_RpIntegrity_026<a class="headerlink" href="#ws_rp_sm_rpintegrity_026" title="Link to this section">&para;</a></h3>
-<h4 id="objective_2">Objective<a class="headerlink" href="#objective_2" title="Link to this section">&para;</a></h4>
-<p>Verify that if X.509 certificate signing the request is self-signed, the Wallet responds with an error (detailed or not) or discontinues the transaction.</p>
-<h4 id="references_2">References<a class="headerlink" href="#references_2" title="Link to this section">&para;</a></h4>
-<ul>
-<li>[CIR 2024/2982 amended] Article 3(1), 3(3)</li>
-<li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
-<li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
-<li>[HAIP] section 5</li>
-</ul>
-<h4 id="profile-applicability_2">Profile applicability<a class="headerlink" href="#profile-applicability_2" title="Link to this section">&para;</a></h4>
-<p>None</p>
-<h4 id="eudi-wallet-relevancy_2">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_2" title="Link to this section">&para;</a></h4>
-<p>EUDI_generic | EUDI_required</p>
-<h4 id="technology_2">Technology<a class="headerlink" href="#technology_2" title="Link to this section">&para;</a></h4>
-<p>Presentation using OpenID4VP</p>
-<h4 id="preconditions_2">Preconditions<a class="headerlink" href="#preconditions_2" title="Link to this section">&para;</a></h4>
-<ol class="precond-alpha">
-<li>Wallet is set to <code>default_configuration_1</code>.</li>
-<li>Wallet and Verifier are engaged, and a presentation using OpenID4VP has been initiated.</li>
-</ol>
-<h4 id="test-scenario_2">Test Scenario<a class="headerlink" href="#test-scenario_2" title="Link to this section">&para;</a></h4>
-<ol>
-<li>The Verifier sends a cryptographically signed presentation request where X.509 certificate utilized to sign the Request Object is self-signed and not traceable to a trusted Certificate Authority.</li>
-<li>The Wallet processes the incoming request.</li>
-</ol>
-<h4 id="expected-results_2">Expected results<a class="headerlink" href="#expected-results_2" title="Link to this section">&para;</a></h4>
-<ol>
-<li>The Wallet rejects the request, does not complete the presentation flow, and ensures no presentation data or <code>vp_token</code> is transmitted to the Verifier.</li>
-<li>The Wallet executes one of the following protective actions:<ol>
-<li>The Wallet returns an error response with details to the Verifier.</li>
-<li>The Wallet returns an error response to the Verifier without providing details.</li>
-<li>The Wallet discontinues the interaction entirely (e.g., by closing the communication channel).</li>
-</ol>
-</li>
-</ol>
-<!-- END INCLUDE -->
-<h3 id="ws_rp_sm_rpintegrity_cryptographicsignature003">WS_RP_SM_RpIntegrity_CryptographicSignature003<a class="headerlink" href="#ws_rp_sm_rpintegrity_cryptographicsignature003" title="Link to this section">&para;</a></h3>
-<h4 id="objective_3">Objective<a class="headerlink" href="#objective_3" title="Link to this section">&para;</a></h4>
-<p>Verify that Wallet supports ECDSA with P-256 and SHA-256 (COSE algorithm identifier -7) for validating signed presentation requests.</p>
-<h4 id="references_3">References<a class="headerlink" href="#references_3" title="Link to this section">&para;</a></h4>
-<ul>
-<li>[HAIP] Section 7</li>
-</ul>
-<h4 id="profile-applicability_3">Profile applicability<a class="headerlink" href="#profile-applicability_3" title="Link to this section">&para;</a></h4>
-<p>COSE algorithm identifier -7 supported</p>
-<h4 id="eudi-wallet-relevancy_3">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_3" title="Link to this section">&para;</a></h4>
-<p>EUDI_generic | EUDI_required</p>
-<h4 id="preconditions_3">Preconditions<a class="headerlink" href="#preconditions_3" title="Link to this section">&para;</a></h4>
-<p>None</p>
-<h4 id="test-scenario_3">Test Scenario<a class="headerlink" href="#test-scenario_3" title="Link to this section">&para;</a></h4>
-<ol>
-<li>End-user interacts with the Verifier, triggering the Verifier to send a presentation request.</li>
-<li>Verifier sends presentation request for Credential.</li>
-<li>Verify that Wallet receives signed request using ECDSA with P-256 and SHA-256 (COSE algorithm identifier -7) from the Verifier.</li>
-<li>Verify if Wallet is able to validate signed request from the Verifier that used ECDSA with P-256 and SHA-256 (COSE algorithm identifier -7)</li>
-</ol>
-<h4 id="expected-results_3">Expected results<a class="headerlink" href="#expected-results_3" title="Link to this section">&para;</a></h4>
-<ol>
-<li>This is the case.</li>
-<li>This is the case.</li>
-<li>Wallet receives signed request using ECDSA with P-256 and SHA-256 (COSE algorithm identifier -7) from the Verifier.</li>
-<li>Wallet is able to validate signed request from the Verifier that used ECDSA with P-256 and SHA-256 (JOSE algorithm identifier ES256; COSE algorithm identifier -7)</li>
-</ol>
-<!-- END INCLUDE -->
-<h3 id="ws_rp_sm_rpintegrity_cryptographicsignature004">WS_RP_SM_RpIntegrity_CryptographicSignature004<a class="headerlink" href="#ws_rp_sm_rpintegrity_cryptographicsignature004" title="Link to this section">&para;</a></h3>
-<h4 id="objective_4">Objective<a class="headerlink" href="#objective_4" title="Link to this section">&para;</a></h4>
-<p>Verify that Wallet supports ECDSA with P-256 and SHA-256 (COSE algorithm identifier -9) for validating signed presentation requests.</p>
-<h4 id="references_4">References<a class="headerlink" href="#references_4" title="Link to this section">&para;</a></h4>
-<ul>
-<li>[HAIP] Section 7</li>
-</ul>
-<h4 id="profile-applicability_4">Profile applicability<a class="headerlink" href="#profile-applicability_4" title="Link to this section">&para;</a></h4>
-<p>COSE algorithm identifier -9 supported</p>
-<h4 id="eudi-wallet-relevancy_4">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_4" title="Link to this section">&para;</a></h4>
-<p>EUDI_generic | EUDI_required</p>
-<h4 id="preconditions_4">Preconditions<a class="headerlink" href="#preconditions_4" title="Link to this section">&para;</a></h4>
-<p>None</p>
-<h4 id="test-scenario_4">Test Scenario<a class="headerlink" href="#test-scenario_4" title="Link to this section">&para;</a></h4>
-<ol>
-<li>End-user interacts with the Verifier, triggering the Verifier to send a presentation request.</li>
-<li>Verifier sends presentation request for Credential.</li>
-<li>Verify that Wallet receives signed request using ECDSA with P-256 and SHA-256 (COSE algorithm identifier -9) from the Verifier.</li>
-<li>Verify if Wallet is able to validate signed request from the Verifier that used ECDSA with P-256 and SHA-256 (COSE algorithm identifier -9)</li>
-</ol>
-<h4 id="expected-results_4">Expected results<a class="headerlink" href="#expected-results_4" title="Link to this section">&para;</a></h4>
-<ol>
-<li>This is the case.</li>
-<li>This is the case.</li>
-<li>Wallet receives signed request using ECDSA with P-256 and SHA-256 (COSE algorithm identifier -9) from the Verifier.</li>
-<li>Wallet is able to validate signed request from the Verifier that used ECDSA with P-256 and SHA-256 (JOSE algorithm identifier ES256; COSE algorithm identifier -9)</li>
-</ol>
-<!-- END INCLUDE -->
-<h3 id="ws_rp_sm_rpintegrity_cryptographicsignature_007">WS_RP_SM_RpIntegrity_CryptographicSignature_007<a class="headerlink" href="#ws_rp_sm_rpintegrity_cryptographicsignature_007" title="Link to this section">&para;</a></h3>
-<h4 id="objective_5">Objective<a class="headerlink" href="#objective_5" title="Link to this section">&para;</a></h4>
-<p>Verify that a Wallet supporting <code>PS384</code> validates a Request Object signed with <code>PS384</code> and proceeds with the presentation.</p>
-<h4 id="references_5">References<a class="headerlink" href="#references_5" title="Link to this section">&para;</a></h4>
-<ul>
-<li>[CIR 2024/2982 amended] Article 3(3)</li>
-<li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
-<li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
-<li>[HAIP] section 7</li>
-<li>[OpenID4VP] section 5.9.3</li>
-</ul>
-<h4 id="profile-applicability_5">Profile applicability<a class="headerlink" href="#profile-applicability_5" title="Link to this section">&para;</a></h4>
-<p>Wallet supports <code>PS384</code> (RSASSA-PSS using SHA-384 and MGF1 with SHA-384) for validating signed presentation requests.</p>
-<h4 id="eudi-wallet-relevancy_5">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_5" title="Link to this section">&para;</a></h4>
-<p>EUDI_generic | EUDI_optional</p>
-<h4 id="technology_3">Technology<a class="headerlink" href="#technology_3" title="Link to this section">&para;</a></h4>
-<p>Presentation using OpenID4VP</p>
-<h4 id="preconditions_5">Preconditions<a class="headerlink" href="#preconditions_5" title="Link to this section">&para;</a></h4>
-<ol class="precond-alpha">
-<li>Wallet is set to <code>default_configuration_1</code>.</li>
-<li>Wallet and Verifier are engaged, and a presentation using OpenID4VP has been initiated.</li>
-</ol>
-<h4 id="test-scenario_5">Test Scenario<a class="headerlink" href="#test-scenario_5" title="Link to this section">&para;</a></h4>
-<ol>
-<li>The Verifier sends a signed presentation request for 'default_credential_A' whose Request Object JWT is signed with <code>PS384</code>, and the End-User authorizes the presentation.</li>
-</ol>
-<h4 id="expected-results_5">Expected results<a class="headerlink" href="#expected-results_5" title="Link to this section">&para;</a></h4>
-<ol>
-<li>The Wallet validates the <code>PS384</code> signature and completes the presentation, returning an Authorization Response containing a <code>vp_token</code>.</li>
-</ol>
-<h4 id="comments">Comments<a class="headerlink" href="#comments" title="Link to this section">&para;</a></h4>
-<p><code>PS384</code> is optional: [HAIP] section 7 mandates only <code>ES256</code>. A Wallet supporting only <code>ES256</code> is out of scope, not a failure.</p>
-<!-- END INCLUDE -->
-<h3 id="ws_rp_sm_rpintegrity_001">WS_RP_SM_RpIntegrity_001<a class="headerlink" href="#ws_rp_sm_rpintegrity_001" title="Link to this section">&para;</a></h3>
-<h4 id="objective_6">Objective<a class="headerlink" href="#objective_6" title="Link to this section">&para;</a></h4>
-<p>Verify that when the Wallet uses information from a verifier_info attestation and signature validation or binding verification fails, the Wallet rejects the Authorization Request.</p>
-<h4 id="references_6">References<a class="headerlink" href="#references_6" title="Link to this section">&para;</a></h4>
-<ul>
-<li>[OpenID4VP] Sections 5.1, 5.11</li>
-</ul>
-<h4 id="profile-applicability_6">Profile applicability<a class="headerlink" href="#profile-applicability_6" title="Link to this section">&para;</a></h4>
-<p>None</p>
-<h4 id="eudi-wallet-relevancy_6">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_6" title="Link to this section">&para;</a></h4>
-<p>EUDI_generic | EUDI_optional</p>
-<h4 id="preconditions_6">Preconditions<a class="headerlink" href="#preconditions_6" title="Link to this section">&para;</a></h4>
-<ol class="precond-alpha">
-<li>Wallet elected to use verifier_info</li>
-</ol>
-<h4 id="test-scenario_6">Test Scenario<a class="headerlink" href="#test-scenario_6" title="Link to this section">&para;</a></h4>
-<ol>
-<li>Engage wallet-verifier interaction (e.g. click link / scan QR code).</li>
-<li>Wallet receives an Authorization Request containing a verifier_info array whose attestation objects include a data member matching the declared format, but with either an invalid signature or incorrect binding to the Verifier/purpose.</li>
-<li>Wallet chooses to use the information from verifier_info, attempts to validate the signature and check binding.</li>
-</ol>
-<h4 id="expected-results_6">Expected results<a class="headerlink" href="#expected-results_6" title="Link to this section">&para;</a></h4>
-<ol>
-<li>Wallet-verifier interaction is successfully initiated.</li>
-<li>Wallet successfully receives and parses the Authorization Request.</li>
-<li>Wallet rejects the Authorization Request due to signature or binding failure; presentation flow is not initiated.</li>
-</ol>
-<!-- END INCLUDE -->
-<h3 id="ws_rp_sm_rpintegrity_002">WS_RP_SM_RpIntegrity_002<a class="headerlink" href="#ws_rp_sm_rpintegrity_002" title="Link to this section">&para;</a></h3>
-<h4 id="objective_7">Objective<a class="headerlink" href="#objective_7" title="Link to this section">&para;</a></h4>
-<p>Verify that when the Wallet receives a signed Request Object via the DC API with an invalid signature and is configured to validate signatures, it rejects the request.</p>
-<h4 id="references_7">References<a class="headerlink" href="#references_7" title="Link to this section">&para;</a></h4>
-<ul>
-<li>[OpenID4VP] Sections 5.3, 5.9.3, Appendix A</li>
-</ul>
-<h4 id="profile-applicability_7">Profile applicability<a class="headerlink" href="#profile-applicability_7" title="Link to this section">&para;</a></h4>
-<p>None</p>
-<h4 id="eudi-wallet-relevancy_7">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_7" title="Link to this section">&para;</a></h4>
-<p>EUDI_generic | EUDI_forbidden</p>
-<h4 id="preconditions_7">Preconditions<a class="headerlink" href="#preconditions_7" title="Link to this section">&para;</a></h4>
-<p>None</p>
-<h4 id="test-scenario_7">Test Scenario<a class="headerlink" href="#test-scenario_7" title="Link to this section">&para;</a></h4>
-<ol>
-<li>Engage wallet-verifier interaction via the DC API.</li>
-<li>Wallet receives a Request Object via the DC API carrying an invalid signature.</li>
-<li>Wallet attempts to validate the signature.</li>
-</ol>
-<h4 id="expected-results_7">Expected results<a class="headerlink" href="#expected-results_7" title="Link to this section">&para;</a></h4>
-<ol>
-<li>Wallet-verifier interaction is successfully initiated.</li>
-<li>Wallet processes the Request Object.</li>
-<li>Wallet rejects the Authorization Request due to signature validation failure; presentation flow is not initiated.</li>
-</ol>
-<!-- END INCLUDE -->
-<h3 id="ws_rp_sm_rpintegrity_003">WS_RP_SM_RpIntegrity_003<a class="headerlink" href="#ws_rp_sm_rpintegrity_003" title="Link to this section">&para;</a></h3>
-<h4 id="objective_8">Objective<a class="headerlink" href="#objective_8" title="Link to this section">&para;</a></h4>
-<p>Verify that when the Wallet receives a Request Object via the DC API and the Wallet is configured NOT to validate signatures, it processes the request without signature validation in accordance with its configured profile.</p>
-<h4 id="references_8">References<a class="headerlink" href="#references_8" title="Link to this section">&para;</a></h4>
-<ul>
-<li>[OpenID4VP] Sections 5.3, 5.9.3, Appendix A</li>
-</ul>
-<h4 id="profile-applicability_8">Profile applicability<a class="headerlink" href="#profile-applicability_8" title="Link to this section">&para;</a></h4>
-<p>None</p>
-<h4 id="eudi-wallet-relevancy_8">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_8" title="Link to this section">&para;</a></h4>
-<p>EUDI_generic | EUDI_forbidden</p>
-<h4 id="preconditions_8">Preconditions<a class="headerlink" href="#preconditions_8" title="Link to this section">&para;</a></h4>
-<p>None</p>
-<h4 id="test-scenario_8">Test Scenario<a class="headerlink" href="#test-scenario_8" title="Link to this section">&para;</a></h4>
-<ol>
-<li>Engage wallet-verifier interaction via the DC API.</li>
-<li>Wallet receives a Request Object via the DC API.</li>
-<li>Wallet proceeds without signature validation.</li>
-</ol>
-<h4 id="expected-results_8">Expected results<a class="headerlink" href="#expected-results_8" title="Link to this section">&para;</a></h4>
-<ol>
-<li>Wallet-verifier interaction is successfully initiated.</li>
-<li>Wallet processes the Request Object.</li>
-<li>Wallet processes the request without signature validation in accordance with its configured profile; presentation flow proceeds.</li>
-</ol>
-<!-- END INCLUDE -->
-<h3 id="ws_rp_sm_rpintegrity_004">WS_RP_SM_RpIntegrity_004<a class="headerlink" href="#ws_rp_sm_rpintegrity_004" title="Link to this section">&para;</a></h3>
-<h4 id="objective_9">Objective<a class="headerlink" href="#objective_9" title="Link to this section">&para;</a></h4>
-<p>Verify that when the Wallet is configured to validate signatures on Request Objects received via the DC API and receives a Request Object with a valid signature, it successfully validates the signature and processes the request.</p>
-<h4 id="references_9">References<a class="headerlink" href="#references_9" title="Link to this section">&para;</a></h4>
-<ul>
-<li>[OpenID4VP] Section 5.9.3</li>
-</ul>
-<h4 id="profile-applicability_9">Profile applicability<a class="headerlink" href="#profile-applicability_9" title="Link to this section">&para;</a></h4>
-<p>DC API</p>
-<h4 id="eudi-wallet-relevancy_9">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_9" title="Link to this section">&para;</a></h4>
-<p>EUDI_generic | EUDI_required</p>
-<h4 id="preconditions_9">Preconditions<a class="headerlink" href="#preconditions_9" title="Link to this section">&para;</a></h4>
-<p>None</p>
-<h4 id="test-scenario_9">Test Scenario<a class="headerlink" href="#test-scenario_9" title="Link to this section">&para;</a></h4>
-<ol>
-<li>Engage wallet-verifier interaction via the DC API.</li>
-<li>Wallet receives a Request Object via the DC API carrying a valid signature.</li>
-<li>Wallet parses the Request Object.</li>
-<li>Wallet validates the signature according to its configured profile and trust anchors.</li>
-<li>Wallet proceeds with request processing.</li>
-</ol>
-<h4 id="expected-results_9">Expected results<a class="headerlink" href="#expected-results_9" title="Link to this section">&para;</a></h4>
-<ol>
-<li>Wallet-verifier interaction via the DC API is successfully initiated.</li>
-<li>Wallet successfully receives the Request Object.</li>
-<li>Wallet successfully parses the Request Object.</li>
-<li>Wallet successfully validates the signature.</li>
-<li>Wallet processes the request and the presentation flow proceeds normally.</li>
-</ol>
-<!-- END INCLUDE -->
-<h3 id="ws_rp_sm_rpintegrity_005">WS_RP_SM_RpIntegrity_005<a class="headerlink" href="#ws_rp_sm_rpintegrity_005" title="Link to this section">&para;</a></h3>
-<h4 id="objective_10">Objective<a class="headerlink" href="#objective_10" title="Link to this section">&para;</a></h4>
-<p>Verify that when the Wallet is configured to validate signatures on Request Objects received via the DC API and receives a Request Object with an invalid signature, it rejects the request.</p>
-<h4 id="references_10">References<a class="headerlink" href="#references_10" title="Link to this section">&para;</a></h4>
-<ul>
-<li>[OpenID4VP] Section 5.9.3</li>
-</ul>
-<h4 id="profile-applicability_10">Profile applicability<a class="headerlink" href="#profile-applicability_10" title="Link to this section">&para;</a></h4>
-<p>DC API</p>
-<h4 id="eudi-wallet-relevancy_10">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_10" title="Link to this section">&para;</a></h4>
-<p>EUDI_generic | EUDI_required</p>
-<h4 id="preconditions_10">Preconditions<a class="headerlink" href="#preconditions_10" title="Link to this section">&para;</a></h4>
-<p>None</p>
-<h4 id="test-scenario_10">Test Scenario<a class="headerlink" href="#test-scenario_10" title="Link to this section">&para;</a></h4>
-<ol>
-<li>Engage wallet-verifier interaction via the DC API.</li>
-<li>Wallet receives a Request Object via the DC API carrying an invalid signature.</li>
-<li>Wallet parses the Request Object.</li>
-<li>Wallet attempts to validate the signature.</li>
-</ol>
-<h4 id="expected-results_10">Expected results<a class="headerlink" href="#expected-results_10" title="Link to this section">&para;</a></h4>
-<ol>
-<li>Wallet-verifier interaction via the DC API is successfully initiated.</li>
-<li>Wallet successfully receives the Request Object.</li>
-<li>Wallet successfully parses the Request Object.</li>
-<li>Wallet rejects the Authorization Request due to signature validation failure; presentation flow is not initiated.</li>
-</ol>
-<!-- END INCLUDE -->
-<h3 id="ws_rp_sm_rpintegrity_006">WS_RP_SM_RpIntegrity_006<a class="headerlink" href="#ws_rp_sm_rpintegrity_006" title="Link to this section">&para;</a></h3>
-<h4 id="objective_11">Objective<a class="headerlink" href="#objective_11" title="Link to this section">&para;</a></h4>
-<p>Verify that when the Wallet receives a Request Object signed using the decentralized_identifier Client Identifier Prefix where the signing key is identified by the kid JOSE header and is present in the verificationMethod of the resolved DID Document, the Wallet successfully verifies the signature.</p>
-<h4 id="references_11">References<a class="headerlink" href="#references_11" title="Link to this section">&para;</a></h4>
-<ul>
-<li>[OpenID4VP] Section 5.9.3</li>
-</ul>
-<h4 id="profile-applicability_11">Profile applicability<a class="headerlink" href="#profile-applicability_11" title="Link to this section">&para;</a></h4>
-<p>None</p>
-<h4 id="eudi-wallet-relevancy_11">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_11" title="Link to this section">&para;</a></h4>
-<p>EUDI_generic | EUDI_required</p>
-<h4 id="preconditions_11">Preconditions<a class="headerlink" href="#preconditions_11" title="Link to this section">&para;</a></h4>
-<p>None</p>
-<h4 id="test-scenario_11">Test Scenario<a class="headerlink" href="#test-scenario_11" title="Link to this section">&para;</a></h4>
-<ol>
-<li>Engage wallet-verifier interaction (e.g. click link / scan QR code).</li>
-<li>Wallet receives a Request Object signed with the DID's private key and using the decentralized_identifier: Client Identifier Prefix; the kid header identifies the signing key.</li>
-<li>Wallet parses the Request Object.</li>
-<li>Wallet resolves the DID Document for the Verifier and locates the public key identified by kid in verificationMethod.</li>
-<li>Wallet verifies the Request Object signature using that public key.</li>
-</ol>
-<h4 id="expected-results_11">Expected results<a class="headerlink" href="#expected-results_11" title="Link to this section">&para;</a></h4>
-<ol>
-<li>Wallet-verifier interaction is successfully initiated.</li>
-<li>Wallet successfully receives the Request Object.</li>
-<li>Wallet successfully parses the Request Object.</li>
-<li>Wallet successfully resolves the DID Document and locates the public key.</li>
-<li>Wallet successfully verifies the signature using the public key from the DID Document verificationMethod; request is processed.</li>
-</ol>
-<!-- END INCLUDE -->
-<h3 id="ws_rp_sm_rpintegrity_007">WS_RP_SM_RpIntegrity_007<a class="headerlink" href="#ws_rp_sm_rpintegrity_007" title="Link to this section">&para;</a></h3>
-<h4 id="objective_12">Objective<a class="headerlink" href="#objective_12" title="Link to this section">&para;</a></h4>
-<p>Verify that when the Wallet receives a Request Object using the decentralized_identifier Client Identifier Prefix where the signing key is NOT listed in the verificationMethod of the resolved DID Document, the Wallet rejects the request.</p>
-<h4 id="references_12">References<a class="headerlink" href="#references_12" title="Link to this section">&para;</a></h4>
-<ul>
-<li>[OpenID4VP] Section 5.9.3</li>
-</ul>
-<h4 id="profile-applicability_12">Profile applicability<a class="headerlink" href="#profile-applicability_12" title="Link to this section">&para;</a></h4>
-<p>None</p>
-<h4 id="eudi-wallet-relevancy_12">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_12" title="Link to this section">&para;</a></h4>
-<p>EUDI_generic | EUDI_required</p>
-<h4 id="preconditions_12">Preconditions<a class="headerlink" href="#preconditions_12" title="Link to this section">&para;</a></h4>
-<p>None</p>
-<h4 id="test-scenario_12">Test Scenario<a class="headerlink" href="#test-scenario_12" title="Link to this section">&para;</a></h4>
-<ol>
-<li>Engage wallet-verifier interaction (e.g. click link / scan QR code).</li>
-<li>Wallet receives a Request Object using decentralized_identifier: prefix where the signing key is NOT listed in the resolved DID Document verificationMethod.</li>
-<li>Wallet parses the Request Object.</li>
-<li>Wallet resolves the DID Document and attempts to locate the signing key.</li>
-<li>Wallet attempts signature verification.</li>
-</ol>
-<h4 id="expected-results_12">Expected results<a class="headerlink" href="#expected-results_12" title="Link to this section">&para;</a></h4>
-<ol>
-<li>Wallet-verifier interaction is successfully initiated.</li>
-<li>Wallet successfully receives the Request Object.</li>
-<li>Wallet successfully parses the Request Object.</li>
-<li>Wallet resolves the DID Document; signing key is not found in verificationMethod.</li>
-<li>Wallet rejects the Request Object and returns an invalid_request error due to signature verification failure; presentation flow is not initiated.</li>
-</ol>
-<!-- END INCLUDE -->
-<h3 id="ws_rp_sm_rpintegrity_008">WS_RP_SM_RpIntegrity_008<a class="headerlink" href="#ws_rp_sm_rpintegrity_008" title="Link to this section">&para;</a></h3>
-<h4 id="objective_13">Objective<a class="headerlink" href="#objective_13" title="Link to this section">&para;</a></h4>
-<p>Verify that the Request Object is signed with the private key corresponding to the public key in the attestation cnf claim (proof of possession).</p>
-<h4 id="references_13">References<a class="headerlink" href="#references_13" title="Link to this section">&para;</a></h4>
-<ul>
-<li>[OpenID4VP] Section 5.9.3</li>
-</ul>
-<h4 id="profile-applicability_13">Profile applicability<a class="headerlink" href="#profile-applicability_13" title="Link to this section">&para;</a></h4>
-<p>None</p>
-<h4 id="eudi-wallet-relevancy_13">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_13" title="Link to this section">&para;</a></h4>
-<p>EUDI_generic | EUDI_required</p>
-<h4 id="preconditions_13">Preconditions<a class="headerlink" href="#preconditions_13" title="Link to this section">&para;</a></h4>
-<p>None</p>
-<h4 id="test-scenario_13">Test Scenario<a class="headerlink" href="#test-scenario_13" title="Link to this section">&para;</a></h4>
-<ol>
-<li>Engage wallet-verifier interaction (e.g. click link / scan QR code).</li>
-<li>Wallet receives a Request Object using verifier_attestation: prefix; the attestation JWT contains a cnf claim with the Verifier's public key; the Request Object signature is made using the corresponding private key.</li>
-<li>Wallet parses the Request Object.</li>
-<li>Wallet extracts the public key from the cnf claim of the attestation JWT.</li>
-<li>Wallet verifies the Request Object signature using that public key.</li>
-</ol>
-<h4 id="expected-results_13">Expected results<a class="headerlink" href="#expected-results_13" title="Link to this section">&para;</a></h4>
-<ol>
-<li>Wallet-verifier interaction is successfully initiated.</li>
-<li>Wallet successfully receives the Request Object.</li>
-<li>Wallet successfully parses the Request Object.</li>
-<li>Wallet successfully extracts the public key from the cnf claim.</li>
-<li>Wallet successfully verifies proof of possession; presentation flow proceeds.</li>
-</ol>
-<!-- END INCLUDE -->
-<h3 id="ws_rp_sm_rpintegrity_009">WS_RP_SM_RpIntegrity_009<a class="headerlink" href="#ws_rp_sm_rpintegrity_009" title="Link to this section">&para;</a></h3>
-<h4 id="objective_14">Objective<a class="headerlink" href="#objective_14" title="Link to this section">&para;</a></h4>
-<p>Verify that the Request Object is signed with the private key corresponding to the public key in the attestation cnf claim (proof of possession).</p>
-<h4 id="references_14">References<a class="headerlink" href="#references_14" title="Link to this section">&para;</a></h4>
-<ul>
-<li>[OpenID4VP] Section 5.9.3</li>
-</ul>
-<h4 id="profile-applicability_14">Profile applicability<a class="headerlink" href="#profile-applicability_14" title="Link to this section">&para;</a></h4>
-<p>None</p>
-<h4 id="eudi-wallet-relevancy_14">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_14" title="Link to this section">&para;</a></h4>
-<p>EUDI_generic | EUDI_required</p>
-<h4 id="preconditions_14">Preconditions<a class="headerlink" href="#preconditions_14" title="Link to this section">&para;</a></h4>
-<p>None</p>
-<h4 id="test-scenario_14">Test Scenario<a class="headerlink" href="#test-scenario_14" title="Link to this section">&para;</a></h4>
-<ol>
-<li>Engage wallet-verifier interaction (e.g. click link / scan QR code).</li>
-<li>Wallet receives a Request Object using verifier_attestation: prefix where the Request Object signature is made with a key that does NOT match the cnf claim public key.</li>
-<li>Wallet parses the Request Object.</li>
-<li>Wallet extracts the public key from the cnf claim.</li>
-<li>Wallet attempts signature verification.</li>
-</ol>
-<h4 id="expected-results_14">Expected results<a class="headerlink" href="#expected-results_14" title="Link to this section">&para;</a></h4>
-<ol>
-<li>Wallet-verifier interaction is successfully initiated.</li>
-<li>Wallet successfully receives the Request Object.</li>
-<li>Wallet successfully parses the Request Object.</li>
-<li>Wallet extracts the cnf claim public key.</li>
-<li>Wallet rejects the Request Object and returns an invalid_request error due to failed proof of possession; presentation flow is not initiated.</li>
-</ol>
-<!-- END INCLUDE -->
-<h3 id="ws_rp_sm_rpintegrity_010">WS_RP_SM_RpIntegrity_010<a class="headerlink" href="#ws_rp_sm_rpintegrity_010" title="Link to this section">&para;</a></h3>
-<h4 id="objective_15">Objective<a class="headerlink" href="#objective_15" title="Link to this section">&para;</a></h4>
-<p>Verify that when the Wallet receives a Request Object whose Verifier attestation JWT has a valid signature and an iss claim identifying a trusted issuer of Verifier attestations, the Wallet establishes trust and processes the request.</p>
-<h4 id="references_15">References<a class="headerlink" href="#references_15" title="Link to this section">&para;</a></h4>
-<ul>
-<li>[OpenID4VP] Section 5.9.3</li>
-</ul>
-<h4 id="profile-applicability_15">Profile applicability<a class="headerlink" href="#profile-applicability_15" title="Link to this section">&para;</a></h4>
-<p>None</p>
-<h4 id="eudi-wallet-relevancy_15">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_15" title="Link to this section">&para;</a></h4>
-<p>EUDI_generic | EUDI_required</p>
-<h4 id="preconditions_15">Preconditions<a class="headerlink" href="#preconditions_15" title="Link to this section">&para;</a></h4>
-<p>None</p>
-<h4 id="test-scenario_15">Test Scenario<a class="headerlink" href="#test-scenario_15" title="Link to this section">&para;</a></h4>
-<ol>
-<li>Engage wallet-verifier interaction (e.g. click link / scan QR code).</li>
-<li>Wallet receives a Request Object with a Verifier attestation JWT whose iss identifies a trusted issuer and whose signature is valid.</li>
-<li>Wallet parses the Request Object and the attestation JWT.</li>
-<li>Wallet validates the attestation JWT signature and checks the iss against its trusted issuer list.</li>
-</ol>
-<h4 id="expected-results_15">Expected results<a class="headerlink" href="#expected-results_15" title="Link to this section">&para;</a></h4>
-<ol>
-<li>Wallet-verifier interaction is successfully initiated.</li>
-<li>Wallet successfully receives the Request Object.</li>
-<li>Wallet successfully parses the Request Object and the attestation JWT.</li>
-<li>Wallet successfully validates the signature and trust; request is processed; presentation flow proceeds.</li>
-</ol>
-<!-- END INCLUDE -->
-<h3 id="ws_rp_sm_rpintegrity_011">WS_RP_SM_RpIntegrity_011<a class="headerlink" href="#ws_rp_sm_rpintegrity_011" title="Link to this section">&para;</a></h3>
-<h4 id="objective_16">Objective<a class="headerlink" href="#objective_16" title="Link to this section">&para;</a></h4>
-<p>Verify that when the Wallet receives a Request Object whose Verifier attestation JWT has an iss claim NOT listed among the Wallet's trusted issuers, the Wallet refuses the request.</p>
-<h4 id="references_16">References<a class="headerlink" href="#references_16" title="Link to this section">&para;</a></h4>
-<ul>
-<li>[OpenID4VP] Section 5.9.3</li>
-</ul>
-<h4 id="profile-applicability_16">Profile applicability<a class="headerlink" href="#profile-applicability_16" title="Link to this section">&para;</a></h4>
-<p>None</p>
-<h4 id="eudi-wallet-relevancy_16">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_16" title="Link to this section">&para;</a></h4>
-<p>EUDI_generic | EUDI_required</p>
-<h4 id="preconditions_16">Preconditions<a class="headerlink" href="#preconditions_16" title="Link to this section">&para;</a></h4>
-<p>None</p>
-<h4 id="test-scenario_16">Test Scenario<a class="headerlink" href="#test-scenario_16" title="Link to this section">&para;</a></h4>
-<ol>
-<li>Engage wallet-verifier interaction (e.g. click link / scan QR code).</li>
-<li>Wallet receives a Request Object with a Verifier attestation JWT whose iss is NOT in the Wallet's trusted issuer list.</li>
-<li>Wallet parses the Request Object and the attestation JWT.</li>
-<li>Wallet checks the iss claim against its trusted issuer list.</li>
-</ol>
-<h4 id="expected-results_16">Expected results<a class="headerlink" href="#expected-results_16" title="Link to this section">&para;</a></h4>
-<ol>
-<li>Wallet-verifier interaction is successfully initiated.</li>
-<li>Wallet successfully receives the Request Object.</li>
-<li>Wallet successfully parses the Request Object and the attestation JWT.</li>
-<li>Wallet refuses the request and returns an invalid_client error due to untrusted attestation issuer; presentation flow is not initiated.</li>
-</ol>
-<!-- END INCLUDE -->
-<h3 id="ws_rp_sm_rpintegrity_012">WS_RP_SM_RpIntegrity_012<a class="headerlink" href="#ws_rp_sm_rpintegrity_012" title="Link to this section">&para;</a></h3>
-<h4 id="objective_17">Objective<a class="headerlink" href="#objective_17" title="Link to this section">&para;</a></h4>
-<p>Verify that when the Wallet receives a Request Object whose Verifier attestation JWT signature is invalid, the Wallet refuses the request.</p>
-<h4 id="references_17">References<a class="headerlink" href="#references_17" title="Link to this section">&para;</a></h4>
-<ul>
-<li>[OpenID4VP] Section 5.9.3</li>
-</ul>
-<h4 id="profile-applicability_17">Profile applicability<a class="headerlink" href="#profile-applicability_17" title="Link to this section">&para;</a></h4>
-<p>None</p>
-<h4 id="eudi-wallet-relevancy_17">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_17" title="Link to this section">&para;</a></h4>
-<p>EUDI_generic | EUDI_required</p>
-<h4 id="preconditions_17">Preconditions<a class="headerlink" href="#preconditions_17" title="Link to this section">&para;</a></h4>
-<p>None</p>
-<h4 id="test-scenario_17">Test Scenario<a class="headerlink" href="#test-scenario_17" title="Link to this section">&para;</a></h4>
-<ol>
-<li>Engage wallet-verifier interaction (e.g. click link / scan QR code).</li>
-<li>Wallet receives a Request Object with a Verifier attestation JWT whose signature is invalid.</li>
-<li>Wallet parses the Request Object and the attestation JWT.</li>
-<li>Wallet attempts to validate the attestation JWT signature.</li>
-</ol>
-<h4 id="expected-results_17">Expected results<a class="headerlink" href="#expected-results_17" title="Link to this section">&para;</a></h4>
-<ol>
-<li>Wallet-verifier interaction is successfully initiated.</li>
-<li>Wallet successfully receives the Request Object.</li>
-<li>Wallet successfully parses the Request Object and the attestation JWT.</li>
-<li>Wallet refuses the request and returns an invalid_client error due to invalid attestation JWT signature; presentation flow is not initiated.</li>
-</ol>
-<!-- END INCLUDE -->
-<h3 id="ws_rp_sm_rpintegrity_013">WS_RP_SM_RpIntegrity_013<a class="headerlink" href="#ws_rp_sm_rpintegrity_013" title="Link to this section">&para;</a></h3>
-<h4 id="objective_18">Objective<a class="headerlink" href="#objective_18" title="Link to this section">&para;</a></h4>
-<p>Verify that when the Wallet receives a Request Object using an X.509-based Client Identifier Prefix (x509_san_dns or x509_hash) signed with the private key corresponding to the public key in the leaf certificate of the x5c JOSE header chain, the Wallet successfully verifies the signature.</p>
-<h4 id="references_18">References<a class="headerlink" href="#references_18" title="Link to this section">&para;</a></h4>
-<ul>
-<li>[OpenID4VP] Section 5.9.3</li>
-<li>[RFC7515]</li>
-</ul>
-<h4 id="profile-applicability_18">Profile applicability<a class="headerlink" href="#profile-applicability_18" title="Link to this section">&para;</a></h4>
-<p>None</p>
-<h4 id="eudi-wallet-relevancy_18">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_18" title="Link to this section">&para;</a></h4>
-<p>EUDI_generic | EUDI_required</p>
-<h4 id="preconditions_18">Preconditions<a class="headerlink" href="#preconditions_18" title="Link to this section">&para;</a></h4>
-<ol class="precond-alpha">
-<li>X.509 certificate is configured</li>
-</ol>
-<h4 id="test-scenario_18">Test Scenario<a class="headerlink" href="#test-scenario_18" title="Link to this section">&para;</a></h4>
-<ol>
-<li>Engage wallet-verifier interaction (e.g. click link / scan QR code).</li>
-<li>Wallet receives a signed Request Object using an X.509-based prefix where the signature is made with the leaf certificate's private key and x5c contains the certificate chain.</li>
-<li>Wallet parses the Request Object and the x5c JOSE header.</li>
-<li>Wallet extracts the leaf certificate's public key from x5c.</li>
-<li>Wallet verifies the Request Object signature using the leaf certificate public key.</li>
-</ol>
-<h4 id="expected-results_18">Expected results<a class="headerlink" href="#expected-results_18" title="Link to this section">&para;</a></h4>
-<ol>
-<li>Wallet-verifier interaction is successfully initiated.</li>
-<li>Wallet successfully receives the Request Object.</li>
-<li>Wallet successfully parses the Request Object and the x5c JOSE header.</li>
-<li>Wallet successfully extracts the leaf certificate's public key.</li>
-<li>Wallet successfully verifies the signature; request is accepted; presentation flow proceeds.</li>
-</ol>
-<!-- END INCLUDE -->
 <h3 id="ws_rp_sm_rpintegrity_013a">WS_RP_SM_RpIntegrity_013a<a class="headerlink" href="#ws_rp_sm_rpintegrity_013a" title="Link to this section">&para;</a></h3>
-<h4 id="objective_19">Objective<a class="headerlink" href="#objective_19" title="Link to this section">&para;</a></h4>
+<h4 id="objective">Objective<a class="headerlink" href="#objective" title="Link to this section">&para;</a></h4>
 <p>Verify that the Wallet accepts a signed Request Object, when using OpenID4VP presentation via redirects and Request Object by reference, if the request signature is valid.</p>
-<h4 id="references_19">References<a class="headerlink" href="#references_19" title="Link to this section">&para;</a></h4>
+<h4 id="references">References<a class="headerlink" href="#references" title="Link to this section">&para;</a></h4>
 <ul>
 <li>[CIR 2024/2982 amended] Article 3(3)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
@@ -2246,19 +1669,19 @@
 <li>[OpenID4VP] section 5, 5.9.3</li>
 <li>[RFC9101] section 6.2</li>
 </ul>
-<h4 id="profile-applicability_19">Profile applicability<a class="headerlink" href="#profile-applicability_19" title="Link to this section">&para;</a></h4>
+<h4 id="profile-applicability">Profile applicability<a class="headerlink" href="#profile-applicability" title="Link to this section">&para;</a></h4>
 <p>None</p>
-<h4 id="eudi-wallet-relevancy_19">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_19" title="Link to this section">&para;</a></h4>
+<h4 id="eudi-wallet-relevancy">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy" title="Link to this section">&para;</a></h4>
 <p>EUDI_generic | EUDI_required</p>
-<h4 id="technology_4">Technology<a class="headerlink" href="#technology_4" title="Link to this section">&para;</a></h4>
+<h4 id="technology">Technology<a class="headerlink" href="#technology" title="Link to this section">&para;</a></h4>
 <p>Presentation via Redirects</p>
-<h4 id="preconditions_19">Preconditions<a class="headerlink" href="#preconditions_19" title="Link to this section">&para;</a></h4>
+<h4 id="preconditions">Preconditions<a class="headerlink" href="#preconditions" title="Link to this section">&para;</a></h4>
 <ol class="precond-alpha">
 <li>Wallet is set to 'default_configuration_1'</li>
 <li>Wallet trusts the CA issuing a Relying Party's WRPAC (i.e. through the EUDI trust lists).</li>
 <li>Wallet and Verifier are engaged, and a presentation using redirects and Request Object by reference has been triggered.</li>
 </ol>
-<h4 id="test-scenario_19">Test Scenario<a class="headerlink" href="#test-scenario_19" title="Link to this section">&para;</a></h4>
+<h4 id="test-scenario">Test Scenario<a class="headerlink" href="#test-scenario" title="Link to this section">&para;</a></h4>
 <ol>
 <li>Verifier sends a Request Object to the Wallet upon Wallet requesting the Request Object. The Request Object:<ol>
 <li>Contains all required parameters with valid values to request 'default_credential_A'.</li>
@@ -2269,15 +1692,15 @@
 </ol>
 </li>
 </ol>
-<h4 id="expected-results_19">Expected results<a class="headerlink" href="#expected-results_19" title="Link to this section">&para;</a></h4>
+<h4 id="expected-results">Expected results<a class="headerlink" href="#expected-results" title="Link to this section">&para;</a></h4>
 <ol>
 <li>Wallet responds with a presentation of 'default_credential_A'.</li>
 </ol>
 <!-- END INCLUDE -->
 <h3 id="ws_rp_sm_rpintegrity_013b_uf">WS_RP_SM_RpIntegrity_013b_UF<a class="headerlink" href="#ws_rp_sm_rpintegrity_013b_uf" title="Link to this section">&para;</a></h3>
-<h4 id="objective_20">Objective<a class="headerlink" href="#objective_20" title="Link to this section">&para;</a></h4>
+<h4 id="objective_1">Objective<a class="headerlink" href="#objective_1" title="Link to this section">&para;</a></h4>
 <p>Verify that the Wallet does not process a signed Request Object, when using OpenID4VP presentation via redirects and Request Object by reference, if the request signature is invalid due to an incorrect signature value.</p>
-<h4 id="references_20">References<a class="headerlink" href="#references_20" title="Link to this section">&para;</a></h4>
+<h4 id="references_1">References<a class="headerlink" href="#references_1" title="Link to this section">&para;</a></h4>
 <ul>
 <li>[CIR 2024/2982 amended] Article 3(3)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
@@ -2292,19 +1715,19 @@
 <li>[OpenID4VP] section 5, 5.9.3</li>
 <li>[RFC9101] section 6.2</li>
 </ul>
-<h4 id="profile-applicability_20">Profile applicability<a class="headerlink" href="#profile-applicability_20" title="Link to this section">&para;</a></h4>
+<h4 id="profile-applicability_1">Profile applicability<a class="headerlink" href="#profile-applicability_1" title="Link to this section">&para;</a></h4>
 <p>None</p>
-<h4 id="eudi-wallet-relevancy_20">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_20" title="Link to this section">&para;</a></h4>
+<h4 id="eudi-wallet-relevancy_1">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_1" title="Link to this section">&para;</a></h4>
 <p>EUDI_generic | EUDI_required</p>
-<h4 id="technology_5">Technology<a class="headerlink" href="#technology_5" title="Link to this section">&para;</a></h4>
+<h4 id="technology_1">Technology<a class="headerlink" href="#technology_1" title="Link to this section">&para;</a></h4>
 <p>Presentation via Redirects</p>
-<h4 id="preconditions_20">Preconditions<a class="headerlink" href="#preconditions_20" title="Link to this section">&para;</a></h4>
+<h4 id="preconditions_1">Preconditions<a class="headerlink" href="#preconditions_1" title="Link to this section">&para;</a></h4>
 <ol class="precond-alpha">
 <li>Wallet is set to 'default_configuration_1'</li>
 <li>Wallet trusts the CA issuing a Relying Party's WRPAC (i.e. through the EUDI trust lists).</li>
 <li>Wallet and Verifier are engaged, and a presentation using redirects and Request Object by reference has been triggered.</li>
 </ol>
-<h4 id="test-scenario_20">Test Scenario<a class="headerlink" href="#test-scenario_20" title="Link to this section">&para;</a></h4>
+<h4 id="test-scenario_1">Test Scenario<a class="headerlink" href="#test-scenario_1" title="Link to this section">&para;</a></h4>
 <ol>
 <li>Verifier sends a Request Object to the Wallet upon Wallet requesting the Request Object. The Request Object:<ol>
 <li>Contains all required parameters with valid values to request 'default_credential_A'.</li>
@@ -2315,15 +1738,15 @@
 </ol>
 </li>
 </ol>
-<h4 id="expected-results_20">Expected results<a class="headerlink" href="#expected-results_20" title="Link to this section">&para;</a></h4>
+<h4 id="expected-results_1">Expected results<a class="headerlink" href="#expected-results_1" title="Link to this section">&para;</a></h4>
 <ol>
 <li>Wallet aborts the presentation interaction, and informs the user the Relying Party could not be authenticated, if applicable.</li>
 </ol>
 <!-- END INCLUDE -->
 <h3 id="ws_rp_sm_rpintegrity_013c_uf">WS_RP_SM_RpIntegrity_013c_UF<a class="headerlink" href="#ws_rp_sm_rpintegrity_013c_uf" title="Link to this section">&para;</a></h3>
-<h4 id="objective_21">Objective<a class="headerlink" href="#objective_21" title="Link to this section">&para;</a></h4>
+<h4 id="objective_2">Objective<a class="headerlink" href="#objective_2" title="Link to this section">&para;</a></h4>
 <p>Verify that the Wallet does not process a signed Request Object, when using OpenID4VP presentation via redirects and Request Object by reference, if the request is signed using an algorithm that the Wallet does not support.</p>
-<h4 id="references_21">References<a class="headerlink" href="#references_21" title="Link to this section">&para;</a></h4>
+<h4 id="references_2">References<a class="headerlink" href="#references_2" title="Link to this section">&para;</a></h4>
 <ul>
 <li>[CIR 2024/2982 amended] Article 3(3)</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
@@ -2338,19 +1761,19 @@
 <li>[OpenID4VP] section 5, 5.9.3</li>
 <li>[RFC9101] section 6.2</li>
 </ul>
-<h4 id="profile-applicability_21">Profile applicability<a class="headerlink" href="#profile-applicability_21" title="Link to this section">&para;</a></h4>
+<h4 id="profile-applicability_2">Profile applicability<a class="headerlink" href="#profile-applicability_2" title="Link to this section">&para;</a></h4>
 <p>Wallet does not support <code>PS384</code> (RSASSA-PSS using SHA-384 and MGF1 with SHA-384) for validating signed presentation requests.</p>
-<h4 id="eudi-wallet-relevancy_21">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_21" title="Link to this section">&para;</a></h4>
+<h4 id="eudi-wallet-relevancy_2">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_2" title="Link to this section">&para;</a></h4>
 <p>EUDI_generic | EUDI_required</p>
-<h4 id="technology_6">Technology<a class="headerlink" href="#technology_6" title="Link to this section">&para;</a></h4>
+<h4 id="technology_2">Technology<a class="headerlink" href="#technology_2" title="Link to this section">&para;</a></h4>
 <p>Presentation via Redirects</p>
-<h4 id="preconditions_21">Preconditions<a class="headerlink" href="#preconditions_21" title="Link to this section">&para;</a></h4>
+<h4 id="preconditions_2">Preconditions<a class="headerlink" href="#preconditions_2" title="Link to this section">&para;</a></h4>
 <ol class="precond-alpha">
 <li>Wallet is set to 'default_configuration_1'</li>
 <li>Wallet trusts the CA issuing a Relying Party's WRPAC (i.e. through the EUDI trust lists).</li>
 <li>Wallet and Verifier are engaged, and a presentation using redirects and Request Object by reference has been triggered.</li>
 </ol>
-<h4 id="test-scenario_21">Test Scenario<a class="headerlink" href="#test-scenario_21" title="Link to this section">&para;</a></h4>
+<h4 id="test-scenario_2">Test Scenario<a class="headerlink" href="#test-scenario_2" title="Link to this section">&para;</a></h4>
 <ol>
 <li>Verifier sends a Request Object to the Wallet upon Wallet requesting the Request Object. The Request Object:<ol>
 <li>Contains all required parameters with valid values to request 'default_credential_A'.</li>
@@ -2361,9 +1784,586 @@
 </ol>
 </li>
 </ol>
-<h4 id="expected-results_21">Expected results<a class="headerlink" href="#expected-results_21" title="Link to this section">&para;</a></h4>
+<h4 id="expected-results_2">Expected results<a class="headerlink" href="#expected-results_2" title="Link to this section">&para;</a></h4>
 <ol>
 <li>Wallet aborts the presentation interaction, and informs the user the Relying Party could not be authenticated, if applicable.</li>
+</ol>
+<!-- END INCLUDE -->
+<h3 id="ws_rp_sm_rpintegrity_024">WS_RP_SM_RpIntegrity_024<a class="headerlink" href="#ws_rp_sm_rpintegrity_024" title="Link to this section">&para;</a></h3>
+<h4 id="objective_3">Objective<a class="headerlink" href="#objective_3" title="Link to this section">&para;</a></h4>
+<p>Verify that, for signed requests, if the Verifier does not use Client Identifier Prefix <code>x509_hash</code>, the Wallet responds with an error (detailed or not) or discontinues the transaction.</p>
+<h4 id="references_3">References<a class="headerlink" href="#references_3" title="Link to this section">&para;</a></h4>
+<ul>
+<li>[CIR 2024/2982 amended] Article 3(3)</li>
+<li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
+<li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
+<li>[HAIP] section 5</li>
+<li>[OpenID4VP] sections 5.9.3, 8.5</li>
+<li>[RFC6749] section 4.1.2.1</li>
+</ul>
+<h4 id="profile-applicability_3">Profile applicability<a class="headerlink" href="#profile-applicability_3" title="Link to this section">&para;</a></h4>
+<p>None</p>
+<h4 id="eudi-wallet-relevancy_3">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_3" title="Link to this section">&para;</a></h4>
+<p>EUDI_generic | EUDI_required</p>
+<h4 id="technology_3">Technology<a class="headerlink" href="#technology_3" title="Link to this section">&para;</a></h4>
+<p>Presentation using OpenID4VP</p>
+<h4 id="preconditions_3">Preconditions<a class="headerlink" href="#preconditions_3" title="Link to this section">&para;</a></h4>
+<ol class="precond-alpha">
+<li>Wallet is set to <code>default_configuration_1</code>.</li>
+<li>Wallet and Verifier are engaged, and a presentation using OpenID4VP has been initiated.</li>
+</ol>
+<h4 id="test-scenario_3">Test Scenario<a class="headerlink" href="#test-scenario_3" title="Link to this section">&para;</a></h4>
+<ol>
+<li>The Verifier sends a signed presentation request where the Request Object JWT is cryptographically signed, but the Verifier fails to use the required Client Identifier Prefix <code>x509_hash</code>.</li>
+<li>The Wallet processes the incoming request.</li>
+</ol>
+<h4 id="expected-results_3">Expected results<a class="headerlink" href="#expected-results_3" title="Link to this section">&para;</a></h4>
+<ol>
+<li>The Wallet rejects the request, does not complete the presentation flow, and ensures no presentation data or <code>vp_token</code> is transmitted to the Verifier.</li>
+<li>The Wallet executes one of the following protective actions:<ol>
+<li>The Wallet returns an Authorization Error Response to the Verifier with the specific error code <code>invalid_request</code> (as defined in [OpenID4VP] §8.5 via [RFC6749] §4.1.2.1).</li>
+<li>The Wallet returns an error response to the Verifier without providing details.</li>
+<li>The Wallet discontinues the interaction entirely (e.g., by closing the communication channel).</li>
+</ol>
+</li>
+</ol>
+<!-- END INCLUDE -->
+<h3 id="ws_rp_sm_rpintegrity_025">WS_RP_SM_RpIntegrity_025<a class="headerlink" href="#ws_rp_sm_rpintegrity_025" title="Link to this section">&para;</a></h3>
+<h4 id="objective_4">Objective<a class="headerlink" href="#objective_4" title="Link to this section">&para;</a></h4>
+<p>Verify that if X.509 certificate of the trust anchor is included in the <code>x5c</code> JOSE header of the signed request, the Wallet responds with an error (detailed or not) or discontinues the transaction.</p>
+<h4 id="references_4">References<a class="headerlink" href="#references_4" title="Link to this section">&para;</a></h4>
+<ul>
+<li>[CIR 2024/2982 amended] Article 3(1), 3(3)</li>
+<li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
+<li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
+<li>[HAIP] section 5</li>
+</ul>
+<h4 id="profile-applicability_4">Profile applicability<a class="headerlink" href="#profile-applicability_4" title="Link to this section">&para;</a></h4>
+<p>None</p>
+<h4 id="eudi-wallet-relevancy_4">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_4" title="Link to this section">&para;</a></h4>
+<p>EUDI_generic | EUDI_required</p>
+<h4 id="technology_4">Technology<a class="headerlink" href="#technology_4" title="Link to this section">&para;</a></h4>
+<p>Presentation using OpenID4VP</p>
+<h4 id="preconditions_4">Preconditions<a class="headerlink" href="#preconditions_4" title="Link to this section">&para;</a></h4>
+<ol class="precond-alpha">
+<li>Wallet is set to <code>default_configuration_1</code>.</li>
+<li>Wallet and Verifier are engaged, and a presentation using OpenID4VP has been initiated.</li>
+</ol>
+<h4 id="test-scenario_4">Test Scenario<a class="headerlink" href="#test-scenario_4" title="Link to this section">&para;</a></h4>
+<ol>
+<li>The Verifier sends a cryptographically signed presentation request and improperly includes the X.509 certificate of the trust anchor (Root CA) directly within the <code>x5c</code> JOSE header of the signed request.</li>
+<li>The Wallet processes the incoming request.</li>
+</ol>
+<h4 id="expected-results_4">Expected results<a class="headerlink" href="#expected-results_4" title="Link to this section">&para;</a></h4>
+<ol>
+<li>The Wallet rejects the request, does not complete the presentation flow, and ensures no presentation data or <code>vp_token</code> is transmitted to the Verifier.</li>
+<li>The Wallet executes one of the following protective actions:<ol>
+<li>The Wallet returns an error response with details to the Verifier.</li>
+<li>The Wallet returns an error response to the Verifier without providing details.</li>
+<li>The Wallet discontinues the interaction entirely (e.g., by closing the communication channel).</li>
+</ol>
+</li>
+</ol>
+<!-- END INCLUDE -->
+<h3 id="ws_rp_sm_rpintegrity_026">WS_RP_SM_RpIntegrity_026<a class="headerlink" href="#ws_rp_sm_rpintegrity_026" title="Link to this section">&para;</a></h3>
+<h4 id="objective_5">Objective<a class="headerlink" href="#objective_5" title="Link to this section">&para;</a></h4>
+<p>Verify that if X.509 certificate signing the request is self-signed, the Wallet responds with an error (detailed or not) or discontinues the transaction.</p>
+<h4 id="references_5">References<a class="headerlink" href="#references_5" title="Link to this section">&para;</a></h4>
+<ul>
+<li>[CIR 2024/2982 amended] Article 3(1), 3(3)</li>
+<li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
+<li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
+<li>[HAIP] section 5</li>
+</ul>
+<h4 id="profile-applicability_5">Profile applicability<a class="headerlink" href="#profile-applicability_5" title="Link to this section">&para;</a></h4>
+<p>None</p>
+<h4 id="eudi-wallet-relevancy_5">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_5" title="Link to this section">&para;</a></h4>
+<p>EUDI_generic | EUDI_required</p>
+<h4 id="technology_5">Technology<a class="headerlink" href="#technology_5" title="Link to this section">&para;</a></h4>
+<p>Presentation using OpenID4VP</p>
+<h4 id="preconditions_5">Preconditions<a class="headerlink" href="#preconditions_5" title="Link to this section">&para;</a></h4>
+<ol class="precond-alpha">
+<li>Wallet is set to <code>default_configuration_1</code>.</li>
+<li>Wallet and Verifier are engaged, and a presentation using OpenID4VP has been initiated.</li>
+</ol>
+<h4 id="test-scenario_5">Test Scenario<a class="headerlink" href="#test-scenario_5" title="Link to this section">&para;</a></h4>
+<ol>
+<li>The Verifier sends a cryptographically signed presentation request where X.509 certificate utilized to sign the Request Object is self-signed and not traceable to a trusted Certificate Authority.</li>
+<li>The Wallet processes the incoming request.</li>
+</ol>
+<h4 id="expected-results_5">Expected results<a class="headerlink" href="#expected-results_5" title="Link to this section">&para;</a></h4>
+<ol>
+<li>The Wallet rejects the request, does not complete the presentation flow, and ensures no presentation data or <code>vp_token</code> is transmitted to the Verifier.</li>
+<li>The Wallet executes one of the following protective actions:<ol>
+<li>The Wallet returns an error response with details to the Verifier.</li>
+<li>The Wallet returns an error response to the Verifier without providing details.</li>
+<li>The Wallet discontinues the interaction entirely (e.g., by closing the communication channel).</li>
+</ol>
+</li>
+</ol>
+<!-- END INCLUDE -->
+<h3 id="ws_rp_sm_rpintegrity_cryptographicsignature003">WS_RP_SM_RpIntegrity_CryptographicSignature003<a class="headerlink" href="#ws_rp_sm_rpintegrity_cryptographicsignature003" title="Link to this section">&para;</a></h3>
+<h4 id="objective_6">Objective<a class="headerlink" href="#objective_6" title="Link to this section">&para;</a></h4>
+<p>Verify that Wallet supports ECDSA with P-256 and SHA-256 (COSE algorithm identifier -7) for validating signed presentation requests.</p>
+<h4 id="references_6">References<a class="headerlink" href="#references_6" title="Link to this section">&para;</a></h4>
+<ul>
+<li>[HAIP] Section 7</li>
+</ul>
+<h4 id="profile-applicability_6">Profile applicability<a class="headerlink" href="#profile-applicability_6" title="Link to this section">&para;</a></h4>
+<p>COSE algorithm identifier -7 supported</p>
+<h4 id="eudi-wallet-relevancy_6">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_6" title="Link to this section">&para;</a></h4>
+<p>EUDI_generic | EUDI_required</p>
+<h4 id="preconditions_6">Preconditions<a class="headerlink" href="#preconditions_6" title="Link to this section">&para;</a></h4>
+<p>None</p>
+<h4 id="test-scenario_6">Test Scenario<a class="headerlink" href="#test-scenario_6" title="Link to this section">&para;</a></h4>
+<ol>
+<li>End-user interacts with the Verifier, triggering the Verifier to send a presentation request.</li>
+<li>Verifier sends presentation request for Credential.</li>
+<li>Verify that Wallet receives signed request using ECDSA with P-256 and SHA-256 (COSE algorithm identifier -7) from the Verifier.</li>
+<li>Verify if Wallet is able to validate signed request from the Verifier that used ECDSA with P-256 and SHA-256 (COSE algorithm identifier -7)</li>
+</ol>
+<h4 id="expected-results_6">Expected results<a class="headerlink" href="#expected-results_6" title="Link to this section">&para;</a></h4>
+<ol>
+<li>This is the case.</li>
+<li>This is the case.</li>
+<li>Wallet receives signed request using ECDSA with P-256 and SHA-256 (COSE algorithm identifier -7) from the Verifier.</li>
+<li>Wallet is able to validate signed request from the Verifier that used ECDSA with P-256 and SHA-256 (JOSE algorithm identifier ES256; COSE algorithm identifier -7)</li>
+</ol>
+<!-- END INCLUDE -->
+<h3 id="ws_rp_sm_rpintegrity_cryptographicsignature004">WS_RP_SM_RpIntegrity_CryptographicSignature004<a class="headerlink" href="#ws_rp_sm_rpintegrity_cryptographicsignature004" title="Link to this section">&para;</a></h3>
+<h4 id="objective_7">Objective<a class="headerlink" href="#objective_7" title="Link to this section">&para;</a></h4>
+<p>Verify that Wallet supports ECDSA with P-256 and SHA-256 (COSE algorithm identifier -9) for validating signed presentation requests.</p>
+<h4 id="references_7">References<a class="headerlink" href="#references_7" title="Link to this section">&para;</a></h4>
+<ul>
+<li>[HAIP] Section 7</li>
+</ul>
+<h4 id="profile-applicability_7">Profile applicability<a class="headerlink" href="#profile-applicability_7" title="Link to this section">&para;</a></h4>
+<p>COSE algorithm identifier -9 supported</p>
+<h4 id="eudi-wallet-relevancy_7">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_7" title="Link to this section">&para;</a></h4>
+<p>EUDI_generic | EUDI_required</p>
+<h4 id="preconditions_7">Preconditions<a class="headerlink" href="#preconditions_7" title="Link to this section">&para;</a></h4>
+<p>None</p>
+<h4 id="test-scenario_7">Test Scenario<a class="headerlink" href="#test-scenario_7" title="Link to this section">&para;</a></h4>
+<ol>
+<li>End-user interacts with the Verifier, triggering the Verifier to send a presentation request.</li>
+<li>Verifier sends presentation request for Credential.</li>
+<li>Verify that Wallet receives signed request using ECDSA with P-256 and SHA-256 (COSE algorithm identifier -9) from the Verifier.</li>
+<li>Verify if Wallet is able to validate signed request from the Verifier that used ECDSA with P-256 and SHA-256 (COSE algorithm identifier -9)</li>
+</ol>
+<h4 id="expected-results_7">Expected results<a class="headerlink" href="#expected-results_7" title="Link to this section">&para;</a></h4>
+<ol>
+<li>This is the case.</li>
+<li>This is the case.</li>
+<li>Wallet receives signed request using ECDSA with P-256 and SHA-256 (COSE algorithm identifier -9) from the Verifier.</li>
+<li>Wallet is able to validate signed request from the Verifier that used ECDSA with P-256 and SHA-256 (JOSE algorithm identifier ES256; COSE algorithm identifier -9)</li>
+</ol>
+<!-- END INCLUDE -->
+<h3 id="ws_rp_sm_rpintegrity_cryptographicsignature_007">WS_RP_SM_RpIntegrity_CryptographicSignature_007<a class="headerlink" href="#ws_rp_sm_rpintegrity_cryptographicsignature_007" title="Link to this section">&para;</a></h3>
+<h4 id="objective_8">Objective<a class="headerlink" href="#objective_8" title="Link to this section">&para;</a></h4>
+<p>Verify that a Wallet supporting <code>PS384</code> validates a Request Object signed with <code>PS384</code> and proceeds with the presentation.</p>
+<h4 id="references_8">References<a class="headerlink" href="#references_8" title="Link to this section">&para;</a></h4>
+<ul>
+<li>[CIR 2024/2982 amended] Article 3(3)</li>
+<li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
+<li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
+<li>[HAIP] section 7</li>
+<li>[OpenID4VP] section 5.9.3</li>
+</ul>
+<h4 id="profile-applicability_8">Profile applicability<a class="headerlink" href="#profile-applicability_8" title="Link to this section">&para;</a></h4>
+<p>Wallet supports <code>PS384</code> (RSASSA-PSS using SHA-384 and MGF1 with SHA-384) for validating signed presentation requests.</p>
+<h4 id="eudi-wallet-relevancy_8">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_8" title="Link to this section">&para;</a></h4>
+<p>EUDI_generic | EUDI_optional</p>
+<h4 id="technology_6">Technology<a class="headerlink" href="#technology_6" title="Link to this section">&para;</a></h4>
+<p>Presentation using OpenID4VP</p>
+<h4 id="preconditions_8">Preconditions<a class="headerlink" href="#preconditions_8" title="Link to this section">&para;</a></h4>
+<ol class="precond-alpha">
+<li>Wallet is set to <code>default_configuration_1</code>.</li>
+<li>Wallet and Verifier are engaged, and a presentation using OpenID4VP has been initiated.</li>
+</ol>
+<h4 id="test-scenario_8">Test Scenario<a class="headerlink" href="#test-scenario_8" title="Link to this section">&para;</a></h4>
+<ol>
+<li>The Verifier sends a signed presentation request for 'default_credential_A' whose Request Object JWT is signed with <code>PS384</code>, and the End-User authorizes the presentation.</li>
+</ol>
+<h4 id="expected-results_8">Expected results<a class="headerlink" href="#expected-results_8" title="Link to this section">&para;</a></h4>
+<ol>
+<li>The Wallet validates the <code>PS384</code> signature and completes the presentation, returning an Authorization Response containing a <code>vp_token</code>.</li>
+</ol>
+<h4 id="comments">Comments<a class="headerlink" href="#comments" title="Link to this section">&para;</a></h4>
+<p><code>PS384</code> is optional: [HAIP] section 7 mandates only <code>ES256</code>. A Wallet supporting only <code>ES256</code> is out of scope, not a failure.</p>
+<!-- END INCLUDE -->
+<h3 id="ws_rp_sm_rpintegrity_001">WS_RP_SM_RpIntegrity_001<a class="headerlink" href="#ws_rp_sm_rpintegrity_001" title="Link to this section">&para;</a></h3>
+<h4 id="objective_9">Objective<a class="headerlink" href="#objective_9" title="Link to this section">&para;</a></h4>
+<p>Verify that when the Wallet uses information from a verifier_info attestation and signature validation or binding verification fails, the Wallet rejects the Authorization Request.</p>
+<h4 id="references_9">References<a class="headerlink" href="#references_9" title="Link to this section">&para;</a></h4>
+<ul>
+<li>[OpenID4VP] Sections 5.1, 5.11</li>
+</ul>
+<h4 id="profile-applicability_9">Profile applicability<a class="headerlink" href="#profile-applicability_9" title="Link to this section">&para;</a></h4>
+<p>None</p>
+<h4 id="eudi-wallet-relevancy_9">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_9" title="Link to this section">&para;</a></h4>
+<p>EUDI_generic | EUDI_optional</p>
+<h4 id="preconditions_9">Preconditions<a class="headerlink" href="#preconditions_9" title="Link to this section">&para;</a></h4>
+<ol class="precond-alpha">
+<li>Wallet elected to use verifier_info</li>
+</ol>
+<h4 id="test-scenario_9">Test Scenario<a class="headerlink" href="#test-scenario_9" title="Link to this section">&para;</a></h4>
+<ol>
+<li>Engage wallet-verifier interaction (e.g. click link / scan QR code).</li>
+<li>Wallet receives an Authorization Request containing a verifier_info array whose attestation objects include a data member matching the declared format, but with either an invalid signature or incorrect binding to the Verifier/purpose.</li>
+<li>Wallet chooses to use the information from verifier_info, attempts to validate the signature and check binding.</li>
+</ol>
+<h4 id="expected-results_9">Expected results<a class="headerlink" href="#expected-results_9" title="Link to this section">&para;</a></h4>
+<ol>
+<li>Wallet-verifier interaction is successfully initiated.</li>
+<li>Wallet successfully receives and parses the Authorization Request.</li>
+<li>Wallet rejects the Authorization Request due to signature or binding failure; presentation flow is not initiated.</li>
+</ol>
+<!-- END INCLUDE -->
+<h3 id="ws_rp_sm_rpintegrity_002">WS_RP_SM_RpIntegrity_002<a class="headerlink" href="#ws_rp_sm_rpintegrity_002" title="Link to this section">&para;</a></h3>
+<h4 id="objective_10">Objective<a class="headerlink" href="#objective_10" title="Link to this section">&para;</a></h4>
+<p>Verify that when the Wallet receives a signed Request Object via the DC API with an invalid signature and is configured to validate signatures, it rejects the request.</p>
+<h4 id="references_10">References<a class="headerlink" href="#references_10" title="Link to this section">&para;</a></h4>
+<ul>
+<li>[OpenID4VP] Sections 5.3, 5.9.3, Appendix A</li>
+</ul>
+<h4 id="profile-applicability_10">Profile applicability<a class="headerlink" href="#profile-applicability_10" title="Link to this section">&para;</a></h4>
+<p>None</p>
+<h4 id="eudi-wallet-relevancy_10">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_10" title="Link to this section">&para;</a></h4>
+<p>EUDI_generic | EUDI_forbidden</p>
+<h4 id="preconditions_10">Preconditions<a class="headerlink" href="#preconditions_10" title="Link to this section">&para;</a></h4>
+<p>None</p>
+<h4 id="test-scenario_10">Test Scenario<a class="headerlink" href="#test-scenario_10" title="Link to this section">&para;</a></h4>
+<ol>
+<li>Engage wallet-verifier interaction via the DC API.</li>
+<li>Wallet receives a Request Object via the DC API carrying an invalid signature.</li>
+<li>Wallet attempts to validate the signature.</li>
+</ol>
+<h4 id="expected-results_10">Expected results<a class="headerlink" href="#expected-results_10" title="Link to this section">&para;</a></h4>
+<ol>
+<li>Wallet-verifier interaction is successfully initiated.</li>
+<li>Wallet processes the Request Object.</li>
+<li>Wallet rejects the Authorization Request due to signature validation failure; presentation flow is not initiated.</li>
+</ol>
+<!-- END INCLUDE -->
+<h3 id="ws_rp_sm_rpintegrity_003">WS_RP_SM_RpIntegrity_003<a class="headerlink" href="#ws_rp_sm_rpintegrity_003" title="Link to this section">&para;</a></h3>
+<h4 id="objective_11">Objective<a class="headerlink" href="#objective_11" title="Link to this section">&para;</a></h4>
+<p>Verify that when the Wallet receives a Request Object via the DC API and the Wallet is configured NOT to validate signatures, it processes the request without signature validation in accordance with its configured profile.</p>
+<h4 id="references_11">References<a class="headerlink" href="#references_11" title="Link to this section">&para;</a></h4>
+<ul>
+<li>[OpenID4VP] Sections 5.3, 5.9.3, Appendix A</li>
+</ul>
+<h4 id="profile-applicability_11">Profile applicability<a class="headerlink" href="#profile-applicability_11" title="Link to this section">&para;</a></h4>
+<p>None</p>
+<h4 id="eudi-wallet-relevancy_11">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_11" title="Link to this section">&para;</a></h4>
+<p>EUDI_generic | EUDI_forbidden</p>
+<h4 id="preconditions_11">Preconditions<a class="headerlink" href="#preconditions_11" title="Link to this section">&para;</a></h4>
+<p>None</p>
+<h4 id="test-scenario_11">Test Scenario<a class="headerlink" href="#test-scenario_11" title="Link to this section">&para;</a></h4>
+<ol>
+<li>Engage wallet-verifier interaction via the DC API.</li>
+<li>Wallet receives a Request Object via the DC API.</li>
+<li>Wallet proceeds without signature validation.</li>
+</ol>
+<h4 id="expected-results_11">Expected results<a class="headerlink" href="#expected-results_11" title="Link to this section">&para;</a></h4>
+<ol>
+<li>Wallet-verifier interaction is successfully initiated.</li>
+<li>Wallet processes the Request Object.</li>
+<li>Wallet processes the request without signature validation in accordance with its configured profile; presentation flow proceeds.</li>
+</ol>
+<!-- END INCLUDE -->
+<h3 id="ws_rp_sm_rpintegrity_004">WS_RP_SM_RpIntegrity_004<a class="headerlink" href="#ws_rp_sm_rpintegrity_004" title="Link to this section">&para;</a></h3>
+<h4 id="objective_12">Objective<a class="headerlink" href="#objective_12" title="Link to this section">&para;</a></h4>
+<p>Verify that when the Wallet is configured to validate signatures on Request Objects received via the DC API and receives a Request Object with a valid signature, it successfully validates the signature and processes the request.</p>
+<h4 id="references_12">References<a class="headerlink" href="#references_12" title="Link to this section">&para;</a></h4>
+<ul>
+<li>[OpenID4VP] Section 5.9.3</li>
+</ul>
+<h4 id="profile-applicability_12">Profile applicability<a class="headerlink" href="#profile-applicability_12" title="Link to this section">&para;</a></h4>
+<p>DC API</p>
+<h4 id="eudi-wallet-relevancy_12">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_12" title="Link to this section">&para;</a></h4>
+<p>EUDI_generic | EUDI_required</p>
+<h4 id="preconditions_12">Preconditions<a class="headerlink" href="#preconditions_12" title="Link to this section">&para;</a></h4>
+<p>None</p>
+<h4 id="test-scenario_12">Test Scenario<a class="headerlink" href="#test-scenario_12" title="Link to this section">&para;</a></h4>
+<ol>
+<li>Engage wallet-verifier interaction via the DC API.</li>
+<li>Wallet receives a Request Object via the DC API carrying a valid signature.</li>
+<li>Wallet parses the Request Object.</li>
+<li>Wallet validates the signature according to its configured profile and trust anchors.</li>
+<li>Wallet proceeds with request processing.</li>
+</ol>
+<h4 id="expected-results_12">Expected results<a class="headerlink" href="#expected-results_12" title="Link to this section">&para;</a></h4>
+<ol>
+<li>Wallet-verifier interaction via the DC API is successfully initiated.</li>
+<li>Wallet successfully receives the Request Object.</li>
+<li>Wallet successfully parses the Request Object.</li>
+<li>Wallet successfully validates the signature.</li>
+<li>Wallet processes the request and the presentation flow proceeds normally.</li>
+</ol>
+<!-- END INCLUDE -->
+<h3 id="ws_rp_sm_rpintegrity_005">WS_RP_SM_RpIntegrity_005<a class="headerlink" href="#ws_rp_sm_rpintegrity_005" title="Link to this section">&para;</a></h3>
+<h4 id="objective_13">Objective<a class="headerlink" href="#objective_13" title="Link to this section">&para;</a></h4>
+<p>Verify that when the Wallet is configured to validate signatures on Request Objects received via the DC API and receives a Request Object with an invalid signature, it rejects the request.</p>
+<h4 id="references_13">References<a class="headerlink" href="#references_13" title="Link to this section">&para;</a></h4>
+<ul>
+<li>[OpenID4VP] Section 5.9.3</li>
+</ul>
+<h4 id="profile-applicability_13">Profile applicability<a class="headerlink" href="#profile-applicability_13" title="Link to this section">&para;</a></h4>
+<p>DC API</p>
+<h4 id="eudi-wallet-relevancy_13">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_13" title="Link to this section">&para;</a></h4>
+<p>EUDI_generic | EUDI_required</p>
+<h4 id="preconditions_13">Preconditions<a class="headerlink" href="#preconditions_13" title="Link to this section">&para;</a></h4>
+<p>None</p>
+<h4 id="test-scenario_13">Test Scenario<a class="headerlink" href="#test-scenario_13" title="Link to this section">&para;</a></h4>
+<ol>
+<li>Engage wallet-verifier interaction via the DC API.</li>
+<li>Wallet receives a Request Object via the DC API carrying an invalid signature.</li>
+<li>Wallet parses the Request Object.</li>
+<li>Wallet attempts to validate the signature.</li>
+</ol>
+<h4 id="expected-results_13">Expected results<a class="headerlink" href="#expected-results_13" title="Link to this section">&para;</a></h4>
+<ol>
+<li>Wallet-verifier interaction via the DC API is successfully initiated.</li>
+<li>Wallet successfully receives the Request Object.</li>
+<li>Wallet successfully parses the Request Object.</li>
+<li>Wallet rejects the Authorization Request due to signature validation failure; presentation flow is not initiated.</li>
+</ol>
+<!-- END INCLUDE -->
+<h3 id="ws_rp_sm_rpintegrity_006">WS_RP_SM_RpIntegrity_006<a class="headerlink" href="#ws_rp_sm_rpintegrity_006" title="Link to this section">&para;</a></h3>
+<h4 id="objective_14">Objective<a class="headerlink" href="#objective_14" title="Link to this section">&para;</a></h4>
+<p>Verify that when the Wallet receives a Request Object signed using the decentralized_identifier Client Identifier Prefix where the signing key is identified by the kid JOSE header and is present in the verificationMethod of the resolved DID Document, the Wallet successfully verifies the signature.</p>
+<h4 id="references_14">References<a class="headerlink" href="#references_14" title="Link to this section">&para;</a></h4>
+<ul>
+<li>[OpenID4VP] Section 5.9.3</li>
+</ul>
+<h4 id="profile-applicability_14">Profile applicability<a class="headerlink" href="#profile-applicability_14" title="Link to this section">&para;</a></h4>
+<p>None</p>
+<h4 id="eudi-wallet-relevancy_14">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_14" title="Link to this section">&para;</a></h4>
+<p>EUDI_generic | EUDI_required</p>
+<h4 id="preconditions_14">Preconditions<a class="headerlink" href="#preconditions_14" title="Link to this section">&para;</a></h4>
+<p>None</p>
+<h4 id="test-scenario_14">Test Scenario<a class="headerlink" href="#test-scenario_14" title="Link to this section">&para;</a></h4>
+<ol>
+<li>Engage wallet-verifier interaction (e.g. click link / scan QR code).</li>
+<li>Wallet receives a Request Object signed with the DID's private key and using the decentralized_identifier: Client Identifier Prefix; the kid header identifies the signing key.</li>
+<li>Wallet parses the Request Object.</li>
+<li>Wallet resolves the DID Document for the Verifier and locates the public key identified by kid in verificationMethod.</li>
+<li>Wallet verifies the Request Object signature using that public key.</li>
+</ol>
+<h4 id="expected-results_14">Expected results<a class="headerlink" href="#expected-results_14" title="Link to this section">&para;</a></h4>
+<ol>
+<li>Wallet-verifier interaction is successfully initiated.</li>
+<li>Wallet successfully receives the Request Object.</li>
+<li>Wallet successfully parses the Request Object.</li>
+<li>Wallet successfully resolves the DID Document and locates the public key.</li>
+<li>Wallet successfully verifies the signature using the public key from the DID Document verificationMethod; request is processed.</li>
+</ol>
+<!-- END INCLUDE -->
+<h3 id="ws_rp_sm_rpintegrity_007">WS_RP_SM_RpIntegrity_007<a class="headerlink" href="#ws_rp_sm_rpintegrity_007" title="Link to this section">&para;</a></h3>
+<h4 id="objective_15">Objective<a class="headerlink" href="#objective_15" title="Link to this section">&para;</a></h4>
+<p>Verify that when the Wallet receives a Request Object using the decentralized_identifier Client Identifier Prefix where the signing key is NOT listed in the verificationMethod of the resolved DID Document, the Wallet rejects the request.</p>
+<h4 id="references_15">References<a class="headerlink" href="#references_15" title="Link to this section">&para;</a></h4>
+<ul>
+<li>[OpenID4VP] Section 5.9.3</li>
+</ul>
+<h4 id="profile-applicability_15">Profile applicability<a class="headerlink" href="#profile-applicability_15" title="Link to this section">&para;</a></h4>
+<p>None</p>
+<h4 id="eudi-wallet-relevancy_15">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_15" title="Link to this section">&para;</a></h4>
+<p>EUDI_generic | EUDI_required</p>
+<h4 id="preconditions_15">Preconditions<a class="headerlink" href="#preconditions_15" title="Link to this section">&para;</a></h4>
+<p>None</p>
+<h4 id="test-scenario_15">Test Scenario<a class="headerlink" href="#test-scenario_15" title="Link to this section">&para;</a></h4>
+<ol>
+<li>Engage wallet-verifier interaction (e.g. click link / scan QR code).</li>
+<li>Wallet receives a Request Object using decentralized_identifier: prefix where the signing key is NOT listed in the resolved DID Document verificationMethod.</li>
+<li>Wallet parses the Request Object.</li>
+<li>Wallet resolves the DID Document and attempts to locate the signing key.</li>
+<li>Wallet attempts signature verification.</li>
+</ol>
+<h4 id="expected-results_15">Expected results<a class="headerlink" href="#expected-results_15" title="Link to this section">&para;</a></h4>
+<ol>
+<li>Wallet-verifier interaction is successfully initiated.</li>
+<li>Wallet successfully receives the Request Object.</li>
+<li>Wallet successfully parses the Request Object.</li>
+<li>Wallet resolves the DID Document; signing key is not found in verificationMethod.</li>
+<li>Wallet rejects the Request Object and returns an invalid_request error due to signature verification failure; presentation flow is not initiated.</li>
+</ol>
+<!-- END INCLUDE -->
+<h3 id="ws_rp_sm_rpintegrity_008">WS_RP_SM_RpIntegrity_008<a class="headerlink" href="#ws_rp_sm_rpintegrity_008" title="Link to this section">&para;</a></h3>
+<h4 id="objective_16">Objective<a class="headerlink" href="#objective_16" title="Link to this section">&para;</a></h4>
+<p>Verify that the Request Object is signed with the private key corresponding to the public key in the attestation cnf claim (proof of possession).</p>
+<h4 id="references_16">References<a class="headerlink" href="#references_16" title="Link to this section">&para;</a></h4>
+<ul>
+<li>[OpenID4VP] Section 5.9.3</li>
+</ul>
+<h4 id="profile-applicability_16">Profile applicability<a class="headerlink" href="#profile-applicability_16" title="Link to this section">&para;</a></h4>
+<p>None</p>
+<h4 id="eudi-wallet-relevancy_16">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_16" title="Link to this section">&para;</a></h4>
+<p>EUDI_generic | EUDI_required</p>
+<h4 id="preconditions_16">Preconditions<a class="headerlink" href="#preconditions_16" title="Link to this section">&para;</a></h4>
+<p>None</p>
+<h4 id="test-scenario_16">Test Scenario<a class="headerlink" href="#test-scenario_16" title="Link to this section">&para;</a></h4>
+<ol>
+<li>Engage wallet-verifier interaction (e.g. click link / scan QR code).</li>
+<li>Wallet receives a Request Object using verifier_attestation: prefix; the attestation JWT contains a cnf claim with the Verifier's public key; the Request Object signature is made using the corresponding private key.</li>
+<li>Wallet parses the Request Object.</li>
+<li>Wallet extracts the public key from the cnf claim of the attestation JWT.</li>
+<li>Wallet verifies the Request Object signature using that public key.</li>
+</ol>
+<h4 id="expected-results_16">Expected results<a class="headerlink" href="#expected-results_16" title="Link to this section">&para;</a></h4>
+<ol>
+<li>Wallet-verifier interaction is successfully initiated.</li>
+<li>Wallet successfully receives the Request Object.</li>
+<li>Wallet successfully parses the Request Object.</li>
+<li>Wallet successfully extracts the public key from the cnf claim.</li>
+<li>Wallet successfully verifies proof of possession; presentation flow proceeds.</li>
+</ol>
+<!-- END INCLUDE -->
+<h3 id="ws_rp_sm_rpintegrity_009">WS_RP_SM_RpIntegrity_009<a class="headerlink" href="#ws_rp_sm_rpintegrity_009" title="Link to this section">&para;</a></h3>
+<h4 id="objective_17">Objective<a class="headerlink" href="#objective_17" title="Link to this section">&para;</a></h4>
+<p>Verify that the Request Object is signed with the private key corresponding to the public key in the attestation cnf claim (proof of possession).</p>
+<h4 id="references_17">References<a class="headerlink" href="#references_17" title="Link to this section">&para;</a></h4>
+<ul>
+<li>[OpenID4VP] Section 5.9.3</li>
+</ul>
+<h4 id="profile-applicability_17">Profile applicability<a class="headerlink" href="#profile-applicability_17" title="Link to this section">&para;</a></h4>
+<p>None</p>
+<h4 id="eudi-wallet-relevancy_17">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_17" title="Link to this section">&para;</a></h4>
+<p>EUDI_generic | EUDI_required</p>
+<h4 id="preconditions_17">Preconditions<a class="headerlink" href="#preconditions_17" title="Link to this section">&para;</a></h4>
+<p>None</p>
+<h4 id="test-scenario_17">Test Scenario<a class="headerlink" href="#test-scenario_17" title="Link to this section">&para;</a></h4>
+<ol>
+<li>Engage wallet-verifier interaction (e.g. click link / scan QR code).</li>
+<li>Wallet receives a Request Object using verifier_attestation: prefix where the Request Object signature is made with a key that does NOT match the cnf claim public key.</li>
+<li>Wallet parses the Request Object.</li>
+<li>Wallet extracts the public key from the cnf claim.</li>
+<li>Wallet attempts signature verification.</li>
+</ol>
+<h4 id="expected-results_17">Expected results<a class="headerlink" href="#expected-results_17" title="Link to this section">&para;</a></h4>
+<ol>
+<li>Wallet-verifier interaction is successfully initiated.</li>
+<li>Wallet successfully receives the Request Object.</li>
+<li>Wallet successfully parses the Request Object.</li>
+<li>Wallet extracts the cnf claim public key.</li>
+<li>Wallet rejects the Request Object and returns an invalid_request error due to failed proof of possession; presentation flow is not initiated.</li>
+</ol>
+<!-- END INCLUDE -->
+<h3 id="ws_rp_sm_rpintegrity_010">WS_RP_SM_RpIntegrity_010<a class="headerlink" href="#ws_rp_sm_rpintegrity_010" title="Link to this section">&para;</a></h3>
+<h4 id="objective_18">Objective<a class="headerlink" href="#objective_18" title="Link to this section">&para;</a></h4>
+<p>Verify that when the Wallet receives a Request Object whose Verifier attestation JWT has a valid signature and an iss claim identifying a trusted issuer of Verifier attestations, the Wallet establishes trust and processes the request.</p>
+<h4 id="references_18">References<a class="headerlink" href="#references_18" title="Link to this section">&para;</a></h4>
+<ul>
+<li>[OpenID4VP] Section 5.9.3</li>
+</ul>
+<h4 id="profile-applicability_18">Profile applicability<a class="headerlink" href="#profile-applicability_18" title="Link to this section">&para;</a></h4>
+<p>None</p>
+<h4 id="eudi-wallet-relevancy_18">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_18" title="Link to this section">&para;</a></h4>
+<p>EUDI_generic | EUDI_required</p>
+<h4 id="preconditions_18">Preconditions<a class="headerlink" href="#preconditions_18" title="Link to this section">&para;</a></h4>
+<p>None</p>
+<h4 id="test-scenario_18">Test Scenario<a class="headerlink" href="#test-scenario_18" title="Link to this section">&para;</a></h4>
+<ol>
+<li>Engage wallet-verifier interaction (e.g. click link / scan QR code).</li>
+<li>Wallet receives a Request Object with a Verifier attestation JWT whose iss identifies a trusted issuer and whose signature is valid.</li>
+<li>Wallet parses the Request Object and the attestation JWT.</li>
+<li>Wallet validates the attestation JWT signature and checks the iss against its trusted issuer list.</li>
+</ol>
+<h4 id="expected-results_18">Expected results<a class="headerlink" href="#expected-results_18" title="Link to this section">&para;</a></h4>
+<ol>
+<li>Wallet-verifier interaction is successfully initiated.</li>
+<li>Wallet successfully receives the Request Object.</li>
+<li>Wallet successfully parses the Request Object and the attestation JWT.</li>
+<li>Wallet successfully validates the signature and trust; request is processed; presentation flow proceeds.</li>
+</ol>
+<!-- END INCLUDE -->
+<h3 id="ws_rp_sm_rpintegrity_011">WS_RP_SM_RpIntegrity_011<a class="headerlink" href="#ws_rp_sm_rpintegrity_011" title="Link to this section">&para;</a></h3>
+<h4 id="objective_19">Objective<a class="headerlink" href="#objective_19" title="Link to this section">&para;</a></h4>
+<p>Verify that when the Wallet receives a Request Object whose Verifier attestation JWT has an iss claim NOT listed among the Wallet's trusted issuers, the Wallet refuses the request.</p>
+<h4 id="references_19">References<a class="headerlink" href="#references_19" title="Link to this section">&para;</a></h4>
+<ul>
+<li>[OpenID4VP] Section 5.9.3</li>
+</ul>
+<h4 id="profile-applicability_19">Profile applicability<a class="headerlink" href="#profile-applicability_19" title="Link to this section">&para;</a></h4>
+<p>None</p>
+<h4 id="eudi-wallet-relevancy_19">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_19" title="Link to this section">&para;</a></h4>
+<p>EUDI_generic | EUDI_required</p>
+<h4 id="preconditions_19">Preconditions<a class="headerlink" href="#preconditions_19" title="Link to this section">&para;</a></h4>
+<p>None</p>
+<h4 id="test-scenario_19">Test Scenario<a class="headerlink" href="#test-scenario_19" title="Link to this section">&para;</a></h4>
+<ol>
+<li>Engage wallet-verifier interaction (e.g. click link / scan QR code).</li>
+<li>Wallet receives a Request Object with a Verifier attestation JWT whose iss is NOT in the Wallet's trusted issuer list.</li>
+<li>Wallet parses the Request Object and the attestation JWT.</li>
+<li>Wallet checks the iss claim against its trusted issuer list.</li>
+</ol>
+<h4 id="expected-results_19">Expected results<a class="headerlink" href="#expected-results_19" title="Link to this section">&para;</a></h4>
+<ol>
+<li>Wallet-verifier interaction is successfully initiated.</li>
+<li>Wallet successfully receives the Request Object.</li>
+<li>Wallet successfully parses the Request Object and the attestation JWT.</li>
+<li>Wallet refuses the request and returns an invalid_client error due to untrusted attestation issuer; presentation flow is not initiated.</li>
+</ol>
+<!-- END INCLUDE -->
+<h3 id="ws_rp_sm_rpintegrity_012">WS_RP_SM_RpIntegrity_012<a class="headerlink" href="#ws_rp_sm_rpintegrity_012" title="Link to this section">&para;</a></h3>
+<h4 id="objective_20">Objective<a class="headerlink" href="#objective_20" title="Link to this section">&para;</a></h4>
+<p>Verify that when the Wallet receives a Request Object whose Verifier attestation JWT signature is invalid, the Wallet refuses the request.</p>
+<h4 id="references_20">References<a class="headerlink" href="#references_20" title="Link to this section">&para;</a></h4>
+<ul>
+<li>[OpenID4VP] Section 5.9.3</li>
+</ul>
+<h4 id="profile-applicability_20">Profile applicability<a class="headerlink" href="#profile-applicability_20" title="Link to this section">&para;</a></h4>
+<p>None</p>
+<h4 id="eudi-wallet-relevancy_20">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_20" title="Link to this section">&para;</a></h4>
+<p>EUDI_generic | EUDI_required</p>
+<h4 id="preconditions_20">Preconditions<a class="headerlink" href="#preconditions_20" title="Link to this section">&para;</a></h4>
+<p>None</p>
+<h4 id="test-scenario_20">Test Scenario<a class="headerlink" href="#test-scenario_20" title="Link to this section">&para;</a></h4>
+<ol>
+<li>Engage wallet-verifier interaction (e.g. click link / scan QR code).</li>
+<li>Wallet receives a Request Object with a Verifier attestation JWT whose signature is invalid.</li>
+<li>Wallet parses the Request Object and the attestation JWT.</li>
+<li>Wallet attempts to validate the attestation JWT signature.</li>
+</ol>
+<h4 id="expected-results_20">Expected results<a class="headerlink" href="#expected-results_20" title="Link to this section">&para;</a></h4>
+<ol>
+<li>Wallet-verifier interaction is successfully initiated.</li>
+<li>Wallet successfully receives the Request Object.</li>
+<li>Wallet successfully parses the Request Object and the attestation JWT.</li>
+<li>Wallet refuses the request and returns an invalid_client error due to invalid attestation JWT signature; presentation flow is not initiated.</li>
+</ol>
+<!-- END INCLUDE -->
+<h3 id="ws_rp_sm_rpintegrity_013">WS_RP_SM_RpIntegrity_013<a class="headerlink" href="#ws_rp_sm_rpintegrity_013" title="Link to this section">&para;</a></h3>
+<h4 id="objective_21">Objective<a class="headerlink" href="#objective_21" title="Link to this section">&para;</a></h4>
+<p>Verify that when the Wallet receives a Request Object using an X.509-based Client Identifier Prefix (x509_san_dns or x509_hash) signed with the private key corresponding to the public key in the leaf certificate of the x5c JOSE header chain, the Wallet successfully verifies the signature.</p>
+<h4 id="references_21">References<a class="headerlink" href="#references_21" title="Link to this section">&para;</a></h4>
+<ul>
+<li>[OpenID4VP] Section 5.9.3</li>
+<li>[RFC7515]</li>
+</ul>
+<h4 id="profile-applicability_21">Profile applicability<a class="headerlink" href="#profile-applicability_21" title="Link to this section">&para;</a></h4>
+<p>None</p>
+<h4 id="eudi-wallet-relevancy_21">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_21" title="Link to this section">&para;</a></h4>
+<p>EUDI_generic | EUDI_required</p>
+<h4 id="preconditions_21">Preconditions<a class="headerlink" href="#preconditions_21" title="Link to this section">&para;</a></h4>
+<ol class="precond-alpha">
+<li>X.509 certificate is configured</li>
+</ol>
+<h4 id="test-scenario_21">Test Scenario<a class="headerlink" href="#test-scenario_21" title="Link to this section">&para;</a></h4>
+<ol>
+<li>Engage wallet-verifier interaction (e.g. click link / scan QR code).</li>
+<li>Wallet receives a signed Request Object using an X.509-based prefix where the signature is made with the leaf certificate's private key and x5c contains the certificate chain.</li>
+<li>Wallet parses the Request Object and the x5c JOSE header.</li>
+<li>Wallet extracts the leaf certificate's public key from x5c.</li>
+<li>Wallet verifies the Request Object signature using the leaf certificate public key.</li>
+</ol>
+<h4 id="expected-results_21">Expected results<a class="headerlink" href="#expected-results_21" title="Link to this section">&para;</a></h4>
+<ol>
+<li>Wallet-verifier interaction is successfully initiated.</li>
+<li>Wallet successfully receives the Request Object.</li>
+<li>Wallet successfully parses the Request Object and the x5c JOSE header.</li>
+<li>Wallet successfully extracts the leaf certificate's public key.</li>
+<li>Wallet successfully verifies the signature; request is accepted; presentation flow proceeds.</li>
 </ol>
 <!-- END INCLUDE -->
 <h3 id="ws_rp_sm_rpintegrity_014">WS_RP_SM_RpIntegrity_014<a class="headerlink" href="#ws_rp_sm_rpintegrity_014" title="Link to this section">&para;</a></h3>
