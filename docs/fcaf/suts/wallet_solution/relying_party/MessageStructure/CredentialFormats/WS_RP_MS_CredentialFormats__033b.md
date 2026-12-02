@@ -8,7 +8,6 @@ Verify that the Wallet includes a correctly formatted `status` claim in a mdoc p
 
 - [CIR 2024/2979 amended] Article 8
 - [CIR 2024/2979 amended] Annex II EAA-6.2.10.1-17
-- [ETSI TS 119 472-1] section 6.2.10
 - [Token Status List] section 6.3
 - [RFC8949] section 3.1
 

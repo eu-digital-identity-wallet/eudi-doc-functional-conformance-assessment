@@ -8,7 +8,6 @@ Verify that the Wallet includes the `status` element in a mdoc presentation, whe
 
 - [CIR 2024/2979 amended] Article 8
 - [CIR 2024/2979 amended] Annex II EAA-6.2.10.1-01
-- [ETSI TS 119 472-1] section 6.2.10
 - [Token Status List] section 6.3
 
 ## Profile applicability

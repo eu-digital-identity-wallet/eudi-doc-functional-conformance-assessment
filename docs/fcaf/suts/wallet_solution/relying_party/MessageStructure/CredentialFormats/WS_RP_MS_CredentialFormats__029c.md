@@ -10,7 +10,6 @@ Verify that the Wallet includes the `status_list` status mechanism in the `statu
 - [CIR 2024/2982 amended] Article 5(2)
 - [CIR 2024/2979 amended] Annex II EAA-5.2.10.1-06
 - [CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-05
-- [ETSI TS 119 472-1] section 5.2.10
 - [HAIP] section 6.1
 - [Token Status List] section 6.2
 
