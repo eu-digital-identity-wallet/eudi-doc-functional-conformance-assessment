@@ -6,6 +6,7 @@ Verify that the Wallet correctly serializes the disclosure(s) in a presentation 
 
 ## References
 
+- [CIR 2024/2982 amended] Article 5(4)
 - [CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01
 - [CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-05
 - [ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01
@@ -37,12 +38,12 @@ Issuer uses compact serialization of SD-JWT and SD-JWT VC
 
 ## Test Scenario
 
-1. Extract the disclosure part(s) of the presentation value, that is each part  of the presentation delineated by tildes ('~'), consisting of base64url-encoded data.
-2. Perform all Shared_JSON test cases on each disclosure part.
-3. Verify each disclosure part is a JSON array.
+1. Extract the disclosure part(s) of the presentation value, that is each part of the presentation between the first and the last tilde ('~'), consisting of base64url-encoded data.
+2. Perform all Shared_JSON test cases on each decoded disclosure part.
+3. Verify each decoded disclosure part is a JSON array.
 
 ## Expected results
 
-1. Each disclosure part contains base64url-encoded data and can be base64-decoded.
-2. All test cases pass, for each disclosure part.
-3. Each disclosure part is a JSON array, of length 2 or 3.
+1. Each disclosure part contains base64url-encoded data and can be base64url-decoded.
+2. All test cases pass, for each decoded disclosure part.
+3. Each decoded disclosure part is a JSON array, of length 2 or 3.

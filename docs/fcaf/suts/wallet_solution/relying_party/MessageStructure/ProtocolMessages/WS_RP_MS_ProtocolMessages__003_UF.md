@@ -6,6 +6,7 @@ Verify that the Wallet, when interacting using OpenID4VP, does not process an Au
 
 ## References
 
+- [CIR 2024/2982 amended] Article 3(2)
 - [CIR 2024/2982 amended] Annex II OIDFVP-HAIP-REDIRECTS-01
 - [ETSI TS 119 472-2] section 6.4.1 OIDFVP-HAIP-REDIRECTS-01
 - [OpenID4VP] section 5
@@ -30,7 +31,7 @@ EUDI_generic | EUDI_required
     1. contains all minimal required parameters to request 'default_credential_A',
     2. is valid, including a valid signature,
     3. has a `typ` header parameter with an invalid value, that is a value other than `oauth-authz-req+jwt` or `application/oauth-authz-req+jwt`.
-        Note: the value `application/jwt` is mentioned in [RFC9101], but not valid according to [OIDF.OIFD4VP].
+        Note: the value `application/jwt` is mentioned in [RFC9101], but not valid according to [OpenID4VP].
 
 ## Expected results
 

@@ -6,13 +6,14 @@ Verify that the Wallet's Authorization Response has (a) syntactically correct SD
 
 ## References
 
+- [CIR 2024/2982 amended] Article 5(2)
 - [CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01
 - [CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-05
 - [ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01
 - [HAIP] section 5, 6.1
 - [OpenID4VP] section 8.1, B.3.6
 - [SD-JWT VC] section 4.1
-- [RFC9901] section 4, 8
+- [RFC9901] section 4
 
 ## Profile applicability
 
@@ -42,12 +43,10 @@ Credential in SD-JWT VC format
 
 ## Expected results
 
-1. Each value in each presentation in the `vp_token` parameter of the Authorization Response is either
-    1. a string, that has as value a syntactically correct compact serialization ([SD-JWT] section 4) of either a SD-JWT or a SD-JWT+KB,
-    2. a JSON object, that is a syntactically correct JWS JSON serialization ([SD-JWT] section 8) of either a SD-JWT or a SD-JWT+KB.
+1. Each value in each presentation in the `vp_token` parameter of the Authorization Response is a string, that has as value a syntactically correct compact serialization ([RFC9901] section 4) of either a SD-JWT or a SD-JWT+KB.
 
 ## Comments
 
 - Note: the syntactically correct here can be limited to basic notation checks, since the contents and its structure will be covered in other tests. Syntactically therefor here is
     - a series of base64url-encoded data concatenated by periods ('.') and tilde ('~'), for compact serialization.
-    - a JSON object, for JWS JSON serialization.
+- That the JWS JSON serialization ([RFC9901] section 8) is not used with the `dc+sd-jwt` Credential Format Identifier is stated in OpenID4VP 1.1 (Editor's draft), Appendix B.3.6.
