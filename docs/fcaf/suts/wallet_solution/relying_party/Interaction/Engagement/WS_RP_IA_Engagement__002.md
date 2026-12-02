@@ -6,6 +6,7 @@ Verify that the Wallet supports invocation via the W3C Digital Credentials API o
 
 ## References
 
+- [CIR 2024/2982 amended] Article 5(1)
 - [CIR 2024/2982 amended] Annex II OIDFVP-HAIP-API-01
 - [ETSI TS 119 472-2] section 6.5.1 OIDFVP-HAIP-API-01
 - [HAIP] section 5.2

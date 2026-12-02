@@ -6,7 +6,8 @@ When processing the `path` property for a claim in SD-JWT VC Type Metadata that 
 
 ## References
 
-- [CIR 2024/2979 amended] Article 8, Annex II
+- [CIR 2024/2979 amended] Article 8
+- [CIR 2024/2979 amended] Annex II EAA-5.2.1.2-01
 - [ETSI TS 119 472-1] clause 5.2.1.2 EAA-5.2.1.2-01
 - [SD-JWT VC] Section 9.1.2
 

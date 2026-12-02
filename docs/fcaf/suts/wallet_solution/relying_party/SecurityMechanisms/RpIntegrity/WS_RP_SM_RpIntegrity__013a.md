@@ -6,6 +6,7 @@ Verify that the Wallet accepts a signed Request Object, when using OpenID4VP pre
 
 ## References
 
+- [CIR 2024/2982 amended] Article 3(3)
 - [CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01
 - [ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01
 - [CIR 2024/2982 amended] Annex II OIDFVP-HAIP-COMMON-REQ-RO-23

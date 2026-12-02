@@ -6,7 +6,8 @@ When processing an issued SD-JWT VC whose `vct` claim is a URL using the HTTPS s
 
 ## References
 
-- [CIR 2024/2979 amended] Article 8, Annex II
+- [CIR 2024/2979 amended] Article 8
+- [CIR 2024/2979 amended] Annex II EAA-5.2.1.2-01, EAA-5.2.1.2-02
 - [ETSI TS 119 472-1] clause 5.2.1.2 EAA-5.2.1.2-01, EAA-5.2.1.2-02
 - [SD-JWT VC] section 6.3.1
 

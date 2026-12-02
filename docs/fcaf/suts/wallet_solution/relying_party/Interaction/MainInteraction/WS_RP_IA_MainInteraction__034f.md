@@ -6,6 +6,7 @@ Verify that the Wallet responds to a DCQL-query selecting the first element of a
 
 ## References
 
+- [CIR 2024/2982 amended] Article 5(2), 5(4)
 - [CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01
 - [CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-05
 - [ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01

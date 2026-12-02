@@ -6,7 +6,8 @@ When an SD-JWT VC is provisioned and the SD-JWT VC Type Metadata does not contai
 
 ## References
 
-- [CIR 2024/2979 amended] Article 8, Annex II
+- [CIR 2024/2979 amended] Article 8
+- [CIR 2024/2979 amended] Annex II
 - [ETSI TS 119 472-1] clause 5.2.1.2
 - [SD-JWT VC] Section 6.2
 

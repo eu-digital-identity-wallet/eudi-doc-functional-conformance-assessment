@@ -6,6 +6,7 @@ When presenting an SD-JWT VC that contains a public claim, verify that the prese
 
 ## References
 
+- [CIR 2024/2982 amended] Article 5(2)
 - [CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-05
 - [OpenID4VP] sections 6.4.1 and 7.1
 - [SD-JWT VC] section 3.2.2.3

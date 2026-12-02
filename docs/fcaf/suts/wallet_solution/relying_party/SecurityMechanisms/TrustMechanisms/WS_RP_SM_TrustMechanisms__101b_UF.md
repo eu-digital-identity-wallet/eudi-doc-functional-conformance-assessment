@@ -6,6 +6,7 @@ Verify that the Wallet does not present a credential to a Relying Party, if a Wa
 
 ## References
 
+- [CIR 2024/2982 amended] Article 3(4)
 - [CIR 2024/2982 amended] Annex II OIDFVP-HAIP-COMMON-REQ-RO-13
 - [ETSI TS 119 472-2] section 6.3.2.2 OIDFVP-HAIP-COMMON-REQ-RO-13
 - [ETSI TS 119 475] section 5.1.3, 5.2.4

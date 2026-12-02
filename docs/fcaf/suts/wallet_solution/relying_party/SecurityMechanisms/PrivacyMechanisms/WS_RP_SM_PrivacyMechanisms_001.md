@@ -6,6 +6,7 @@ Before an SD-JWT VC is presented to a Verifier, verify that the user is informed
 
 ## References
 
+- [CIR 2024/2982 amended] Article 3(6)
 - [CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-05
 - [SD-JWT VC] section 11.2
 

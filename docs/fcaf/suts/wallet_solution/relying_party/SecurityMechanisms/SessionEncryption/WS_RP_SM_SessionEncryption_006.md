@@ -6,6 +6,7 @@ Verify that the Wallet returns an error or discontinues the interaction when the
 
 ## References
 
+- [CIR 2024/2982 amended] Article 3(3), 5(2)
 - [HAIP] section 5
 - [OpenID4VP] section 8.3, 8.3.1, 8.5
 - [RFC6749] section 4.1.2.1

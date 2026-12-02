@@ -6,7 +6,8 @@ When processing an issued SD-JWT VC, verify that the wallet accepts the SD-JWT V
 
 ## References
 
-- [CIR 2024/2979 amended] Article 8, Annex II
+- [CIR 2024/2979 amended] Article 8
+- [CIR 2024/2979 amended] Annex II EAA-5.1-01, EAA-5.4.1.1-01, EAA-5.4.1.4-01
 - [ETSI TS 119 472-1] clause 5.1 EAA-5.1-01
 - [ETSI TS 119 472-1] clause 5.4.1.1 EAA-5.4.1.1-01
 - [ETSI TS 119 472-1] clause 5.4.1.4 EAA-5.4.1.4-01

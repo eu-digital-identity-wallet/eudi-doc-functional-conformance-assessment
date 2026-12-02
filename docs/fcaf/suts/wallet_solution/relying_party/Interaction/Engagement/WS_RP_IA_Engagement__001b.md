@@ -6,6 +6,7 @@ Verify that, in a presentation flow via Redirects, the Wallet can be invoked thr
 
 ## References
 
+- [CIR 2024/2982 amended] Article 5(1)
 - [CIR 2024/2982 amended] Annex II OIDFVP-HAIP-REDIRECTS-03
 - [ETSI TS 119 472-2] section 6.4.1 OIDFVP-HAIP-REDIRECTS-03
 - [HAIP] section 5.1

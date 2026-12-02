@@ -6,7 +6,8 @@ When an SD-JWT VC is provisioned and a claim metadata object in its Type Metadat
 
 ## References
 
-- [CIR 2024/2979 amended] Article 8, Annex II
+- [CIR 2024/2979 amended] Article 8
+- [CIR 2024/2979 amended] Annex II
 - [ETSI TS 119 472-1] clause 5.2.1.2
 - [SD-JWT VC] Section 6.2
 

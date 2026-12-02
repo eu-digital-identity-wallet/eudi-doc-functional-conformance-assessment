@@ -6,6 +6,7 @@ When an SD-JWT VC is presented to a Verifier, if the SD-JWT VC's claim metadata 
 
 ## References
 
+- [CIR 2024/2982 amended] Article 5(2)
 - [CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-05
 - [SD-JWT VC] sections 9 and 9.3
 - [RFC9901] section 7.2

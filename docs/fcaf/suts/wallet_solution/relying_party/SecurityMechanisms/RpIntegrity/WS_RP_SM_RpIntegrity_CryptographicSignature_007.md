@@ -6,6 +6,7 @@ Verify that a Wallet supporting `PS384` validates a Request Object signed with `
 
 ## References
 
+- [CIR 2024/2982 amended] Article 3(3)
 - [CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01
 - [ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01
 - [HAIP] section 7

@@ -6,6 +6,7 @@ When presenting an SD-JWT VC that contains binary data encoded as a data URI, ve
 
 ## References
 
+- [CIR 2024/2982 amended] Article 5(2)
 - [CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-05
 - [OpenID4VP] section 6.4.1
 - [SD-JWT VC] section 3.2.2.3

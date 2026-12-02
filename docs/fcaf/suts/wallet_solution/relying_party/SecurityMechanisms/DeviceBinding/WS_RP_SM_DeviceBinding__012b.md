@@ -6,6 +6,7 @@ Verify that the Wallet includes a valid signed key binding JWT cryptographically
 
 ## References
 
+- [CIR 2024/2982 amended] Article 5(3)
 - [CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01
 - [CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-05
 - [ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01

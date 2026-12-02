@@ -6,6 +6,8 @@ Verify that the Wallet sends a HTTP Request that contains one `OAuth-Client-Atte
 
 ## References
 
+- [CIR 2024/2982 amended] Article 4(1), 4(3)(b)
+- [CIR 2024/2979 amended] Article 6(2)
 - [CIR 2024/2979 amended] annex Ib TR-WIA-3
 - [CIR 2024/2982 amended] Annex I AUTH-REQ-4.4.2-01
 - [ETSI TS 119 472-3] section 4.4.2 AUTH-REQ-4.4.2-01

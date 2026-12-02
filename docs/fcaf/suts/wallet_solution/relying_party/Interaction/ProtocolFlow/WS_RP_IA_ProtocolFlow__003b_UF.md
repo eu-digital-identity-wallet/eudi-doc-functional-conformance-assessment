@@ -6,7 +6,7 @@ Verify that the Wallet, in the presentation flow via DC API using OpenID4VP, doe
 
 ## References
 
-- [CIR 2024/2982 amended] Article 5(1)
+- [CIR 2024/2982 amended] Article 5(1), 5(2)
 - [CIR 2024/2982 amended] Annex II OIDFVP-HAIP-SUPPORT-02
 - [CIR 2024/2982 amended] Annex II OIDFVP-HAIP-API-01
 - [ETSI TS 119 472-2] section 6.5.1 OIDFVP-HAIP-API-01

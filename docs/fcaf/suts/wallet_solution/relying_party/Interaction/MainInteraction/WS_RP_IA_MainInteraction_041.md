@@ -6,6 +6,8 @@ Verify that when a Credential Query sets `multiple` to `false`, the correspondin
 
 ## References
 
+- [CIR 2024/2982 amended] Article 5(2)
+- [CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01
 - [OpenID4VP] Sections 6.1, 8.1
 - [ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01
 

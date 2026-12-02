@@ -7,7 +7,8 @@ When a SD-JWT VC credential is provisioned by an Issuer publishing JWT VC Issuer
 ## References
 
 - [CIR 2024/2982 amended] Article 4(3)(d)
-- [CIR 2024/2979 amended] Article 8, Annex II
+- [CIR 2024/2979 amended] Article 8
+- [CIR 2024/2979 amended] Annex II EAA-5.1-01
 - [ETSI TS 119 472-1] clause 5.1 EAA-5.1-01
 - [SD-JWT VC] sections 3.5, 5.1 and 5.2
 
