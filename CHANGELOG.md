@@ -13,6 +13,7 @@ its own branch, because `site` carries no `docs/fcaf`:
 
 Unversioned, newest first. Release versioning lives only in the FCAF changelog.
 
+- Report four gaps in how a test case cites the regulation behind it, as warnings of the format guard: an ETSI TS 119 472 item without the CIR item whose annex applies it (FC105), a requirement identifier that stands on the ETSI line only (FC106), an ETSI TS 119 472 item cited by clause without a requirement identifier (FC107), and a CIR item without the article of its main part, which names the Wallet function the test case checks (FC108).
 - Accept "This is the case." as an expected result wording; the guard no longer reports it (FC043 retired).
 - Include the shared test cases (`Shared_*.md` under `suts/shared/`) in the format guard. Their ID follows its own convention, `Shared_Family_nn`, checked as FC015, and the EUDI anchor check does not apply to them because the anchor sits in the invoking test case.
 - Update the indicative roadmap: the baseline test cases and the ICS references to ISO/IEC TS 18013-6 are usable for pilot testing at the submitted stage, a beta release follows once the public feedback on them is processed, the release candidate is targeted for the first quarter of 2027, and the timeline diagram is dropped. The home page says the same about submitted content.
