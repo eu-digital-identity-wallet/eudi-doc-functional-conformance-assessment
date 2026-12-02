@@ -7,8 +7,8 @@ When an SD-JWT VC contains registered JWT claims, private claims and a public cl
 ## References
 
 - [CIR 2024/2979 amended] Article 8
-- [CIR 2024/2979 amended] Annex II
-- [ETSI TS 119 472-1] clause 5.1
+- [CIR 2024/2979 amended] Annex II EAA-5.1-01
+- [ETSI TS 119 472-1] clause 5.1 EAA-5.1-01
 - [SD-JWT VC] sections 3.2.2.2 and 3.2.2.3
 - [RFC7519] section 4
 - [RFC7519] sections 4.1, 4.2 and 4.3

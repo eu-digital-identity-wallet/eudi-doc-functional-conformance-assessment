@@ -7,8 +7,8 @@ When an SD-JWT VC contains a private claim whose value is a hash digest encoded 
 ## References
 
 - [CIR 2024/2979 amended] Article 8
-- [CIR 2024/2979 amended] Annex II
-- [ETSI TS 119 472-1] clause 5.1
+- [CIR 2024/2979 amended] Annex II EAA-5.1-01
+- [ETSI TS 119 472-1] clause 5.1 EAA-5.1-01
 - [SD-JWT VC] section 3.2.2.3
 - [RFC2397]
 - [RFC7519] section 4.3
