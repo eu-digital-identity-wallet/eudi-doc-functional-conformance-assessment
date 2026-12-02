@@ -1,4 +1,4 @@
-# WS_RP_SM_SessionEncryption_013
+# WS_RP_SM_IssuerIntegrity_002
 
 ## Objective
 
