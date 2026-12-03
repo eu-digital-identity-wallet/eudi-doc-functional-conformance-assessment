@@ -1951,14 +1951,13 @@
 <p>Credential with Key Binding.</p>
 <h4 id="preconditions_7">Preconditions<a class="headerlink" href="#preconditions_7" title="Link to this section">&para;</a></h4>
 <ol class="precond-alpha">
-<li>Wallet is set to 'default_configuration_1'</li>
+<li>Wallet is set to <code>default_configuration_1</code></li>
 <li>Wallet started engagement with Credential Issuer.</li>
 <li>Wallet successfully authenticated to the (Authorization Server of the) Credential Issuer.</li>
 <li>Wallet successfully obtained an Access Token from the Token Endpoint of the (Authorization Server of the) Credential Issuer.</li>
-<li>Wallet send a syntactically correct Credential Request to the Credential Endpoint of the Credential Issuer.</li>
-<li>Wallet send a syntactically correct <code>proofs</code> parameter in the Credential Request.</li>
-<li>Wallet send a correctly serialized JWT as proof with Key Attestation in the Credential Request.</li>
-<li>Wallet successfully obtained Credential Issuer Metadata, including the <code>proof_signing_alg_values_supported</code> of the <code>jwt</code> proof type for the requested Credential.</li>
+<li>Wallet sent a syntactically correct Credential Request to the Credential Endpoint of the Credential Issuer.</li>
+<li>Wallet sent a syntactically correct <code>proofs</code> parameter in the Credential Request.</li>
+<li>Wallet sent a correctly serialized JWT as proof with Key Attestation in the Credential Request.</li>
 </ol>
 <h4 id="test-scenario_7">Test Scenario<a class="headerlink" href="#test-scenario_7" title="Link to this section">&para;</a></h4>
 <ol>
@@ -1968,8 +1967,7 @@
 <ol>
 <li>The signature algorithm in <code>alg</code>:<ol>
 <li>is on the list of acceptable algorithms [ECCG ACM], and</li>
-<li>is one of <code>ES256</code>, <code>ES384</code>, or <code>ES512</code>, and</li>
-<li>is one of the values of that <code>proof_signing_alg_values_supported</code> parameter.</li>
+<li>is one of <code>ES256</code>, <code>ES384</code>, or <code>ES512</code>.</li>
 </ol>
 </li>
 </ol>
@@ -2014,56 +2012,51 @@
 <li>The signature is valid.</li>
 </ol>
 <!-- END INCLUDE -->
-<h3 id="ws_ap_sm_devicebinding_011a">WS_AP_SM_DeviceBinding_011a<a class="headerlink" href="#ws_ap_sm_devicebinding_011a" title="Link to this section">&para;</a></h3>
+<h3 id="ws_ap_sm_devicebinding_010d">WS_AP_SM_DeviceBinding_010d<a class="headerlink" href="#ws_ap_sm_devicebinding_010d" title="Link to this section">&para;</a></h3>
 <h4 id="objective_9">Objective<a class="headerlink" href="#objective_9" title="Link to this section">&para;</a></h4>
-<p>Verify that the Wallet Provider signs the Key Attestation using an acceptable signature algorithm, when the Wallet uses the <code>jwt</code> Proof Type.</p>
+<p>Verify that the Wallet signs the proof with Key Attestation in the Credential Request to the Credential Endpoint of a Credential Issuer with an algorithm that the Credential Issuer supports for the proof type, when the <code>jwt</code> Proof Type is used.</p>
 <h4 id="references_9">References<a class="headerlink" href="#references_9" title="Link to this section">&para;</a></h4>
 <ul>
 <li>[CIR 2024/2982 amended] Article 4(1), 4(3)(b)</li>
-<li>[CIR 2024/2979 amended] Article 6(1), 6(2)</li>
-<li>[CIR 2024/2979 amended] annex Ib SA-1</li>
-<li>[CIR 2024/2982 amended] Annex I CRED-REQ-4.6.1.2-04</li>
-<li>[ETSI TS 119 472-3] section 4.6.1.2 CRED-REQ-4.6.1.2-04</li>
-<li>[HAIP] section 4.5.1</li>
-<li>[OpenID4VCI] section F.1</li>
+<li>[CIR 2024/2982 amended] Annex I GEN-REQ-4.1-01</li>
+<li>[ETSI TS 119 472-3] section 4.1 GEN-REQ-4.1-01</li>
+<li>[HAIP] section 4</li>
+<li>[OpenID4VCI] section 12.2.4, F.1</li>
 </ul>
 <h4 id="profile-applicability_9">Profile applicability<a class="headerlink" href="#profile-applicability_9" title="Link to this section">&para;</a></h4>
 <p>Wallet uses the <code>jwt</code> proof type to convey a key attestation in Credential Requests.</p>
 <h4 id="eudi-wallet-relevancy_9">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_9" title="Link to this section">&para;</a></h4>
-<p>EUDI_specific | EUDI_required</p>
+<p>EUDI_generic | EUDI_required</p>
 <h4 id="technology_9">Technology<a class="headerlink" href="#technology_9" title="Link to this section">&para;</a></h4>
 <p>Credential with Key Binding.</p>
 <h4 id="preconditions_9">Preconditions<a class="headerlink" href="#preconditions_9" title="Link to this section">&para;</a></h4>
 <ol class="precond-alpha">
-<li>Wallet is set to 'default_configuration_1'</li>
+<li>Wallet is set to <code>default_configuration_1</code>.</li>
 <li>Wallet started engagement with Credential Issuer.</li>
 <li>Wallet successfully authenticated to the (Authorization Server of the) Credential Issuer.</li>
 <li>Wallet successfully obtained an Access Token from the Token Endpoint of the (Authorization Server of the) Credential Issuer.</li>
-<li>Wallet send a syntactically correct Credential Request to the Credential Endpoint of the Credential Issuer.</li>
-<li>Wallet send a syntactically correct <code>proofs</code> parameter in the Credential Request.</li>
-<li>Wallet send a valid signed JWT as value of the  <code>jwt</code> property in the <code>proofs</code> parameter of the Credential Request.</li>
+<li>Wallet sent a syntactically correct Credential Request to the Credential Endpoint of the Credential Issuer.</li>
+<li>Wallet sent a syntactically correct <code>proofs</code> parameter in the Credential Request.</li>
+<li>Wallet sent a correctly serialized JWT as proof with Key Attestation in the Credential Request.</li>
+<li>Wallet successfully obtained Credential Issuer Metadata, including the <code>proof_signing_alg_values_supported</code> of the <code>jwt</code> proof type for the requested Credential.</li>
 </ol>
 <h4 id="test-scenario_9">Test Scenario<a class="headerlink" href="#test-scenario_9" title="Link to this section">&para;</a></h4>
 <ol>
-<li>Verify the signature algorithm (<code>alg</code> in protected header) used for signing the Key Attestation.</li>
+<li>Verify the signature algorithm (<code>alg</code> in protected header) used for signing the proof with Key Attestation.</li>
 </ol>
 <h4 id="expected-results_9">Expected results<a class="headerlink" href="#expected-results_9" title="Link to this section">&para;</a></h4>
 <ol>
-<li>The signature algorithm in <code>alg</code>:<ol>
-<li>is on the list of acceptable algorithms [ECCG ACM], and</li>
-<li>is one of <code>ES256</code>, <code>ES384</code>, or <code>ES512</code>.</li>
-</ol>
-</li>
+<li>The signature algorithm in <code>alg</code> is one of the values of that <code>proof_signing_alg_values_supported</code> parameter.</li>
 </ol>
 <!-- END INCLUDE -->
-<h3 id="ws_ap_sm_devicebinding_011b">WS_AP_SM_DeviceBinding_011b<a class="headerlink" href="#ws_ap_sm_devicebinding_011b" title="Link to this section">&para;</a></h3>
+<h3 id="ws_ap_sm_devicebinding_011a">WS_AP_SM_DeviceBinding_011a<a class="headerlink" href="#ws_ap_sm_devicebinding_011a" title="Link to this section">&para;</a></h3>
 <h4 id="objective_10">Objective<a class="headerlink" href="#objective_10" title="Link to this section">&para;</a></h4>
-<p>Verify that the Wallet Provider signs the Key Attestation with a valid signature value, when the Wallet uses the <code>jwt</code> Proof Type.</p>
+<p>Verify that the Wallet Provider signs the Key Attestation using an acceptable signature algorithm, when the Wallet uses the <code>jwt</code> Proof Type.</p>
 <h4 id="references_10">References<a class="headerlink" href="#references_10" title="Link to this section">&para;</a></h4>
 <ul>
 <li>[CIR 2024/2982 amended] Article 4(1), 4(3)(b)</li>
 <li>[CIR 2024/2979 amended] Article 6(1), 6(2)</li>
-<li>[CIR 2024/2979 amended] annex Ib TR_KA-2.1, TR_KA-5</li>
+<li>[CIR 2024/2979 amended] annex Ib SA-1</li>
 <li>[CIR 2024/2982 amended] Annex I CRED-REQ-4.6.1.2-04</li>
 <li>[ETSI TS 119 472-3] section 4.6.1.2 CRED-REQ-4.6.1.2-04</li>
 <li>[HAIP] section 4.5.1</li>
@@ -2084,29 +2077,32 @@
 <li>Wallet send a syntactically correct Credential Request to the Credential Endpoint of the Credential Issuer.</li>
 <li>Wallet send a syntactically correct <code>proofs</code> parameter in the Credential Request.</li>
 <li>Wallet send a valid signed JWT as value of the  <code>jwt</code> property in the <code>proofs</code> parameter of the Credential Request.</li>
-<li>The Key Attestation in the <code>jwt</code> proof type is signed using an acceptable signature algorithm.</li>
 </ol>
 <h4 id="test-scenario_10">Test Scenario<a class="headerlink" href="#test-scenario_10" title="Link to this section">&para;</a></h4>
 <ol>
-<li>Verify the signature value of the Key Attestation, using the public key in the <code>x5c</code> JOSE header.</li>
+<li>Verify the signature algorithm (<code>alg</code> in protected header) used for signing the Key Attestation.</li>
 </ol>
 <h4 id="expected-results_10">Expected results<a class="headerlink" href="#expected-results_10" title="Link to this section">&para;</a></h4>
 <ol>
-<li>The signature is valid.</li>
+<li>The signature algorithm in <code>alg</code>:<ol>
+<li>is on the list of acceptable algorithms [ECCG ACM], and</li>
+<li>is one of <code>ES256</code>, <code>ES384</code>, or <code>ES512</code>.</li>
+</ol>
+</li>
 </ol>
 <!-- END INCLUDE -->
-<h3 id="ws_ap_sm_devicebinding_012a">WS_AP_SM_DeviceBinding_012a<a class="headerlink" href="#ws_ap_sm_devicebinding_012a" title="Link to this section">&para;</a></h3>
+<h3 id="ws_ap_sm_devicebinding_011b">WS_AP_SM_DeviceBinding_011b<a class="headerlink" href="#ws_ap_sm_devicebinding_011b" title="Link to this section">&para;</a></h3>
 <h4 id="objective_11">Objective<a class="headerlink" href="#objective_11" title="Link to this section">&para;</a></h4>
-<p>Verify that the Wallet uses the nonce from the Nonce Endpoint of the Credential Issuer to include a nonce in the proof of Key Attestation, when the Wallet uses the <code>jwt</code> Proof Type.</p>
+<p>Verify that the Wallet Provider signs the Key Attestation with a valid signature value, when the Wallet uses the <code>jwt</code> Proof Type.</p>
 <h4 id="references_11">References<a class="headerlink" href="#references_11" title="Link to this section">&para;</a></h4>
 <ul>
 <li>[CIR 2024/2982 amended] Article 4(1), 4(3)(b)</li>
-<li>[CIR 2024/2979 amended] Article 6(2)</li>
-<li>[CIR 2024/2979 amended] annex Ib TR_KA-3, TR_KA-6.1</li>
-<li>[CIR 2024/2982 amended] Annex I CRED-REQ-4.6.1.2-02</li>
-<li>[ETSI TS 119 472-3] section 4.6.1.2 CRED-REQ-4.6.1.2-02</li>
+<li>[CIR 2024/2979 amended] Article 6(1), 6(2)</li>
+<li>[CIR 2024/2979 amended] annex Ib TR_KA-2.1, TR_KA-5</li>
+<li>[CIR 2024/2982 amended] Annex I CRED-REQ-4.6.1.2-04</li>
+<li>[ETSI TS 119 472-3] section 4.6.1.2 CRED-REQ-4.6.1.2-04</li>
 <li>[HAIP] section 4.5.1</li>
-<li>[OpenID4VCI] section 7, 8.2, F.1</li>
+<li>[OpenID4VCI] section F.1</li>
 </ul>
 <h4 id="profile-applicability_11">Profile applicability<a class="headerlink" href="#profile-applicability_11" title="Link to this section">&para;</a></h4>
 <p>Wallet uses the <code>jwt</code> proof type to convey a key attestation in Credential Requests.</p>
@@ -2118,37 +2114,37 @@
 <ol class="precond-alpha">
 <li>Wallet is set to 'default_configuration_1'</li>
 <li>Wallet started engagement with Credential Issuer.</li>
-<li>Wallet successfully obtained Credential Issuer Metadata, including the <code>nonce_endpoint</code> of the Credential Issuer.</li>
 <li>Wallet successfully authenticated to the (Authorization Server of the) Credential Issuer.</li>
 <li>Wallet successfully obtained an Access Token from the Token Endpoint of the (Authorization Server of the) Credential Issuer.</li>
-<li>Wallet successfully obtained a value in <code>c_nonce</code> in the Nonce Response, by making a Nonce Request to the Nonce Endpoint of the Credential Issuer.</li>
-<li>Wallet send a valid and trusted signed JWT as proof of Key Attestation, with the Credential Request.</li>
-<li>Wallet send a syntactically correct <code>nonce</code> in the proof of Key Attestation.</li>
+<li>Wallet send a syntactically correct Credential Request to the Credential Endpoint of the Credential Issuer.</li>
+<li>Wallet send a syntactically correct <code>proofs</code> parameter in the Credential Request.</li>
+<li>Wallet send a valid signed JWT as value of the  <code>jwt</code> property in the <code>proofs</code> parameter of the Credential Request.</li>
+<li>The Key Attestation in the <code>jwt</code> proof type is signed using an acceptable signature algorithm.</li>
 </ol>
 <h4 id="test-scenario_11">Test Scenario<a class="headerlink" href="#test-scenario_11" title="Link to this section">&para;</a></h4>
 <ol>
-<li>Verify the <code>nonce</code> value in the proof of Key Attestation.</li>
+<li>Verify the signature value of the Key Attestation, using the public key in the <code>x5c</code> JOSE header.</li>
 </ol>
 <h4 id="expected-results_11">Expected results<a class="headerlink" href="#expected-results_11" title="Link to this section">&para;</a></h4>
 <ol>
-<li>The value of the <code>nonce</code> in the signed JWT that makes the proof of Key Attestation, is equal to the value of the <code>c_nonce</code> provided in the Nonce Response from the Nonce Endpoint.</li>
+<li>The signature is valid.</li>
 </ol>
 <!-- END INCLUDE -->
-<h3 id="ws_ap_sm_devicebinding_013a">WS_AP_SM_DeviceBinding_013a<a class="headerlink" href="#ws_ap_sm_devicebinding_013a" title="Link to this section">&para;</a></h3>
+<h3 id="ws_ap_sm_devicebinding_012a">WS_AP_SM_DeviceBinding_012a<a class="headerlink" href="#ws_ap_sm_devicebinding_012a" title="Link to this section">&para;</a></h3>
 <h4 id="objective_12">Objective<a class="headerlink" href="#objective_12" title="Link to this section">&para;</a></h4>
-<p>Verify that the Wallet uses the nonce from the Nonce Endpoint of the Credential Issuer to include a nonce in the Key Attestation, when the Wallet uses the <code>attestation</code> Proof Type.</p>
+<p>Verify that the Wallet uses the nonce from the Nonce Endpoint of the Credential Issuer to include a nonce in the proof of Key Attestation, when the Wallet uses the <code>jwt</code> Proof Type.</p>
 <h4 id="references_12">References<a class="headerlink" href="#references_12" title="Link to this section">&para;</a></h4>
 <ul>
 <li>[CIR 2024/2982 amended] Article 4(1), 4(3)(b)</li>
 <li>[CIR 2024/2979 amended] Article 6(2)</li>
-<li>[CIR 2024/2979 amended] annex Ib C_KA-2</li>
-<li>[CIR 2024/2982 amended] Annex I CRED-REQ-4.6.1.3-02</li>
-<li>[ETSI TS 119 472-3] section 4.6.1.3 CRED-REQ-4.6.1.3-02</li>
+<li>[CIR 2024/2979 amended] annex Ib TR_KA-3, TR_KA-6.1</li>
+<li>[CIR 2024/2982 amended] Annex I CRED-REQ-4.6.1.2-02</li>
+<li>[ETSI TS 119 472-3] section 4.6.1.2 CRED-REQ-4.6.1.2-02</li>
 <li>[HAIP] section 4.5.1</li>
-<li>[OpenID4VCI] section 7, 8.2, F.3</li>
+<li>[OpenID4VCI] section 7, 8.2, F.1</li>
 </ul>
 <h4 id="profile-applicability_12">Profile applicability<a class="headerlink" href="#profile-applicability_12" title="Link to this section">&para;</a></h4>
-<p>Wallet uses the <code>attestation</code> proof type to convey a key attestation in Credential Requests.</p>
+<p>Wallet uses the <code>jwt</code> proof type to convey a key attestation in Credential Requests.</p>
 <h4 id="eudi-wallet-relevancy_12">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_12" title="Link to this section">&para;</a></h4>
 <p>EUDI_specific | EUDI_required</p>
 <h4 id="technology_12">Technology<a class="headerlink" href="#technology_12" title="Link to this section">&para;</a></h4>
@@ -2161,20 +2157,59 @@
 <li>Wallet successfully authenticated to the (Authorization Server of the) Credential Issuer.</li>
 <li>Wallet successfully obtained an Access Token from the Token Endpoint of the (Authorization Server of the) Credential Issuer.</li>
 <li>Wallet successfully obtained a value in <code>c_nonce</code> in the Nonce Response, by making a Nonce Request to the Nonce Endpoint of the Credential Issuer.</li>
-<li>Wallet send a valid and trusted signed attestation as Key Attestation, with the Credential Request.</li>
-<li>Wallet send a syntactically correct <code>nonce</code> in the Key Attestation.</li>
+<li>Wallet send a valid and trusted signed JWT as proof of Key Attestation, with the Credential Request.</li>
+<li>Wallet send a syntactically correct <code>nonce</code> in the proof of Key Attestation.</li>
 </ol>
 <h4 id="test-scenario_12">Test Scenario<a class="headerlink" href="#test-scenario_12" title="Link to this section">&para;</a></h4>
 <ol>
-<li>Verify the <code>nonce</code> value in the Key Attestation.</li>
+<li>Verify the <code>nonce</code> value in the proof of Key Attestation.</li>
 </ol>
 <h4 id="expected-results_12">Expected results<a class="headerlink" href="#expected-results_12" title="Link to this section">&para;</a></h4>
+<ol>
+<li>The value of the <code>nonce</code> in the signed JWT that makes the proof of Key Attestation, is equal to the value of the <code>c_nonce</code> provided in the Nonce Response from the Nonce Endpoint.</li>
+</ol>
+<!-- END INCLUDE -->
+<h3 id="ws_ap_sm_devicebinding_013a">WS_AP_SM_DeviceBinding_013a<a class="headerlink" href="#ws_ap_sm_devicebinding_013a" title="Link to this section">&para;</a></h3>
+<h4 id="objective_13">Objective<a class="headerlink" href="#objective_13" title="Link to this section">&para;</a></h4>
+<p>Verify that the Wallet uses the nonce from the Nonce Endpoint of the Credential Issuer to include a nonce in the Key Attestation, when the Wallet uses the <code>attestation</code> Proof Type.</p>
+<h4 id="references_13">References<a class="headerlink" href="#references_13" title="Link to this section">&para;</a></h4>
+<ul>
+<li>[CIR 2024/2982 amended] Article 4(1), 4(3)(b)</li>
+<li>[CIR 2024/2979 amended] Article 6(2)</li>
+<li>[CIR 2024/2979 amended] annex Ib C_KA-2</li>
+<li>[CIR 2024/2982 amended] Annex I CRED-REQ-4.6.1.3-02</li>
+<li>[ETSI TS 119 472-3] section 4.6.1.3 CRED-REQ-4.6.1.3-02</li>
+<li>[HAIP] section 4.5.1</li>
+<li>[OpenID4VCI] section 7, 8.2, F.3</li>
+</ul>
+<h4 id="profile-applicability_13">Profile applicability<a class="headerlink" href="#profile-applicability_13" title="Link to this section">&para;</a></h4>
+<p>Wallet uses the <code>attestation</code> proof type to convey a key attestation in Credential Requests.</p>
+<h4 id="eudi-wallet-relevancy_13">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_13" title="Link to this section">&para;</a></h4>
+<p>EUDI_specific | EUDI_required</p>
+<h4 id="technology_13">Technology<a class="headerlink" href="#technology_13" title="Link to this section">&para;</a></h4>
+<p>Credential with Key Binding.</p>
+<h4 id="preconditions_13">Preconditions<a class="headerlink" href="#preconditions_13" title="Link to this section">&para;</a></h4>
+<ol class="precond-alpha">
+<li>Wallet is set to 'default_configuration_1'</li>
+<li>Wallet started engagement with Credential Issuer.</li>
+<li>Wallet successfully obtained Credential Issuer Metadata, including the <code>nonce_endpoint</code> of the Credential Issuer.</li>
+<li>Wallet successfully authenticated to the (Authorization Server of the) Credential Issuer.</li>
+<li>Wallet successfully obtained an Access Token from the Token Endpoint of the (Authorization Server of the) Credential Issuer.</li>
+<li>Wallet successfully obtained a value in <code>c_nonce</code> in the Nonce Response, by making a Nonce Request to the Nonce Endpoint of the Credential Issuer.</li>
+<li>Wallet send a valid and trusted signed attestation as Key Attestation, with the Credential Request.</li>
+<li>Wallet send a syntactically correct <code>nonce</code> in the Key Attestation.</li>
+</ol>
+<h4 id="test-scenario_13">Test Scenario<a class="headerlink" href="#test-scenario_13" title="Link to this section">&para;</a></h4>
+<ol>
+<li>Verify the <code>nonce</code> value in the Key Attestation.</li>
+</ol>
+<h4 id="expected-results_13">Expected results<a class="headerlink" href="#expected-results_13" title="Link to this section">&para;</a></h4>
 <ol>
 <li>The value of the <code>nonce</code> in the signed attestation that makes the Key Attestation, is equal to the value of the <code>c_nonce</code> provided in the Nonce Response from the Nonce Endpoint.</li>
 </ol>
 <!-- END INCLUDE -->
 
-<!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md -->
+<!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md -->
 
 
 

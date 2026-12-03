@@ -153,6 +153,10 @@
          <lastmod>2026-12-03</lastmod>
     </url>
     <url>
+         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/attestation_provider/Interaction/MainInteraction/WS_AP_IA_MainInteraction_030d/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
          <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/attestation_provider/Interaction/MainInteraction/WS_AP_IA_MainInteraction_031a/</loc>
          <lastmod>2026-12-03</lastmod>
     </url>
@@ -582,6 +586,10 @@
     </url>
     <url>
          <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/attestation_provider/SecurityMechanisms/DeviceBinding/WS_AP_SM_DeviceBinding_010c/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/attestation_provider/SecurityMechanisms/DeviceBinding/WS_AP_SM_DeviceBinding_010d/</loc>
          <lastmod>2026-12-03</lastmod>
     </url>
     <url>

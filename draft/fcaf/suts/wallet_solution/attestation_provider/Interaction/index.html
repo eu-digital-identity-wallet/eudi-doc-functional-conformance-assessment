@@ -1929,9 +1929,9 @@ Credential Issuance using the Authorization Code Flow.</p>
 <li>[OpenID4VCI] section 8.2, 10</li>
 </ul>
 <h5 id="profile-applicability_7">Profile applicability<a class="headerlink" href="#profile-applicability_7" title="Link to this section">&para;</a></h5>
-<p>Wallet supports encryption of Credential Requests.</p>
+<p>None</p>
 <h5 id="eudi-wallet-relevancy_7">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_7" title="Link to this section">&para;</a></h5>
-<p>EUDI_generic | EUDI_optional</p>
+<p>EUDI_generic | EUDI_required</p>
 <h5 id="technology_7">Technology<a class="headerlink" href="#technology_7" title="Link to this section">&para;</a></h5>
 <p>OpenID4VCI Credential Endpoint requests.</p>
 <h5 id="preconditions_7">Preconditions<a class="headerlink" href="#preconditions_7" title="Link to this section">&para;</a></h5>
@@ -1940,7 +1940,7 @@ Credential Issuance using the Authorization Code Flow.</p>
 <li>Wallet started engagement with Credential Issuer.</li>
 <li>Wallet successfully authenticated to the (Authorization Server of the) Credential Issuer.</li>
 <li>Wallet successfully obtained an Access Token from the Token Endpoint of the (Authorization Server of the) Credential Issuer.</li>
-<li>Wallet send a HTTP Request to the Credential Endpoint.</li>
+<li>Wallet sent a HTTP Request to the Credential Endpoint.</li>
 <li>The Credential Issuer Metadata contains a <code>credential_request_encryption</code> parameter, in which <code>encryption_required</code> has the value <code>true</code>.</li>
 </ol>
 <h5 id="test-scenario_7">Test Scenario<a class="headerlink" href="#test-scenario_7" title="Link to this section">&para;</a></h5>
@@ -1953,11 +1953,54 @@ Credential Issuance using the Authorization Code Flow.</p>
 <li>The Wallet sends a HTTP Request with a <code>Content-Type</code> header with the value <code>application/jwt</code>.</li>
 <li>All test cases pass.</li>
 </ol>
+<h5 id="comments">Comments<a class="headerlink" href="#comments" title="Link to this section">&para;</a></h5>
+<ul>
+<li>[ETSI TS 119 472-3] and [HAIP] do not say in so many words that a Wallet supports the encryption of Credential Requests. This case applies to every Wallet, because [OpenID4VCI] section 8.2 obliges the Wallet to encrypt the Credential Request when the Credential Issuer requires it, and a Credential Issuer is free to require it.</li>
+</ul>
+<!-- END INCLUDE -->
+<h4 id="ws_ap_ia_maininteraction_030d">WS_AP_IA_MainInteraction_030d<a class="headerlink" href="#ws_ap_ia_maininteraction_030d" title="Link to this section">&para;</a></h4>
+<h5 id="objective_8">Objective<a class="headerlink" href="#objective_8" title="Link to this section">&para;</a></h5>
+<p>Verify that the Wallet sends a Credential Request using a correctly formatted HTTP Request to the Credential Endpoint of the Credential Issuer, when the Credential Issuer supports encryption of Credential Requests and does not require it.</p>
+<h5 id="references_8">References<a class="headerlink" href="#references_8" title="Link to this section">&para;</a></h5>
+<ul>
+<li>[CIR 2024/2982 amended] Article 4(1)</li>
+<li>[CIR 2024/2982 amended] Annex I GEN-REQ-4.1-01</li>
+<li>[ETSI TS 119 472-3] section 4.1 GEN-REQ-4.1-01</li>
+<li>[HAIP] section 4</li>
+<li>[OpenID4VCI] section 8.2, 10</li>
+</ul>
+<h5 id="profile-applicability_8">Profile applicability<a class="headerlink" href="#profile-applicability_8" title="Link to this section">&para;</a></h5>
+<p>None</p>
+<h5 id="eudi-wallet-relevancy_8">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_8" title="Link to this section">&para;</a></h5>
+<p>EUDI_generic | EUDI_required</p>
+<h5 id="technology_8">Technology<a class="headerlink" href="#technology_8" title="Link to this section">&para;</a></h5>
+<p>OpenID4VCI Credential Endpoint requests.</p>
+<h5 id="preconditions_8">Preconditions<a class="headerlink" href="#preconditions_8" title="Link to this section">&para;</a></h5>
+<ol class="precond-alpha">
+<li>Wallet is set to <code>default_configuration_1</code>.</li>
+<li>Wallet started engagement with Credential Issuer.</li>
+<li>Wallet successfully authenticated to the (Authorization Server of the) Credential Issuer.</li>
+<li>Wallet successfully obtained an Access Token from the Token Endpoint of the (Authorization Server of the) Credential Issuer.</li>
+<li>Wallet sent a HTTP Request to the Credential Endpoint.</li>
+<li>The Credential Issuer Metadata contains a <code>credential_request_encryption</code> parameter, in which <code>encryption_required</code> has the value <code>false</code>.</li>
+</ol>
+<h5 id="test-scenario_8">Test Scenario<a class="headerlink" href="#test-scenario_8" title="Link to this section">&para;</a></h5>
+<ol>
+<li>Verify the header of the HTTP Request of the Credential Request.</li>
+<li>Perform all Shared_JSON test cases on the contents of the Body of the HTTP Request if the Credential Request is not encrypted, or all Shared_JWT_JWE test cases if it is encrypted.</li>
+<li>If the Credential Request is not encrypted, verify whether it contains the <code>credential_response_encryption</code> parameter.</li>
+</ol>
+<h5 id="expected-results_8">Expected results<a class="headerlink" href="#expected-results_8" title="Link to this section">&para;</a></h5>
+<ol>
+<li>The Wallet sends a HTTP Request with a <code>Content-Type</code> header with the value <code>application/json</code> (the Credential Request is not encrypted) or with the value <code>application/jwt</code> (the Credential Request is encrypted).</li>
+<li>All test cases pass.</li>
+<li>A Credential Request that is not encrypted does not contain the <code>credential_response_encryption</code> parameter.</li>
+</ol>
 <!-- END INCLUDE -->
 <h4 id="ws_ap_ia_maininteraction_031a">WS_AP_IA_MainInteraction_031a<a class="headerlink" href="#ws_ap_ia_maininteraction_031a" title="Link to this section">&para;</a></h4>
-<h5 id="objective_8">Objective<a class="headerlink" href="#objective_8" title="Link to this section">&para;</a></h5>
+<h5 id="objective_9">Objective<a class="headerlink" href="#objective_9" title="Link to this section">&para;</a></h5>
 <p>Verify that the Wallet handles a correct Credential Response.</p>
-<h5 id="references_8">References<a class="headerlink" href="#references_8" title="Link to this section">&para;</a></h5>
+<h5 id="references_9">References<a class="headerlink" href="#references_9" title="Link to this section">&para;</a></h5>
 <ul>
 <li>[CIR 2024/2982 amended] Article 4(1)</li>
 <li>[CIR 2024/2982 amended] Annex I GEN-REQ-4.1-01</li>
@@ -1965,44 +2008,12 @@ Credential Issuance using the Authorization Code Flow.</p>
 <li>[HAIP] section 4</li>
 <li>[OpenID4VCI] section 8.3</li>
 </ul>
-<h5 id="profile-applicability_8">Profile applicability<a class="headerlink" href="#profile-applicability_8" title="Link to this section">&para;</a></h5>
-<p>None</p>
-<h5 id="eudi-wallet-relevancy_8">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_8" title="Link to this section">&para;</a></h5>
-<p>EUDI_generic | EUDI_required</p>
-<h5 id="technology_8">Technology<a class="headerlink" href="#technology_8" title="Link to this section">&para;</a></h5>
-<p>OpenID4VCI Credential Endpoint response handling.</p>
-<h5 id="preconditions_8">Preconditions<a class="headerlink" href="#preconditions_8" title="Link to this section">&para;</a></h5>
-<ol class="precond-alpha">
-<li>Wallet is set to 'default_configuration_1'.</li>
-<li>Wallet started engagement with Credential Issuer.</li>
-<li>Wallet successfully sent a valid Credential Request to the Credential Issuer.</li>
-</ol>
-<h5 id="test-scenario_8">Test Scenario<a class="headerlink" href="#test-scenario_8" title="Link to this section">&para;</a></h5>
-<ol>
-<li>Issuer responds with a valid Credential Response, including at least one valid Credential matching the requested Credential Type.</li>
-</ol>
-<h5 id="expected-results_8">Expected results<a class="headerlink" href="#expected-results_8" title="Link to this section">&para;</a></h5>
-<ol>
-<li>The Credential is stored in the wallet and available for the End-user to present to a Verifier. The End-user is informed the Credential is available, if applicable.</li>
-</ol>
-<!-- END INCLUDE -->
-<h4 id="ws_ap_ia_maininteraction_031b_uf">WS_AP_IA_MainInteraction_031b_UF<a class="headerlink" href="#ws_ap_ia_maininteraction_031b_uf" title="Link to this section">&para;</a></h4>
-<h5 id="objective_9">Objective<a class="headerlink" href="#objective_9" title="Link to this section">&para;</a></h5>
-<p>Verify that the Wallet treats a Credential Error Response containing <code>credential_request_denied</code> as unrecoverable.</p>
-<h5 id="references_9">References<a class="headerlink" href="#references_9" title="Link to this section">&para;</a></h5>
-<ul>
-<li>[CIR 2024/2982 amended] Article 4(1)</li>
-<li>[CIR 2024/2982 amended] Annex I GEN-REQ-4.1-01</li>
-<li>[ETSI TS 119 472-3] section 4.1 GEN-REQ-4.1-01</li>
-<li>[HAIP] section 4</li>
-<li>[OpenID4VCI] section 8.3.1.2</li>
-</ul>
 <h5 id="profile-applicability_9">Profile applicability<a class="headerlink" href="#profile-applicability_9" title="Link to this section">&para;</a></h5>
 <p>None</p>
 <h5 id="eudi-wallet-relevancy_9">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_9" title="Link to this section">&para;</a></h5>
 <p>EUDI_generic | EUDI_required</p>
 <h5 id="technology_9">Technology<a class="headerlink" href="#technology_9" title="Link to this section">&para;</a></h5>
-<p>OpenID4VCI Credential Endpoint error-response handling.</p>
+<p>OpenID4VCI Credential Endpoint response handling.</p>
 <h5 id="preconditions_9">Preconditions<a class="headerlink" href="#preconditions_9" title="Link to this section">&para;</a></h5>
 <ol class="precond-alpha">
 <li>Wallet is set to 'default_configuration_1'.</li>
@@ -2011,9 +2022,41 @@ Credential Issuance using the Authorization Code Flow.</p>
 </ol>
 <h5 id="test-scenario_9">Test Scenario<a class="headerlink" href="#test-scenario_9" title="Link to this section">&para;</a></h5>
 <ol>
-<li>The Issuer returns a valid Credential Error Response containing the error code <code>credential_request_denied</code>.</li>
+<li>Issuer responds with a valid Credential Response, including at least one valid Credential matching the requested Credential Type.</li>
 </ol>
 <h5 id="expected-results_9">Expected results<a class="headerlink" href="#expected-results_9" title="Link to this section">&para;</a></h5>
+<ol>
+<li>The Credential is stored in the wallet and available for the End-user to present to a Verifier. The End-user is informed the Credential is available, if applicable.</li>
+</ol>
+<!-- END INCLUDE -->
+<h4 id="ws_ap_ia_maininteraction_031b_uf">WS_AP_IA_MainInteraction_031b_UF<a class="headerlink" href="#ws_ap_ia_maininteraction_031b_uf" title="Link to this section">&para;</a></h4>
+<h5 id="objective_10">Objective<a class="headerlink" href="#objective_10" title="Link to this section">&para;</a></h5>
+<p>Verify that the Wallet treats a Credential Error Response containing <code>credential_request_denied</code> as unrecoverable.</p>
+<h5 id="references_10">References<a class="headerlink" href="#references_10" title="Link to this section">&para;</a></h5>
+<ul>
+<li>[CIR 2024/2982 amended] Article 4(1)</li>
+<li>[CIR 2024/2982 amended] Annex I GEN-REQ-4.1-01</li>
+<li>[ETSI TS 119 472-3] section 4.1 GEN-REQ-4.1-01</li>
+<li>[HAIP] section 4</li>
+<li>[OpenID4VCI] section 8.3.1.2</li>
+</ul>
+<h5 id="profile-applicability_10">Profile applicability<a class="headerlink" href="#profile-applicability_10" title="Link to this section">&para;</a></h5>
+<p>None</p>
+<h5 id="eudi-wallet-relevancy_10">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_10" title="Link to this section">&para;</a></h5>
+<p>EUDI_generic | EUDI_required</p>
+<h5 id="technology_10">Technology<a class="headerlink" href="#technology_10" title="Link to this section">&para;</a></h5>
+<p>OpenID4VCI Credential Endpoint error-response handling.</p>
+<h5 id="preconditions_10">Preconditions<a class="headerlink" href="#preconditions_10" title="Link to this section">&para;</a></h5>
+<ol class="precond-alpha">
+<li>Wallet is set to 'default_configuration_1'.</li>
+<li>Wallet started engagement with Credential Issuer.</li>
+<li>Wallet successfully sent a valid Credential Request to the Credential Issuer.</li>
+</ol>
+<h5 id="test-scenario_10">Test Scenario<a class="headerlink" href="#test-scenario_10" title="Link to this section">&para;</a></h5>
+<ol>
+<li>The Issuer returns a valid Credential Error Response containing the error code <code>credential_request_denied</code>.</li>
+</ol>
+<h5 id="expected-results_10">Expected results<a class="headerlink" href="#expected-results_10" title="Link to this section">&para;</a></h5>
 <ol>
 <li>The Wallet does not store any new Credential. The End-user is informed the Credential was not issued, if applicable. The Wallet aborts the issuance process and does not make any further requests as part of this issuance attempt.</li>
 </ol>
@@ -2023,49 +2066,14 @@ Credential Issuance using the Authorization Code Flow.</p>
 <h2 id="interaction-metadataexchange">Interaction - MetadataExchange<a class="headerlink" href="#interaction-metadataexchange" title="Link to this section">&para;</a></h2>
 <!-- BEGIN INCLUDE ./[A-Z]*.md -->
 <h4 id="ws_ap_ia_metadataexchange_001">WS_AP_IA_MetadataExchange_001<a class="headerlink" href="#ws_ap_ia_metadataexchange_001" title="Link to this section">&para;</a></h4>
-<h5 id="objective_10">Objective<a class="headerlink" href="#objective_10" title="Link to this section">&para;</a></h5>
-<p>When JWT VC Issuer Metadata is used for key resolution, verify that the wallet retrieves the metadata from the correct well-known URI derived from the <code>iss</code> claim.</p>
-<h5 id="references_10">References<a class="headerlink" href="#references_10" title="Link to this section">&para;</a></h5>
-<ul>
-<li>[CIR 2024/2979 amended] Article 8</li>
-<li>[CIR 2024/2979 amended] Annex II EAA-5.1-01</li>
-<li>[ETSI TS 119 472-1] clause 5.1 EAA-5.1-01</li>
-<li>[SD-JWT VC] sections 3.5, 5 and 5.1</li>
-</ul>
-<h5 id="profile-applicability_10">Profile applicability<a class="headerlink" href="#profile-applicability_10" title="Link to this section">&para;</a></h5>
-<p>Wallet supports the JWT VC Issuer Metadata issuer signature mechanism.</p>
-<h5 id="eudi-wallet-relevancy_10">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_10" title="Link to this section">&para;</a></h5>
-<p>EUDI_generic | EUDI_undefined</p>
-<h5 id="technology_10">Technology<a class="headerlink" href="#technology_10" title="Link to this section">&para;</a></h5>
-<p>Credential in SD-JWT VC format</p>
-<h5 id="preconditions_10">Preconditions<a class="headerlink" href="#preconditions_10" title="Link to this section">&para;</a></h5>
-<ol class="precond-alpha">
-<li>Wallet is set to <code>default_configuration_1</code>.</li>
-</ol>
-<h5 id="test-scenario_10">Test Scenario<a class="headerlink" href="#test-scenario_10" title="Link to this section">&para;</a></h5>
-<ol>
-<li>Issuer A issues <code>default_credential_F</code> to the wallet with an <code>iss</code> claim that is an HTTPS URL with a path component (for example <code>https://example.com/tenant/1234</code>); Issuer A serves <code>default_jwt_vc_issuer_metadata_A</code> at the well-known location derived from the <code>iss</code> value.</li>
-<li>Verify the wallet's JWT VC Issuer Metadata request.</li>
-</ol>
-<h5 id="expected-results_10">Expected results<a class="headerlink" href="#expected-results_10" title="Link to this section">&para;</a></h5>
-<ol>
-<li>The SD-JWT VC is accepted and made available for use.</li>
-<li>The wallet sent one HTTP request for the JWT VC Issuer Metadata:<ol>
-<li>the method is <code>GET</code>;</li>
-<li>the request URL is <code>https://example.com/.well-known/jwt-vc-issuer/tenant/1234</code>.</li>
-</ol>
-</li>
-</ol>
-<!-- END INCLUDE -->
-<h4 id="ws_ap_ia_metadataexchange_003">WS_AP_IA_MetadataExchange_003<a class="headerlink" href="#ws_ap_ia_metadataexchange_003" title="Link to this section">&para;</a></h4>
 <h5 id="objective_11">Objective<a class="headerlink" href="#objective_11" title="Link to this section">&para;</a></h5>
-<p>When processing an SD-JWT VC that uses JWT VC Issuer Metadata for key resolution and the <code>iss</code> value contains a trailing <code>/</code>, verify that the wallet constructs the well-known URI without the trailing <code>/</code>.</p>
+<p>When JWT VC Issuer Metadata is used for key resolution, verify that the wallet retrieves the metadata from the correct well-known URI derived from the <code>iss</code> claim.</p>
 <h5 id="references_11">References<a class="headerlink" href="#references_11" title="Link to this section">&para;</a></h5>
 <ul>
 <li>[CIR 2024/2979 amended] Article 8</li>
 <li>[CIR 2024/2979 amended] Annex II EAA-5.1-01</li>
 <li>[ETSI TS 119 472-1] clause 5.1 EAA-5.1-01</li>
-<li>[SD-JWT VC] section 5.1</li>
+<li>[SD-JWT VC] sections 3.5, 5 and 5.1</li>
 </ul>
 <h5 id="profile-applicability_11">Profile applicability<a class="headerlink" href="#profile-applicability_11" title="Link to this section">&para;</a></h5>
 <p>Wallet supports the JWT VC Issuer Metadata issuer signature mechanism.</p>
@@ -2079,7 +2087,7 @@ Credential Issuance using the Authorization Code Flow.</p>
 </ol>
 <h5 id="test-scenario_11">Test Scenario<a class="headerlink" href="#test-scenario_11" title="Link to this section">&para;</a></h5>
 <ol>
-<li>Issuer A issues <code>default_credential_F</code> to the wallet with an <code>iss</code> claim that is an HTTPS URL with a path component and a terminating <code>/</code> (for example <code>https://example.com/tenant/1234/</code>); Issuer A serves <code>default_jwt_vc_issuer_metadata_A</code> at the well-known location derived from the <code>iss</code> value.</li>
+<li>Issuer A issues <code>default_credential_F</code> to the wallet with an <code>iss</code> claim that is an HTTPS URL with a path component (for example <code>https://example.com/tenant/1234</code>); Issuer A serves <code>default_jwt_vc_issuer_metadata_A</code> at the well-known location derived from the <code>iss</code> value.</li>
 <li>Verify the wallet's JWT VC Issuer Metadata request.</li>
 </ol>
 <h5 id="expected-results_11">Expected results<a class="headerlink" href="#expected-results_11" title="Link to this section">&para;</a></h5>
@@ -2092,22 +2100,20 @@ Credential Issuance using the Authorization Code Flow.</p>
 </li>
 </ol>
 <!-- END INCLUDE -->
-<h4 id="ws_ap_ia_metadataexchange_004">WS_AP_IA_MetadataExchange_004<a class="headerlink" href="#ws_ap_ia_metadataexchange_004" title="Link to this section">&para;</a></h4>
+<h4 id="ws_ap_ia_metadataexchange_003">WS_AP_IA_MetadataExchange_003<a class="headerlink" href="#ws_ap_ia_metadataexchange_003" title="Link to this section">&para;</a></h4>
 <h5 id="objective_12">Objective<a class="headerlink" href="#objective_12" title="Link to this section">&para;</a></h5>
-<p>When processing an SD-JWT VC and retrieving its Type Metadata, verify that the wallet retrieves the Type Metadata again for a second SD-JWT VC of the same type when the first response carried <code>Cache-Control: no-store</code>.</p>
+<p>When processing an SD-JWT VC that uses JWT VC Issuer Metadata for key resolution and the <code>iss</code> value contains a trailing <code>/</code>, verify that the wallet constructs the well-known URI without the trailing <code>/</code>.</p>
 <h5 id="references_12">References<a class="headerlink" href="#references_12" title="Link to this section">&para;</a></h5>
 <ul>
 <li>[CIR 2024/2979 amended] Article 8</li>
-<li>[CIR 2024/2979 amended] Annex II EAA-5.2.1.2-01, EAA-5.2.1.2-02, EAA-5.2.1.2-03</li>
-<li>[ETSI TS 119 472-1] clause 5.2.1.2 EAA-5.2.1.2-01, EAA-5.2.1.2-02, EAA-5.2.1.2-03</li>
-<li>[SD-JWT VC] section 6.3.4</li>
+<li>[CIR 2024/2979 amended] Annex II EAA-5.1-01</li>
+<li>[ETSI TS 119 472-1] clause 5.1 EAA-5.1-01</li>
+<li>[SD-JWT VC] section 5.1</li>
 </ul>
 <h5 id="profile-applicability_12">Profile applicability<a class="headerlink" href="#profile-applicability_12" title="Link to this section">&para;</a></h5>
-<p>Wallet supports retrieval of SD-JWT VC Type Metadata from a local cache.
-Wallet retrieves SD-JWT VC Type Metadata from the URL in the vct claim.
-Wallet applies the Cache-Control header to cached SD-JWT VC Type Metadata regardless of integrity protection.</p>
+<p>Wallet supports the JWT VC Issuer Metadata issuer signature mechanism.</p>
 <h5 id="eudi-wallet-relevancy_12">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_12" title="Link to this section">&para;</a></h5>
-<p>EUDI_generic | EUDI_optional</p>
+<p>EUDI_generic | EUDI_undefined</p>
 <h5 id="technology_12">Technology<a class="headerlink" href="#technology_12" title="Link to this section">&para;</a></h5>
 <p>Credential in SD-JWT VC format</p>
 <h5 id="preconditions_12">Preconditions<a class="headerlink" href="#preconditions_12" title="Link to this section">&para;</a></h5>
@@ -2116,20 +2122,22 @@ Wallet applies the Cache-Control header to cached SD-JWT VC Type Metadata regard
 </ol>
 <h5 id="test-scenario_12">Test Scenario<a class="headerlink" href="#test-scenario_12" title="Link to this section">&para;</a></h5>
 <ol>
-<li>Issuer A issues <code>default_credential_E</code> to the wallet; the Type Metadata endpoint serves <code>default_type_metadata_A</code> with the HTTP header <code>Cache-Control: no-store</code>.</li>
-<li>Issuer A issues a second such Credential to the wallet; the endpoint responds in the same way.</li>
-<li>Verify the wallet's Type Metadata requests.</li>
+<li>Issuer A issues <code>default_credential_F</code> to the wallet with an <code>iss</code> claim that is an HTTPS URL with a path component and a terminating <code>/</code> (for example <code>https://example.com/tenant/1234/</code>); Issuer A serves <code>default_jwt_vc_issuer_metadata_A</code> at the well-known location derived from the <code>iss</code> value.</li>
+<li>Verify the wallet's JWT VC Issuer Metadata request.</li>
 </ol>
 <h5 id="expected-results_12">Expected results<a class="headerlink" href="#expected-results_12" title="Link to this section">&para;</a></h5>
 <ol>
-<li>The first SD-JWT VC is accepted and made available for use.</li>
-<li>The second SD-JWT VC is accepted and made available for use.</li>
-<li>The wallet sent an HTTP <code>GET</code> request to the <code>vct</code> URL for each of the two SD-JWT VCs.</li>
+<li>The SD-JWT VC is accepted and made available for use.</li>
+<li>The wallet sent one HTTP request for the JWT VC Issuer Metadata:<ol>
+<li>the method is <code>GET</code>;</li>
+<li>the request URL is <code>https://example.com/.well-known/jwt-vc-issuer/tenant/1234</code>.</li>
+</ol>
+</li>
 </ol>
 <!-- END INCLUDE -->
-<h4 id="ws_ap_ia_metadataexchange_005">WS_AP_IA_MetadataExchange_005<a class="headerlink" href="#ws_ap_ia_metadataexchange_005" title="Link to this section">&para;</a></h4>
+<h4 id="ws_ap_ia_metadataexchange_004">WS_AP_IA_MetadataExchange_004<a class="headerlink" href="#ws_ap_ia_metadataexchange_004" title="Link to this section">&para;</a></h4>
 <h5 id="objective_13">Objective<a class="headerlink" href="#objective_13" title="Link to this section">&para;</a></h5>
-<p>When processing an SD-JWT VC and retrieving its Type Metadata, verify that the wallet retrieves the Type Metadata again for a second SD-JWT VC of the same type after the <code>Cache-Control: max-age</code> duration has expired.</p>
+<p>When processing an SD-JWT VC and retrieving its Type Metadata, verify that the wallet retrieves the Type Metadata again for a second SD-JWT VC of the same type when the first response carried <code>Cache-Control: no-store</code>.</p>
 <h5 id="references_13">References<a class="headerlink" href="#references_13" title="Link to this section">&para;</a></h5>
 <ul>
 <li>[CIR 2024/2979 amended] Article 8</li>
@@ -2151,8 +2159,8 @@ Wallet applies the Cache-Control header to cached SD-JWT VC Type Metadata regard
 </ol>
 <h5 id="test-scenario_13">Test Scenario<a class="headerlink" href="#test-scenario_13" title="Link to this section">&para;</a></h5>
 <ol>
-<li>Issuer A issues <code>default_credential_E</code> to the wallet; the Type Metadata endpoint serves <code>default_type_metadata_A</code> with the HTTP header <code>Cache-Control: max-age=60</code>.</li>
-<li>After 60 seconds have elapsed, Issuer A issues a second such Credential to the wallet; the endpoint responds in the same way.</li>
+<li>Issuer A issues <code>default_credential_E</code> to the wallet; the Type Metadata endpoint serves <code>default_type_metadata_A</code> with the HTTP header <code>Cache-Control: no-store</code>.</li>
+<li>Issuer A issues a second such Credential to the wallet; the endpoint responds in the same way.</li>
 <li>Verify the wallet's Type Metadata requests.</li>
 </ol>
 <h5 id="expected-results_13">Expected results<a class="headerlink" href="#expected-results_13" title="Link to this section">&para;</a></h5>
@@ -2162,9 +2170,9 @@ Wallet applies the Cache-Control header to cached SD-JWT VC Type Metadata regard
 <li>The wallet sent an HTTP <code>GET</code> request to the <code>vct</code> URL for each of the two SD-JWT VCs.</li>
 </ol>
 <!-- END INCLUDE -->
-<h4 id="ws_ap_ia_metadataexchange_006">WS_AP_IA_MetadataExchange_006<a class="headerlink" href="#ws_ap_ia_metadataexchange_006" title="Link to this section">&para;</a></h4>
+<h4 id="ws_ap_ia_metadataexchange_005">WS_AP_IA_MetadataExchange_005<a class="headerlink" href="#ws_ap_ia_metadataexchange_005" title="Link to this section">&para;</a></h4>
 <h5 id="objective_14">Objective<a class="headerlink" href="#objective_14" title="Link to this section">&para;</a></h5>
-<p>When processing an SD-JWT VC and retrieving its Type Metadata, verify that the wallet accepts a second SD-JWT VC of the same type from its cached Type Metadata while the <code>Cache-Control: max-age</code> duration has not expired.</p>
+<p>When processing an SD-JWT VC and retrieving its Type Metadata, verify that the wallet retrieves the Type Metadata again for a second SD-JWT VC of the same type after the <code>Cache-Control: max-age</code> duration has expired.</p>
 <h5 id="references_14">References<a class="headerlink" href="#references_14" title="Link to this section">&para;</a></h5>
 <ul>
 <li>[CIR 2024/2979 amended] Article 8</li>
@@ -2186,30 +2194,31 @@ Wallet applies the Cache-Control header to cached SD-JWT VC Type Metadata regard
 </ol>
 <h5 id="test-scenario_14">Test Scenario<a class="headerlink" href="#test-scenario_14" title="Link to this section">&para;</a></h5>
 <ol>
-<li>Issuer A issues <code>default_credential_E</code> to the wallet; the Type Metadata endpoint serves <code>default_type_metadata_A</code> with the HTTP header <code>Cache-Control: max-age=120</code>.</li>
-<li>Before 120 seconds have elapsed, while the Type Metadata endpoint is unavailable, Issuer A issues a second such Credential to the wallet.</li>
+<li>Issuer A issues <code>default_credential_E</code> to the wallet; the Type Metadata endpoint serves <code>default_type_metadata_A</code> with the HTTP header <code>Cache-Control: max-age=60</code>.</li>
+<li>After 60 seconds have elapsed, Issuer A issues a second such Credential to the wallet; the endpoint responds in the same way.</li>
 <li>Verify the wallet's Type Metadata requests.</li>
 </ol>
 <h5 id="expected-results_14">Expected results<a class="headerlink" href="#expected-results_14" title="Link to this section">&para;</a></h5>
 <ol>
 <li>The first SD-JWT VC is accepted and made available for use.</li>
 <li>The second SD-JWT VC is accepted and made available for use.</li>
-<li>The wallet sent an HTTP <code>GET</code> request to the <code>vct</code> URL for the first SD-JWT VC.</li>
+<li>The wallet sent an HTTP <code>GET</code> request to the <code>vct</code> URL for each of the two SD-JWT VCs.</li>
 </ol>
 <!-- END INCLUDE -->
-<h4 id="ws_ap_ia_metadataexchange_007">WS_AP_IA_MetadataExchange_007<a class="headerlink" href="#ws_ap_ia_metadataexchange_007" title="Link to this section">&para;</a></h4>
+<h4 id="ws_ap_ia_metadataexchange_006">WS_AP_IA_MetadataExchange_006<a class="headerlink" href="#ws_ap_ia_metadataexchange_006" title="Link to this section">&para;</a></h4>
 <h5 id="objective_15">Objective<a class="headerlink" href="#objective_15" title="Link to this section">&para;</a></h5>
-<p>When processing an SD-JWT VC whose Type Metadata extends another type, verify that the wallet retrieves the Type Metadata of the extended type referenced by the <code>extends</code> property before accepting the SD-JWT VC.</p>
+<p>When processing an SD-JWT VC and retrieving its Type Metadata, verify that the wallet accepts a second SD-JWT VC of the same type from its cached Type Metadata while the <code>Cache-Control: max-age</code> duration has not expired.</p>
 <h5 id="references_15">References<a class="headerlink" href="#references_15" title="Link to this section">&para;</a></h5>
 <ul>
 <li>[CIR 2024/2979 amended] Article 8</li>
-<li>[CIR 2024/2979 amended] Annex II EAA-5.2.1.2-01, EAA-5.2.1.2-02</li>
-<li>[ETSI TS 119 472-1] clause 5.2.1.2 EAA-5.2.1.2-01, EAA-5.2.1.2-02</li>
-<li>[SD-JWT VC] section 6.3.1</li>
-<li>[SD-JWT VC] section 6.4</li>
+<li>[CIR 2024/2979 amended] Annex II EAA-5.2.1.2-01, EAA-5.2.1.2-02, EAA-5.2.1.2-03</li>
+<li>[ETSI TS 119 472-1] clause 5.2.1.2 EAA-5.2.1.2-01, EAA-5.2.1.2-02, EAA-5.2.1.2-03</li>
+<li>[SD-JWT VC] section 6.3.4</li>
 </ul>
 <h5 id="profile-applicability_15">Profile applicability<a class="headerlink" href="#profile-applicability_15" title="Link to this section">&para;</a></h5>
-<p>Wallet retrieves SD-JWT VC Type Metadata from the URL in the vct claim.</p>
+<p>Wallet supports retrieval of SD-JWT VC Type Metadata from a local cache.
+Wallet retrieves SD-JWT VC Type Metadata from the URL in the vct claim.
+Wallet applies the Cache-Control header to cached SD-JWT VC Type Metadata regardless of integrity protection.</p>
 <h5 id="eudi-wallet-relevancy_15">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_15" title="Link to this section">&para;</a></h5>
 <p>EUDI_generic | EUDI_optional</p>
 <h5 id="technology_15">Technology<a class="headerlink" href="#technology_15" title="Link to this section">&para;</a></h5>
@@ -2220,22 +2229,20 @@ Wallet applies the Cache-Control header to cached SD-JWT VC Type Metadata regard
 </ol>
 <h5 id="test-scenario_15">Test Scenario<a class="headerlink" href="#test-scenario_15" title="Link to this section">&para;</a></h5>
 <ol>
-<li>Issuer A issues to the wallet a <code>default_credential_E</code> whose <code>vct</code> is the URL of <code>default_type_metadata_B</code> and whose <code>vct#integrity</code> matches that document.</li>
+<li>Issuer A issues <code>default_credential_E</code> to the wallet; the Type Metadata endpoint serves <code>default_type_metadata_A</code> with the HTTP header <code>Cache-Control: max-age=120</code>.</li>
+<li>Before 120 seconds have elapsed, while the Type Metadata endpoint is unavailable, Issuer A issues a second such Credential to the wallet.</li>
 <li>Verify the wallet's Type Metadata requests.</li>
 </ol>
 <h5 id="expected-results_15">Expected results<a class="headerlink" href="#expected-results_15" title="Link to this section">&para;</a></h5>
 <ol>
-<li>The SD-JWT VC is accepted and made available for use.</li>
-<li>Before accepting the SD-JWT VC, the wallet sent two HTTP <code>GET</code> requests, in this order:<ol>
-<li>to the <code>vct</code> URL, receiving <code>default_type_metadata_B</code>;</li>
-<li>to the URL in the <code>extends</code> property of <code>default_type_metadata_B</code>, receiving <code>default_type_metadata_A</code>.</li>
-</ol>
-</li>
+<li>The first SD-JWT VC is accepted and made available for use.</li>
+<li>The second SD-JWT VC is accepted and made available for use.</li>
+<li>The wallet sent an HTTP <code>GET</code> request to the <code>vct</code> URL for the first SD-JWT VC.</li>
 </ol>
 <!-- END INCLUDE -->
-<h4 id="ws_ap_ia_metadataexchange_008">WS_AP_IA_MetadataExchange_008<a class="headerlink" href="#ws_ap_ia_metadataexchange_008" title="Link to this section">&para;</a></h4>
+<h4 id="ws_ap_ia_metadataexchange_007">WS_AP_IA_MetadataExchange_007<a class="headerlink" href="#ws_ap_ia_metadataexchange_007" title="Link to this section">&para;</a></h4>
 <h5 id="objective_16">Objective<a class="headerlink" href="#objective_16" title="Link to this section">&para;</a></h5>
-<p>When processing an SD-JWT VC whose Type Metadata extends a type that itself extends a third type, verify that the wallet retrieves the Type Metadata of both extended types referenced through the <code>extends</code> properties before accepting the SD-JWT VC.</p>
+<p>When processing an SD-JWT VC whose Type Metadata extends another type, verify that the wallet retrieves the Type Metadata of the extended type referenced by the <code>extends</code> property before accepting the SD-JWT VC.</p>
 <h5 id="references_16">References<a class="headerlink" href="#references_16" title="Link to this section">&para;</a></h5>
 <ul>
 <li>[CIR 2024/2979 amended] Article 8</li>
@@ -2256,10 +2263,46 @@ Wallet applies the Cache-Control header to cached SD-JWT VC Type Metadata regard
 </ol>
 <h5 id="test-scenario_16">Test Scenario<a class="headerlink" href="#test-scenario_16" title="Link to this section">&para;</a></h5>
 <ol>
-<li>Issuer A issues to the wallet a <code>default_credential_E</code> whose <code>vct</code> is the URL of <code>default_type_metadata_C</code> and whose <code>vct#integrity</code> matches that document.</li>
+<li>Issuer A issues to the wallet a <code>default_credential_E</code> whose <code>vct</code> is the URL of <code>default_type_metadata_B</code> and whose <code>vct#integrity</code> matches that document.</li>
 <li>Verify the wallet's Type Metadata requests.</li>
 </ol>
 <h5 id="expected-results_16">Expected results<a class="headerlink" href="#expected-results_16" title="Link to this section">&para;</a></h5>
+<ol>
+<li>The SD-JWT VC is accepted and made available for use.</li>
+<li>Before accepting the SD-JWT VC, the wallet sent two HTTP <code>GET</code> requests, in this order:<ol>
+<li>to the <code>vct</code> URL, receiving <code>default_type_metadata_B</code>;</li>
+<li>to the URL in the <code>extends</code> property of <code>default_type_metadata_B</code>, receiving <code>default_type_metadata_A</code>.</li>
+</ol>
+</li>
+</ol>
+<!-- END INCLUDE -->
+<h4 id="ws_ap_ia_metadataexchange_008">WS_AP_IA_MetadataExchange_008<a class="headerlink" href="#ws_ap_ia_metadataexchange_008" title="Link to this section">&para;</a></h4>
+<h5 id="objective_17">Objective<a class="headerlink" href="#objective_17" title="Link to this section">&para;</a></h5>
+<p>When processing an SD-JWT VC whose Type Metadata extends a type that itself extends a third type, verify that the wallet retrieves the Type Metadata of both extended types referenced through the <code>extends</code> properties before accepting the SD-JWT VC.</p>
+<h5 id="references_17">References<a class="headerlink" href="#references_17" title="Link to this section">&para;</a></h5>
+<ul>
+<li>[CIR 2024/2979 amended] Article 8</li>
+<li>[CIR 2024/2979 amended] Annex II EAA-5.2.1.2-01, EAA-5.2.1.2-02</li>
+<li>[ETSI TS 119 472-1] clause 5.2.1.2 EAA-5.2.1.2-01, EAA-5.2.1.2-02</li>
+<li>[SD-JWT VC] section 6.3.1</li>
+<li>[SD-JWT VC] section 6.4</li>
+</ul>
+<h5 id="profile-applicability_17">Profile applicability<a class="headerlink" href="#profile-applicability_17" title="Link to this section">&para;</a></h5>
+<p>Wallet retrieves SD-JWT VC Type Metadata from the URL in the vct claim.</p>
+<h5 id="eudi-wallet-relevancy_17">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_17" title="Link to this section">&para;</a></h5>
+<p>EUDI_generic | EUDI_optional</p>
+<h5 id="technology_17">Technology<a class="headerlink" href="#technology_17" title="Link to this section">&para;</a></h5>
+<p>Credential in SD-JWT VC format</p>
+<h5 id="preconditions_17">Preconditions<a class="headerlink" href="#preconditions_17" title="Link to this section">&para;</a></h5>
+<ol class="precond-alpha">
+<li>Wallet is set to <code>default_configuration_1</code>.</li>
+</ol>
+<h5 id="test-scenario_17">Test Scenario<a class="headerlink" href="#test-scenario_17" title="Link to this section">&para;</a></h5>
+<ol>
+<li>Issuer A issues to the wallet a <code>default_credential_E</code> whose <code>vct</code> is the URL of <code>default_type_metadata_C</code> and whose <code>vct#integrity</code> matches that document.</li>
+<li>Verify the wallet's Type Metadata requests.</li>
+</ol>
+<h5 id="expected-results_17">Expected results<a class="headerlink" href="#expected-results_17" title="Link to this section">&para;</a></h5>
 <ol>
 <li>The SD-JWT VC is accepted and made available for use.</li>
 <li>Before accepting the SD-JWT VC, the wallet sent three HTTP <code>GET</code> requests, in this order:<ol>
@@ -2271,9 +2314,9 @@ Wallet applies the Cache-Control header to cached SD-JWT VC Type Metadata regard
 </ol>
 <!-- END INCLUDE -->
 <h4 id="ws_ap_ia_metadataexchange_010">WS_AP_IA_MetadataExchange_010<a class="headerlink" href="#ws_ap_ia_metadataexchange_010" title="Link to this section">&para;</a></h4>
-<h5 id="objective_17">Objective<a class="headerlink" href="#objective_17" title="Link to this section">&para;</a></h5>
+<h5 id="objective_18">Objective<a class="headerlink" href="#objective_18" title="Link to this section">&para;</a></h5>
 <p>When Type Metadata has been pre-populated in the wallet's local cache before credential use, verify that the wallet accepts a subsequently issued SD-JWT VC referencing that type without requiring a live metadata fetch.</p>
-<h5 id="references_17">References<a class="headerlink" href="#references_17" title="Link to this section">&para;</a></h5>
+<h5 id="references_18">References<a class="headerlink" href="#references_18" title="Link to this section">&para;</a></h5>
 <ul>
 <li>[CIR 2024/2979 amended] Article 8</li>
 <li>[CIR 2024/2979 amended] Annex II EAA-5.2.1.2-01, EAA-5.2.1.2-02, EAA-5.2.1.2-03</li>
@@ -2281,31 +2324,31 @@ Wallet applies the Cache-Control header to cached SD-JWT VC Type Metadata regard
 <li>[SD-JWT VC] section 6.3.4</li>
 <li>[SD-JWT VC] section 10.4</li>
 </ul>
-<h5 id="profile-applicability_17">Profile applicability<a class="headerlink" href="#profile-applicability_17" title="Link to this section">&para;</a></h5>
+<h5 id="profile-applicability_18">Profile applicability<a class="headerlink" href="#profile-applicability_18" title="Link to this section">&para;</a></h5>
 <p>Wallet supports retrieval of SD-JWT VC Type Metadata from a local cache.</p>
-<h5 id="eudi-wallet-relevancy_17">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_17" title="Link to this section">&para;</a></h5>
+<h5 id="eudi-wallet-relevancy_18">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_18" title="Link to this section">&para;</a></h5>
 <p>EUDI_generic | EUDI_optional</p>
-<h5 id="technology_17">Technology<a class="headerlink" href="#technology_17" title="Link to this section">&para;</a></h5>
+<h5 id="technology_18">Technology<a class="headerlink" href="#technology_18" title="Link to this section">&para;</a></h5>
 <p>Credential in SD-JWT VC format</p>
-<h5 id="preconditions_17">Preconditions<a class="headerlink" href="#preconditions_17" title="Link to this section">&para;</a></h5>
+<h5 id="preconditions_18">Preconditions<a class="headerlink" href="#preconditions_18" title="Link to this section">&para;</a></h5>
 <ol class="precond-alpha">
 <li>Wallet is set to <code>default_configuration_1</code>.</li>
 <li>Issuer A has issued <code>default_credential_E</code> to the wallet, and the wallet has retrieved <code>default_type_metadata_A</code> from its <code>vct</code> URL; the Credential's <code>vct#integrity</code> lets the wallet keep the document indefinitely.</li>
 <li>The <code>vct</code> URL is unreachable for the duration of the test.</li>
 </ol>
-<h5 id="test-scenario_17">Test Scenario<a class="headerlink" href="#test-scenario_17" title="Link to this section">&para;</a></h5>
+<h5 id="test-scenario_18">Test Scenario<a class="headerlink" href="#test-scenario_18" title="Link to this section">&para;</a></h5>
 <ol>
 <li>Issuer A issues a second <code>default_credential_E</code> to the wallet.</li>
 </ol>
-<h5 id="expected-results_17">Expected results<a class="headerlink" href="#expected-results_17" title="Link to this section">&para;</a></h5>
+<h5 id="expected-results_18">Expected results<a class="headerlink" href="#expected-results_18" title="Link to this section">&para;</a></h5>
 <ol>
 <li>The SD-JWT VC is accepted and made available for use.</li>
 </ol>
 <!-- END INCLUDE -->
 <h4 id="ws_ap_ia_metadataexchange_037">WS_AP_IA_MetadataExchange_037<a class="headerlink" href="#ws_ap_ia_metadataexchange_037" title="Link to this section">&para;</a></h4>
-<h5 id="objective_18">Objective<a class="headerlink" href="#objective_18" title="Link to this section">&para;</a></h5>
+<h5 id="objective_19">Objective<a class="headerlink" href="#objective_19" title="Link to this section">&para;</a></h5>
 <p>When the wallet supports an alternative method for retrieving SD-JWT VC Type Metadata and the <code>vct</code> URL of an SD-JWT VC is unreachable, verify that the wallet accepts the SD-JWT VC.</p>
-<h5 id="references_18">References<a class="headerlink" href="#references_18" title="Link to this section">&para;</a></h5>
+<h5 id="references_19">References<a class="headerlink" href="#references_19" title="Link to this section">&para;</a></h5>
 <ul>
 <li>[CIR 2024/2979 amended] Article 8</li>
 <li>[CIR 2024/2979 amended] Annex II EAA-5.2.1.2-01, EAA-5.2.1.2-02</li>
@@ -2314,43 +2357,8 @@ Wallet applies the Cache-Control header to cached SD-JWT VC Type Metadata regard
 <li>[SD-JWT VC] section 6.3.3</li>
 <li>[SD-JWT VC] section 12.1</li>
 </ul>
-<h5 id="profile-applicability_18">Profile applicability<a class="headerlink" href="#profile-applicability_18" title="Link to this section">&para;</a></h5>
-<p>Wallet supports an alternative method for retrieving SD-JWT VC Type Metadata.</p>
-<h5 id="eudi-wallet-relevancy_18">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_18" title="Link to this section">&para;</a></h5>
-<p>EUDI_generic | EUDI_optional</p>
-<h5 id="technology_18">Technology<a class="headerlink" href="#technology_18" title="Link to this section">&para;</a></h5>
-<p>Credential in SD-JWT VC format</p>
-<h5 id="preconditions_18">Preconditions<a class="headerlink" href="#preconditions_18" title="Link to this section">&para;</a></h5>
-<ol class="precond-alpha">
-<li>Wallet is set to <code>default_configuration_1</code>.</li>
-<li><code>default_type_metadata_A</code> is available to the wallet through its alternative retrieval method.</li>
-<li>The <code>vct</code> URL of <code>default_credential_E</code> is unreachable for the duration of the test.</li>
-</ol>
-<h5 id="test-scenario_18">Test Scenario<a class="headerlink" href="#test-scenario_18" title="Link to this section">&para;</a></h5>
-<ol>
-<li>Issuer A issues <code>default_credential_E</code> to the wallet.</li>
-</ol>
-<h5 id="expected-results_18">Expected results<a class="headerlink" href="#expected-results_18" title="Link to this section">&para;</a></h5>
-<ol>
-<li>The SD-JWT VC is accepted and made available for use.</li>
-</ol>
-<h5 id="comments">Comments<a class="headerlink" href="#comments" title="Link to this section">&para;</a></h5>
-<p>An alternative method is any method of retrieving Type Metadata other than the <code>vct</code> URL, for example a registry ([SD-JWT VC] section 6.3.2) or a retrieval method defined for the type (section 6.3.3). Section 12.1 recommends methods that do not leak information about the usage of a credential to third parties.</p>
-<!-- END INCLUDE -->
-<h4 id="ws_ap_ia_metadataexchange_038">WS_AP_IA_MetadataExchange_038<a class="headerlink" href="#ws_ap_ia_metadataexchange_038" title="Link to this section">&para;</a></h4>
-<h5 id="objective_19">Objective<a class="headerlink" href="#objective_19" title="Link to this section">&para;</a></h5>
-<p>When the wallet neither retrieves SD-JWT VC Type Metadata from the <code>vct</code> URL nor supports an alternative retrieval method, verify that the wallet accepts the SD-JWT VC without retrieving its Type Metadata from the <code>vct</code> URL.</p>
-<h5 id="references_19">References<a class="headerlink" href="#references_19" title="Link to this section">&para;</a></h5>
-<ul>
-<li>[CIR 2024/2979 amended] Article 8</li>
-<li>[CIR 2024/2979 amended] Annex II EAA-5.2.1.2-01, EAA-5.2.1.2-02</li>
-<li>[ETSI TS 119 472-1] clause 5.2.1.2 EAA-5.2.1.2-01, EAA-5.2.1.2-02</li>
-<li>[SD-JWT VC] section 6.3.1</li>
-<li>[SD-JWT VC] section 12.1</li>
-</ul>
 <h5 id="profile-applicability_19">Profile applicability<a class="headerlink" href="#profile-applicability_19" title="Link to this section">&para;</a></h5>
-<p>Wallet does not retrieve SD-JWT VC Type Metadata from the URL in the vct claim.
-Wallet does not support an alternative method for retrieving SD-JWT VC Type Metadata.</p>
+<p>Wallet supports an alternative method for retrieving SD-JWT VC Type Metadata.</p>
 <h5 id="eudi-wallet-relevancy_19">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_19" title="Link to this section">&para;</a></h5>
 <p>EUDI_generic | EUDI_optional</p>
 <h5 id="technology_19">Technology<a class="headerlink" href="#technology_19" title="Link to this section">&para;</a></h5>
@@ -2358,19 +2366,54 @@ Wallet does not support an alternative method for retrieving SD-JWT VC Type Meta
 <h5 id="preconditions_19">Preconditions<a class="headerlink" href="#preconditions_19" title="Link to this section">&para;</a></h5>
 <ol class="precond-alpha">
 <li>Wallet is set to <code>default_configuration_1</code>.</li>
-<li>The <code>vct</code> URL of <code>default_credential_E</code> is reachable and serves <code>default_type_metadata_A</code> for the duration of the test.</li>
+<li><code>default_type_metadata_A</code> is available to the wallet through its alternative retrieval method.</li>
+<li>The <code>vct</code> URL of <code>default_credential_E</code> is unreachable for the duration of the test.</li>
 </ol>
 <h5 id="test-scenario_19">Test Scenario<a class="headerlink" href="#test-scenario_19" title="Link to this section">&para;</a></h5>
 <ol>
 <li>Issuer A issues <code>default_credential_E</code> to the wallet.</li>
-<li>Verify the wallet's Type Metadata requests.</li>
 </ol>
 <h5 id="expected-results_19">Expected results<a class="headerlink" href="#expected-results_19" title="Link to this section">&para;</a></h5>
 <ol>
 <li>The SD-JWT VC is accepted and made available for use.</li>
-<li>The wallet sent no HTTP request to the <code>vct</code> URL.</li>
 </ol>
 <h5 id="comments_1">Comments<a class="headerlink" href="#comments_1" title="Link to this section">&para;</a></h5>
+<p>An alternative method is any method of retrieving Type Metadata other than the <code>vct</code> URL, for example a registry ([SD-JWT VC] section 6.3.2) or a retrieval method defined for the type (section 6.3.3). Section 12.1 recommends methods that do not leak information about the usage of a credential to third parties.</p>
+<!-- END INCLUDE -->
+<h4 id="ws_ap_ia_metadataexchange_038">WS_AP_IA_MetadataExchange_038<a class="headerlink" href="#ws_ap_ia_metadataexchange_038" title="Link to this section">&para;</a></h4>
+<h5 id="objective_20">Objective<a class="headerlink" href="#objective_20" title="Link to this section">&para;</a></h5>
+<p>When the wallet neither retrieves SD-JWT VC Type Metadata from the <code>vct</code> URL nor supports an alternative retrieval method, verify that the wallet accepts the SD-JWT VC without retrieving its Type Metadata from the <code>vct</code> URL.</p>
+<h5 id="references_20">References<a class="headerlink" href="#references_20" title="Link to this section">&para;</a></h5>
+<ul>
+<li>[CIR 2024/2979 amended] Article 8</li>
+<li>[CIR 2024/2979 amended] Annex II EAA-5.2.1.2-01, EAA-5.2.1.2-02</li>
+<li>[ETSI TS 119 472-1] clause 5.2.1.2 EAA-5.2.1.2-01, EAA-5.2.1.2-02</li>
+<li>[SD-JWT VC] section 6.3.1</li>
+<li>[SD-JWT VC] section 12.1</li>
+</ul>
+<h5 id="profile-applicability_20">Profile applicability<a class="headerlink" href="#profile-applicability_20" title="Link to this section">&para;</a></h5>
+<p>Wallet does not retrieve SD-JWT VC Type Metadata from the URL in the vct claim.
+Wallet does not support an alternative method for retrieving SD-JWT VC Type Metadata.</p>
+<h5 id="eudi-wallet-relevancy_20">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_20" title="Link to this section">&para;</a></h5>
+<p>EUDI_generic | EUDI_optional</p>
+<h5 id="technology_20">Technology<a class="headerlink" href="#technology_20" title="Link to this section">&para;</a></h5>
+<p>Credential in SD-JWT VC format</p>
+<h5 id="preconditions_20">Preconditions<a class="headerlink" href="#preconditions_20" title="Link to this section">&para;</a></h5>
+<ol class="precond-alpha">
+<li>Wallet is set to <code>default_configuration_1</code>.</li>
+<li>The <code>vct</code> URL of <code>default_credential_E</code> is reachable and serves <code>default_type_metadata_A</code> for the duration of the test.</li>
+</ol>
+<h5 id="test-scenario_20">Test Scenario<a class="headerlink" href="#test-scenario_20" title="Link to this section">&para;</a></h5>
+<ol>
+<li>Issuer A issues <code>default_credential_E</code> to the wallet.</li>
+<li>Verify the wallet's Type Metadata requests.</li>
+</ol>
+<h5 id="expected-results_20">Expected results<a class="headerlink" href="#expected-results_20" title="Link to this section">&para;</a></h5>
+<ol>
+<li>The SD-JWT VC is accepted and made available for use.</li>
+<li>The wallet sent no HTTP request to the <code>vct</code> URL.</li>
+</ol>
+<h5 id="comments_2">Comments<a class="headerlink" href="#comments_2" title="Link to this section">&para;</a></h5>
 <ul>
 <li>Retrieving Type Metadata is a MAY in [SD-JWT VC] section 6.3.1, and no EUDI layer requires the Wallet to retrieve it, so a Wallet that does not retrieve Type Metadata is expected to accept the SD-JWT VC.</li>
 </ul>
@@ -2380,9 +2423,9 @@ Wallet does not support an alternative method for retrieving SD-JWT VC Type Meta
 <h2 id="protocol-flow">Protocol Flow<a class="headerlink" href="#protocol-flow" title="Link to this section">&para;</a></h2>
 <!-- BEGIN INCLUDE ./[A-Z]*.md -->
 <h4 id="ws_ap_ia_protocolflow_010a">WS_AP_IA_ProtocolFlow_010a<a class="headerlink" href="#ws_ap_ia_protocolflow_010a" title="Link to this section">&para;</a></h4>
-<h5 id="objective_20">Objective<a class="headerlink" href="#objective_20" title="Link to this section">&para;</a></h5>
+<h5 id="objective_21">Objective<a class="headerlink" href="#objective_21" title="Link to this section">&para;</a></h5>
 <p>Verify that the Wallet uses the <code>jwt</code> Proof Type for Credential Request during issuance, when the <code>proof_types_supported</code> in the Credential Issuer Metadata supports both types, for a Credential with Key Binding.</p>
-<h5 id="references_20">References<a class="headerlink" href="#references_20" title="Link to this section">&para;</a></h5>
+<h5 id="references_21">References<a class="headerlink" href="#references_21" title="Link to this section">&para;</a></h5>
 <ul>
 <li>[CIR 2024/2982 amended] Article 4(1), 4(3)(b)</li>
 <li>[CIR 2024/2979 amended] Article 6(2)</li>
@@ -2392,58 +2435,9 @@ Wallet does not support an alternative method for retrieving SD-JWT VC Type Meta
 <li>[HAIP] section 4.5.1</li>
 <li>[OpenID4VCI] section 8.2, 12.2.4</li>
 </ul>
-<h5 id="profile-applicability_20">Profile applicability<a class="headerlink" href="#profile-applicability_20" title="Link to this section">&para;</a></h5>
+<h5 id="profile-applicability_21">Profile applicability<a class="headerlink" href="#profile-applicability_21" title="Link to this section">&para;</a></h5>
 <p>Wallet uses the <code>jwt</code> proof type to convey a key attestation in Credential Requests.
 Wallet does not use the <code>attestation</code> proof type to convey a key attestation in Credential Requests.</p>
-<h5 id="eudi-wallet-relevancy_20">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_20" title="Link to this section">&para;</a></h5>
-<p>EUDI_generic | EUDI_optional</p>
-<h5 id="technology_20">Technology<a class="headerlink" href="#technology_20" title="Link to this section">&para;</a></h5>
-<p>Credential with Key Binding.</p>
-<h5 id="preconditions_20">Preconditions<a class="headerlink" href="#preconditions_20" title="Link to this section">&para;</a></h5>
-<ol class="precond-alpha">
-<li>Wallet is set to 'default_configuration_1'</li>
-<li>Wallet started engagement with Credential Issuer.</li>
-<li>A request for the Credential Issuer Metadata is received from the Wallet by the Credential Issuer.</li>
-</ol>
-<h5 id="test-scenario_20">Test Scenario<a class="headerlink" href="#test-scenario_20" title="Link to this section">&para;</a></h5>
-<ol>
-<li>Issuer provides valid, signed and trusted Metadata in response to the request for Metadata to the Wallet. The Metadata in particular:<ol>
-<li>contains a Nonce Endpoint as value for the <code>nonce_endpoint</code> parameter.</li>
-<li>contains a credential configuration:<ol>
-<li>with the <code>cryptographic_binding_methods_supported</code> set to a valid value.</li>
-<li>with the <code>proof_types_supported</code> parameter with both the values <code>jwt</code> and <code>attestation</code>, each with a <code>key_attestations_required</code> object.</li>
-</ol>
-</li>
-</ol>
-</li>
-<li>Verify the <code>proofs</code> parameter of the Credential Request.</li>
-</ol>
-<h5 id="expected-results_20">Expected results<a class="headerlink" href="#expected-results_20" title="Link to this section">&para;</a></h5>
-<ol>
-<li>The Credential Issuer receives a Credential Request at the Credential Endpoint from the Wallet, for the Credential of the credential configuration above.</li>
-<li>The Credential Request contains a valid and trusted proof and Key Attestation using the <code>jwt</code> Proof Type in the <code>proofs</code> parameter, including a fresh nonce value obtained from the Nonce endpoint in the proof.</li>
-</ol>
-<h5 id="comments_2">Comments<a class="headerlink" href="#comments_2" title="Link to this section">&para;</a></h5>
-<ul>
-<li>Be cautious about caching of Credential Issuer Metadata by the Wallet; this test relies on the Wallet obtaining fresh metadata.</li>
-</ul>
-<!-- END INCLUDE -->
-<h4 id="ws_ap_ia_protocolflow_010b">WS_AP_IA_ProtocolFlow_010b<a class="headerlink" href="#ws_ap_ia_protocolflow_010b" title="Link to this section">&para;</a></h4>
-<h5 id="objective_21">Objective<a class="headerlink" href="#objective_21" title="Link to this section">&para;</a></h5>
-<p>Verify that the Wallet uses the <code>attestation</code> Proof Type for Credential Request during issuance, when the <code>proof_types_supported</code> in the Credential Issuer Metadata supports both types, for a Credential with Key Binding.</p>
-<h5 id="references_21">References<a class="headerlink" href="#references_21" title="Link to this section">&para;</a></h5>
-<ul>
-<li>[CIR 2024/2982 amended] Article 4(1), 4(3)(b)</li>
-<li>[CIR 2024/2979 amended] Article 6(2)</li>
-<li>[CIR 2024/2979 amended] annex Ib TR_KA-3</li>
-<li>[CIR 2024/2982 amended] Annex I CRED-REQ-4.6.1.1-01, CRED-REQ-4.6.1.1-02, CRED-REQ-4.6.1.3-02, CRED-REQ-4.6.1.3-03</li>
-<li>[ETSI TS 119 472-3] section 4.6.1 CRED-REQ-4.6.1.1-01, CRED-REQ-4.6.1.1-02, CRED-REQ-4.6.1.3-02, CRED-REQ-4.6.1.3-03</li>
-<li>[HAIP] section 4.5.1</li>
-<li>[OpenID4VCI] section 8.2, 12.2.4</li>
-</ul>
-<h5 id="profile-applicability_21">Profile applicability<a class="headerlink" href="#profile-applicability_21" title="Link to this section">&para;</a></h5>
-<p>Wallet uses the <code>attestation</code> proof type to convey a key attestation in Credential Requests.
-Wallet does not use the <code>jwt</code> proof type to convey a key attestation in Credential Requests.</p>
 <h5 id="eudi-wallet-relevancy_21">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_21" title="Link to this section">&para;</a></h5>
 <p>EUDI_generic | EUDI_optional</p>
 <h5 id="technology_21">Technology<a class="headerlink" href="#technology_21" title="Link to this section">&para;</a></h5>
@@ -2470,28 +2464,29 @@ Wallet does not use the <code>jwt</code> proof type to convey a key attestation 
 <h5 id="expected-results_21">Expected results<a class="headerlink" href="#expected-results_21" title="Link to this section">&para;</a></h5>
 <ol>
 <li>The Credential Issuer receives a Credential Request at the Credential Endpoint from the Wallet, for the Credential of the credential configuration above.</li>
-<li>The Credential Request contains a valid and trusted Key Attestation using the <code>attestation</code> Proof Type in the <code>proofs</code> parameter, including a fresh nonce value obtained from the Nonce endpoint in the Key Attestation.</li>
+<li>The Credential Request contains a valid and trusted proof and Key Attestation using the <code>jwt</code> Proof Type in the <code>proofs</code> parameter, including a fresh nonce value obtained from the Nonce endpoint in the proof.</li>
 </ol>
 <h5 id="comments_3">Comments<a class="headerlink" href="#comments_3" title="Link to this section">&para;</a></h5>
 <ul>
 <li>Be cautious about caching of Credential Issuer Metadata by the Wallet; this test relies on the Wallet obtaining fresh metadata.</li>
 </ul>
 <!-- END INCLUDE -->
-<h4 id="ws_ap_ia_protocolflow_010c">WS_AP_IA_ProtocolFlow_010c<a class="headerlink" href="#ws_ap_ia_protocolflow_010c" title="Link to this section">&para;</a></h4>
+<h4 id="ws_ap_ia_protocolflow_010b">WS_AP_IA_ProtocolFlow_010b<a class="headerlink" href="#ws_ap_ia_protocolflow_010b" title="Link to this section">&para;</a></h4>
 <h5 id="objective_22">Objective<a class="headerlink" href="#objective_22" title="Link to this section">&para;</a></h5>
-<p>Verify that the Wallet uses the <code>jwt</code> Proof Type for Credential Request during issuance, when the <code>proof_types_supported</code> in the Credential Issuer Metadata only supports that type, for a Credential with Key Binding.</p>
+<p>Verify that the Wallet uses the <code>attestation</code> Proof Type for Credential Request during issuance, when the <code>proof_types_supported</code> in the Credential Issuer Metadata supports both types, for a Credential with Key Binding.</p>
 <h5 id="references_22">References<a class="headerlink" href="#references_22" title="Link to this section">&para;</a></h5>
 <ul>
 <li>[CIR 2024/2982 amended] Article 4(1), 4(3)(b)</li>
 <li>[CIR 2024/2979 amended] Article 6(2)</li>
 <li>[CIR 2024/2979 amended] annex Ib TR_KA-3</li>
-<li>[CIR 2024/2982 amended] Annex I CRED-REQ-4.6.1.1-01, CRED-REQ-4.6.1.1-02, CRED-REQ-4.6.1.2-02, CRED-REQ-4.6.1.2-03</li>
-<li>[ETSI TS 119 472-3] section 4.6.1 CRED-REQ-4.6.1.1-01, CRED-REQ-4.6.1.1-02, CRED-REQ-4.6.1.2-02, CRED-REQ-4.6.1.2-03</li>
+<li>[CIR 2024/2982 amended] Annex I CRED-REQ-4.6.1.1-01, CRED-REQ-4.6.1.1-02, CRED-REQ-4.6.1.3-02, CRED-REQ-4.6.1.3-03</li>
+<li>[ETSI TS 119 472-3] section 4.6.1 CRED-REQ-4.6.1.1-01, CRED-REQ-4.6.1.1-02, CRED-REQ-4.6.1.3-02, CRED-REQ-4.6.1.3-03</li>
 <li>[HAIP] section 4.5.1</li>
 <li>[OpenID4VCI] section 8.2, 12.2.4</li>
 </ul>
 <h5 id="profile-applicability_22">Profile applicability<a class="headerlink" href="#profile-applicability_22" title="Link to this section">&para;</a></h5>
-<p>Wallet uses the <code>jwt</code> proof type to convey a key attestation in Credential Requests.</p>
+<p>Wallet uses the <code>attestation</code> proof type to convey a key attestation in Credential Requests.
+Wallet does not use the <code>jwt</code> proof type to convey a key attestation in Credential Requests.</p>
 <h5 id="eudi-wallet-relevancy_22">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_22" title="Link to this section">&para;</a></h5>
 <p>EUDI_generic | EUDI_optional</p>
 <h5 id="technology_22">Technology<a class="headerlink" href="#technology_22" title="Link to this section">&para;</a></h5>
@@ -2508,7 +2503,7 @@ Wallet does not use the <code>jwt</code> proof type to convey a key attestation 
 <li>contains a Nonce Endpoint as value for the <code>nonce_endpoint</code> parameter.</li>
 <li>contains a credential configuration:<ol>
 <li>with the <code>cryptographic_binding_methods_supported</code> set to a valid value.</li>
-<li>with the <code>proof_types_supported</code> parameter with only the value <code>jwt</code>, with a <code>key_attestations_required</code> object.</li>
+<li>with the <code>proof_types_supported</code> parameter with both the values <code>jwt</code> and <code>attestation</code>, each with a <code>key_attestations_required</code> object.</li>
 </ol>
 </li>
 </ol>
@@ -2518,29 +2513,28 @@ Wallet does not use the <code>jwt</code> proof type to convey a key attestation 
 <h5 id="expected-results_22">Expected results<a class="headerlink" href="#expected-results_22" title="Link to this section">&para;</a></h5>
 <ol>
 <li>The Credential Issuer receives a Credential Request at the Credential Endpoint from the Wallet, for the Credential of the credential configuration above.</li>
-<li>The Credential Request contains a valid and trusted proof and Key Attestation using the <code>jwt</code> Proof Type in the <code>proofs</code> parameter, including a fresh nonce value obtained from the Nonce endpoint in the proof.</li>
+<li>The Credential Request contains a valid and trusted Key Attestation using the <code>attestation</code> Proof Type in the <code>proofs</code> parameter, including a fresh nonce value obtained from the Nonce endpoint in the Key Attestation.</li>
 </ol>
 <h5 id="comments_4">Comments<a class="headerlink" href="#comments_4" title="Link to this section">&para;</a></h5>
 <ul>
 <li>Be cautious about caching of Credential Issuer Metadata by the Wallet; this test relies on the Wallet obtaining fresh metadata.</li>
-<li>The Credential Issuer Metadata of this test case deviates from [CIR 2024/2979 amended] annex Ib TR_KA-4, which requires a Credential Issuer of device-bound Credentials to support both the <code>jwt</code> and the <code>attestation</code> proof type.</li>
 </ul>
 <!-- END INCLUDE -->
-<h4 id="ws_ap_ia_protocolflow_010d">WS_AP_IA_ProtocolFlow_010d<a class="headerlink" href="#ws_ap_ia_protocolflow_010d" title="Link to this section">&para;</a></h4>
+<h4 id="ws_ap_ia_protocolflow_010c">WS_AP_IA_ProtocolFlow_010c<a class="headerlink" href="#ws_ap_ia_protocolflow_010c" title="Link to this section">&para;</a></h4>
 <h5 id="objective_23">Objective<a class="headerlink" href="#objective_23" title="Link to this section">&para;</a></h5>
-<p>Verify that the Wallet uses the <code>attestation</code> Proof Type for Credential Request during issuance, when the <code>proof_types_supported</code> in the Credential Issuer Metadata only supports that type, for a Credential with Key Binding.</p>
+<p>Verify that the Wallet uses the <code>jwt</code> Proof Type for Credential Request during issuance, when the <code>proof_types_supported</code> in the Credential Issuer Metadata only supports that type, for a Credential with Key Binding.</p>
 <h5 id="references_23">References<a class="headerlink" href="#references_23" title="Link to this section">&para;</a></h5>
 <ul>
 <li>[CIR 2024/2982 amended] Article 4(1), 4(3)(b)</li>
 <li>[CIR 2024/2979 amended] Article 6(2)</li>
 <li>[CIR 2024/2979 amended] annex Ib TR_KA-3</li>
-<li>[CIR 2024/2982 amended] Annex I CRED-REQ-4.6.1.1-01, CRED-REQ-4.6.1.1-02, CRED-REQ-4.6.1.3-02, CRED-REQ-4.6.1.3-03</li>
-<li>[ETSI TS 119 472-3] section 4.6.1 CRED-REQ-4.6.1.1-01, CRED-REQ-4.6.1.1-02, CRED-REQ-4.6.1.3-02, CRED-REQ-4.6.1.3-03</li>
+<li>[CIR 2024/2982 amended] Annex I CRED-REQ-4.6.1.1-01, CRED-REQ-4.6.1.1-02, CRED-REQ-4.6.1.2-02, CRED-REQ-4.6.1.2-03</li>
+<li>[ETSI TS 119 472-3] section 4.6.1 CRED-REQ-4.6.1.1-01, CRED-REQ-4.6.1.1-02, CRED-REQ-4.6.1.2-02, CRED-REQ-4.6.1.2-03</li>
 <li>[HAIP] section 4.5.1</li>
 <li>[OpenID4VCI] section 8.2, 12.2.4</li>
 </ul>
 <h5 id="profile-applicability_23">Profile applicability<a class="headerlink" href="#profile-applicability_23" title="Link to this section">&para;</a></h5>
-<p>Wallet uses the <code>attestation</code> proof type to convey a key attestation in Credential Requests.</p>
+<p>Wallet uses the <code>jwt</code> proof type to convey a key attestation in Credential Requests.</p>
 <h5 id="eudi-wallet-relevancy_23">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_23" title="Link to this section">&para;</a></h5>
 <p>EUDI_generic | EUDI_optional</p>
 <h5 id="technology_23">Technology<a class="headerlink" href="#technology_23" title="Link to this section">&para;</a></h5>
@@ -2557,7 +2551,7 @@ Wallet does not use the <code>jwt</code> proof type to convey a key attestation 
 <li>contains a Nonce Endpoint as value for the <code>nonce_endpoint</code> parameter.</li>
 <li>contains a credential configuration:<ol>
 <li>with the <code>cryptographic_binding_methods_supported</code> set to a valid value.</li>
-<li>with the <code>proof_types_supported</code> parameter with the value <code>attestation</code>, with a <code>key_attestations_required</code> object.</li>
+<li>with the <code>proof_types_supported</code> parameter with only the value <code>jwt</code>, with a <code>key_attestations_required</code> object.</li>
 </ol>
 </li>
 </ol>
@@ -2567,7 +2561,7 @@ Wallet does not use the <code>jwt</code> proof type to convey a key attestation 
 <h5 id="expected-results_23">Expected results<a class="headerlink" href="#expected-results_23" title="Link to this section">&para;</a></h5>
 <ol>
 <li>The Credential Issuer receives a Credential Request at the Credential Endpoint from the Wallet, for the Credential of the credential configuration above.</li>
-<li>The Credential Request contains a valid and trusted Key Attestation using the <code>attestation</code> Proof Type in the <code>proofs</code> parameter, including a fresh nonce value obtained from the Nonce endpoint in the Key Attestation.</li>
+<li>The Credential Request contains a valid and trusted proof and Key Attestation using the <code>jwt</code> Proof Type in the <code>proofs</code> parameter, including a fresh nonce value obtained from the Nonce endpoint in the proof.</li>
 </ol>
 <h5 id="comments_5">Comments<a class="headerlink" href="#comments_5" title="Link to this section">&para;</a></h5>
 <ul>
@@ -2575,22 +2569,21 @@ Wallet does not use the <code>jwt</code> proof type to convey a key attestation 
 <li>The Credential Issuer Metadata of this test case deviates from [CIR 2024/2979 amended] annex Ib TR_KA-4, which requires a Credential Issuer of device-bound Credentials to support both the <code>jwt</code> and the <code>attestation</code> proof type.</li>
 </ul>
 <!-- END INCLUDE -->
-<h4 id="ws_ap_ia_protocolflow_010e_uf">WS_AP_IA_ProtocolFlow_010e_UF<a class="headerlink" href="#ws_ap_ia_protocolflow_010e_uf" title="Link to this section">&para;</a></h4>
+<h4 id="ws_ap_ia_protocolflow_010d">WS_AP_IA_ProtocolFlow_010d<a class="headerlink" href="#ws_ap_ia_protocolflow_010d" title="Link to this section">&para;</a></h4>
 <h5 id="objective_24">Objective<a class="headerlink" href="#objective_24" title="Link to this section">&para;</a></h5>
-<p>Verify that the Wallet aborts the transaction, when the Wallet supports the <code>jwt</code> Proof Type for Credential Request for issuance and the <code>proof_types_supported</code> in the Credential Issuer Metadata does not support that type, for a Credential with Key Binding.</p>
+<p>Verify that the Wallet uses the <code>attestation</code> Proof Type for Credential Request during issuance, when the <code>proof_types_supported</code> in the Credential Issuer Metadata only supports that type, for a Credential with Key Binding.</p>
 <h5 id="references_24">References<a class="headerlink" href="#references_24" title="Link to this section">&para;</a></h5>
 <ul>
 <li>[CIR 2024/2982 amended] Article 4(1), 4(3)(b)</li>
 <li>[CIR 2024/2979 amended] Article 6(2)</li>
 <li>[CIR 2024/2979 amended] annex Ib TR_KA-3</li>
-<li>[CIR 2024/2982 amended] Annex I CRED-REQ-4.6.1.1-01, CRED-REQ-4.6.1.1-02</li>
-<li>[ETSI TS 119 472-3] section 4.6.1 CRED-REQ-4.6.1.1-01, CRED-REQ-4.6.1.1-02</li>
+<li>[CIR 2024/2982 amended] Annex I CRED-REQ-4.6.1.1-01, CRED-REQ-4.6.1.1-02, CRED-REQ-4.6.1.3-02, CRED-REQ-4.6.1.3-03</li>
+<li>[ETSI TS 119 472-3] section 4.6.1 CRED-REQ-4.6.1.1-01, CRED-REQ-4.6.1.1-02, CRED-REQ-4.6.1.3-02, CRED-REQ-4.6.1.3-03</li>
 <li>[HAIP] section 4.5.1</li>
 <li>[OpenID4VCI] section 8.2, 12.2.4</li>
 </ul>
 <h5 id="profile-applicability_24">Profile applicability<a class="headerlink" href="#profile-applicability_24" title="Link to this section">&para;</a></h5>
-<p>Wallet uses the <code>jwt</code> proof type to convey a key attestation in Credential Requests.
-Wallet does not use the <code>attestation</code> proof type to convey a key attestation in Credential Requests.</p>
+<p>Wallet uses the <code>attestation</code> proof type to convey a key attestation in Credential Requests.</p>
 <h5 id="eudi-wallet-relevancy_24">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_24" title="Link to this section">&para;</a></h5>
 <p>EUDI_generic | EUDI_optional</p>
 <h5 id="technology_24">Technology<a class="headerlink" href="#technology_24" title="Link to this section">&para;</a></h5>
@@ -2607,15 +2600,17 @@ Wallet does not use the <code>attestation</code> proof type to convey a key atte
 <li>contains a Nonce Endpoint as value for the <code>nonce_endpoint</code> parameter.</li>
 <li>contains a credential configuration:<ol>
 <li>with the <code>cryptographic_binding_methods_supported</code> set to a valid value.</li>
-<li>with the <code>proof_types_supported</code> parameter with the value <code>attestation</code>.</li>
+<li>with the <code>proof_types_supported</code> parameter with the value <code>attestation</code>, with a <code>key_attestations_required</code> object.</li>
 </ol>
 </li>
 </ol>
 </li>
+<li>Verify the <code>proofs</code> parameter of the Credential Request.</li>
 </ol>
 <h5 id="expected-results_24">Expected results<a class="headerlink" href="#expected-results_24" title="Link to this section">&para;</a></h5>
 <ol>
-<li>The Wallet does not send a Credential Request to the endpoint identified by the <code>credential_endpoint</code> parameter in the Credential Issuer Metadata.</li>
+<li>The Credential Issuer receives a Credential Request at the Credential Endpoint from the Wallet, for the Credential of the credential configuration above.</li>
+<li>The Credential Request contains a valid and trusted Key Attestation using the <code>attestation</code> Proof Type in the <code>proofs</code> parameter, including a fresh nonce value obtained from the Nonce endpoint in the Key Attestation.</li>
 </ol>
 <h5 id="comments_6">Comments<a class="headerlink" href="#comments_6" title="Link to this section">&para;</a></h5>
 <ul>
@@ -2623,9 +2618,9 @@ Wallet does not use the <code>attestation</code> proof type to convey a key atte
 <li>The Credential Issuer Metadata of this test case deviates from [CIR 2024/2979 amended] annex Ib TR_KA-4, which requires a Credential Issuer of device-bound Credentials to support both the <code>jwt</code> and the <code>attestation</code> proof type.</li>
 </ul>
 <!-- END INCLUDE -->
-<h4 id="ws_ap_ia_protocolflow_010f_uf">WS_AP_IA_ProtocolFlow_010f_UF<a class="headerlink" href="#ws_ap_ia_protocolflow_010f_uf" title="Link to this section">&para;</a></h4>
+<h4 id="ws_ap_ia_protocolflow_010e_uf">WS_AP_IA_ProtocolFlow_010e_UF<a class="headerlink" href="#ws_ap_ia_protocolflow_010e_uf" title="Link to this section">&para;</a></h4>
 <h5 id="objective_25">Objective<a class="headerlink" href="#objective_25" title="Link to this section">&para;</a></h5>
-<p>Verify that the Wallet aborts the transaction, when the Wallet supports the <code>attestation</code> Proof Type for Credential Request for issuance and the <code>proof_types_supported</code> in the Credential Issuer Metadata does not support that type, for a Credential with Key Binding.</p>
+<p>Verify that the Wallet aborts the transaction, when the Wallet supports the <code>jwt</code> Proof Type for Credential Request for issuance and the <code>proof_types_supported</code> in the Credential Issuer Metadata does not support that type, for a Credential with Key Binding.</p>
 <h5 id="references_25">References<a class="headerlink" href="#references_25" title="Link to this section">&para;</a></h5>
 <ul>
 <li>[CIR 2024/2982 amended] Article 4(1), 4(3)(b)</li>
@@ -2637,8 +2632,8 @@ Wallet does not use the <code>attestation</code> proof type to convey a key atte
 <li>[OpenID4VCI] section 8.2, 12.2.4</li>
 </ul>
 <h5 id="profile-applicability_25">Profile applicability<a class="headerlink" href="#profile-applicability_25" title="Link to this section">&para;</a></h5>
-<p>Wallet uses the <code>attestation</code> proof type to convey a key attestation in Credential Requests.
-Wallet does not use the <code>jwt</code> proof type to convey a key attestation in Credential Requests.</p>
+<p>Wallet uses the <code>jwt</code> proof type to convey a key attestation in Credential Requests.
+Wallet does not use the <code>attestation</code> proof type to convey a key attestation in Credential Requests.</p>
 <h5 id="eudi-wallet-relevancy_25">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_25" title="Link to this section">&para;</a></h5>
 <p>EUDI_generic | EUDI_optional</p>
 <h5 id="technology_25">Technology<a class="headerlink" href="#technology_25" title="Link to this section">&para;</a></h5>
@@ -2655,7 +2650,7 @@ Wallet does not use the <code>jwt</code> proof type to convey a key attestation 
 <li>contains a Nonce Endpoint as value for the <code>nonce_endpoint</code> parameter.</li>
 <li>contains a credential configuration:<ol>
 <li>with the <code>cryptographic_binding_methods_supported</code> set to a valid value.</li>
-<li>with the <code>proof_types_supported</code> parameter with the value <code>jwt</code>.</li>
+<li>with the <code>proof_types_supported</code> parameter with the value <code>attestation</code>.</li>
 </ol>
 </li>
 </ol>
@@ -2671,9 +2666,9 @@ Wallet does not use the <code>jwt</code> proof type to convey a key attestation 
 <li>The Credential Issuer Metadata of this test case deviates from [CIR 2024/2979 amended] annex Ib TR_KA-4, which requires a Credential Issuer of device-bound Credentials to support both the <code>jwt</code> and the <code>attestation</code> proof type.</li>
 </ul>
 <!-- END INCLUDE -->
-<h4 id="ws_ap_ia_protocolflow_010g_uf">WS_AP_IA_ProtocolFlow_010g_UF<a class="headerlink" href="#ws_ap_ia_protocolflow_010g_uf" title="Link to this section">&para;</a></h4>
+<h4 id="ws_ap_ia_protocolflow_010f_uf">WS_AP_IA_ProtocolFlow_010f_UF<a class="headerlink" href="#ws_ap_ia_protocolflow_010f_uf" title="Link to this section">&para;</a></h4>
 <h5 id="objective_26">Objective<a class="headerlink" href="#objective_26" title="Link to this section">&para;</a></h5>
-<p>Verify that the Wallet aborts the transaction, when the <code>proof_types_supported</code> in the Credential Issuer Metadata does not include any of the allowed proof types for EUDI-wallets, for a Credential with Key Binding.</p>
+<p>Verify that the Wallet aborts the transaction, when the Wallet supports the <code>attestation</code> Proof Type for Credential Request for issuance and the <code>proof_types_supported</code> in the Credential Issuer Metadata does not support that type, for a Credential with Key Binding.</p>
 <h5 id="references_26">References<a class="headerlink" href="#references_26" title="Link to this section">&para;</a></h5>
 <ul>
 <li>[CIR 2024/2982 amended] Article 4(1), 4(3)(b)</li>
@@ -2685,9 +2680,10 @@ Wallet does not use the <code>jwt</code> proof type to convey a key attestation 
 <li>[OpenID4VCI] section 8.2, 12.2.4</li>
 </ul>
 <h5 id="profile-applicability_26">Profile applicability<a class="headerlink" href="#profile-applicability_26" title="Link to this section">&para;</a></h5>
-<p>None</p>
+<p>Wallet uses the <code>attestation</code> proof type to convey a key attestation in Credential Requests.
+Wallet does not use the <code>jwt</code> proof type to convey a key attestation in Credential Requests.</p>
 <h5 id="eudi-wallet-relevancy_26">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_26" title="Link to this section">&para;</a></h5>
-<p>EUDI_specific | EUDI_required</p>
+<p>EUDI_generic | EUDI_optional</p>
 <h5 id="technology_26">Technology<a class="headerlink" href="#technology_26" title="Link to this section">&para;</a></h5>
 <p>Credential with Key Binding.</p>
 <h5 id="preconditions_26">Preconditions<a class="headerlink" href="#preconditions_26" title="Link to this section">&para;</a></h5>
@@ -2702,7 +2698,7 @@ Wallet does not use the <code>jwt</code> proof type to convey a key attestation 
 <li>contains a Nonce Endpoint as value for the <code>nonce_endpoint</code> parameter.</li>
 <li>contains a credential configuration:<ol>
 <li>with the <code>cryptographic_binding_methods_supported</code> set to a valid value.</li>
-<li>with the <code>proof_types_supported</code> parameter with values that does neither include <code>jwt</code> nor <code>attestation</code> (e.g. only value <code>di_vp</code>).</li>
+<li>with the <code>proof_types_supported</code> parameter with the value <code>jwt</code>.</li>
 </ol>
 </li>
 </ol>
@@ -2718,53 +2714,60 @@ Wallet does not use the <code>jwt</code> proof type to convey a key attestation 
 <li>The Credential Issuer Metadata of this test case deviates from [CIR 2024/2979 amended] annex Ib TR_KA-4, which requires a Credential Issuer of device-bound Credentials to support both the <code>jwt</code> and the <code>attestation</code> proof type.</li>
 </ul>
 <!-- END INCLUDE -->
+<h4 id="ws_ap_ia_protocolflow_010g_uf">WS_AP_IA_ProtocolFlow_010g_UF<a class="headerlink" href="#ws_ap_ia_protocolflow_010g_uf" title="Link to this section">&para;</a></h4>
+<h5 id="objective_27">Objective<a class="headerlink" href="#objective_27" title="Link to this section">&para;</a></h5>
+<p>Verify that the Wallet aborts the transaction, when the <code>proof_types_supported</code> in the Credential Issuer Metadata does not include any of the allowed proof types for EUDI-wallets, for a Credential with Key Binding.</p>
+<h5 id="references_27">References<a class="headerlink" href="#references_27" title="Link to this section">&para;</a></h5>
+<ul>
+<li>[CIR 2024/2982 amended] Article 4(1), 4(3)(b)</li>
+<li>[CIR 2024/2979 amended] Article 6(2)</li>
+<li>[CIR 2024/2979 amended] annex Ib TR_KA-3</li>
+<li>[CIR 2024/2982 amended] Annex I CRED-REQ-4.6.1.1-01, CRED-REQ-4.6.1.1-02</li>
+<li>[ETSI TS 119 472-3] section 4.6.1 CRED-REQ-4.6.1.1-01, CRED-REQ-4.6.1.1-02</li>
+<li>[HAIP] section 4.5.1</li>
+<li>[OpenID4VCI] section 8.2, 12.2.4</li>
+</ul>
+<h5 id="profile-applicability_27">Profile applicability<a class="headerlink" href="#profile-applicability_27" title="Link to this section">&para;</a></h5>
+<p>None</p>
+<h5 id="eudi-wallet-relevancy_27">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_27" title="Link to this section">&para;</a></h5>
+<p>EUDI_specific | EUDI_required</p>
+<h5 id="technology_27">Technology<a class="headerlink" href="#technology_27" title="Link to this section">&para;</a></h5>
+<p>Credential with Key Binding.</p>
+<h5 id="preconditions_27">Preconditions<a class="headerlink" href="#preconditions_27" title="Link to this section">&para;</a></h5>
+<ol class="precond-alpha">
+<li>Wallet is set to 'default_configuration_1'</li>
+<li>Wallet started engagement with Credential Issuer.</li>
+<li>A request for the Credential Issuer Metadata is received from the Wallet by the Credential Issuer.</li>
+</ol>
+<h5 id="test-scenario_27">Test Scenario<a class="headerlink" href="#test-scenario_27" title="Link to this section">&para;</a></h5>
+<ol>
+<li>Issuer provides valid, signed and trusted Metadata in response to the request for Metadata to the Wallet. The Metadata in particular:<ol>
+<li>contains a Nonce Endpoint as value for the <code>nonce_endpoint</code> parameter.</li>
+<li>contains a credential configuration:<ol>
+<li>with the <code>cryptographic_binding_methods_supported</code> set to a valid value.</li>
+<li>with the <code>proof_types_supported</code> parameter with values that does neither include <code>jwt</code> nor <code>attestation</code> (e.g. only value <code>di_vp</code>).</li>
+</ol>
+</li>
+</ol>
+</li>
+</ol>
+<h5 id="expected-results_27">Expected results<a class="headerlink" href="#expected-results_27" title="Link to this section">&para;</a></h5>
+<ol>
+<li>The Wallet does not send a Credential Request to the endpoint identified by the <code>credential_endpoint</code> parameter in the Credential Issuer Metadata.</li>
+</ol>
+<h5 id="comments_9">Comments<a class="headerlink" href="#comments_9" title="Link to this section">&para;</a></h5>
+<ul>
+<li>Be cautious about caching of Credential Issuer Metadata by the Wallet; this test relies on the Wallet obtaining fresh metadata.</li>
+<li>The Credential Issuer Metadata of this test case deviates from [CIR 2024/2979 amended] annex Ib TR_KA-4, which requires a Credential Issuer of device-bound Credentials to support both the <code>jwt</code> and the <code>attestation</code> proof type.</li>
+</ul>
+<!-- END INCLUDE -->
 
 <!-- END INCLUDE -->
 <h2 id="supportive-interaction">Supportive Interaction<a class="headerlink" href="#supportive-interaction" title="Link to this section">&para;</a></h2>
 <!-- BEGIN INCLUDE ./[A-Z]*.md -->
 <h4 id="ws_ap_ia_supportive_010a">WS_AP_IA_Supportive_010a<a class="headerlink" href="#ws_ap_ia_supportive_010a" title="Link to this section">&para;</a></h4>
-<h5 id="objective_27">Objective<a class="headerlink" href="#objective_27" title="Link to this section">&para;</a></h5>
-<p>Verify that the Wallet sends a Pushed Authorization Request (PAR) to the Authorization Server's Pushed Authentication Request Endpoint as a HTTP POST request to the endpoint.</p>
-<h5 id="references_27">References<a class="headerlink" href="#references_27" title="Link to this section">&para;</a></h5>
-<ul>
-<li>[CIR 2024/2982 amended] Article 4(1)</li>
-<li>[CIR 2024/2982 amended] Annex I GEN-REQ-4.1-01, GEN-REQ-4.1-03</li>
-<li>[ETSI TS 119 472-3] section 4.1 GEN-REQ-4.1-01, GEN-REQ-4.1-03</li>
-<li>[HAIP] section 4</li>
-<li>[OpenID4VCI] section 5.1.4</li>
-<li>[RFC9126] section 2</li>
-</ul>
-<h5 id="profile-applicability_27">Profile applicability<a class="headerlink" href="#profile-applicability_27" title="Link to this section">&para;</a></h5>
-<p>None</p>
-<h5 id="eudi-wallet-relevancy_27">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_27" title="Link to this section">&para;</a></h5>
-<p>EUDI_generic | EUDI_required</p>
-<h5 id="technology_27">Technology<a class="headerlink" href="#technology_27" title="Link to this section">&para;</a></h5>
-<p>Issuance via Redirects.
-Credential Issuance using the Authorization Code Flow.</p>
-<h5 id="preconditions_27">Preconditions<a class="headerlink" href="#preconditions_27" title="Link to this section">&para;</a></h5>
-<ol class="precond-alpha">
-<li>Wallet is set to 'default_configuration_1'.</li>
-<li>Wallet started engagement with Credential Issuer.</li>
-<li>Wallet successfully obtained the Credential Issuer Metadata.</li>
-<li>Wallet successfully obtained the Authorization Server Metadata, including <code>pushed_authorization_request_endpoint</code>.</li>
-</ol>
-<h5 id="test-scenario_27">Test Scenario<a class="headerlink" href="#test-scenario_27" title="Link to this section">&para;</a></h5>
-<ol>
-<li>End-user selects a Credential in the Wallet (based on <code>credential_configuration_ids</code> and Credential Issuer Metadata) to obtain such Credential from the Credential Issuer.</li>
-</ol>
-<h5 id="expected-results_27">Expected results<a class="headerlink" href="#expected-results_27" title="Link to this section">&para;</a></h5>
-<ol>
-<li>Wallet connects to the Authorization Server's Pushed Authorization Request (PAR) Endpoint using TLS, making a HTTP request:<ol>
-<li>Uses the POST method.</li>
-<li>Has the 'hostname', and 'port-number' if applicable, of the <code>pushed_authorization_request_endpoint</code> in the Authorization Server's Metadata.</li>
-<li>Requests the 'path' of the <code>pushed_authorization_request_endpoint</code>, without a query or fragment part.</li>
-</ol>
-</li>
-</ol>
-<!-- END INCLUDE -->
-<h4 id="ws_ap_ia_supportive_011a">WS_AP_IA_Supportive_011a<a class="headerlink" href="#ws_ap_ia_supportive_011a" title="Link to this section">&para;</a></h4>
 <h5 id="objective_28">Objective<a class="headerlink" href="#objective_28" title="Link to this section">&para;</a></h5>
-<p>Verify that the Wallet can handle an correct response when submitting a Pushed Authorization Request (PAR) to the Authorization Server's Pushed Authentication Request Endpoint.</p>
+<p>Verify that the Wallet sends a Pushed Authorization Request (PAR) to the Authorization Server's Pushed Authentication Request Endpoint as a HTTP POST request to the endpoint.</p>
 <h5 id="references_28">References<a class="headerlink" href="#references_28" title="Link to this section">&para;</a></h5>
 <ul>
 <li>[CIR 2024/2982 amended] Article 4(1)</li>
@@ -2785,30 +2788,26 @@ Credential Issuance using the Authorization Code Flow.</p>
 <ol class="precond-alpha">
 <li>Wallet is set to 'default_configuration_1'.</li>
 <li>Wallet started engagement with Credential Issuer.</li>
-<li>Wallet successfully obtained Credential Issuer Metadata.</li>
+<li>Wallet successfully obtained the Credential Issuer Metadata.</li>
 <li>Wallet successfully obtained the Authorization Server Metadata, including <code>pushed_authorization_request_endpoint</code>.</li>
-<li>The Wallet sent a valid Pushed Authorization Request to the Authorization Server's Pushed Authorization Request Endpoint.</li>
 </ol>
 <h5 id="test-scenario_28">Test Scenario<a class="headerlink" href="#test-scenario_28" title="Link to this section">&para;</a></h5>
 <ol>
-<li>Issuer responds with a valid PAR Response. That is a HTTP Response:<ol>
-<li>with a HTTP Header <code>Content-Type</code> with value <code>application/json</code>, containing:</li>
-<li>with the HTTP Response Body in JSON format:<ol>
-<li>contains a <code>request_uri</code></li>
-<li>contains a <code>expires_in</code></li>
-</ol>
-</li>
-</ol>
-</li>
+<li>End-user selects a Credential in the Wallet (based on <code>credential_configuration_ids</code> and Credential Issuer Metadata) to obtain such Credential from the Credential Issuer.</li>
 </ol>
 <h5 id="expected-results_28">Expected results<a class="headerlink" href="#expected-results_28" title="Link to this section">&para;</a></h5>
 <ol>
-<li>Wallet sends an Authorization Request to the Authorization Server's Authorization Endpoint.</li>
+<li>Wallet connects to the Authorization Server's Pushed Authorization Request (PAR) Endpoint using TLS, making a HTTP request:<ol>
+<li>Uses the POST method.</li>
+<li>Has the 'hostname', and 'port-number' if applicable, of the <code>pushed_authorization_request_endpoint</code> in the Authorization Server's Metadata.</li>
+<li>Requests the 'path' of the <code>pushed_authorization_request_endpoint</code>, without a query or fragment part.</li>
+</ol>
+</li>
 </ol>
 <!-- END INCLUDE -->
-<h4 id="ws_ap_ia_supportive_011b_uf">WS_AP_IA_Supportive_011b_UF<a class="headerlink" href="#ws_ap_ia_supportive_011b_uf" title="Link to this section">&para;</a></h4>
+<h4 id="ws_ap_ia_supportive_011a">WS_AP_IA_Supportive_011a<a class="headerlink" href="#ws_ap_ia_supportive_011a" title="Link to this section">&para;</a></h4>
 <h5 id="objective_29">Objective<a class="headerlink" href="#objective_29" title="Link to this section">&para;</a></h5>
-<p>Verify that the Wallet can handle an incorrect response when submitting a Pushed Authorization Request (PAR) to the Authorization Server's Pushed Authentication Request Endpoint, when the response is omitting a <code>request_uri</code>.</p>
+<p>Verify that the Wallet can handle an correct response when submitting a Pushed Authorization Request (PAR) to the Authorization Server's Pushed Authentication Request Endpoint.</p>
 <h5 id="references_29">References<a class="headerlink" href="#references_29" title="Link to this section">&para;</a></h5>
 <ul>
 <li>[CIR 2024/2982 amended] Article 4(1)</li>
@@ -2835,6 +2834,50 @@ Credential Issuance using the Authorization Code Flow.</p>
 </ol>
 <h5 id="test-scenario_29">Test Scenario<a class="headerlink" href="#test-scenario_29" title="Link to this section">&para;</a></h5>
 <ol>
+<li>Issuer responds with a valid PAR Response. That is a HTTP Response:<ol>
+<li>with a HTTP Header <code>Content-Type</code> with value <code>application/json</code>, containing:</li>
+<li>with the HTTP Response Body in JSON format:<ol>
+<li>contains a <code>request_uri</code></li>
+<li>contains a <code>expires_in</code></li>
+</ol>
+</li>
+</ol>
+</li>
+</ol>
+<h5 id="expected-results_29">Expected results<a class="headerlink" href="#expected-results_29" title="Link to this section">&para;</a></h5>
+<ol>
+<li>Wallet sends an Authorization Request to the Authorization Server's Authorization Endpoint.</li>
+</ol>
+<!-- END INCLUDE -->
+<h4 id="ws_ap_ia_supportive_011b_uf">WS_AP_IA_Supportive_011b_UF<a class="headerlink" href="#ws_ap_ia_supportive_011b_uf" title="Link to this section">&para;</a></h4>
+<h5 id="objective_30">Objective<a class="headerlink" href="#objective_30" title="Link to this section">&para;</a></h5>
+<p>Verify that the Wallet can handle an incorrect response when submitting a Pushed Authorization Request (PAR) to the Authorization Server's Pushed Authentication Request Endpoint, when the response is omitting a <code>request_uri</code>.</p>
+<h5 id="references_30">References<a class="headerlink" href="#references_30" title="Link to this section">&para;</a></h5>
+<ul>
+<li>[CIR 2024/2982 amended] Article 4(1)</li>
+<li>[CIR 2024/2982 amended] Annex I GEN-REQ-4.1-01, GEN-REQ-4.1-03</li>
+<li>[ETSI TS 119 472-3] section 4.1 GEN-REQ-4.1-01, GEN-REQ-4.1-03</li>
+<li>[HAIP] section 4</li>
+<li>[OpenID4VCI] section 5.1.4</li>
+<li>[RFC9126] section 2</li>
+</ul>
+<h5 id="profile-applicability_30">Profile applicability<a class="headerlink" href="#profile-applicability_30" title="Link to this section">&para;</a></h5>
+<p>None</p>
+<h5 id="eudi-wallet-relevancy_30">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_30" title="Link to this section">&para;</a></h5>
+<p>EUDI_generic | EUDI_required</p>
+<h5 id="technology_30">Technology<a class="headerlink" href="#technology_30" title="Link to this section">&para;</a></h5>
+<p>Issuance via Redirects.
+Credential Issuance using the Authorization Code Flow.</p>
+<h5 id="preconditions_30">Preconditions<a class="headerlink" href="#preconditions_30" title="Link to this section">&para;</a></h5>
+<ol class="precond-alpha">
+<li>Wallet is set to 'default_configuration_1'.</li>
+<li>Wallet started engagement with Credential Issuer.</li>
+<li>Wallet successfully obtained Credential Issuer Metadata.</li>
+<li>Wallet successfully obtained the Authorization Server Metadata, including <code>pushed_authorization_request_endpoint</code>.</li>
+<li>The Wallet sent a valid Pushed Authorization Request to the Authorization Server's Pushed Authorization Request Endpoint.</li>
+</ol>
+<h5 id="test-scenario_30">Test Scenario<a class="headerlink" href="#test-scenario_30" title="Link to this section">&para;</a></h5>
+<ol>
 <li>Issuer responds with a invalid PAR Response, with the <code>request_uri</code> omitted. That is a HTTP Response:<ol>
 <li>with a HTTP Header <code>Content-Type</code> with value <code>application/json</code>, containing:</li>
 <li>with the HTTP Response Body in JSON format:<ol>
@@ -2845,7 +2888,7 @@ Credential Issuance using the Authorization Code Flow.</p>
 </ol>
 </li>
 </ol>
-<h5 id="expected-results_29">Expected results<a class="headerlink" href="#expected-results_29" title="Link to this section">&para;</a></h5>
+<h5 id="expected-results_30">Expected results<a class="headerlink" href="#expected-results_30" title="Link to this section">&para;</a></h5>
 <ol>
 <li>Wallet does not send an Authorization Request to the Authorizations Server's Authorization Endpoint, and informs the user ot cannot continue, if applicable.</li>
 </ol>
@@ -2853,7 +2896,7 @@ Credential Issuance using the Authorization Code Flow.</p>
 
 <!-- END INCLUDE -->
 
-<!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./*/index.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./*/index.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./*/index.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./*/index.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md -->
+<!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./*/index.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./*/index.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./*/index.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./*/index.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md -->
 
 
 

@@ -1661,9 +1661,9 @@
 <li>[OpenID4VCI] section 8.2, 10</li>
 </ul>
 <h2 id="profile-applicability">Profile applicability<a class="headerlink" href="#profile-applicability" title="Link to this section">&para;</a></h2>
-<p>Wallet supports encryption of Credential Requests.</p>
+<p>None</p>
 <h2 id="eudi-wallet-relevancy">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy" title="Link to this section">&para;</a></h2>
-<p>EUDI_generic | EUDI_optional</p>
+<p>EUDI_generic | EUDI_required</p>
 <h2 id="technology">Technology<a class="headerlink" href="#technology" title="Link to this section">&para;</a></h2>
 <p>OpenID4VCI Credential Endpoint requests.</p>
 <h2 id="preconditions">Preconditions<a class="headerlink" href="#preconditions" title="Link to this section">&para;</a></h2>
@@ -1672,7 +1672,7 @@
 <li>Wallet started engagement with Credential Issuer.</li>
 <li>Wallet successfully authenticated to the (Authorization Server of the) Credential Issuer.</li>
 <li>Wallet successfully obtained an Access Token from the Token Endpoint of the (Authorization Server of the) Credential Issuer.</li>
-<li>Wallet send a HTTP Request to the Credential Endpoint.</li>
+<li>Wallet sent a HTTP Request to the Credential Endpoint.</li>
 <li>The Credential Issuer Metadata contains a <code>credential_request_encryption</code> parameter, in which <code>encryption_required</code> has the value <code>true</code>.</li>
 </ol>
 <h2 id="test-scenario">Test Scenario<a class="headerlink" href="#test-scenario" title="Link to this section">&para;</a></h2>
@@ -1685,6 +1685,10 @@
 <li>The Wallet sends a HTTP Request with a <code>Content-Type</code> header with the value <code>application/jwt</code>.</li>
 <li>All test cases pass.</li>
 </ol>
+<h2 id="comments">Comments<a class="headerlink" href="#comments" title="Link to this section">&para;</a></h2>
+<ul>
+<li>[ETSI TS 119 472-3] and [HAIP] do not say in so many words that a Wallet supports the encryption of Credential Requests. This case applies to every Wallet, because [OpenID4VCI] section 8.2 obliges the Wallet to encrypt the Credential Request when the Credential Issuer requires it, and a Credential Issuer is free to require it.</li>
+</ul>
 
 
 

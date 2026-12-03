@@ -1671,14 +1671,13 @@
 <p>Credential with Key Binding.</p>
 <h2 id="preconditions">Preconditions<a class="headerlink" href="#preconditions" title="Link to this section">&para;</a></h2>
 <ol class="precond-alpha">
-<li>Wallet is set to 'default_configuration_1'</li>
+<li>Wallet is set to <code>default_configuration_1</code></li>
 <li>Wallet started engagement with Credential Issuer.</li>
 <li>Wallet successfully authenticated to the (Authorization Server of the) Credential Issuer.</li>
 <li>Wallet successfully obtained an Access Token from the Token Endpoint of the (Authorization Server of the) Credential Issuer.</li>
-<li>Wallet send a syntactically correct Credential Request to the Credential Endpoint of the Credential Issuer.</li>
-<li>Wallet send a syntactically correct <code>proofs</code> parameter in the Credential Request.</li>
-<li>Wallet send a correctly serialized JWT as proof with Key Attestation in the Credential Request.</li>
-<li>Wallet successfully obtained Credential Issuer Metadata, including the <code>proof_signing_alg_values_supported</code> of the <code>jwt</code> proof type for the requested Credential.</li>
+<li>Wallet sent a syntactically correct Credential Request to the Credential Endpoint of the Credential Issuer.</li>
+<li>Wallet sent a syntactically correct <code>proofs</code> parameter in the Credential Request.</li>
+<li>Wallet sent a correctly serialized JWT as proof with Key Attestation in the Credential Request.</li>
 </ol>
 <h2 id="test-scenario">Test Scenario<a class="headerlink" href="#test-scenario" title="Link to this section">&para;</a></h2>
 <ol>
@@ -1688,8 +1687,7 @@
 <ol>
 <li>The signature algorithm in <code>alg</code>:<ol>
 <li>is on the list of acceptable algorithms [ECCG ACM], and</li>
-<li>is one of <code>ES256</code>, <code>ES384</code>, or <code>ES512</code>, and</li>
-<li>is one of the values of that <code>proof_signing_alg_values_supported</code> parameter.</li>
+<li>is one of <code>ES256</code>, <code>ES384</code>, or <code>ES512</code>.</li>
 </ol>
 </li>
 </ol>
