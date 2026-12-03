@@ -1,6 +1,6 @@
 # Attestation Provider baseline tests
 
-The following 64 Attestation Provider test cases form the baseline test set.
+The following 66 Attestation Provider test cases form the baseline test set.
 
 - [WS_AP_IA_Engagement_007a](Interaction/Engagement/WS_AP_IA_Engagement_007a.md)
 - [WS_AP_IA_Engagement_007b](Interaction/Engagement/WS_AP_IA_Engagement_007b.md)
@@ -35,6 +35,7 @@ The following 64 Attestation Provider test cases form the baseline test set.
 - [WS_AP_IA_MainInteraction_030a](Interaction/MainInteraction/WS_AP_IA_MainInteraction_030a.md)
 - [WS_AP_IA_MainInteraction_030b](Interaction/MainInteraction/WS_AP_IA_MainInteraction_030b.md)
 - [WS_AP_IA_MainInteraction_030c](Interaction/MainInteraction/WS_AP_IA_MainInteraction_030c.md)
+- [WS_AP_IA_MainInteraction_030d](Interaction/MainInteraction/WS_AP_IA_MainInteraction_030d.md)
 - [WS_AP_MS_ProtocolMessages_050a](MessageStructure/ProtocolMessages/WS_AP_MS_ProtocolMessages_050a.md)
 - [WS_AP_MS_ProtocolMessages_050b](MessageStructure/ProtocolMessages/WS_AP_MS_ProtocolMessages_050b.md)
 - [WS_AP_MS_ProtocolMessages_050c](MessageStructure/ProtocolMessages/WS_AP_MS_ProtocolMessages_050c.md)
@@ -43,6 +44,7 @@ The following 64 Attestation Provider test cases form the baseline test set.
 - [WS_AP_SM_DeviceBinding_010a](SecurityMechanisms/DeviceBinding/WS_AP_SM_DeviceBinding_010a.md)
 - [WS_AP_SM_DeviceBinding_010b](SecurityMechanisms/DeviceBinding/WS_AP_SM_DeviceBinding_010b.md)
 - [WS_AP_SM_DeviceBinding_010c](SecurityMechanisms/DeviceBinding/WS_AP_SM_DeviceBinding_010c.md)
+- [WS_AP_SM_DeviceBinding_010d](SecurityMechanisms/DeviceBinding/WS_AP_SM_DeviceBinding_010d.md)
 - [WS_AP_MS_ProtocolMessages_051a](MessageStructure/ProtocolMessages/WS_AP_MS_ProtocolMessages_051a.md)
 - [WS_AP_MS_ProtocolMessages_051b](MessageStructure/ProtocolMessages/WS_AP_MS_ProtocolMessages_051b.md)
 - [WS_AP_MS_ProtocolMessages_051c](MessageStructure/ProtocolMessages/WS_AP_MS_ProtocolMessages_051c.md)

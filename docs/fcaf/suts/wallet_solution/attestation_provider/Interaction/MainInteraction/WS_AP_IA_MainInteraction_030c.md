@@ -14,11 +14,11 @@ Verify that the Wallet sends an encrypted Credential Request using a correctly f
 
 ## Profile applicability
 
-Wallet supports encryption of Credential Requests.
+None
 
 ## EUDI-wallet relevancy
 
-EUDI_generic | EUDI_optional
+EUDI_generic | EUDI_required
 
 ## Technology
 
@@ -30,7 +30,7 @@ OpenID4VCI Credential Endpoint requests.
 2. Wallet started engagement with Credential Issuer.
 3. Wallet successfully authenticated to the (Authorization Server of the) Credential Issuer.
 4. Wallet successfully obtained an Access Token from the Token Endpoint of the (Authorization Server of the) Credential Issuer.
-5. Wallet send a HTTP Request to the Credential Endpoint.
+5. Wallet sent a HTTP Request to the Credential Endpoint.
 6. The Credential Issuer Metadata contains a `credential_request_encryption` parameter, in which `encryption_required` has the value `true`.
 
 ## Test Scenario
@@ -42,3 +42,7 @@ OpenID4VCI Credential Endpoint requests.
 
 1. The Wallet sends a HTTP Request with a `Content-Type` header with the value `application/jwt`.
 2. All test cases pass.
+
+## Comments
+
+- [ETSI TS 119 472-3] and [HAIP] do not say in so many words that a Wallet supports the encryption of Credential Requests. This case applies to every Wallet, because [OpenID4VCI] section 8.2 obliges the Wallet to encrypt the Credential Request when the Credential Issuer requires it, and a Credential Issuer is free to require it.
