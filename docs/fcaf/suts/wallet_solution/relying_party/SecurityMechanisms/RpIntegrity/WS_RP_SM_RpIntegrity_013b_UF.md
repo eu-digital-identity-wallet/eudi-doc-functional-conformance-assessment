@@ -48,4 +48,8 @@ Presentation via Redirects
 
 ## Expected results
 
-1. Wallet aborts the presentation interaction, and informs the user the Relying Party could not be authenticated, if applicable.
+1. Wallet aborts the presentation interaction without sending a response to the Verifier (also no error response), and informs the user the Relying Party could not be authenticated, if applicable.
+
+## Comments
+
+- [RFC9101] section 6.2 names the error code `invalid_request_object` for this condition. The Wallet does not return it to the Verifier here: it cannot establish that the Request Object is authentic, and it does not know the Verifier's response endpoint from another source, so it has no trusted endpoint for an error response. OpenID4VP 1.1 (Editor's draft), section 5.10.1, gives this reason for the conditions on which the Wallet terminates request processing.
