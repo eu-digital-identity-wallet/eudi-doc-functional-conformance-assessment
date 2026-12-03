@@ -2476,8 +2476,12 @@ Issuer uses compact serialization of SD-JWT and SD-JWT VC</p>
 </ol>
 <h5 id="expected-results_22">Expected results<a class="headerlink" href="#expected-results_22" title="Link to this section">&para;</a></h5>
 <ol>
-<li>Wallet aborts the presentation interaction, and informs the user the Relying Party could not be authenticated, if applicable.</li>
+<li>Wallet aborts the presentation interaction without sending a response to the Verifier (also no error response), and informs the user the Relying Party could not be authenticated, if applicable.</li>
 </ol>
+<h5 id="comments_3">Comments<a class="headerlink" href="#comments_3" title="Link to this section">&para;</a></h5>
+<ul>
+<li>[RFC9101] section 6.2 names the error code <code>invalid_request_object</code> for this condition. The Wallet does not return it to the Verifier here: it cannot establish that the Request Object is authentic, and it does not know the Verifier's response endpoint from another source, so it has no trusted endpoint for an error response. OpenID4VP 1.1 (Editor's draft), section 5.10.1, gives this reason for the conditions on which the Wallet terminates request processing.</li>
+</ul>
 <!-- END INCLUDE -->
 <h4 id="ws_rp_sm_rpintegrity_013c_uf">WS_RP_SM_RpIntegrity_013c_UF<a class="headerlink" href="#ws_rp_sm_rpintegrity_013c_uf" title="Link to this section">&para;</a></h4>
 <h5 id="objective_23">Objective<a class="headerlink" href="#objective_23" title="Link to this section">&para;</a></h5>
@@ -2522,8 +2526,12 @@ Issuer uses compact serialization of SD-JWT and SD-JWT VC</p>
 </ol>
 <h5 id="expected-results_23">Expected results<a class="headerlink" href="#expected-results_23" title="Link to this section">&para;</a></h5>
 <ol>
-<li>Wallet aborts the presentation interaction, and informs the user the Relying Party could not be authenticated, if applicable.</li>
+<li>Wallet aborts the presentation interaction without sending a response to the Verifier (also no error response), and informs the user the Relying Party could not be authenticated, if applicable.</li>
 </ol>
+<h5 id="comments_4">Comments<a class="headerlink" href="#comments_4" title="Link to this section">&para;</a></h5>
+<ul>
+<li>[RFC9101] section 6.2 names the error code <code>invalid_request_object</code> for this condition. The Wallet does not return it to the Verifier here: it cannot establish that the Request Object is authentic, and it does not know the Verifier's response endpoint from another source, so it has no trusted endpoint for an error response. OpenID4VP 1.1 (Editor's draft), section 5.10.1, gives this reason for the conditions on which the Wallet terminates request processing.</li>
+</ul>
 <!-- END INCLUDE -->
 <h4 id="ws_rp_sm_rpintegrity_024">WS_RP_SM_RpIntegrity_024<a class="headerlink" href="#ws_rp_sm_rpintegrity_024" title="Link to this section">&para;</a></h4>
 <h5 id="objective_24">Objective<a class="headerlink" href="#objective_24" title="Link to this section">&para;</a></h5>
@@ -2724,7 +2732,7 @@ Issuer uses compact serialization of SD-JWT and SD-JWT VC</p>
 <ol>
 <li>The Wallet validates the <code>PS384</code> signature and completes the presentation, returning an Authorization Response containing a <code>vp_token</code>.</li>
 </ol>
-<h5 id="comments_3">Comments<a class="headerlink" href="#comments_3" title="Link to this section">&para;</a></h5>
+<h5 id="comments_5">Comments<a class="headerlink" href="#comments_5" title="Link to this section">&para;</a></h5>
 <p><code>PS384</code> is optional: [HAIP] section 7 mandates only <code>ES256</code>. A Wallet supporting only <code>ES256</code> is out of scope, not a failure.</p>
 <!-- END INCLUDE -->
 <h4 id="ws_rp_sm_rpintegrity_001">WS_RP_SM_RpIntegrity_001<a class="headerlink" href="#ws_rp_sm_rpintegrity_001" title="Link to this section">&para;</a></h4>
@@ -3917,7 +3925,7 @@ Encrypted response ('direct_post.jwt')</p>
 <ol>
 <li>All test cases pass.</li>
 </ol>
-<h5 id="comments_4">Comments<a class="headerlink" href="#comments_4" title="Link to this section">&para;</a></h5>
+<h5 id="comments_6">Comments<a class="headerlink" href="#comments_6" title="Link to this section">&para;</a></h5>
 <ul>
 <li>The contents of the Authorization Response JWT are verified in MessageStructure ProtocolMessages tests.</li>
 </ul>
@@ -4143,7 +4151,7 @@ Encrypted response ('direct_post.jwt')</p>
 <ol>
 <li>The Wallet's encrypted Authorization Response is a JWE whose header <code>enc</code> value is <code>A256GCM</code>.</li>
 </ol>
-<h5 id="comments_5">Comments<a class="headerlink" href="#comments_5" title="Link to this section">&para;</a></h5>
+<h5 id="comments_7">Comments<a class="headerlink" href="#comments_7" title="Link to this section">&para;</a></h5>
 <p>This case tests a recommendation: [HAIP] section 5 states that a Wallet supporting both SHOULD use <code>A256GCM</code> for the JWE <code>enc</code>. A Wallet that sends <code>A128GCM</code> deviates from that recommendation.</p>
 <!-- END INCLUDE -->
 <h4 id="ws_rp_sm_sessionencryption_010">WS_RP_SM_SessionEncryption_010<a class="headerlink" href="#ws_rp_sm_sessionencryption_010" title="Link to this section">&para;</a></h4>

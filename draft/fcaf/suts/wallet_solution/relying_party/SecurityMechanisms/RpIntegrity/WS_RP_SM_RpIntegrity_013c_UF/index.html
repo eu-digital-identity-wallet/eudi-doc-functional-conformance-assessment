@@ -1692,8 +1692,12 @@
 </ol>
 <h2 id="expected-results">Expected results<a class="headerlink" href="#expected-results" title="Link to this section">&para;</a></h2>
 <ol>
-<li>Wallet aborts the presentation interaction, and informs the user the Relying Party could not be authenticated, if applicable.</li>
+<li>Wallet aborts the presentation interaction without sending a response to the Verifier (also no error response), and informs the user the Relying Party could not be authenticated, if applicable.</li>
 </ol>
+<h2 id="comments">Comments<a class="headerlink" href="#comments" title="Link to this section">&para;</a></h2>
+<ul>
+<li>[RFC9101] section 6.2 names the error code <code>invalid_request_object</code> for this condition. The Wallet does not return it to the Verifier here: it cannot establish that the Request Object is authentic, and it does not know the Verifier's response endpoint from another source, so it has no trusted endpoint for an error response. OpenID4VP 1.1 (Editor's draft), section 5.10.1, gives this reason for the conditions on which the Wallet terminates request processing.</li>
+</ul>
 
 
 

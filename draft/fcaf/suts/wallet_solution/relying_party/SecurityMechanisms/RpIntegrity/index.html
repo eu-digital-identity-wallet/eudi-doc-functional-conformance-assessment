@@ -1740,8 +1740,12 @@
 </ol>
 <h4 id="expected-results_1">Expected results<a class="headerlink" href="#expected-results_1" title="Link to this section">&para;</a></h4>
 <ol>
-<li>Wallet aborts the presentation interaction, and informs the user the Relying Party could not be authenticated, if applicable.</li>
+<li>Wallet aborts the presentation interaction without sending a response to the Verifier (also no error response), and informs the user the Relying Party could not be authenticated, if applicable.</li>
 </ol>
+<h4 id="comments">Comments<a class="headerlink" href="#comments" title="Link to this section">&para;</a></h4>
+<ul>
+<li>[RFC9101] section 6.2 names the error code <code>invalid_request_object</code> for this condition. The Wallet does not return it to the Verifier here: it cannot establish that the Request Object is authentic, and it does not know the Verifier's response endpoint from another source, so it has no trusted endpoint for an error response. OpenID4VP 1.1 (Editor's draft), section 5.10.1, gives this reason for the conditions on which the Wallet terminates request processing.</li>
+</ul>
 <!-- END INCLUDE -->
 <h3 id="ws_rp_sm_rpintegrity_013c_uf">WS_RP_SM_RpIntegrity_013c_UF<a class="headerlink" href="#ws_rp_sm_rpintegrity_013c_uf" title="Link to this section">&para;</a></h3>
 <h4 id="objective_2">Objective<a class="headerlink" href="#objective_2" title="Link to this section">&para;</a></h4>
@@ -1786,8 +1790,12 @@
 </ol>
 <h4 id="expected-results_2">Expected results<a class="headerlink" href="#expected-results_2" title="Link to this section">&para;</a></h4>
 <ol>
-<li>Wallet aborts the presentation interaction, and informs the user the Relying Party could not be authenticated, if applicable.</li>
+<li>Wallet aborts the presentation interaction without sending a response to the Verifier (also no error response), and informs the user the Relying Party could not be authenticated, if applicable.</li>
 </ol>
+<h4 id="comments_1">Comments<a class="headerlink" href="#comments_1" title="Link to this section">&para;</a></h4>
+<ul>
+<li>[RFC9101] section 6.2 names the error code <code>invalid_request_object</code> for this condition. The Wallet does not return it to the Verifier here: it cannot establish that the Request Object is authentic, and it does not know the Verifier's response endpoint from another source, so it has no trusted endpoint for an error response. OpenID4VP 1.1 (Editor's draft), section 5.10.1, gives this reason for the conditions on which the Wallet terminates request processing.</li>
+</ul>
 <!-- END INCLUDE -->
 <h3 id="ws_rp_sm_rpintegrity_024">WS_RP_SM_RpIntegrity_024<a class="headerlink" href="#ws_rp_sm_rpintegrity_024" title="Link to this section">&para;</a></h3>
 <h4 id="objective_3">Objective<a class="headerlink" href="#objective_3" title="Link to this section">&para;</a></h4>
@@ -1988,7 +1996,7 @@
 <ol>
 <li>The Wallet validates the <code>PS384</code> signature and completes the presentation, returning an Authorization Response containing a <code>vp_token</code>.</li>
 </ol>
-<h4 id="comments">Comments<a class="headerlink" href="#comments" title="Link to this section">&para;</a></h4>
+<h4 id="comments_2">Comments<a class="headerlink" href="#comments_2" title="Link to this section">&para;</a></h4>
 <p><code>PS384</code> is optional: [HAIP] section 7 mandates only <code>ES256</code>. A Wallet supporting only <code>ES256</code> is out of scope, not a failure.</p>
 <!-- END INCLUDE -->
 <h3 id="ws_rp_sm_rpintegrity_001">WS_RP_SM_RpIntegrity_001<a class="headerlink" href="#ws_rp_sm_rpintegrity_001" title="Link to this section">&para;</a></h3>
