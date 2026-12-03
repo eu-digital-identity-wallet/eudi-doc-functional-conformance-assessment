@@ -65,6 +65,8 @@ A test case with one Profile applicability statement matches one ICS item, and t
 
 A test case with several Profile applicability statements applies only if the ICS has "Yes" for every one of them. For example, a test case has the two Profile applicability statements "The Wallet sends `Accept-Language` header in the HTTP GET request to indicate the language(s) preferred for display is supported." and "The Wallet has more than one preferred language." This test case applies if and only if the ICS has "Yes" for both items.
 
+A Profile applicability statement can also be the negation of an ICS item. For example, a test case with the Profile applicability "Wallet does not support the Request URI Method `post`." applies only if the ICS has "No" for the ICS item P.2. The ICS has no item of its own for the negation.
+
 Some ICS items do not select test cases. They provide input for test execution, for example the cipher suites that the implementation supports.
 
 #### Test preparation

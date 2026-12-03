@@ -23,7 +23,7 @@ EUDI_generic | EUDI_required
 
 ## Technology
 
-Presentation via the W3C Digital Credentials API or an equivalent platform API
+Presentation via the W3C Digital Credentials API or equivalent platform API
 
 ## Preconditions
 
