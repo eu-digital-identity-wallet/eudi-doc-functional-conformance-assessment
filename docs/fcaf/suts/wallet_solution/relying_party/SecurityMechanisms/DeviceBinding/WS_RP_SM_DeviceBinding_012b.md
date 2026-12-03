@@ -27,7 +27,7 @@ EUDI_generic | EUDI_required
 ## Technology
 
 Credential in SD-JWT VC format
-Credential with key-binding
+Credential with Key Binding
 Issuer uses compact serialization of SD-JWT and SD-JWT VC
 
 ## Preconditions

@@ -26,7 +26,7 @@ EUDI_generic | EUDI_required
 
 Presentation using OpenID4VP
 Credential in SD-JWT VC format
-Credential with key-binding
+Credential with Key Binding
 Issuer uses compact serialization of SD-JWT and SD-JWT VC
 
 ## Preconditions

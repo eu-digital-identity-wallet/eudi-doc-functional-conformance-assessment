@@ -255,3 +255,4 @@ The Test Case selection is based upon comparing the profile of the Test Case to 
 
 - If no profile is listed in a Test Case: The Test Case shall be executed on all IUT.
 - If one or more profiles are specified and the IUT does not match with all of the specified profiles: the Test Case shall be skipped for that IUT and shall be marked as Not Applicable in the test report.
+- If a profile is the negation of an ICS item ("Wallet does not ..."): the IUT matches it when that ICS item is answered with No. The ICS has no item for the negation.
