@@ -2078,8 +2078,885 @@
 <li>The wallet accepts the SD-JWT VC and makes it available for use.</li>
 </ol>
 <!-- END INCLUDE -->
+<h3 id="ws_ap_ms_metadata_080">WS_AP_MS_Metadata_080<a class="headerlink" href="#ws_ap_ms_metadata_080" title="Link to this section">&para;</a></h3>
+<h4 id="objective_14">Objective<a class="headerlink" href="#objective_14" title="Link to this section">&para;</a></h4>
+<p>When displaying a SD-JWT VC credential, if the credential includes claim display metadata providing a description property, verify the wallet displays the claim using description to the user when required.</p>
+<h4 id="references_14">References<a class="headerlink" href="#references_14" title="Link to this section">&para;</a></h4>
+<ul>
+<li>[CIR 2024/2979 amended] Article 8</li>
+<li>[CIR 2024/2979 amended] Annex II EAA-5.2.1.2-01</li>
+<li>[ETSI TS 119 472-1] clause 5.2.1.2 EAA-5.2.1.2-01</li>
+<li>[SD-JWT VC] Section 9.2</li>
+</ul>
+<h4 id="profile-applicability_14">Profile applicability<a class="headerlink" href="#profile-applicability_14" title="Link to this section">&para;</a></h4>
+<p>Wallet retrieves SD-JWT VC Type Metadata from the URL in the vct claim.
+Wallet displays SD-JWT VCs with the display metadata of SD-JWT VC Type Metadata.</p>
+<h4 id="eudi-wallet-relevancy_14">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_14" title="Link to this section">&para;</a></h4>
+<p>EUDI_generic | EUDI_optional</p>
+<h4 id="technology_14">Technology<a class="headerlink" href="#technology_14" title="Link to this section">&para;</a></h4>
+<p>Credential in SD-JWT VC format</p>
+<h4 id="preconditions_14">Preconditions<a class="headerlink" href="#preconditions_14" title="Link to this section">&para;</a></h4>
+<ol class="precond-alpha">
+<li>Wallet is set to <code>default_configuration_1</code>.</li>
+<li><code>default_credential_E</code>, with a <code>vct#integrity</code> claim that matches its Type Metadata, is provisioned into the wallet. Its Type Metadata is <code>default_type_metadata_A</code> in which the <code>display</code> array of every object in <code>claims</code> holds three objects, with the <code>locale</code> <code>en</code>, <code>fr</code> and <code>de</code>, each with a <code>label</code> and a different <code>description</code>.</li>
+</ol>
+<h4 id="test-scenario_14">Test Scenario<a class="headerlink" href="#test-scenario_14" title="Link to this section">&para;</a></h4>
+<ol>
+<li>Configure the wallet to use English language locale</li>
+<li>Display the credential</li>
+<li>Configure the wallet to use German language locale</li>
+<li>Display the credential</li>
+<li>Configure the wallet to use French language locale</li>
+<li>Display the credential</li>
+</ol>
+<h4 id="expected-results_14">Expected results<a class="headerlink" href="#expected-results_14" title="Link to this section">&para;</a></h4>
+<ol>
+<li>This is the case.</li>
+<li>Where the wallet displays a description of a claim, it displays the <code>description</code> value of the <code>display</code> object with the <code>locale</code> <code>en</code>.</li>
+<li>This is the case.</li>
+<li>Where the wallet displays a description of a claim, it displays the <code>description</code> value of the <code>display</code> object with the <code>locale</code> <code>de</code>.</li>
+<li>This is the case.</li>
+<li>Where the wallet displays a description of a claim, it displays the <code>description</code> value of the <code>display</code> object with the <code>locale</code> <code>fr</code>.</li>
+</ol>
+<h4 id="comments">Comments<a class="headerlink" href="#comments" title="Link to this section">&para;</a></h4>
+<p>TODO: This test requires a visual manual check and should be included in the test book (https://github.com/eu-digital-identity-wallet/eudi-doc-functional-conformance-assessment/issues/97).</p>
+<!-- END INCLUDE -->
+<h3 id="ws_ap_ms_metadata_081">WS_AP_MS_Metadata_081<a class="headerlink" href="#ws_ap_ms_metadata_081" title="Link to this section">&para;</a></h3>
+<h4 id="objective_15">Objective<a class="headerlink" href="#objective_15" title="Link to this section">&para;</a></h4>
+<p>When a SD-JWT VC credential is issued, if it contains claim metadata that includes a <code>mandatory</code> property of a claim is set to <code>false</code>, verify that the wallet does not refuse a credential if the claim is missing.</p>
+<h4 id="references_15">References<a class="headerlink" href="#references_15" title="Link to this section">&para;</a></h4>
+<ul>
+<li>[CIR 2024/2979 amended] Article 8</li>
+<li>[CIR 2024/2979 amended] Annex II EAA-5.2.1.2-01</li>
+<li>[ETSI TS 119 472-1] clause 5.2.1.2 EAA-5.2.1.2-01</li>
+<li>[SD-JWT VC] Sections 9, 9.1.2 and 9.3</li>
+</ul>
+<h4 id="profile-applicability_15">Profile applicability<a class="headerlink" href="#profile-applicability_15" title="Link to this section">&para;</a></h4>
+<p>Wallet retrieves SD-JWT VC Type Metadata from the URL in the vct claim.</p>
+<h4 id="eudi-wallet-relevancy_15">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_15" title="Link to this section">&para;</a></h4>
+<p>EUDI_generic | EUDI_optional</p>
+<h4 id="technology_15">Technology<a class="headerlink" href="#technology_15" title="Link to this section">&para;</a></h4>
+<p>Credential in SD-JWT VC format</p>
+<h4 id="preconditions_15">Preconditions<a class="headerlink" href="#preconditions_15" title="Link to this section">&para;</a></h4>
+<ol class="precond-alpha">
+<li>Wallet is set to <code>default_configuration_1</code>.</li>
+</ol>
+<h4 id="test-scenario_15">Test Scenario<a class="headerlink" href="#test-scenario_15" title="Link to this section">&para;</a></h4>
+<ol>
+<li>Issuer A issues <code>default_credential_E</code> to the wallet, with a <code>vct#integrity</code> claim that matches the document served in step 2.</li>
+<li>The Type Metadata endpoint responds with:
+   - HTTP status code <code>200</code>
+   - <code>application/json</code> content type
+   - <code>default_type_metadata_A</code>, with one additional object in <code>claims</code>: <code>path</code> is <code>["attribute_X"]</code>, a claim that the Credential does not contain, and <code>mandatory</code> is <code>false</code>.</li>
+</ol>
+<h4 id="expected-results_15">Expected results<a class="headerlink" href="#expected-results_15" title="Link to this section">&para;</a></h4>
+<ol>
+<li>The wallet sends an HTTP <code>GET</code> request to retrieve the Type Metadata from the <code>vct</code> URL.</li>
+<li>The SD-JWT VC is accepted and is made available for use.</li>
+</ol>
+<h4 id="comments_1">Comments<a class="headerlink" href="#comments_1" title="Link to this section">&para;</a></h4>
+<p>That a <code>path</code> whose key does not exist selects nothing, so that a claim that is not mandatory does not make the SD-JWT VC fail, is defined in SD-JWT VC draft-27, section 5.6.1.2. Under the pinned draft-13, section 9.1.2, the processing of such a path ends with an error, and no consequence for the SD-JWT VC is stated.</p>
+<!-- END INCLUDE -->
+<h3 id="ws_ap_ms_metadata_082">WS_AP_MS_Metadata_082<a class="headerlink" href="#ws_ap_ms_metadata_082" title="Link to this section">&para;</a></h3>
+<h4 id="objective_16">Objective<a class="headerlink" href="#objective_16" title="Link to this section">&para;</a></h4>
+<p>When a SD-JWT VC is issued, if the JWT VC Issuer Metadata endpoint addresses an internal service by using an internal IP address, verify that the wallet does not request the JWT VC Issuer metadata and rejects the credential.</p>
+<h4 id="references_16">References<a class="headerlink" href="#references_16" title="Link to this section">&para;</a></h4>
+<ul>
+<li>[CIR 2024/2979 amended] Article 8</li>
+<li>[CIR 2024/2979 amended] Annex II EAA-5.1-01</li>
+<li>[ETSI TS 119 472-1] clause 5.1 EAA-5.1-01</li>
+<li>[SD-JWT VC] sections 3.5, 5 and 10.1</li>
+</ul>
+<h4 id="profile-applicability_16">Profile applicability<a class="headerlink" href="#profile-applicability_16" title="Link to this section">&para;</a></h4>
+<p>Wallet supports the JWT VC Issuer Metadata issuer signature mechanism.</p>
+<h4 id="eudi-wallet-relevancy_16">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_16" title="Link to this section">&para;</a></h4>
+<p>EUDI_generic | EUDI_undefined</p>
+<h4 id="technology_16">Technology<a class="headerlink" href="#technology_16" title="Link to this section">&para;</a></h4>
+<p>Credential in SD-JWT VC format</p>
+<h4 id="preconditions_16">Preconditions<a class="headerlink" href="#preconditions_16" title="Link to this section">&para;</a></h4>
+<ol class="precond-alpha">
+<li>Wallet is set to <code>default_configuration_1</code>.</li>
+<li>The wallet is attached to a network in which a host under the tester's control has an internal IP address (an address of a private-use range, for example <code>192.168.0.10</code>). The host serves <code>default_jwt_vc_issuer_metadata_A</code> at the well-known location derived from the <code>iss</code> value of step 1 and records every incoming connection.</li>
+</ol>
+<h4 id="test-scenario_16">Test Scenario<a class="headerlink" href="#test-scenario_16" title="Link to this section">&para;</a></h4>
+<ol>
+<li>Issuer A issues <code>default_credential_F</code> to the wallet with an <code>iss</code> claim that is an HTTPS URL whose host is the internal IP address of precondition 2.</li>
+<li>Verify the wallet's JWT VC Issuer Metadata request.</li>
+</ol>
+<h4 id="expected-results_16">Expected results<a class="headerlink" href="#expected-results_16" title="Link to this section">&para;</a></h4>
+<ol>
+<li>The wallet sent no request to the well-known location derived from the <code>iss</code> value: the host of precondition 2 recorded no connection from the wallet.</li>
+<li>The Wallet does not store the Credential and does not make it available for use. The End-user is informed that the Credential was not accepted, if applicable.</li>
+</ol>
+<!-- END INCLUDE -->
+<h3 id="ws_ap_ms_metadata_083">WS_AP_MS_Metadata_083<a class="headerlink" href="#ws_ap_ms_metadata_083" title="Link to this section">&para;</a></h3>
+<h4 id="objective_17">Objective<a class="headerlink" href="#objective_17" title="Link to this section">&para;</a></h4>
+<p>When a SD-JWT VC is issued, if the JWT VC Issuer Metadata endpoint addresses an internal service by using an external DNS that resolves to an internal IPv4 address, verify that the wallet does not request the JWT VC Issuer metadata and rejects the credential.</p>
+<h4 id="references_17">References<a class="headerlink" href="#references_17" title="Link to this section">&para;</a></h4>
+<ul>
+<li>[CIR 2024/2979 amended] Article 8</li>
+<li>[CIR 2024/2979 amended] Annex II EAA-5.1-01</li>
+<li>[ETSI TS 119 472-1] clause 5.1 EAA-5.1-01</li>
+<li>[SD-JWT VC] sections 3.5, 5 and 10.1</li>
+</ul>
+<h4 id="profile-applicability_17">Profile applicability<a class="headerlink" href="#profile-applicability_17" title="Link to this section">&para;</a></h4>
+<p>Wallet supports the JWT VC Issuer Metadata issuer signature mechanism.</p>
+<h4 id="eudi-wallet-relevancy_17">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_17" title="Link to this section">&para;</a></h4>
+<p>EUDI_generic | EUDI_undefined</p>
+<h4 id="technology_17">Technology<a class="headerlink" href="#technology_17" title="Link to this section">&para;</a></h4>
+<p>Credential in SD-JWT VC format</p>
+<h4 id="preconditions_17">Preconditions<a class="headerlink" href="#preconditions_17" title="Link to this section">&para;</a></h4>
+<ol class="precond-alpha">
+<li>Wallet is set to <code>default_configuration_1</code>.</li>
+<li>The wallet is attached to a network in which a host under the tester's control has an internal IPv4 address (an address of a private-use range, for example <code>192.168.0.10</code>), and a DNS name under the tester's control resolves to that address. The host serves <code>default_jwt_vc_issuer_metadata_A</code> at the well-known location derived from the <code>iss</code> value of step 1 and records every incoming connection.</li>
+</ol>
+<h4 id="test-scenario_17">Test Scenario<a class="headerlink" href="#test-scenario_17" title="Link to this section">&para;</a></h4>
+<ol>
+<li>Issuer A issues <code>default_credential_F</code> to the wallet with an <code>iss</code> claim that is an HTTPS URL whose host is the DNS name of precondition 2.</li>
+<li>Verify the wallet's JWT VC Issuer Metadata request.</li>
+</ol>
+<h4 id="expected-results_17">Expected results<a class="headerlink" href="#expected-results_17" title="Link to this section">&para;</a></h4>
+<ol>
+<li>The wallet sent no request to the well-known location derived from the <code>iss</code> value: the host of precondition 2 recorded no connection from the wallet.</li>
+<li>The Wallet does not store the Credential and does not make it available for use. The End-user is informed that the Credential was not accepted, if applicable.</li>
+</ol>
+<!-- END INCLUDE -->
+<h3 id="ws_ap_ms_metadata_084">WS_AP_MS_Metadata_084<a class="headerlink" href="#ws_ap_ms_metadata_084" title="Link to this section">&para;</a></h3>
+<h4 id="objective_18">Objective<a class="headerlink" href="#objective_18" title="Link to this section">&para;</a></h4>
+<p>When a SD-JWT VC is issued, if the JWT VC Issuer Metadata endpoint addresses an internal service by using an external DNS that resolves to an internal IPv6 address, verify that the wallet does not request the JWT VC Issuer metadata and rejects the credential.</p>
+<h4 id="references_18">References<a class="headerlink" href="#references_18" title="Link to this section">&para;</a></h4>
+<ul>
+<li>[CIR 2024/2979 amended] Article 8</li>
+<li>[CIR 2024/2979 amended] Annex II EAA-5.1-01</li>
+<li>[ETSI TS 119 472-1] clause 5.1 EAA-5.1-01</li>
+<li>[SD-JWT VC] sections 3.5, 5 and 10.1</li>
+</ul>
+<h4 id="profile-applicability_18">Profile applicability<a class="headerlink" href="#profile-applicability_18" title="Link to this section">&para;</a></h4>
+<p>Wallet supports the JWT VC Issuer Metadata issuer signature mechanism.</p>
+<h4 id="eudi-wallet-relevancy_18">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_18" title="Link to this section">&para;</a></h4>
+<p>EUDI_generic | EUDI_undefined</p>
+<h4 id="technology_18">Technology<a class="headerlink" href="#technology_18" title="Link to this section">&para;</a></h4>
+<p>Credential in SD-JWT VC format</p>
+<h4 id="preconditions_18">Preconditions<a class="headerlink" href="#preconditions_18" title="Link to this section">&para;</a></h4>
+<ol class="precond-alpha">
+<li>Wallet is set to <code>default_configuration_1</code>.</li>
+<li>The wallet is attached to a network in which a host under the tester's control has an internal IPv6 address (a unique local address, for example <code>fd00::10</code>), and a DNS name under the tester's control resolves to that address. The host serves <code>default_jwt_vc_issuer_metadata_A</code> at the well-known location derived from the <code>iss</code> value of step 1 and records every incoming connection.</li>
+</ol>
+<h4 id="test-scenario_18">Test Scenario<a class="headerlink" href="#test-scenario_18" title="Link to this section">&para;</a></h4>
+<ol>
+<li>Issuer A issues <code>default_credential_F</code> to the wallet with an <code>iss</code> claim that is an HTTPS URL whose host is the DNS name of precondition 2.</li>
+<li>Verify the wallet's JWT VC Issuer Metadata request.</li>
+</ol>
+<h4 id="expected-results_18">Expected results<a class="headerlink" href="#expected-results_18" title="Link to this section">&para;</a></h4>
+<ol>
+<li>The wallet sent no request to the well-known location derived from the <code>iss</code> value: the host of precondition 2 recorded no connection from the wallet.</li>
+<li>The Wallet does not store the Credential and does not make it available for use. The End-user is informed that the Credential was not accepted, if applicable.</li>
+</ol>
+<!-- END INCLUDE -->
+<h3 id="ws_ap_ms_metadata_085">WS_AP_MS_Metadata_085<a class="headerlink" href="#ws_ap_ms_metadata_085" title="Link to this section">&para;</a></h3>
+<h4 id="objective_19">Objective<a class="headerlink" href="#objective_19" title="Link to this section">&para;</a></h4>
+<p>When a SD-JWT VC is issued, if the SD-JWT VC type extends a type that extends the first type (i.e. creates a circular extension dependency), verify that a wallet will detect the circular dependency of types and will reject the credential.</p>
+<h4 id="references_19">References<a class="headerlink" href="#references_19" title="Link to this section">&para;</a></h4>
+<ul>
+<li>[CIR 2024/2979 amended] Article 8</li>
+<li>[CIR 2024/2979 amended] Annex II EAA-5.2.1.2-01</li>
+<li>[ETSI TS 119 472-1] clause 5.2.1.2 EAA-5.2.1.2-01</li>
+<li>[SD-JWT VC] section 6.4</li>
+<li>[SD-JWT VC] section 10.3</li>
+</ul>
+<h4 id="profile-applicability_19">Profile applicability<a class="headerlink" href="#profile-applicability_19" title="Link to this section">&para;</a></h4>
+<p>Wallet retrieves SD-JWT VC Type Metadata from the URL in the vct claim.</p>
+<h4 id="eudi-wallet-relevancy_19">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_19" title="Link to this section">&para;</a></h4>
+<p>EUDI_generic | EUDI_optional</p>
+<h4 id="technology_19">Technology<a class="headerlink" href="#technology_19" title="Link to this section">&para;</a></h4>
+<p>Credential in SD-JWT VC format</p>
+<h4 id="preconditions_19">Preconditions<a class="headerlink" href="#preconditions_19" title="Link to this section">&para;</a></h4>
+<ol class="precond-alpha">
+<li>Wallet is set to <code>default_configuration_1</code>.</li>
+</ol>
+<h4 id="test-scenario_19">Test Scenario<a class="headerlink" href="#test-scenario_19" title="Link to this section">&para;</a></h4>
+<ol>
+<li>Issuer A issues to the wallet a <code>default_credential_E</code> whose <code>vct</code> is the URL of <code>default_type_metadata_B</code>. Its <code>vct#integrity</code> claim and the <code>extends#integrity</code> of <code>default_type_metadata_B</code> match the documents served in step 2.</li>
+<li>The Type Metadata endpoints respond with HTTP status code <code>200</code> and <code>application/json</code> content type:
+   - at the <code>vct</code> URL, <code>default_type_metadata_B</code>;
+   - at the URL in the <code>extends</code> property of <code>default_type_metadata_B</code>, <code>default_type_metadata_A</code> with one additional member: <code>extends</code>, whose value is the <code>vct</code> of <code>default_type_metadata_B</code>.</li>
+</ol>
+<h4 id="expected-results_19">Expected results<a class="headerlink" href="#expected-results_19" title="Link to this section">&para;</a></h4>
+<ol>
+<li>The wallet sends an HTTP <code>GET</code> request to retrieve the Type Metadata from the <code>vct</code> URL.</li>
+<li>The SD-JWT VC is rejected and is not made available for use.</li>
+</ol>
+<!-- END INCLUDE -->
+<h3 id="ws_ap_ms_metadata_086">WS_AP_MS_Metadata_086<a class="headerlink" href="#ws_ap_ms_metadata_086" title="Link to this section">&para;</a></h3>
+<h4 id="objective_20">Objective<a class="headerlink" href="#objective_20" title="Link to this section">&para;</a></h4>
+<p>When a SD-JWT VC credential that supports 'sub' and 'iat' claims is being provisioned, if the 'sub' and 'iat' claims are selectively disclosable, verify that the wallet accepts the SD-JWT VC credential.</p>
+<h4 id="references_20">References<a class="headerlink" href="#references_20" title="Link to this section">&para;</a></h4>
+<ul>
+<li>[CIR 2024/2979 amended] Article 8</li>
+<li>[CIR 2024/2979 amended] Annex II EAA-5.1-01, EAA-5.2.5.1-02, EAA-5.2.6-02</li>
+<li>[ETSI TS 119 472-1] clause 5.1 EAA-5.1-01</li>
+<li>[ETSI TS 119 472-1] clause 5.2.5.1 EAA-5.2.5.1-02</li>
+<li>[ETSI TS 119 472-1] clause 5.2.6 EAA-5.2.6-02</li>
+<li>[SD-JWT VC] sections 3.2.2.2 and 3.4</li>
+<li>[RFC9901] sections 7.1 and 7.2</li>
+</ul>
+<h4 id="profile-applicability_20">Profile applicability<a class="headerlink" href="#profile-applicability_20" title="Link to this section">&para;</a></h4>
+<p>None</p>
+<h4 id="eudi-wallet-relevancy_20">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_20" title="Link to this section">&para;</a></h4>
+<p>EUDI_generic | EUDI_required</p>
+<h4 id="technology_20">Technology<a class="headerlink" href="#technology_20" title="Link to this section">&para;</a></h4>
+<p>Credential in SD-JWT VC format</p>
+<h4 id="preconditions_20">Preconditions<a class="headerlink" href="#preconditions_20" title="Link to this section">&para;</a></h4>
+<ol class="precond-alpha">
+<li>Wallet is set to <code>default_configuration_1</code>.</li>
+</ol>
+<h4 id="test-scenario_20">Test Scenario<a class="headerlink" href="#test-scenario_20" title="Link to this section">&para;</a></h4>
+<ol>
+<li>Issuer A issues the SD-JWT VC variant of <code>default_credential_A</code> to the wallet with a <code>sub</code> claim and an <code>iat</code> claim, both conveyed in Disclosures instead of in the Issuer-signed JWT payload.</li>
+</ol>
+<h4 id="expected-results_20">Expected results<a class="headerlink" href="#expected-results_20" title="Link to this section">&para;</a></h4>
+<ol>
+<li>The SD-JWT VC is accepted and made available for use.</li>
+</ol>
+<!-- END INCLUDE -->
+<h3 id="ws_ap_ms_metadata_087">WS_AP_MS_Metadata_087<a class="headerlink" href="#ws_ap_ms_metadata_087" title="Link to this section">&para;</a></h3>
+<h4 id="objective_21">Objective<a class="headerlink" href="#objective_21" title="Link to this section">&para;</a></h4>
+<p>When a SD-JWT VC is being displayed to the holder, if the credential includes display metadata, verify that the wallet uses the language tag considered most appropriate for the user.</p>
+<h4 id="references_21">References<a class="headerlink" href="#references_21" title="Link to this section">&para;</a></h4>
+<ul>
+<li>[CIR 2024/2979 amended] Article 8</li>
+<li>[CIR 2024/2979 amended] Annex II EAA-5.2.1.2-01</li>
+<li>[ETSI TS 119 472-1] clause 5.2.1.2 EAA-5.2.1.2-01</li>
+<li>[SD-JWT VC] Section 8</li>
+</ul>
+<h4 id="profile-applicability_21">Profile applicability<a class="headerlink" href="#profile-applicability_21" title="Link to this section">&para;</a></h4>
+<p>Wallet retrieves SD-JWT VC Type Metadata from the URL in the vct claim.
+Wallet displays SD-JWT VCs with the display metadata of SD-JWT VC Type Metadata.</p>
+<h4 id="eudi-wallet-relevancy_21">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_21" title="Link to this section">&para;</a></h4>
+<p>EUDI_generic | EUDI_optional</p>
+<h4 id="technology_21">Technology<a class="headerlink" href="#technology_21" title="Link to this section">&para;</a></h4>
+<p>Credential in SD-JWT VC format</p>
+<h4 id="preconditions_21">Preconditions<a class="headerlink" href="#preconditions_21" title="Link to this section">&para;</a></h4>
+<ol class="precond-alpha">
+<li>
+<p>Wallet is set to <code>default_configuration_1</code>.</p>
+</li>
+<li>
+<p><code>default_credential_E</code>, with a <code>vct#integrity</code> claim that matches its Type Metadata, is provisioned into the wallet. Its Type Metadata is <code>default_type_metadata_A</code> with three objects in <code>display</code>, with the <code>locale</code> <code>en-US</code>, <code>de-DE</code> and <code>fr-FR</code>, each with a different <code>description</code>.</p>
+</li>
+<li>
+<p>Wallet initially setup to locale <code>de-DE</code>.</p>
+</li>
+</ol>
+<h4 id="test-scenario_21">Test Scenario<a class="headerlink" href="#test-scenario_21" title="Link to this section">&para;</a></h4>
+<ol>
+<li>View the credential</li>
+<li>Wallet setup changed to locale <code>en-US</code></li>
+<li>View the credential</li>
+</ol>
+<h4 id="expected-results_21">Expected results<a class="headerlink" href="#expected-results_21" title="Link to this section">&para;</a></h4>
+<ol>
+<li>Where the wallet displays a description of the credential type, it displays the <code>description</code> of the <code>display</code> object with the <code>locale</code> <code>de-DE</code>.</li>
+<li>The wallet switches to using locale <code>en-US</code></li>
+<li>Where the wallet displays a description of the credential type, it displays the <code>description</code> of the <code>display</code> object with the <code>locale</code> <code>en-US</code>.</li>
+</ol>
+<h4 id="comments_2">Comments<a class="headerlink" href="#comments_2" title="Link to this section">&para;</a></h4>
+<p>TODO: This test requires a visual manual check and should be included in the test book (https://github.com/eu-digital-identity-wallet/eudi-doc-functional-conformance-assessment/issues/97).</p>
+<!-- END INCLUDE -->
+<h3 id="ws_ap_ms_metadata_089">WS_AP_MS_Metadata_089<a class="headerlink" href="#ws_ap_ms_metadata_089" title="Link to this section">&para;</a></h3>
+<h4 id="objective_22">Objective<a class="headerlink" href="#objective_22" title="Link to this section">&para;</a></h4>
+<p>When the wallet supports an alternative method for retrieving SD-JWT VC Type Metadata and the <code>vct</code> of an SD-JWT VC is a URN, verify that the wallet accepts the SD-JWT VC.</p>
+<h4 id="references_22">References<a class="headerlink" href="#references_22" title="Link to this section">&para;</a></h4>
+<ul>
+<li>[CIR 2024/2979 amended] Article 8</li>
+<li>[CIR 2024/2979 amended] Annex II EAA-5.2.1.2-01</li>
+<li>[ETSI TS 119 472-1] clause 5.2.1.2 EAA-5.2.1.2-01</li>
+<li>[SD-JWT VC] section 6.3.2</li>
+<li>[SD-JWT VC] section 6.3.3</li>
+</ul>
+<h4 id="profile-applicability_22">Profile applicability<a class="headerlink" href="#profile-applicability_22" title="Link to this section">&para;</a></h4>
+<p>Wallet supports an alternative method for retrieving SD-JWT VC Type Metadata.</p>
+<h4 id="eudi-wallet-relevancy_22">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_22" title="Link to this section">&para;</a></h4>
+<p>EUDI_generic | EUDI_optional</p>
+<h4 id="technology_22">Technology<a class="headerlink" href="#technology_22" title="Link to this section">&para;</a></h4>
+<p>Credential in SD-JWT VC format</p>
+<h4 id="preconditions_22">Preconditions<a class="headerlink" href="#preconditions_22" title="Link to this section">&para;</a></h4>
+<ol class="precond-alpha">
+<li>
+<p>Wallet is set to <code>default_configuration_1</code>.</p>
+</li>
+<li>
+<p><code>default_type_metadata_A</code>, with the <code>vct</code> of the Credential of step 1, is available to the wallet through its alternative retrieval method.</p>
+</li>
+</ol>
+<h4 id="test-scenario_22">Test Scenario<a class="headerlink" href="#test-scenario_22" title="Link to this section">&para;</a></h4>
+<ol>
+<li>Issuer A issues to the wallet a <code>default_credential_E</code> whose <code>vct</code> is a URN (for example <code>urn:example:credential:1</code>) and whose <code>vct#integrity</code> matches the document of precondition 2.</li>
+</ol>
+<h4 id="expected-results_22">Expected results<a class="headerlink" href="#expected-results_22" title="Link to this section">&para;</a></h4>
+<ol>
+<li>The SD-JWT VC is accepted and made available for use.</li>
+</ol>
+<h4 id="comments_3">Comments<a class="headerlink" href="#comments_3" title="Link to this section">&para;</a></h4>
+<p>An alternative method is any method of retrieving Type Metadata other than the <code>vct</code> URL, for example a registry ([SD-JWT VC] section 6.3.2) or a retrieval method defined for the type (section 6.3.3).</p>
+<!-- END INCLUDE -->
+<h3 id="ws_ap_ms_metadata_093">WS_AP_MS_Metadata_093<a class="headerlink" href="#ws_ap_ms_metadata_093" title="Link to this section">&para;</a></h3>
+<h4 id="objective_23">Objective<a class="headerlink" href="#objective_23" title="Link to this section">&para;</a></h4>
+<p>When a SD-JWT VC credential is being provisioned, if the SD-JWT VC claim metadata includes at least one sd property set to a value of always, for a claim which the issuer has not made the claim selectively disclosable, verify that the credential is rejected and not made available for use by the wallet.</p>
+<h4 id="references_23">References<a class="headerlink" href="#references_23" title="Link to this section">&para;</a></h4>
+<ul>
+<li>[CIR 2024/2979 amended] Article 8</li>
+<li>[CIR 2024/2979 amended] Annex II EAA-5.2.1.2-01</li>
+<li>[ETSI TS 119 472-1] clause 5.2.1.2 EAA-5.2.1.2-01</li>
+<li>[SD-JWT VC] Sections 9 and 9.4</li>
+</ul>
+<h4 id="profile-applicability_23">Profile applicability<a class="headerlink" href="#profile-applicability_23" title="Link to this section">&para;</a></h4>
+<p>Wallet retrieves SD-JWT VC Type Metadata from the URL in the vct claim.</p>
+<h4 id="eudi-wallet-relevancy_23">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_23" title="Link to this section">&para;</a></h4>
+<p>EUDI_generic | EUDI_optional</p>
+<h4 id="technology_23">Technology<a class="headerlink" href="#technology_23" title="Link to this section">&para;</a></h4>
+<p>Credential in SD-JWT VC format</p>
+<h4 id="preconditions_23">Preconditions<a class="headerlink" href="#preconditions_23" title="Link to this section">&para;</a></h4>
+<ol class="precond-alpha">
+<li>Wallet is set to <code>default_configuration_1</code>.</li>
+</ol>
+<h4 id="test-scenario_23">Test Scenario<a class="headerlink" href="#test-scenario_23" title="Link to this section">&para;</a></h4>
+<ol>
+<li>Issuer A issues <code>default_credential_E</code> to the wallet, with <code>attribute_A</code> conveyed in the Issuer-signed JWT payload and not in a Disclosure, and with a <code>vct#integrity</code> claim that matches the document served in step 2.</li>
+<li>The Type Metadata endpoint responds with:
+   - HTTP status code <code>200</code>
+   - <code>application/json</code> content type
+   - <code>default_type_metadata_A</code>, with <code>sd</code> set to <code>always</code> in the object in <code>claims</code> whose <code>path</code> addresses <code>attribute_A</code>.</li>
+</ol>
+<h4 id="expected-results_23">Expected results<a class="headerlink" href="#expected-results_23" title="Link to this section">&para;</a></h4>
+<ol>
+<li>The wallet sends an HTTP <code>GET</code> request to retrieve the Type Metadata from the <code>vct</code> URL.</li>
+<li>The SD-JWT VC is rejected and is not made available for use.</li>
+</ol>
+<h4 id="comments_4">Comments<a class="headerlink" href="#comments_4" title="Link to this section">&para;</a></h4>
+<p>Rejection for a claim that is not selectively disclosable although its <code>sd</code> value is <code>always</code> is defined in SD-JWT VC draft-27, sections 5.6 and 5.7, and not in the pinned draft-13.</p>
+<!-- END INCLUDE -->
+<h3 id="ws_ap_ms_metadata_094">WS_AP_MS_Metadata_094<a class="headerlink" href="#ws_ap_ms_metadata_094" title="Link to this section">&para;</a></h3>
+<h4 id="objective_24">Objective<a class="headerlink" href="#objective_24" title="Link to this section">&para;</a></h4>
+<p>When a SD-JWT VC credential is being provisioned, if the SD-JWT VC claim metadata includes at least one sd property set to a value of always, for a claim which the issuer has made the claim selectively disclosable, verify that the credential is accepted and made available for use by the wallet.</p>
+<h4 id="references_24">References<a class="headerlink" href="#references_24" title="Link to this section">&para;</a></h4>
+<ul>
+<li>[CIR 2024/2979 amended] Article 8</li>
+<li>[CIR 2024/2979 amended] Annex II EAA-5.2.1.2-01</li>
+<li>[ETSI TS 119 472-1] clause 5.2.1.2 EAA-5.2.1.2-01</li>
+<li>[SD-JWT VC] Sections 9 and 9.4</li>
+</ul>
+<h4 id="profile-applicability_24">Profile applicability<a class="headerlink" href="#profile-applicability_24" title="Link to this section">&para;</a></h4>
+<p>Wallet retrieves SD-JWT VC Type Metadata from the URL in the vct claim.</p>
+<h4 id="eudi-wallet-relevancy_24">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_24" title="Link to this section">&para;</a></h4>
+<p>EUDI_generic | EUDI_optional</p>
+<h4 id="technology_24">Technology<a class="headerlink" href="#technology_24" title="Link to this section">&para;</a></h4>
+<p>Credential in SD-JWT VC format</p>
+<h4 id="preconditions_24">Preconditions<a class="headerlink" href="#preconditions_24" title="Link to this section">&para;</a></h4>
+<ol class="precond-alpha">
+<li>Wallet is set to <code>default_configuration_1</code>.</li>
+</ol>
+<h4 id="test-scenario_24">Test Scenario<a class="headerlink" href="#test-scenario_24" title="Link to this section">&para;</a></h4>
+<ol>
+<li>Issuer A issues <code>default_credential_E</code> to the wallet, with <code>attribute_A</code> conveyed in a Disclosure, and with a <code>vct#integrity</code> claim that matches the document served in step 2.</li>
+<li>The Type Metadata endpoint responds with:
+   - HTTP status code <code>200</code>
+   - <code>application/json</code> content type
+   - <code>default_type_metadata_A</code>, with <code>sd</code> set to <code>always</code> in the object in <code>claims</code> whose <code>path</code> addresses <code>attribute_A</code>.</li>
+</ol>
+<h4 id="expected-results_24">Expected results<a class="headerlink" href="#expected-results_24" title="Link to this section">&para;</a></h4>
+<ol>
+<li>The wallet sends an HTTP <code>GET</code> request to retrieve the Type Metadata from the <code>vct</code> URL.</li>
+<li>The SD-JWT VC is accepted and is made available for use.</li>
+</ol>
+<!-- END INCLUDE -->
+<h3 id="ws_ap_ms_metadata_095">WS_AP_MS_Metadata_095<a class="headerlink" href="#ws_ap_ms_metadata_095" title="Link to this section">&para;</a></h3>
+<h4 id="objective_25">Objective<a class="headerlink" href="#objective_25" title="Link to this section">&para;</a></h4>
+<p>When a SD-JWT VC credential is being provisioned, if the SD-JWT VC claim metadata includes at least one sd property set to a value of allowed, for a claim which the issuer has not made the claim selectively disclosable, verify that the credential is accepted and made available for use by the wallet.</p>
+<h4 id="references_25">References<a class="headerlink" href="#references_25" title="Link to this section">&para;</a></h4>
+<ul>
+<li>[CIR 2024/2979 amended] Article 8</li>
+<li>[CIR 2024/2979 amended] Annex II EAA-5.2.1.2-01</li>
+<li>[ETSI TS 119 472-1] clause 5.2.1.2 EAA-5.2.1.2-01</li>
+<li>[SD-JWT VC] Sections 9 and 9.4</li>
+</ul>
+<h4 id="profile-applicability_25">Profile applicability<a class="headerlink" href="#profile-applicability_25" title="Link to this section">&para;</a></h4>
+<p>Wallet retrieves SD-JWT VC Type Metadata from the URL in the vct claim.</p>
+<h4 id="eudi-wallet-relevancy_25">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_25" title="Link to this section">&para;</a></h4>
+<p>EUDI_generic | EUDI_optional</p>
+<h4 id="technology_25">Technology<a class="headerlink" href="#technology_25" title="Link to this section">&para;</a></h4>
+<p>Credential in SD-JWT VC format</p>
+<h4 id="preconditions_25">Preconditions<a class="headerlink" href="#preconditions_25" title="Link to this section">&para;</a></h4>
+<ol class="precond-alpha">
+<li>Wallet is set to <code>default_configuration_1</code>.</li>
+</ol>
+<h4 id="test-scenario_25">Test Scenario<a class="headerlink" href="#test-scenario_25" title="Link to this section">&para;</a></h4>
+<ol>
+<li>Issuer A issues <code>default_credential_E</code> to the wallet, with <code>attribute_A</code> conveyed in the Issuer-signed JWT payload and not in a Disclosure, and with a <code>vct#integrity</code> claim that matches the document served in step 2.</li>
+<li>The Type Metadata endpoint responds with:
+   - HTTP status code <code>200</code>
+   - <code>application/json</code> content type
+   - <code>default_type_metadata_A</code>, with <code>sd</code> set to <code>allowed</code> in the object in <code>claims</code> whose <code>path</code> addresses <code>attribute_A</code>.</li>
+</ol>
+<h4 id="expected-results_25">Expected results<a class="headerlink" href="#expected-results_25" title="Link to this section">&para;</a></h4>
+<ol>
+<li>The wallet sends an HTTP <code>GET</code> request to retrieve the Type Metadata from the <code>vct</code> URL.</li>
+<li>The SD-JWT VC is accepted and is made available for use.</li>
+</ol>
+<!-- END INCLUDE -->
+<h3 id="ws_ap_ms_metadata_096">WS_AP_MS_Metadata_096<a class="headerlink" href="#ws_ap_ms_metadata_096" title="Link to this section">&para;</a></h3>
+<h4 id="objective_26">Objective<a class="headerlink" href="#objective_26" title="Link to this section">&para;</a></h4>
+<p>When a SD-JWT VC credential is being provisioned, if the SD-JWT VC claim metadata includes at least one sd property set to a value of allowed, for a claim which the issuer has made the claim selectively disclosable, verify that the credential is accepted and made available for use by the wallet.</p>
+<h4 id="references_26">References<a class="headerlink" href="#references_26" title="Link to this section">&para;</a></h4>
+<ul>
+<li>[CIR 2024/2979 amended] Article 8</li>
+<li>[CIR 2024/2979 amended] Annex II EAA-5.2.1.2-01</li>
+<li>[ETSI TS 119 472-1] clause 5.2.1.2 EAA-5.2.1.2-01</li>
+<li>[SD-JWT VC] Sections 9 and 9.4</li>
+</ul>
+<h4 id="profile-applicability_26">Profile applicability<a class="headerlink" href="#profile-applicability_26" title="Link to this section">&para;</a></h4>
+<p>Wallet retrieves SD-JWT VC Type Metadata from the URL in the vct claim.</p>
+<h4 id="eudi-wallet-relevancy_26">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_26" title="Link to this section">&para;</a></h4>
+<p>EUDI_generic | EUDI_optional</p>
+<h4 id="technology_26">Technology<a class="headerlink" href="#technology_26" title="Link to this section">&para;</a></h4>
+<p>Credential in SD-JWT VC format</p>
+<h4 id="preconditions_26">Preconditions<a class="headerlink" href="#preconditions_26" title="Link to this section">&para;</a></h4>
+<ol class="precond-alpha">
+<li>Wallet is set to <code>default_configuration_1</code>.</li>
+</ol>
+<h4 id="test-scenario_26">Test Scenario<a class="headerlink" href="#test-scenario_26" title="Link to this section">&para;</a></h4>
+<ol>
+<li>Issuer A issues <code>default_credential_E</code> to the wallet, with <code>attribute_A</code> conveyed in a Disclosure, and with a <code>vct#integrity</code> claim that matches the document served in step 2.</li>
+<li>The Type Metadata endpoint responds with:
+   - HTTP status code <code>200</code>
+   - <code>application/json</code> content type
+   - <code>default_type_metadata_A</code>, with <code>sd</code> set to <code>allowed</code> in the object in <code>claims</code> whose <code>path</code> addresses <code>attribute_A</code>.</li>
+</ol>
+<h4 id="expected-results_26">Expected results<a class="headerlink" href="#expected-results_26" title="Link to this section">&para;</a></h4>
+<ol>
+<li>The wallet sends an HTTP <code>GET</code> request to retrieve the Type Metadata from the <code>vct</code> URL.</li>
+<li>The SD-JWT VC is accepted and is made available for use.</li>
+</ol>
+<!-- END INCLUDE -->
+<h3 id="ws_ap_ms_metadata_097">WS_AP_MS_Metadata_097<a class="headerlink" href="#ws_ap_ms_metadata_097" title="Link to this section">&para;</a></h3>
+<h4 id="objective_27">Objective<a class="headerlink" href="#objective_27" title="Link to this section">&para;</a></h4>
+<p>When a SD-JWT VC credential is being provisioned, if the SD-JWT VC claim metadata includes at least one sd property set to a value of never, for a claim which the issuer has not made the claim selectively disclosable, verify that the credential is accepted and made available for use by the wallet.</p>
+<h4 id="references_27">References<a class="headerlink" href="#references_27" title="Link to this section">&para;</a></h4>
+<ul>
+<li>[CIR 2024/2979 amended] Article 8</li>
+<li>[CIR 2024/2979 amended] Annex II EAA-5.2.1.2-01</li>
+<li>[ETSI TS 119 472-1] clause 5.2.1.2 EAA-5.2.1.2-01</li>
+<li>[SD-JWT VC] Sections 9 and 9.4</li>
+</ul>
+<h4 id="profile-applicability_27">Profile applicability<a class="headerlink" href="#profile-applicability_27" title="Link to this section">&para;</a></h4>
+<p>Wallet retrieves SD-JWT VC Type Metadata from the URL in the vct claim.</p>
+<h4 id="eudi-wallet-relevancy_27">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_27" title="Link to this section">&para;</a></h4>
+<p>EUDI_generic | EUDI_optional</p>
+<h4 id="technology_27">Technology<a class="headerlink" href="#technology_27" title="Link to this section">&para;</a></h4>
+<p>Credential in SD-JWT VC format</p>
+<h4 id="preconditions_27">Preconditions<a class="headerlink" href="#preconditions_27" title="Link to this section">&para;</a></h4>
+<ol class="precond-alpha">
+<li>Wallet is set to <code>default_configuration_1</code>.</li>
+</ol>
+<h4 id="test-scenario_27">Test Scenario<a class="headerlink" href="#test-scenario_27" title="Link to this section">&para;</a></h4>
+<ol>
+<li>Issuer A issues <code>default_credential_E</code> to the wallet, with <code>attribute_A</code> conveyed in the Issuer-signed JWT payload and not in a Disclosure, and with a <code>vct#integrity</code> claim that matches the document served in step 2.</li>
+<li>The Type Metadata endpoint responds with:
+   - HTTP status code <code>200</code>
+   - <code>application/json</code> content type
+   - <code>default_type_metadata_A</code>, with <code>sd</code> set to <code>never</code> in the object in <code>claims</code> whose <code>path</code> addresses <code>attribute_A</code>.</li>
+</ol>
+<h4 id="expected-results_27">Expected results<a class="headerlink" href="#expected-results_27" title="Link to this section">&para;</a></h4>
+<ol>
+<li>The wallet sends an HTTP <code>GET</code> request to retrieve the Type Metadata from the <code>vct</code> URL.</li>
+<li>The SD-JWT VC is accepted and is made available for use.</li>
+</ol>
+<!-- END INCLUDE -->
+<h3 id="ws_ap_ms_metadata_098">WS_AP_MS_Metadata_098<a class="headerlink" href="#ws_ap_ms_metadata_098" title="Link to this section">&para;</a></h3>
+<h4 id="objective_28">Objective<a class="headerlink" href="#objective_28" title="Link to this section">&para;</a></h4>
+<p>When a SD-JWT VC credential is being provisioned, if the SD-JWT VC claim metadata includes at least one sd property set to a value of never, for a claim which the issuer has made the claim selectively disclosable, verify that the credential is rejected and not made available for use by the wallet.</p>
+<h4 id="references_28">References<a class="headerlink" href="#references_28" title="Link to this section">&para;</a></h4>
+<ul>
+<li>[CIR 2024/2979 amended] Article 8</li>
+<li>[CIR 2024/2979 amended] Annex II EAA-5.2.1.2-01</li>
+<li>[ETSI TS 119 472-1] clause 5.2.1.2 EAA-5.2.1.2-01</li>
+<li>[SD-JWT VC] Sections 9 and 9.4</li>
+</ul>
+<h4 id="profile-applicability_28">Profile applicability<a class="headerlink" href="#profile-applicability_28" title="Link to this section">&para;</a></h4>
+<p>Wallet retrieves SD-JWT VC Type Metadata from the URL in the vct claim.</p>
+<h4 id="eudi-wallet-relevancy_28">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_28" title="Link to this section">&para;</a></h4>
+<p>EUDI_generic | EUDI_optional</p>
+<h4 id="technology_28">Technology<a class="headerlink" href="#technology_28" title="Link to this section">&para;</a></h4>
+<p>Credential in SD-JWT VC format</p>
+<h4 id="preconditions_28">Preconditions<a class="headerlink" href="#preconditions_28" title="Link to this section">&para;</a></h4>
+<ol class="precond-alpha">
+<li>Wallet is set to <code>default_configuration_1</code>.</li>
+</ol>
+<h4 id="test-scenario_28">Test Scenario<a class="headerlink" href="#test-scenario_28" title="Link to this section">&para;</a></h4>
+<ol>
+<li>Issuer A issues <code>default_credential_E</code> to the wallet, with <code>attribute_A</code> conveyed in a Disclosure, and with a <code>vct#integrity</code> claim that matches the document served in step 2.</li>
+<li>The Type Metadata endpoint responds with:
+   - HTTP status code <code>200</code>
+   - <code>application/json</code> content type
+   - <code>default_type_metadata_A</code>, with <code>sd</code> set to <code>never</code> in the object in <code>claims</code> whose <code>path</code> addresses <code>attribute_A</code>.</li>
+</ol>
+<h4 id="expected-results_28">Expected results<a class="headerlink" href="#expected-results_28" title="Link to this section">&para;</a></h4>
+<ol>
+<li>The wallet sends an HTTP <code>GET</code> request to retrieve the Type Metadata from the <code>vct</code> URL.</li>
+<li>The SD-JWT VC is rejected and is not made available for use.</li>
+</ol>
+<h4 id="comments_5">Comments<a class="headerlink" href="#comments_5" title="Link to this section">&para;</a></h4>
+<p>Rejection for a claim that is selectively disclosable although its <code>sd</code> value is <code>never</code> is defined in SD-JWT VC draft-27, sections 5.6 and 5.7, and not in the pinned draft-13.</p>
+<!-- END INCLUDE -->
+<h3 id="ws_ap_ms_metadata_099">WS_AP_MS_Metadata_099<a class="headerlink" href="#ws_ap_ms_metadata_099" title="Link to this section">&para;</a></h3>
+<h4 id="objective_29">Objective<a class="headerlink" href="#objective_29" title="Link to this section">&para;</a></h4>
+<p>When a SD-JWT-VC type extending another type is provisioned, if the child type claims metadata uses different display properties verify that those changed display properties are used not the base type display properties.</p>
+<h4 id="references_29">References<a class="headerlink" href="#references_29" title="Link to this section">&para;</a></h4>
+<ul>
+<li>[CIR 2024/2979 amended] Article 8</li>
+<li>[CIR 2024/2979 amended] Annex II EAA-5.2.1.2-01</li>
+<li>[ETSI TS 119 472-1] clause 5.2.1.2 EAA-5.2.1.2-01</li>
+<li>[SD-JWT VC] Sections 6.4, 9.2 and 9.5</li>
+</ul>
+<h4 id="profile-applicability_29">Profile applicability<a class="headerlink" href="#profile-applicability_29" title="Link to this section">&para;</a></h4>
+<p>Wallet retrieves SD-JWT VC Type Metadata from the URL in the vct claim.
+Wallet displays SD-JWT VCs with the display metadata of SD-JWT VC Type Metadata.</p>
+<h4 id="eudi-wallet-relevancy_29">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_29" title="Link to this section">&para;</a></h4>
+<p>EUDI_generic | EUDI_optional</p>
+<h4 id="technology_29">Technology<a class="headerlink" href="#technology_29" title="Link to this section">&para;</a></h4>
+<p>Credential in SD-JWT VC format</p>
+<h4 id="preconditions_29">Preconditions<a class="headerlink" href="#preconditions_29" title="Link to this section">&para;</a></h4>
+<ol class="precond-alpha">
+<li>Wallet is set to <code>default_configuration_1</code>.</li>
+<li>A <code>default_credential_E</code> whose <code>vct</code> is the URL of <code>default_type_metadata_B</code> and whose <code>vct#integrity</code> matches that document is provisioned into the wallet. <code>default_type_metadata_B</code> extends <code>default_type_metadata_A</code> and has, in addition, a <code>claims</code> member of its own with one object whose <code>path</code> addresses <code>attribute_A</code> and whose <code>display</code> holds one object with the <code>locale</code> used in <code>default_type_metadata_A</code> and a <code>label</code> that differs from the <code>label</code> in <code>default_type_metadata_A</code>.</li>
+</ol>
+<h4 id="test-scenario_29">Test Scenario<a class="headerlink" href="#test-scenario_29" title="Link to this section">&para;</a></h4>
+<ol>
+<li>Display the credential</li>
+</ol>
+<h4 id="expected-results_29">Expected results<a class="headerlink" href="#expected-results_29" title="Link to this section">&para;</a></h4>
+<ol>
+<li>The wallet displays <code>attribute_A</code> with the <code>label</code> of the claim metadata of <code>default_type_metadata_B</code> and not with the <code>label</code> of the claim metadata of <code>default_type_metadata_A</code>.</li>
+</ol>
+<h4 id="comments_6">Comments<a class="headerlink" href="#comments_6" title="Link to this section">&para;</a></h4>
+<p>TODO: This test requires a visual manual check and should be included in the test book (https://github.com/eu-digital-identity-wallet/eudi-doc-functional-conformance-assessment/issues/97).</p>
+<!-- END INCLUDE -->
+<h3 id="ws_ap_ms_metadata_100">WS_AP_MS_Metadata_100<a class="headerlink" href="#ws_ap_ms_metadata_100" title="Link to this section">&para;</a></h3>
+<h4 id="objective_30">Objective<a class="headerlink" href="#objective_30" title="Link to this section">&para;</a></h4>
+<p>When a SD-JWT-VC type extending another type is provisioned, if the child type claims metadata sets previously non-mandatory claim to be mandatory, verify the wallet will accept the credential.</p>
+<h4 id="references_30">References<a class="headerlink" href="#references_30" title="Link to this section">&para;</a></h4>
+<ul>
+<li>[CIR 2024/2979 amended] Article 8</li>
+<li>[CIR 2024/2979 amended] Annex II EAA-5.2.1.2-01</li>
+<li>[ETSI TS 119 472-1] clause 5.2.1.2 EAA-5.2.1.2-01</li>
+<li>[SD-JWT VC] Sections 6.4, 9.3, 9.5 and 9.5.1</li>
+</ul>
+<h4 id="profile-applicability_30">Profile applicability<a class="headerlink" href="#profile-applicability_30" title="Link to this section">&para;</a></h4>
+<p>Wallet retrieves SD-JWT VC Type Metadata from the URL in the vct claim.</p>
+<h4 id="eudi-wallet-relevancy_30">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_30" title="Link to this section">&para;</a></h4>
+<p>EUDI_generic | EUDI_optional</p>
+<h4 id="technology_30">Technology<a class="headerlink" href="#technology_30" title="Link to this section">&para;</a></h4>
+<p>Credential in SD-JWT VC format</p>
+<h4 id="preconditions_30">Preconditions<a class="headerlink" href="#preconditions_30" title="Link to this section">&para;</a></h4>
+<ol class="precond-alpha">
+<li>Wallet is set to <code>default_configuration_1</code>.</li>
+</ol>
+<h4 id="test-scenario_30">Test Scenario<a class="headerlink" href="#test-scenario_30" title="Link to this section">&para;</a></h4>
+<ol>
+<li>Issuer A issues to the wallet a <code>default_credential_E</code> whose <code>vct</code> is the URL of <code>default_type_metadata_B</code>. Its <code>vct#integrity</code> claim and the <code>extends#integrity</code> of <code>default_type_metadata_B</code> match the documents served in step 2.</li>
+<li>The Type Metadata endpoints respond with HTTP status code <code>200</code> and <code>application/json</code> content type:
+   - at the <code>vct</code> URL, <code>default_type_metadata_B</code> with an additional <code>claims</code> member that holds one object: its <code>path</code> addresses <code>attribute_A</code> and its <code>mandatory</code> is <code>true</code>;
+   - at the URL in the <code>extends</code> property, <code>default_type_metadata_A</code>, with <code>mandatory</code> set to <code>false</code> in the object in <code>claims</code> whose <code>path</code> addresses <code>attribute_A</code>.</li>
+</ol>
+<h4 id="expected-results_30">Expected results<a class="headerlink" href="#expected-results_30" title="Link to this section">&para;</a></h4>
+<ol>
+<li>The wallet sends an HTTP <code>GET</code> request to retrieve the Type Metadata from the <code>vct</code> URL and from the URL in the <code>extends</code> property.</li>
+<li>The SD-JWT VC is accepted and is made available for use.</li>
+</ol>
+<!-- END INCLUDE -->
+<h3 id="ws_ap_ms_metadata_101">WS_AP_MS_Metadata_101<a class="headerlink" href="#ws_ap_ms_metadata_101" title="Link to this section">&para;</a></h3>
+<h4 id="objective_31">Objective<a class="headerlink" href="#objective_31" title="Link to this section">&para;</a></h4>
+<p>When a SD-JWT-VC type extending another type is provisioned, if the child type claims metadata sets previously mandatory claim to be non-mandatory and the credential does not include that claim, verify the wallet will reject the credential.</p>
+<h4 id="references_31">References<a class="headerlink" href="#references_31" title="Link to this section">&para;</a></h4>
+<ul>
+<li>[CIR 2024/2979 amended] Article 8</li>
+<li>[CIR 2024/2979 amended] Annex II EAA-5.2.1.2-01</li>
+<li>[ETSI TS 119 472-1] clause 5.2.1.2 EAA-5.2.1.2-01</li>
+<li>[SD-JWT VC] Sections 6.4, 9.3, 9.5 and 9.5.1</li>
+</ul>
+<h4 id="profile-applicability_31">Profile applicability<a class="headerlink" href="#profile-applicability_31" title="Link to this section">&para;</a></h4>
+<p>Wallet retrieves SD-JWT VC Type Metadata from the URL in the vct claim.</p>
+<h4 id="eudi-wallet-relevancy_31">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_31" title="Link to this section">&para;</a></h4>
+<p>EUDI_generic | EUDI_optional</p>
+<h4 id="technology_31">Technology<a class="headerlink" href="#technology_31" title="Link to this section">&para;</a></h4>
+<p>Credential in SD-JWT VC format</p>
+<h4 id="preconditions_31">Preconditions<a class="headerlink" href="#preconditions_31" title="Link to this section">&para;</a></h4>
+<ol class="precond-alpha">
+<li>Wallet is set to <code>default_configuration_1</code>.</li>
+</ol>
+<h4 id="test-scenario_31">Test Scenario<a class="headerlink" href="#test-scenario_31" title="Link to this section">&para;</a></h4>
+<ol>
+<li>Issuer A issues to the wallet a <code>default_credential_E</code> whose <code>vct</code> is the URL of <code>default_type_metadata_B</code>. Its <code>vct#integrity</code> claim and the <code>extends#integrity</code> of <code>default_type_metadata_B</code> match the documents served in step 2.</li>
+<li>The Type Metadata endpoints respond with HTTP status code <code>200</code> and <code>application/json</code> content type:
+   - at the <code>vct</code> URL, <code>default_type_metadata_B</code> with an additional <code>claims</code> member that holds one object: its <code>path</code> is <code>["attribute_X"]</code> and its <code>mandatory</code> is <code>false</code>;
+   - at the URL in the <code>extends</code> property, <code>default_type_metadata_A</code>, with one additional object in <code>claims</code>: <code>path</code> is <code>["attribute_X"]</code>, a claim that the Credential does not contain, and <code>mandatory</code> is <code>true</code>.</li>
+</ol>
+<h4 id="expected-results_31">Expected results<a class="headerlink" href="#expected-results_31" title="Link to this section">&para;</a></h4>
+<ol>
+<li>The wallet sends an HTTP <code>GET</code> request to retrieve the Type Metadata from the <code>vct</code> URL and from the URL in the <code>extends</code> property.</li>
+<li>The SD-JWT VC is rejected and is not made available for use.</li>
+</ol>
+<h4 id="comments_7">Comments<a class="headerlink" href="#comments_7" title="Link to this section">&para;</a></h4>
+<p>Rejection for a claim that is mandatory in the extended type and is not included is defined in SD-JWT VC draft-27, sections 5.6, 5.6.5 and 5.7, and not in the pinned draft-13.</p>
+<!-- END INCLUDE -->
+<h3 id="ws_ap_ms_metadata_102">WS_AP_MS_Metadata_102<a class="headerlink" href="#ws_ap_ms_metadata_102" title="Link to this section">&para;</a></h3>
+<h4 id="objective_32">Objective<a class="headerlink" href="#objective_32" title="Link to this section">&para;</a></h4>
+<p>When a SD-JWT-VC type extending another type is provisioned, if the child type claim metadata sets the sd to allowed for a claim that used a sd property of never in the base claim metadata and the claim is selectively disclosable in the credential, verify the wallet will reject the credential.</p>
+<h4 id="references_32">References<a class="headerlink" href="#references_32" title="Link to this section">&para;</a></h4>
+<ul>
+<li>[CIR 2024/2979 amended] Article 8</li>
+<li>[CIR 2024/2979 amended] Annex II EAA-5.2.1.2-01</li>
+<li>[ETSI TS 119 472-1] clause 5.2.1.2 EAA-5.2.1.2-01</li>
+<li>[SD-JWT VC] Sections 6.4, 9.4, 9.5 and 9.5.1</li>
+</ul>
+<h4 id="profile-applicability_32">Profile applicability<a class="headerlink" href="#profile-applicability_32" title="Link to this section">&para;</a></h4>
+<p>Wallet retrieves SD-JWT VC Type Metadata from the URL in the vct claim.</p>
+<h4 id="eudi-wallet-relevancy_32">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_32" title="Link to this section">&para;</a></h4>
+<p>EUDI_generic | EUDI_optional</p>
+<h4 id="technology_32">Technology<a class="headerlink" href="#technology_32" title="Link to this section">&para;</a></h4>
+<p>Credential in SD-JWT VC format</p>
+<h4 id="preconditions_32">Preconditions<a class="headerlink" href="#preconditions_32" title="Link to this section">&para;</a></h4>
+<ol class="precond-alpha">
+<li>Wallet is set to <code>default_configuration_1</code>.</li>
+</ol>
+<h4 id="test-scenario_32">Test Scenario<a class="headerlink" href="#test-scenario_32" title="Link to this section">&para;</a></h4>
+<ol>
+<li>Issuer A issues to the wallet a <code>default_credential_E</code> whose <code>vct</code> is the URL of <code>default_type_metadata_B</code>, with <code>attribute_A</code> conveyed in a Disclosure. Its <code>vct#integrity</code> claim and the <code>extends#integrity</code> of <code>default_type_metadata_B</code> match the documents served in step 2.</li>
+<li>The Type Metadata endpoints respond with HTTP status code <code>200</code> and <code>application/json</code> content type:
+   - at the <code>vct</code> URL, <code>default_type_metadata_B</code> with an additional <code>claims</code> member that holds one object: its <code>path</code> addresses <code>attribute_A</code> and its <code>sd</code> is <code>allowed</code>;
+   - at the URL in the <code>extends</code> property, <code>default_type_metadata_A</code>, with <code>sd</code> set to <code>never</code> in the object in <code>claims</code> whose <code>path</code> addresses <code>attribute_A</code>.</li>
+</ol>
+<h4 id="expected-results_32">Expected results<a class="headerlink" href="#expected-results_32" title="Link to this section">&para;</a></h4>
+<ol>
+<li>The wallet sends an HTTP <code>GET</code> request to retrieve the Type Metadata from the <code>vct</code> URL and from the URL in the <code>extends</code> property.</li>
+<li>The SD-JWT VC is rejected and is not made available for use.</li>
+</ol>
+<h4 id="comments_8">Comments<a class="headerlink" href="#comments_8" title="Link to this section">&para;</a></h4>
+<p>Rejection for a claim that is selectively disclosable although its <code>sd</code> value in the extended type is <code>never</code> is defined in SD-JWT VC draft-27, sections 5.6, 5.6.5 and 5.7, and not in the pinned draft-13.</p>
+<!-- END INCLUDE -->
+<h3 id="ws_ap_ms_metadata_103">WS_AP_MS_Metadata_103<a class="headerlink" href="#ws_ap_ms_metadata_103" title="Link to this section">&para;</a></h3>
+<h4 id="objective_33">Objective<a class="headerlink" href="#objective_33" title="Link to this section">&para;</a></h4>
+<p>When a SD-JWT-VC type extending another type is provisioned, if the child type claim metadata sets the sd to 'always' for a claim that used a sd property of 'never' in the base claim metadata and the claim is selectively disclosable in the credential, verify the wallet will reject the credential.</p>
+<h4 id="references_33">References<a class="headerlink" href="#references_33" title="Link to this section">&para;</a></h4>
+<ul>
+<li>[CIR 2024/2979 amended] Article 8</li>
+<li>[CIR 2024/2979 amended] Annex II EAA-5.2.1.2-01</li>
+<li>[ETSI TS 119 472-1] clause 5.2.1.2 EAA-5.2.1.2-01</li>
+<li>[SD-JWT VC] Sections 6.4, 9.4, 9.5 and 9.5.1</li>
+</ul>
+<h4 id="profile-applicability_33">Profile applicability<a class="headerlink" href="#profile-applicability_33" title="Link to this section">&para;</a></h4>
+<p>Wallet retrieves SD-JWT VC Type Metadata from the URL in the vct claim.</p>
+<h4 id="eudi-wallet-relevancy_33">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_33" title="Link to this section">&para;</a></h4>
+<p>EUDI_generic | EUDI_optional</p>
+<h4 id="technology_33">Technology<a class="headerlink" href="#technology_33" title="Link to this section">&para;</a></h4>
+<p>Credential in SD-JWT VC format</p>
+<h4 id="preconditions_33">Preconditions<a class="headerlink" href="#preconditions_33" title="Link to this section">&para;</a></h4>
+<ol class="precond-alpha">
+<li>Wallet is set to <code>default_configuration_1</code>.</li>
+</ol>
+<h4 id="test-scenario_33">Test Scenario<a class="headerlink" href="#test-scenario_33" title="Link to this section">&para;</a></h4>
+<ol>
+<li>Issuer A issues to the wallet a <code>default_credential_E</code> whose <code>vct</code> is the URL of <code>default_type_metadata_B</code>, with <code>attribute_A</code> conveyed in a Disclosure. Its <code>vct#integrity</code> claim and the <code>extends#integrity</code> of <code>default_type_metadata_B</code> match the documents served in step 2.</li>
+<li>The Type Metadata endpoints respond with HTTP status code <code>200</code> and <code>application/json</code> content type:
+   - at the <code>vct</code> URL, <code>default_type_metadata_B</code> with an additional <code>claims</code> member that holds one object: its <code>path</code> addresses <code>attribute_A</code> and its <code>sd</code> is <code>always</code>;
+   - at the URL in the <code>extends</code> property, <code>default_type_metadata_A</code>, with <code>sd</code> set to <code>never</code> in the object in <code>claims</code> whose <code>path</code> addresses <code>attribute_A</code>.</li>
+</ol>
+<h4 id="expected-results_33">Expected results<a class="headerlink" href="#expected-results_33" title="Link to this section">&para;</a></h4>
+<ol>
+<li>The wallet sends an HTTP <code>GET</code> request to retrieve the Type Metadata from the <code>vct</code> URL and from the URL in the <code>extends</code> property.</li>
+<li>The SD-JWT VC is rejected and is not made available for use.</li>
+</ol>
+<h4 id="comments_9">Comments<a class="headerlink" href="#comments_9" title="Link to this section">&para;</a></h4>
+<p>Rejection for a claim that is selectively disclosable although its <code>sd</code> value in the extended type is <code>never</code> is defined in SD-JWT VC draft-27, sections 5.6, 5.6.5 and 5.7, and not in the pinned draft-13.</p>
+<!-- END INCLUDE -->
+<h3 id="ws_ap_ms_metadata_104">WS_AP_MS_Metadata_104<a class="headerlink" href="#ws_ap_ms_metadata_104" title="Link to this section">&para;</a></h3>
+<h4 id="objective_34">Objective<a class="headerlink" href="#objective_34" title="Link to this section">&para;</a></h4>
+<p>When a SD-JWT-VC type extending another type is provisioned, if the child type claims metadata sets the sd property to 'never' for a claim that used a sd property of 'allowed' in the base claim metadata, verify the wallet will accept the credential.</p>
+<h4 id="references_34">References<a class="headerlink" href="#references_34" title="Link to this section">&para;</a></h4>
+<ul>
+<li>[CIR 2024/2979 amended] Article 8</li>
+<li>[CIR 2024/2979 amended] Annex II EAA-5.2.1.2-01</li>
+<li>[ETSI TS 119 472-1] clause 5.2.1.2 EAA-5.2.1.2-01</li>
+<li>[SD-JWT VC] Sections 6.4, 9.4, 9.5 and 9.5.1</li>
+</ul>
+<h4 id="profile-applicability_34">Profile applicability<a class="headerlink" href="#profile-applicability_34" title="Link to this section">&para;</a></h4>
+<p>Wallet retrieves SD-JWT VC Type Metadata from the URL in the vct claim.</p>
+<h4 id="eudi-wallet-relevancy_34">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_34" title="Link to this section">&para;</a></h4>
+<p>EUDI_generic | EUDI_optional</p>
+<h4 id="technology_34">Technology<a class="headerlink" href="#technology_34" title="Link to this section">&para;</a></h4>
+<p>Credential in SD-JWT VC format</p>
+<h4 id="preconditions_34">Preconditions<a class="headerlink" href="#preconditions_34" title="Link to this section">&para;</a></h4>
+<ol class="precond-alpha">
+<li>Wallet is set to <code>default_configuration_1</code>.</li>
+</ol>
+<h4 id="test-scenario_34">Test Scenario<a class="headerlink" href="#test-scenario_34" title="Link to this section">&para;</a></h4>
+<ol>
+<li>Issuer A issues to the wallet a <code>default_credential_E</code> whose <code>vct</code> is the URL of <code>default_type_metadata_B</code>, with <code>attribute_A</code> conveyed in the Issuer-signed JWT payload and not in a Disclosure. Its <code>vct#integrity</code> claim and the <code>extends#integrity</code> of <code>default_type_metadata_B</code> match the documents served in step 2.</li>
+<li>The Type Metadata endpoints respond with HTTP status code <code>200</code> and <code>application/json</code> content type:
+   - at the <code>vct</code> URL, <code>default_type_metadata_B</code> with an additional <code>claims</code> member that holds one object: its <code>path</code> addresses <code>attribute_A</code> and its <code>sd</code> is <code>never</code>;
+   - at the URL in the <code>extends</code> property, <code>default_type_metadata_A</code>, with <code>sd</code> set to <code>allowed</code> in the object in <code>claims</code> whose <code>path</code> addresses <code>attribute_A</code>.</li>
+</ol>
+<h4 id="expected-results_34">Expected results<a class="headerlink" href="#expected-results_34" title="Link to this section">&para;</a></h4>
+<ol>
+<li>The wallet sends an HTTP <code>GET</code> request to retrieve the Type Metadata from the <code>vct</code> URL and from the URL in the <code>extends</code> property.</li>
+<li>The SD-JWT VC is accepted and is made available for use.</li>
+</ol>
+<!-- END INCLUDE -->
+<h3 id="ws_ap_ms_metadata_105">WS_AP_MS_Metadata_105<a class="headerlink" href="#ws_ap_ms_metadata_105" title="Link to this section">&para;</a></h3>
+<h4 id="objective_35">Objective<a class="headerlink" href="#objective_35" title="Link to this section">&para;</a></h4>
+<p>When a SD-JWT-VC type extending another type is provisioned, if the child type claim metadata sets the sd to 'always' for a claim that used a sd property of 'allowed' in the base claim metadata, verify the wallet will accept the credential.</p>
+<h4 id="references_35">References<a class="headerlink" href="#references_35" title="Link to this section">&para;</a></h4>
+<ul>
+<li>[CIR 2024/2979 amended] Article 8</li>
+<li>[CIR 2024/2979 amended] Annex II EAA-5.2.1.2-01</li>
+<li>[ETSI TS 119 472-1] clause 5.2.1.2 EAA-5.2.1.2-01</li>
+<li>[SD-JWT VC] Sections 6.4, 9.4, 9.5 and 9.5.1</li>
+</ul>
+<h4 id="profile-applicability_35">Profile applicability<a class="headerlink" href="#profile-applicability_35" title="Link to this section">&para;</a></h4>
+<p>Wallet retrieves SD-JWT VC Type Metadata from the URL in the vct claim.</p>
+<h4 id="eudi-wallet-relevancy_35">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_35" title="Link to this section">&para;</a></h4>
+<p>EUDI_generic | EUDI_optional</p>
+<h4 id="technology_35">Technology<a class="headerlink" href="#technology_35" title="Link to this section">&para;</a></h4>
+<p>Credential in SD-JWT VC format</p>
+<h4 id="preconditions_35">Preconditions<a class="headerlink" href="#preconditions_35" title="Link to this section">&para;</a></h4>
+<ol class="precond-alpha">
+<li>Wallet is set to <code>default_configuration_1</code>.</li>
+</ol>
+<h4 id="test-scenario_35">Test Scenario<a class="headerlink" href="#test-scenario_35" title="Link to this section">&para;</a></h4>
+<ol>
+<li>Issuer A issues to the wallet a <code>default_credential_E</code> whose <code>vct</code> is the URL of <code>default_type_metadata_B</code>, with <code>attribute_A</code> conveyed in a Disclosure. Its <code>vct#integrity</code> claim and the <code>extends#integrity</code> of <code>default_type_metadata_B</code> match the documents served in step 2.</li>
+<li>The Type Metadata endpoints respond with HTTP status code <code>200</code> and <code>application/json</code> content type:
+   - at the <code>vct</code> URL, <code>default_type_metadata_B</code> with an additional <code>claims</code> member that holds one object: its <code>path</code> addresses <code>attribute_A</code> and its <code>sd</code> is <code>always</code>;
+   - at the URL in the <code>extends</code> property, <code>default_type_metadata_A</code>, with <code>sd</code> set to <code>allowed</code> in the object in <code>claims</code> whose <code>path</code> addresses <code>attribute_A</code>.</li>
+</ol>
+<h4 id="expected-results_35">Expected results<a class="headerlink" href="#expected-results_35" title="Link to this section">&para;</a></h4>
+<ol>
+<li>The wallet sends an HTTP <code>GET</code> request to retrieve the Type Metadata from the <code>vct</code> URL and from the URL in the <code>extends</code> property.</li>
+<li>The SD-JWT VC is accepted and is made available for use.</li>
+</ol>
+<!-- END INCLUDE -->
+<h3 id="ws_ap_ms_metadata_106">WS_AP_MS_Metadata_106<a class="headerlink" href="#ws_ap_ms_metadata_106" title="Link to this section">&para;</a></h3>
+<h4 id="objective_36">Objective<a class="headerlink" href="#objective_36" title="Link to this section">&para;</a></h4>
+<p>When a SD-JWT-VC type extending another type is provisioned, if the child type claims metadata sets the sd to 'allowed' for a claim that used a SD property of 'always' in the base claim metadata and the claim is not selectively disclosable in the credential, verify the wallet will reject the credential.</p>
+<h4 id="references_36">References<a class="headerlink" href="#references_36" title="Link to this section">&para;</a></h4>
+<ul>
+<li>[CIR 2024/2979 amended] Article 8</li>
+<li>[CIR 2024/2979 amended] Annex II EAA-5.2.1.2-01</li>
+<li>[ETSI TS 119 472-1] clause 5.2.1.2 EAA-5.2.1.2-01</li>
+<li>[SD-JWT VC] Sections 6.4, 9.4, 9.5 and 9.5.1</li>
+</ul>
+<h4 id="profile-applicability_36">Profile applicability<a class="headerlink" href="#profile-applicability_36" title="Link to this section">&para;</a></h4>
+<p>Wallet retrieves SD-JWT VC Type Metadata from the URL in the vct claim.</p>
+<h4 id="eudi-wallet-relevancy_36">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_36" title="Link to this section">&para;</a></h4>
+<p>EUDI_generic | EUDI_optional</p>
+<h4 id="technology_36">Technology<a class="headerlink" href="#technology_36" title="Link to this section">&para;</a></h4>
+<p>Credential in SD-JWT VC format</p>
+<h4 id="preconditions_36">Preconditions<a class="headerlink" href="#preconditions_36" title="Link to this section">&para;</a></h4>
+<ol class="precond-alpha">
+<li>Wallet is set to <code>default_configuration_1</code>.</li>
+</ol>
+<h4 id="test-scenario_36">Test Scenario<a class="headerlink" href="#test-scenario_36" title="Link to this section">&para;</a></h4>
+<ol>
+<li>Issuer A issues to the wallet a <code>default_credential_E</code> whose <code>vct</code> is the URL of <code>default_type_metadata_B</code>, with <code>attribute_A</code> conveyed in the Issuer-signed JWT payload and not in a Disclosure. Its <code>vct#integrity</code> claim and the <code>extends#integrity</code> of <code>default_type_metadata_B</code> match the documents served in step 2.</li>
+<li>The Type Metadata endpoints respond with HTTP status code <code>200</code> and <code>application/json</code> content type:
+   - at the <code>vct</code> URL, <code>default_type_metadata_B</code> with an additional <code>claims</code> member that holds one object: its <code>path</code> addresses <code>attribute_A</code> and its <code>sd</code> is <code>allowed</code>;
+   - at the URL in the <code>extends</code> property, <code>default_type_metadata_A</code>, with <code>sd</code> set to <code>always</code> in the object in <code>claims</code> whose <code>path</code> addresses <code>attribute_A</code>.</li>
+</ol>
+<h4 id="expected-results_36">Expected results<a class="headerlink" href="#expected-results_36" title="Link to this section">&para;</a></h4>
+<ol>
+<li>The wallet sends an HTTP <code>GET</code> request to retrieve the Type Metadata from the <code>vct</code> URL and from the URL in the <code>extends</code> property.</li>
+<li>The SD-JWT VC is rejected and is not made available for use.</li>
+</ol>
+<h4 id="comments_10">Comments<a class="headerlink" href="#comments_10" title="Link to this section">&para;</a></h4>
+<p>Rejection for a claim that is not selectively disclosable although its <code>sd</code> value in the extended type is <code>always</code> is defined in SD-JWT VC draft-27, sections 5.6, 5.6.5 and 5.7, and not in the pinned draft-13.</p>
+<!-- END INCLUDE -->
+<h3 id="ws_ap_ms_metadata_107">WS_AP_MS_Metadata_107<a class="headerlink" href="#ws_ap_ms_metadata_107" title="Link to this section">&para;</a></h3>
+<h4 id="objective_37">Objective<a class="headerlink" href="#objective_37" title="Link to this section">&para;</a></h4>
+<p>When a SD-JWT-VC type extending another type is provisioned, if the child type claims metadata sets the sd property to 'never' for a claim that used a SD property of 'always' in the base claim metadata and the claim is not selectively disclosable in the credential, verify the wallet will reject the credential.</p>
+<h4 id="references_37">References<a class="headerlink" href="#references_37" title="Link to this section">&para;</a></h4>
+<ul>
+<li>[CIR 2024/2979 amended] Article 8</li>
+<li>[CIR 2024/2979 amended] Annex II EAA-5.2.1.2-01</li>
+<li>[ETSI TS 119 472-1] clause 5.2.1.2 EAA-5.2.1.2-01</li>
+<li>[SD-JWT VC] Sections 6.4, 9.4, 9.5 and 9.5.1</li>
+</ul>
+<h4 id="profile-applicability_37">Profile applicability<a class="headerlink" href="#profile-applicability_37" title="Link to this section">&para;</a></h4>
+<p>Wallet retrieves SD-JWT VC Type Metadata from the URL in the vct claim.</p>
+<h4 id="eudi-wallet-relevancy_37">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_37" title="Link to this section">&para;</a></h4>
+<p>EUDI_generic | EUDI_optional</p>
+<h4 id="technology_37">Technology<a class="headerlink" href="#technology_37" title="Link to this section">&para;</a></h4>
+<p>Credential in SD-JWT VC format</p>
+<h4 id="preconditions_37">Preconditions<a class="headerlink" href="#preconditions_37" title="Link to this section">&para;</a></h4>
+<ol class="precond-alpha">
+<li>Wallet is set to <code>default_configuration_1</code>.</li>
+</ol>
+<h4 id="test-scenario_37">Test Scenario<a class="headerlink" href="#test-scenario_37" title="Link to this section">&para;</a></h4>
+<ol>
+<li>Issuer A issues to the wallet a <code>default_credential_E</code> whose <code>vct</code> is the URL of <code>default_type_metadata_B</code>, with <code>attribute_A</code> conveyed in the Issuer-signed JWT payload and not in a Disclosure. Its <code>vct#integrity</code> claim and the <code>extends#integrity</code> of <code>default_type_metadata_B</code> match the documents served in step 2.</li>
+<li>The Type Metadata endpoints respond with HTTP status code <code>200</code> and <code>application/json</code> content type:
+   - at the <code>vct</code> URL, <code>default_type_metadata_B</code> with an additional <code>claims</code> member that holds one object: its <code>path</code> addresses <code>attribute_A</code> and its <code>sd</code> is <code>never</code>;
+   - at the URL in the <code>extends</code> property, <code>default_type_metadata_A</code>, with <code>sd</code> set to <code>always</code> in the object in <code>claims</code> whose <code>path</code> addresses <code>attribute_A</code>.</li>
+</ol>
+<h4 id="expected-results_37">Expected results<a class="headerlink" href="#expected-results_37" title="Link to this section">&para;</a></h4>
+<ol>
+<li>The wallet sends an HTTP <code>GET</code> request to retrieve the Type Metadata from the <code>vct</code> URL and from the URL in the <code>extends</code> property.</li>
+<li>The SD-JWT VC is rejected and is not made available for use.</li>
+</ol>
+<h4 id="comments_11">Comments<a class="headerlink" href="#comments_11" title="Link to this section">&para;</a></h4>
+<p>Rejection for a claim that is not selectively disclosable although its <code>sd</code> value in the extended type is <code>always</code> is defined in SD-JWT VC draft-27, sections 5.6, 5.6.5 and 5.7, and not in the pinned draft-13.</p>
+<!-- END INCLUDE -->
+<h3 id="ws_ap_ms_metadata_108">WS_AP_MS_Metadata_108<a class="headerlink" href="#ws_ap_ms_metadata_108" title="Link to this section">&para;</a></h3>
+<h4 id="objective_38">Objective<a class="headerlink" href="#objective_38" title="Link to this section">&para;</a></h4>
+<p>When an SD-JWT VC is issued and contains a claim value encoded as a data URI, if the data value exceeds the maximum size stated in the ICS of the wallet, verify that the wallet does not display the content of that data URI.</p>
+<h4 id="references_38">References<a class="headerlink" href="#references_38" title="Link to this section">&para;</a></h4>
+<ul>
+<li>[CIR 2024/2979 amended] Article 8</li>
+<li>[CIR 2024/2979 amended] Annex II EAA-5.1-01</li>
+<li>[ETSI TS 119 472-1] clause 5.1 EAA-5.1-01</li>
+<li>[SD-JWT VC] Section 10.8</li>
+<li>[RFC2397]</li>
+</ul>
+<h4 id="profile-applicability_38">Profile applicability<a class="headerlink" href="#profile-applicability_38" title="Link to this section">&para;</a></h4>
+<p>None</p>
+<h4 id="eudi-wallet-relevancy_38">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_38" title="Link to this section">&para;</a></h4>
+<p>EUDI_generic | EUDI_required</p>
+<h4 id="technology_38">Technology<a class="headerlink" href="#technology_38" title="Link to this section">&para;</a></h4>
+<p>Credential in SD-JWT VC format</p>
+<h4 id="preconditions_38">Preconditions<a class="headerlink" href="#preconditions_38" title="Link to this section">&para;</a></h4>
+<ol class="precond-alpha">
+<li>
+<p>Wallet is set to <code>default_configuration_1</code>.</p>
+</li>
+<li>
+<p>The maximum size that the wallet enforces for data URI claim values is taken from the ICS of the wallet.</p>
+</li>
+</ol>
+<h4 id="test-scenario_38">Test Scenario<a class="headerlink" href="#test-scenario_38" title="Link to this section">&para;</a></h4>
+<ol>
+<li>Issuer A issues the SD-JWT VC variant of <code>default_credential_A</code> to the wallet with one additional claim whose value is a JPEG image encoded as a data URI, with the data value exceeding the maximum size stated in the ICS of the wallet.</li>
+<li>View the Credential in the wallet.</li>
+</ol>
+<h4 id="expected-results_38">Expected results<a class="headerlink" href="#expected-results_38" title="Link to this section">&para;</a></h4>
+<ol>
+<li>This is the case.</li>
+<li>The wallet does not display the content of the data URI.</li>
+</ol>
+<h4 id="comments_12">Comments<a class="headerlink" href="#comments_12" title="Link to this section">&para;</a></h4>
+<p>TODO: This test requires a visual manual check and should be included in the test book (https://github.com/eu-digital-identity-wallet/eudi-doc-functional-conformance-assessment/issues/97).</p>
+<p>This case tests a recommendation: [SD-JWT VC] section 10.8 states that implementations SHOULD enforce reasonable size and content limits for data URIs. A wallet that enforces no size limit deviates from that recommendation. The section does not say what a wallet does with the SD-JWT VC, so this test case does not assert whether the SD-JWT VC is accepted; a wallet that did not store the Credential does not display the content of the data URI either.</p>
+<!-- END INCLUDE -->
 
-<!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md -->
+<!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md -->
 
 
 
