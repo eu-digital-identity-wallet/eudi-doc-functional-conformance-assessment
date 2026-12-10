@@ -6,9 +6,19 @@ The test specification approach for ISO/IEC 18013-5 (mdoc) slightly deviates fro
 
 Below you will find a partially filled Implementation Conformity Statement (ICS) form template. Certain options have been pre-selected as they are applicable for any EUDI-wallet implementations. Remaining options are for the implementor to fill, matching their implementation choices.
 
+ISO/IEC TS 18013-6 does not cover the wallet-relying party registration certificate (WRPRC), and it covers the wallet-relying party access certificate (WRPAC) only as mdoc reader authentication certificate. The test cases selected through the ICS below therefore assume that the test apparatus acts as a Relying Party that meets the EUDI requirements:
+
+1. The Wallet trusts the CAs issuing the Relying Party's WRPAC and WRPRC (i.e. through the EUDI trust lists).
+2. Each element of `docRequests` in an mdoc request contains `readerAuth`, signed with the private key corresponding to the public key in a valid WRPAC of the Relying Party; its `x5chain` contains that WRPAC and its certificate path up to, but excluding, the trust anchor ([CIR 2024/2982 amended] Annex II; [ETSI TS 119 472-2] clause 5.3.2, ISO/IEC 18013-REQ-01 to -03).
+3. Every mdoc request contains a valid WRPRC of the Relying Party in CWT format as `euWrprc` in `requestInfo` ([CIR 2024/2982 amended] Annex II, ISO/IEC 18013-5-REQ-04 to -07; [ETSI TS 119 475]). The WRPRC's `sub` field has the same value as the WRPAC's `organizationIdentifier`, and its `credentials` field covers the requested document types and data elements.
+
+Where a test case uses an invalid mdoc reader authentication certificate on purpose, only that certificate differs.
+
 ## EUDI-wallet Implementation Conformance Statement template
 
 The ICS below is pre-filled with mandatory items for EUDI-wallets, aligned with Annex B of ISO/IEC TS 18013-6:2025. All items are 'EUDI_generic' and the underlying requirements for implementations are specified in ISO/IEC 18013-5.
+
+The ICS is imported from [ISO/IEC TS 18013-6], Annex B: the columns "#", "ICS" and "value" with the items 45 to 80 are taken from there, and the column "EUDI-wallet" is added by the FCAF. That column says how a statement is answered for an EUDI Wallet, with the labels of the section [EUDI-wallet Relevancy](../../../index.md#eudi-wallet-relevancy) of the methodology. An answer or option that is struck through cannot be given: with `EUDI_required` the remaining answer is mandatory, and with `EUDI_forbidden` the struck-through answer or option is excluded for EUDI Wallets. A statement marked `EUDI_optional` or `EUDI_undefined` is answered according to the implementation.
 
 Test cases are specified in ISO/IEC TS 18013-6:2025. This test standards allows selection of applicable test cases using the statements below.
 
@@ -35,9 +45,9 @@ The "Technologies" layer of ISO/IEC TS 18013-6 matches closest with the "Interac
 | 55 | mdoc supports the L2CAP transmission profile if it is acting as the GATT server for device retrieval using BLE. | Yes/No | EUDI_optional. |
 | 56 | mdoc supports device retrieval using Wi-Fi Aware. | Yes/No | EUDI_optional. |
 | 57 | mdoc supports the NCS-PK-2WDH-128 cipher suite for Wi-Fi Aware. | Yes/No | EUDI_optional. |
-| 58 | mdoc supports server retrieval using OIDC. | ~~Yes~~/No | EUDI_prohibited; Server retrieval is explicitly prohibited in [CIR 2024/2979 amended]. |
-| 59 | mdoc supports server retrieval using WebAPI. | ~~Yes~~/No | EUDI_prohibited; Server retrieval is explicitly prohibited in [CIR 2024/2979 amended]. |
-| 60 | mdoc supports transferring server retrieval information in the device engagement structure. | ~~Yes~~/No | EUDI_prohibited; Server retrieval is explicitly prohibited in [CIR 2024/2979 amended]. |
+| 58 | mdoc supports server retrieval using OIDC. | ~~Yes~~/No | EUDI_forbidden; Server retrieval is explicitly prohibited in [CIR 2024/2979 amended]. |
+| 59 | mdoc supports server retrieval using WebAPI. | ~~Yes~~/No | EUDI_forbidden; Server retrieval is explicitly prohibited in [CIR 2024/2979 amended]. |
+| 60 | mdoc supports transferring server retrieval information in the device engagement structure. | ~~Yes~~/No | EUDI_forbidden; Server retrieval is explicitly prohibited in [CIR 2024/2979 amended]. |
 | 61 | mdoc implements a time-out for the time between sending device engagement data and receiving the session establishment message when using QR code for device engagement. | Yes/No | EUDI_optional |
 | 62 | If yes, how many seconds is the time-out period implemented by the mdoc?	 | | EUDI_optional |
 | 63 | mdoc implements a time-out for the time between sending device engagement data and receiving the session establishment message when using NFC for device engagement. | Yes/No| EUDI_optional |
@@ -52,10 +62,10 @@ The "Security mechanisms" test layer of ISO/IEC 18013-6 matches the EUDI-wallet 
 | 65 | Which curves does the mdoc support for session establishment? Select all that are supported. | Curve P-256 | EUDI_optional |
 | | | Curve P-384 | EUDI_optional |
 | | | Curve P-521 | EUDI_optional |
-| | | ~~X25519~~ | EUDI_prohibited; algorithm not listed in [EUCC] |
-| | | ~~X448~~ | EUDI_prohibited; algorithm not listed in [EUCC] |
+| | | ~~X25519~~ | EUDI_forbidden; algorithm not listed in [EUCC] |
+| | | ~~X448~~ | EUDI_forbidden; algorithm not listed in [EUCC] |
 | | | brainpoolP256r1 | EUDI_optional |
-| | | ~~brainpoolP320r1~~ | EUDI_prohibited; algorithm not listed in [EUCC] |
+| | | ~~brainpoolP320r1~~ | EUDI_forbidden; algorithm not listed in [EUCC] |
 | | | brainpoolP384r1 | EUDI_optional |
 | | | brainpoolP512r1 | EUDI_optional |
 | 66 | mdoc supports exchanging more than one device retrieval mdoc request and response with the mdoc reader in a single session. | Yes/No | EUDI_optional |
@@ -63,40 +73,40 @@ The "Security mechanisms" test layer of ISO/IEC 18013-6 matches the EUDI-wallet 
 | 68 | Which curves does the issuing authority support for issuer data authentication on this mdoc? Select all that are supported. | Curve P-256 | EUDI_optional |
 | | | Curve P-384 | EUDI_optional |
 | | | Curve P-521 | EUDI_optional |
-| | | ~~X25519~~ | EUDI_prohibited; algorithm not listed in [EUCC] |
-| | | ~~X448~~ | EUDI_prohibited; algorithm not listed in [EUCC] |
+| | | ~~X25519~~ | EUDI_forbidden; algorithm not listed in [EUCC] |
+| | | ~~X448~~ | EUDI_forbidden; algorithm not listed in [EUCC] |
 | | | brainpoolP256r1 | EUDI_optional |
-| | | ~~brainpoolP320r1~~ | EUDI_prohibited; algorithm not listed in [EUCC] |
+| | | ~~brainpoolP320r1~~ | EUDI_forbidden; algorithm not listed in [EUCC] |
 | | | brainpoolP384r1 | EUDI_optional |
 | | | brainpoolP512r1 | EUDI_optional |
 | 69 | The mdoc supports mdoc MAC authentication. | Yes/No | EUDI_optional (note: [ETSI 119 472-1] v1.1.1 excludes use of MAC authentication, v1.1.4 allows MAC authentication) |
 | 70 | If yes, which curves does the mdoc support for mdoc MAC authentication? Select all that are supported.| Curve P-256 | EUDI_optional |
 | | | Curve P-384 | EUDI_optional |
 | | | Curve P-521 | EUDI_optional |
-| | | ~~X25519~~ | EUDI_prohibited; algorithm not listed in [EUCC] |
-| | | ~~X448~~ | EUDI_prohibited; algorithm not listed in [EUCC] |
+| | | ~~X25519~~ | EUDI_forbidden; algorithm not listed in [EUCC] |
+| | | ~~X448~~ | EUDI_forbidden; algorithm not listed in [EUCC] |
 | | | brainpoolP256r1 | EUDI_optional |
-| | | ~~brainpoolP320r1~~ | EUDI_prohibited; algorithm not listed in [EUCC] |
+| | | ~~brainpoolP320r1~~ | EUDI_forbidden; algorithm not listed in [EUCC] |
 | | | brainpoolP384r1 | EUDI_optional |
 | | | brainpoolP512r1 | EUDI_optional |
 | 71 | The mdoc supports mdoc ECDSA/~~EdDSA~~ authentication. | Yes/No | |
 | 72 | If yes, which curves does the mdoc support for mdoc ECDSA/EdDSA authentication? Select all that are supported. | Curve P-256 | EUDI_optional |
 | | | Curve P-384 | EUDI_optional |
 | | | Curve P-521 | EUDI_optional |
-| | | ~~X25519~~ | EUDI_prohibited; algorithm not listed in [EUCC] |
-| | | ~~X448~~ | EUDI_prohibited; algorithm not listed in [EUCC] |
+| | | ~~X25519~~ | EUDI_forbidden; algorithm not listed in [EUCC] |
+| | | ~~X448~~ | EUDI_forbidden; algorithm not listed in [EUCC] |
 | | | brainpoolP256r1 | EUDI_optional |
-| | | ~~brainpoolP320r1~~ | EUDI_prohibited; algorithm not listed in [EUCC] |
+| | | ~~brainpoolP320r1~~ | EUDI_forbidden; algorithm not listed in [EUCC] |
 | | | brainpoolP384r1 | EUDI_optional |
 | | | brainpoolP512r1 | EUDI_optional |
 | 73 | mdoc supports mdoc reader authentication. | Yes/~~No~~ | EUDI_required |
 | 74 | If yes, which curves does the mdoc support for mdoc reader authentication? Select all that are supported. | Curve P-256 | EUDI_optional |
 | | | Curve P-384 | EUDI_optional |
 | | | Curve P-521 | EUDI_optional |
-| | | ~~X25519~~ | EUDI_prohibited; algorithm not listed in [EUCC] |
-| | | ~~X448~~ | EUDI_prohibited; algorithm not listed in [EUCC] |
+| | | ~~X25519~~ | EUDI_forbidden; algorithm not listed in [EUCC] |
+| | | ~~X448~~ | EUDI_forbidden; algorithm not listed in [EUCC] |
 | | | brainpoolP256r1 | EUDI_optional |
-| | | ~~brainpoolP320r1~~ | EUDI_prohibited; algorithm not listed in [EUCC] |
+| | | ~~brainpoolP320r1~~ | EUDI_forbidden; algorithm not listed in [EUCC] |
 | | | brainpoolP384r1 | EUDI_optional |
 | | | brainpoolP512r1 | EUDI_optional |
 | 75 | If yes, if mdoc reader authentication fails, does the mdoc notify the mdoc holder that the mdoc verifier’s identity could not be verified? | Yes/ No | EUDI_optional. |
@@ -105,3 +115,19 @@ The "Security mechanisms" test layer of ISO/IEC 18013-6 matches the EUDI-wallet 
 | 78 | A test CRL for all IACA root certificate provided by applicant is available during testing. | Yes / No | |
 | 79 | A test CRL for all Document Signer certificate provided by applicant is available during testing. | Yes / No | |
 | 80 | If yes, mdoc supports retrieving CRL information when verifying a mdoc reader authentication certificate.	| Yes / No | |
+
+## Test specification approach for ISO/IEC TS 18013-7
+
+Similar to test coverage for ISO/IEC 18013-5, a test specification for ISO/IEC TS 18013-7 is being prepared by the responsible ISO working group. A next edition of ISO/IEC TS 18013-6 is planned to include coverage for ISO/IEC TS 18013-7 as well.
+
+Drafts for the next edition are available in the ISO working group, as documents N3011 up to N3016 in ISO/IEC JTC 1/SC 17/WG 10. Of particular interest is appendix 4 (document N3015), with test cases applicable to a mdoc presentation "over the internet".
+
+The assumptions on the Relying Party stated above for ISO/IEC 18013-5 apply to these test cases as well: [CIR 2024/2982 amended] Annex II applies the same requirements on the mdoc request to the API-mediated mechanism (ISO/IEC 18013-7-API-01).
+
+Like for testing ISO/IEC 18013-5, the tests covering ISO/IEC TS 18013-7 will use an ICS. This ICS effectively will state, with relevant EUDI-wallet requirements taken into account:
+
+| # | ICS | value | EUDI-wallet |
+|:--- |:--- |:--- |:--- |
+| TBD | mdoc supports remote presentation according to ISO/IEC TS 18013-7 annex A. | Yes/no | EUDI_undefined |
+| TBD | mdoc supports remote presentation according to ISO/IEC TS 18013-7 annex B. | Yes/no | EUDI_undefined (note: Annex B of [ISO/IEC 18013-7] is based on draft 18 of OpenID4VP, and not compatible with [OpenID4VP] as profiled by [HAIP] and [ETSI TS 119 472-2]) |
+| TBD | mdoc supports remote presentation according to ISO/IEC TS 18013-7 annex C. | Yes/~~no~~ | EUDI_required; the mediating API with the Annex C protocol is mandatory per [CIR 2024/2982 amended] Annex II (ETSI TS 119 472-2 as adapted: EAAP-API-GEN-01 and ISO/IEC 18013-SUPPORT-02). |
