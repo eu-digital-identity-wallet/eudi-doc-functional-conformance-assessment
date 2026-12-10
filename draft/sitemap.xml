@@ -1649,10 +1649,6 @@
          <lastmod>2026-12-10</lastmod>
     </url>
     <url>
-         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/Interaction/MainInteraction/WS_RP_IA_MainInteraction__035/</loc>
-         <lastmod>2026-12-10</lastmod>
-    </url>
-    <url>
          <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/Interaction/MainInteraction/WS_RP_IA_MainInteraction__060/</loc>
          <lastmod>2026-12-10</lastmod>
     </url>
@@ -1853,6 +1849,14 @@
          <lastmod>2026-12-10</lastmod>
     </url>
     <url>
+         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/MessageStructure/CredentialFormats/WS_RP_MS_CredentialFormats_054/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
+         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/MessageStructure/CredentialFormats/WS_RP_MS_CredentialFormats_061/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
          <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/MessageStructure/CredentialFormats/WS_RP_MS_CredentialFormats__029/</loc>
          <lastmod>2026-12-10</lastmod>
     </url>
@@ -1898,10 +1902,6 @@
     </url>
     <url>
          <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/MessageStructure/CredentialFormats/WS_RP_MS_CredentialFormats__040/</loc>
-         <lastmod>2026-12-10</lastmod>
-    </url>
-    <url>
-         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/MessageStructure/CredentialFormats/WS_RP_MS_CredentialFormats__041/</loc>
          <lastmod>2026-12-10</lastmod>
     </url>
     <url>
@@ -2282,6 +2282,90 @@
     </url>
     <url>
          <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/MessageStructure/ProtocolMessages/WS_RP_MS_ProtocolMessages_151/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
+         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/MessageStructure/ProtocolMessages/WS_RP_MS_ProtocolMessages_154/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
+         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/MessageStructure/ProtocolMessages/WS_RP_MS_ProtocolMessages_155/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
+         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/MessageStructure/ProtocolMessages/WS_RP_MS_ProtocolMessages_156/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
+         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/MessageStructure/ProtocolMessages/WS_RP_MS_ProtocolMessages_157/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
+         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/MessageStructure/ProtocolMessages/WS_RP_MS_ProtocolMessages_158/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
+         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/MessageStructure/ProtocolMessages/WS_RP_MS_ProtocolMessages_159/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
+         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/MessageStructure/ProtocolMessages/WS_RP_MS_ProtocolMessages_168/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
+         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/MessageStructure/ProtocolMessages/WS_RP_MS_ProtocolMessages_172/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
+         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/MessageStructure/ProtocolMessages/WS_RP_MS_ProtocolMessages_173/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
+         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/MessageStructure/ProtocolMessages/WS_RP_MS_ProtocolMessages_176/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
+         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/MessageStructure/ProtocolMessages/WS_RP_MS_ProtocolMessages_178/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
+         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/MessageStructure/ProtocolMessages/WS_RP_MS_ProtocolMessages_179/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
+         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/MessageStructure/ProtocolMessages/WS_RP_MS_ProtocolMessages_180/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
+         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/MessageStructure/ProtocolMessages/WS_RP_MS_ProtocolMessages_182/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
+         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/MessageStructure/ProtocolMessages/WS_RP_MS_ProtocolMessages_183/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
+         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/MessageStructure/ProtocolMessages/WS_RP_MS_ProtocolMessages_185/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
+         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/MessageStructure/ProtocolMessages/WS_RP_MS_ProtocolMessages_196/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
+         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/MessageStructure/ProtocolMessages/WS_RP_MS_ProtocolMessages_197/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
+         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/MessageStructure/ProtocolMessages/WS_RP_MS_ProtocolMessages_198/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
+         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/MessageStructure/ProtocolMessages/WS_RP_MS_ProtocolMessages_220/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
+         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/MessageStructure/ProtocolMessages/WS_RP_MS_ProtocolMessages_221/</loc>
          <lastmod>2026-12-10</lastmod>
     </url>
     <url>
@@ -2749,67 +2833,7 @@
          <lastmod>2026-12-10</lastmod>
     </url>
     <url>
-         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/MessageStructure/ProtocolMessages/WS_RP_MS_ProtocolMessages__127/</loc>
-         <lastmod>2026-12-10</lastmod>
-    </url>
-    <url>
-         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/MessageStructure/ProtocolMessages/WS_RP_MS_ProtocolMessages__131/</loc>
-         <lastmod>2026-12-10</lastmod>
-    </url>
-    <url>
-         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/MessageStructure/ProtocolMessages/WS_RP_MS_ProtocolMessages__133/</loc>
-         <lastmod>2026-12-10</lastmod>
-    </url>
-    <url>
-         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/MessageStructure/ProtocolMessages/WS_RP_MS_ProtocolMessages__134/</loc>
-         <lastmod>2026-12-10</lastmod>
-    </url>
-    <url>
          <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/MessageStructure/ProtocolMessages/WS_RP_MS_ProtocolMessages__137/</loc>
-         <lastmod>2026-12-10</lastmod>
-    </url>
-    <url>
-         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/MessageStructure/ProtocolMessages/WS_RP_MS_ProtocolMessages__140/</loc>
-         <lastmod>2026-12-10</lastmod>
-    </url>
-    <url>
-         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/MessageStructure/ProtocolMessages/WS_RP_MS_ProtocolMessages__145/</loc>
-         <lastmod>2026-12-10</lastmod>
-    </url>
-    <url>
-         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/MessageStructure/ProtocolMessages/WS_RP_MS_ProtocolMessages__146/</loc>
-         <lastmod>2026-12-10</lastmod>
-    </url>
-    <url>
-         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/MessageStructure/ProtocolMessages/WS_RP_MS_ProtocolMessages__152/</loc>
-         <lastmod>2026-12-10</lastmod>
-    </url>
-    <url>
-         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/MessageStructure/ProtocolMessages/WS_RP_MS_ProtocolMessages__153/</loc>
-         <lastmod>2026-12-10</lastmod>
-    </url>
-    <url>
-         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/MessageStructure/ProtocolMessages/WS_RP_MS_ProtocolMessages__154/</loc>
-         <lastmod>2026-12-10</lastmod>
-    </url>
-    <url>
-         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/MessageStructure/ProtocolMessages/WS_RP_MS_ProtocolMessages__155/</loc>
-         <lastmod>2026-12-10</lastmod>
-    </url>
-    <url>
-         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/MessageStructure/ProtocolMessages/WS_RP_MS_ProtocolMessages__156/</loc>
-         <lastmod>2026-12-10</lastmod>
-    </url>
-    <url>
-         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/MessageStructure/ProtocolMessages/WS_RP_MS_ProtocolMessages__157/</loc>
-         <lastmod>2026-12-10</lastmod>
-    </url>
-    <url>
-         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/MessageStructure/ProtocolMessages/WS_RP_MS_ProtocolMessages__158/</loc>
-         <lastmod>2026-12-10</lastmod>
-    </url>
-    <url>
-         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/MessageStructure/ProtocolMessages/WS_RP_MS_ProtocolMessages__159/</loc>
          <lastmod>2026-12-10</lastmod>
     </url>
     <url>
@@ -3046,10 +3070,6 @@
     </url>
     <url>
          <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/SecurityMechanisms/RpIntegrity/WS_RP_SM_RpIntegrity__027/</loc>
-         <lastmod>2026-12-10</lastmod>
-    </url>
-    <url>
-         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/SecurityMechanisms/RpIntegrity/WS_RP_SM_RpIntegrity__028/</loc>
          <lastmod>2026-12-10</lastmod>
     </url>
     <url>
@@ -3350,10 +3370,6 @@
     </url>
     <url>
          <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/Shared/Encoding/WS_RP_SH_Encoding_TextualEncoding_021/</loc>
-         <lastmod>2026-12-10</lastmod>
-    </url>
-    <url>
-         <loc>https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/Shared/Encoding/WS_RP_SH_Encoding_TextualEncoding_022/</loc>
          <lastmod>2026-12-10</lastmod>
     </url>
     <url>

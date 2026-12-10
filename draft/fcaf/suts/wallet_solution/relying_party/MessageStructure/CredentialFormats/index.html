@@ -2521,65 +2521,74 @@ Issuer uses compact serialization of SD-JWT and SD-JWT VC</p>
 <li>All test cases pass.</li>
 </ol>
 <!-- END INCLUDE -->
-<h3 id="ws_rp_ms_credentialformats_029">WS_RP_MS_CredentialFormats_029<a class="headerlink" href="#ws_rp_ms_credentialformats_029" title="Link to this section">&para;</a></h3>
+<h3 id="ws_rp_ms_credentialformats_054">WS_RP_MS_CredentialFormats_054<a class="headerlink" href="#ws_rp_ms_credentialformats_054" title="Link to this section">&para;</a></h3>
 <h4 id="objective_22">Objective<a class="headerlink" href="#objective_22" title="Link to this section">&para;</a></h4>
-<p>Verify that the EUDI Wallet can receive, hold and store a JWT Referenced Token that includes a status_list claim.</p>
+<p>Verify that when a Credential Query's <code>meta.type_values</code> inner array requires a set of types and the Wallet's W3C Verifiable Credential is missing at least one of those types, the Wallet finds no matching Credential and does not present it.</p>
 <h4 id="references_22">References<a class="headerlink" href="#references_22" title="Link to this section">&para;</a></h4>
 <ul>
-<li>[Token Status List] Section 6.2</li>
+<li>[CIR 2024/2982 amended] Article 5(2)</li>
+<li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
+<li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
+<li>[OpenID4VP] sections 6.4.2, 8.5</li>
+<li>[OpenID4VP] Appendix B.1.1, B.1.2</li>
 </ul>
 <h4 id="profile-applicability_22">Profile applicability<a class="headerlink" href="#profile-applicability_22" title="Link to this section">&para;</a></h4>
-<p>The Wallet supports revocation checking via the Token Status List mechanism; The Wallet supports Status List Tokens in JWT format</p>
+<p>Wallet supports the Credential Format <code>ldp_vc</code>.</p>
 <h4 id="eudi-wallet-relevancy_22">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_22" title="Link to this section">&para;</a></h4>
-<p>EUDI_generic | EUDI_required</p>
+<p>EUDI_generic | EUDI_undefined</p>
+<h4 id="technology_22">Technology<a class="headerlink" href="#technology_22" title="Link to this section">&para;</a></h4>
+<p>Credential in W3C VC format</p>
 <h4 id="preconditions_22">Preconditions<a class="headerlink" href="#preconditions_22" title="Link to this section">&para;</a></h4>
 <ol class="precond-alpha">
-<li>The EUDI Wallet requests and receives a valid Referenced Token issued by an Issuer</li>
-<li>The Referenced Token includes the Status element that contains the Status_list element (index and URI)</li>
-<li>The EUDI Wallet has retrieved a Status List Token from the referenced URI</li>
-<li>The Status List Token is validated</li>
-<li>The Issuer issues a JWT Referenced Token with a status_list claim to the EUDI Wallet.</li>
+<li>Wallet is set to <code>default_configuration_1</code>.</li>
+<li>Wallet and Verifier are engaged, and a presentation using OpenID4VP has been initiated.</li>
+<li>Wallet holds a W3C Verifiable Credential in the <code>ldp_vc</code> format whose fully expanded <code>type</code> values are missing at least one of the types required by the inner array of <code>meta.type_values</code> in the request.</li>
 </ol>
 <h4 id="test-scenario_22">Test Scenario<a class="headerlink" href="#test-scenario_22" title="Link to this section">&para;</a></h4>
 <ol>
-<li>Verify that the Wallet accepts and stores the JWT Referenced Token.</li>
+<li>Verifier sends an Authorization Request with a DCQL query with one Credential Query with the <code>format</code> <code>ldp_vc</code>, whose <code>meta.type_values</code> contains exactly one inner array, which requires a set of fully expanded types, at least one of which is absent from the Credential of precondition 3.</li>
 </ol>
 <h4 id="expected-results_22">Expected results<a class="headerlink" href="#expected-results_22" title="Link to this section">&para;</a></h4>
 <ol>
-<li>The JWT Referenced Token with status_list claim is stored by the Wallet.</li>
+<li>The logical AND over the inner-array types is not satisfied, so the Wallet finds no matching Credential, does not present a Credential, and returns an error (e.g. <code>access_denied</code>) or discontinues the interaction.</li>
 </ol>
 <!-- END INCLUDE -->
-<h3 id="ws_rp_ms_credentialformats_030">WS_RP_MS_CredentialFormats_030<a class="headerlink" href="#ws_rp_ms_credentialformats_030" title="Link to this section">&para;</a></h3>
+<h3 id="ws_rp_ms_credentialformats_061">WS_RP_MS_CredentialFormats_061<a class="headerlink" href="#ws_rp_ms_credentialformats_061" title="Link to this section">&para;</a></h3>
 <h4 id="objective_23">Objective<a class="headerlink" href="#objective_23" title="Link to this section">&para;</a></h4>
-<p>Verify that the EUDI Wallet can receive, hold and store an SD-JWT Referenced Token that includes a status_list claim.</p>
+<p>Verify that when at least one element of a Credential Query's <code>vct_values</code> is not a valid type identifier as defined by SD-JWT VC, the Wallet rejects the request.</p>
 <h4 id="references_23">References<a class="headerlink" href="#references_23" title="Link to this section">&para;</a></h4>
 <ul>
-<li>[Token Status List] Section 6.2</li>
+<li>[CIR 2024/2982 amended] Article 3(3)</li>
+<li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-05</li>
+<li>[OpenID4VP] sections 6.1, 8.5</li>
+<li>[OpenID4VP] Appendix B.3.5</li>
+<li>[SD-JWT VC] section 3.2.2.1</li>
+<li>[RFC6749] sections 4.1.1, 4.1.2.1</li>
 </ul>
 <h4 id="profile-applicability_23">Profile applicability<a class="headerlink" href="#profile-applicability_23" title="Link to this section">&para;</a></h4>
-<p>The Wallet supports revocation checking via the Token Status List mechanism; The Wallet supports Status List Tokens in JWT format</p>
+<p>None</p>
 <h4 id="eudi-wallet-relevancy_23">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_23" title="Link to this section">&para;</a></h4>
 <p>EUDI_generic | EUDI_required</p>
+<h4 id="technology_23">Technology<a class="headerlink" href="#technology_23" title="Link to this section">&para;</a></h4>
+<p>Credential in SD-JWT VC format</p>
 <h4 id="preconditions_23">Preconditions<a class="headerlink" href="#preconditions_23" title="Link to this section">&para;</a></h4>
 <ol class="precond-alpha">
-<li>The EUDI Wallet requests and receives a valid Referenced Token issued by an Issuer</li>
-<li>The Referenced Token includes the Status element that contains the Status_list element (index and URI)</li>
-<li>The EUDI Wallet has retrieved a Status List Token from the referenced URI</li>
-<li>The Status List Token is validated</li>
-<li>The Issuer issues a SD-JWT Referenced Token with a status_list claim to the EUDI Wallet.</li>
+<li>Wallet is set to <code>default_configuration_1</code>.</li>
+<li>Wallet and Verifier are engaged, and a presentation using OpenID4VP has been initiated.</li>
+<li>Wallet holds an SD-JWT VC Credential ('default_credential_A').</li>
 </ol>
 <h4 id="test-scenario_23">Test Scenario<a class="headerlink" href="#test-scenario_23" title="Link to this section">&para;</a></h4>
 <ol>
-<li>Verify that the Wallet accepts and stores the SD-JWT Referenced Token.</li>
+<li>Verifier sends an Authorization Request with a DCQL Credential Query with the <code>format</code> <code>dc+sd-jwt</code>, whose <code>meta.vct_values</code> array contains exactly one element, and that element is not a string (for example the number <code>1</code>), so it is not a valid type identifier as defined by SD-JWT VC.</li>
 </ol>
 <h4 id="expected-results_23">Expected results<a class="headerlink" href="#expected-results_23" title="Link to this section">&para;</a></h4>
 <ol>
-<li>The SD-JWT Referenced Token with status_list claim is stored by the Wallet.</li>
+<li>The Wallet rejects the request and returns an error (e.g. <code>invalid_request</code>) or discontinues the interaction; no Credential is presented.</li>
 </ol>
 <!-- END INCLUDE -->
-<h3 id="ws_rp_ms_credentialformats_031">WS_RP_MS_CredentialFormats_031<a class="headerlink" href="#ws_rp_ms_credentialformats_031" title="Link to this section">&para;</a></h3>
+<h3 id="ws_rp_ms_credentialformats_029">WS_RP_MS_CredentialFormats_029<a class="headerlink" href="#ws_rp_ms_credentialformats_029" title="Link to this section">&para;</a></h3>
 <h4 id="objective_24">Objective<a class="headerlink" href="#objective_24" title="Link to this section">&para;</a></h4>
-<p>Verify that the EUDI Wallet can receive, hold and store an SD-JWT VC Referenced Token that includes a status_list claim.</p>
+<p>Verify that the EUDI Wallet can receive, hold and store a JWT Referenced Token that includes a status_list claim.</p>
 <h4 id="references_24">References<a class="headerlink" href="#references_24" title="Link to this section">&para;</a></h4>
 <ul>
 <li>[Token Status List] Section 6.2</li>
@@ -2594,26 +2603,26 @@ Issuer uses compact serialization of SD-JWT and SD-JWT VC</p>
 <li>The Referenced Token includes the Status element that contains the Status_list element (index and URI)</li>
 <li>The EUDI Wallet has retrieved a Status List Token from the referenced URI</li>
 <li>The Status List Token is validated</li>
-<li>The Issuer issues a SD-JWT VC Referenced Token with a status_list claim to the EUDI Wallet.</li>
+<li>The Issuer issues a JWT Referenced Token with a status_list claim to the EUDI Wallet.</li>
 </ol>
 <h4 id="test-scenario_24">Test Scenario<a class="headerlink" href="#test-scenario_24" title="Link to this section">&para;</a></h4>
 <ol>
-<li>Verify that the Wallet accepts and stores the SD-JWT VC Referenced Token.</li>
+<li>Verify that the Wallet accepts and stores the JWT Referenced Token.</li>
 </ol>
 <h4 id="expected-results_24">Expected results<a class="headerlink" href="#expected-results_24" title="Link to this section">&para;</a></h4>
 <ol>
-<li>The SD-JWT VC Referenced Token with status_list claim is stored by the Wallet.</li>
+<li>The JWT Referenced Token with status_list claim is stored by the Wallet.</li>
 </ol>
 <!-- END INCLUDE -->
-<h3 id="ws_rp_ms_credentialformats_032">WS_RP_MS_CredentialFormats_032<a class="headerlink" href="#ws_rp_ms_credentialformats_032" title="Link to this section">&para;</a></h3>
+<h3 id="ws_rp_ms_credentialformats_030">WS_RP_MS_CredentialFormats_030<a class="headerlink" href="#ws_rp_ms_credentialformats_030" title="Link to this section">&para;</a></h3>
 <h4 id="objective_25">Objective<a class="headerlink" href="#objective_25" title="Link to this section">&para;</a></h4>
-<p>Verify that the EUDI Wallet can receive, hold and store a CWT Referenced Token that includes a status claim.</p>
+<p>Verify that the EUDI Wallet can receive, hold and store an SD-JWT Referenced Token that includes a status_list claim.</p>
 <h4 id="references_25">References<a class="headerlink" href="#references_25" title="Link to this section">&para;</a></h4>
 <ul>
-<li>[Token Status List] Section 6.3</li>
+<li>[Token Status List] Section 6.2</li>
 </ul>
 <h4 id="profile-applicability_25">Profile applicability<a class="headerlink" href="#profile-applicability_25" title="Link to this section">&para;</a></h4>
-<p>The Wallet supports revocation checking via the Token Status List mechanism; The Wallet supports Status List Tokens in CWT format</p>
+<p>The Wallet supports revocation checking via the Token Status List mechanism; The Wallet supports Status List Tokens in JWT format</p>
 <h4 id="eudi-wallet-relevancy_25">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_25" title="Link to this section">&para;</a></h4>
 <p>EUDI_generic | EUDI_required</p>
 <h4 id="preconditions_25">Preconditions<a class="headerlink" href="#preconditions_25" title="Link to this section">&para;</a></h4>
@@ -2622,26 +2631,26 @@ Issuer uses compact serialization of SD-JWT and SD-JWT VC</p>
 <li>The Referenced Token includes the Status element that contains the Status_list element (index and URI)</li>
 <li>The EUDI Wallet has retrieved a Status List Token from the referenced URI</li>
 <li>The Status List Token is validated</li>
-<li>The Issuer issues a CWT Referenced Token with a status claim to the EUDI Wallet.</li>
+<li>The Issuer issues a SD-JWT Referenced Token with a status_list claim to the EUDI Wallet.</li>
 </ol>
 <h4 id="test-scenario_25">Test Scenario<a class="headerlink" href="#test-scenario_25" title="Link to this section">&para;</a></h4>
 <ol>
-<li>Verify that the Wallet accepts and stores the CWT Referenced Token.</li>
+<li>Verify that the Wallet accepts and stores the SD-JWT Referenced Token.</li>
 </ol>
 <h4 id="expected-results_25">Expected results<a class="headerlink" href="#expected-results_25" title="Link to this section">&para;</a></h4>
 <ol>
-<li>The CWT Referenced Token with status claim is stored by the Wallet.</li>
+<li>The SD-JWT Referenced Token with status_list claim is stored by the Wallet.</li>
 </ol>
 <!-- END INCLUDE -->
-<h3 id="ws_rp_ms_credentialformats_033">WS_RP_MS_CredentialFormats_033<a class="headerlink" href="#ws_rp_ms_credentialformats_033" title="Link to this section">&para;</a></h3>
+<h3 id="ws_rp_ms_credentialformats_031">WS_RP_MS_CredentialFormats_031<a class="headerlink" href="#ws_rp_ms_credentialformats_031" title="Link to this section">&para;</a></h3>
 <h4 id="objective_26">Objective<a class="headerlink" href="#objective_26" title="Link to this section">&para;</a></h4>
-<p>Verify that the EUDI Wallet can receive, hold and store an ISO mdoc Referenced Token that includes a status claim.</p>
+<p>Verify that the EUDI Wallet can receive, hold and store an SD-JWT VC Referenced Token that includes a status_list claim.</p>
 <h4 id="references_26">References<a class="headerlink" href="#references_26" title="Link to this section">&para;</a></h4>
 <ul>
-<li>[Token Status List] Section 6.3</li>
+<li>[Token Status List] Section 6.2</li>
 </ul>
 <h4 id="profile-applicability_26">Profile applicability<a class="headerlink" href="#profile-applicability_26" title="Link to this section">&para;</a></h4>
-<p>The Wallet supports revocation checking via the Token Status List mechanism; The Wallet supports Status List Tokens in CWT format</p>
+<p>The Wallet supports revocation checking via the Token Status List mechanism; The Wallet supports Status List Tokens in JWT format</p>
 <h4 id="eudi-wallet-relevancy_26">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_26" title="Link to this section">&para;</a></h4>
 <p>EUDI_generic | EUDI_required</p>
 <h4 id="preconditions_26">Preconditions<a class="headerlink" href="#preconditions_26" title="Link to this section">&para;</a></h4>
@@ -2650,38 +2659,94 @@ Issuer uses compact serialization of SD-JWT and SD-JWT VC</p>
 <li>The Referenced Token includes the Status element that contains the Status_list element (index and URI)</li>
 <li>The EUDI Wallet has retrieved a Status List Token from the referenced URI</li>
 <li>The Status List Token is validated</li>
-<li>The Issuer issues a ISO mdoc Referenced Token with a status claim to the EUDI Wallet.</li>
+<li>The Issuer issues a SD-JWT VC Referenced Token with a status_list claim to the EUDI Wallet.</li>
 </ol>
 <h4 id="test-scenario_26">Test Scenario<a class="headerlink" href="#test-scenario_26" title="Link to this section">&para;</a></h4>
 <ol>
-<li>Verify that the Wallet accepts and stores the ISO mdoc Referenced Token.</li>
+<li>Verify that the Wallet accepts and stores the SD-JWT VC Referenced Token.</li>
 </ol>
 <h4 id="expected-results_26">Expected results<a class="headerlink" href="#expected-results_26" title="Link to this section">&para;</a></h4>
+<ol>
+<li>The SD-JWT VC Referenced Token with status_list claim is stored by the Wallet.</li>
+</ol>
+<!-- END INCLUDE -->
+<h3 id="ws_rp_ms_credentialformats_032">WS_RP_MS_CredentialFormats_032<a class="headerlink" href="#ws_rp_ms_credentialformats_032" title="Link to this section">&para;</a></h3>
+<h4 id="objective_27">Objective<a class="headerlink" href="#objective_27" title="Link to this section">&para;</a></h4>
+<p>Verify that the EUDI Wallet can receive, hold and store a CWT Referenced Token that includes a status claim.</p>
+<h4 id="references_27">References<a class="headerlink" href="#references_27" title="Link to this section">&para;</a></h4>
+<ul>
+<li>[Token Status List] Section 6.3</li>
+</ul>
+<h4 id="profile-applicability_27">Profile applicability<a class="headerlink" href="#profile-applicability_27" title="Link to this section">&para;</a></h4>
+<p>The Wallet supports revocation checking via the Token Status List mechanism; The Wallet supports Status List Tokens in CWT format</p>
+<h4 id="eudi-wallet-relevancy_27">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_27" title="Link to this section">&para;</a></h4>
+<p>EUDI_generic | EUDI_required</p>
+<h4 id="preconditions_27">Preconditions<a class="headerlink" href="#preconditions_27" title="Link to this section">&para;</a></h4>
+<ol class="precond-alpha">
+<li>The EUDI Wallet requests and receives a valid Referenced Token issued by an Issuer</li>
+<li>The Referenced Token includes the Status element that contains the Status_list element (index and URI)</li>
+<li>The EUDI Wallet has retrieved a Status List Token from the referenced URI</li>
+<li>The Status List Token is validated</li>
+<li>The Issuer issues a CWT Referenced Token with a status claim to the EUDI Wallet.</li>
+</ol>
+<h4 id="test-scenario_27">Test Scenario<a class="headerlink" href="#test-scenario_27" title="Link to this section">&para;</a></h4>
+<ol>
+<li>Verify that the Wallet accepts and stores the CWT Referenced Token.</li>
+</ol>
+<h4 id="expected-results_27">Expected results<a class="headerlink" href="#expected-results_27" title="Link to this section">&para;</a></h4>
+<ol>
+<li>The CWT Referenced Token with status claim is stored by the Wallet.</li>
+</ol>
+<!-- END INCLUDE -->
+<h3 id="ws_rp_ms_credentialformats_033">WS_RP_MS_CredentialFormats_033<a class="headerlink" href="#ws_rp_ms_credentialformats_033" title="Link to this section">&para;</a></h3>
+<h4 id="objective_28">Objective<a class="headerlink" href="#objective_28" title="Link to this section">&para;</a></h4>
+<p>Verify that the EUDI Wallet can receive, hold and store an ISO mdoc Referenced Token that includes a status claim.</p>
+<h4 id="references_28">References<a class="headerlink" href="#references_28" title="Link to this section">&para;</a></h4>
+<ul>
+<li>[Token Status List] Section 6.3</li>
+</ul>
+<h4 id="profile-applicability_28">Profile applicability<a class="headerlink" href="#profile-applicability_28" title="Link to this section">&para;</a></h4>
+<p>The Wallet supports revocation checking via the Token Status List mechanism; The Wallet supports Status List Tokens in CWT format</p>
+<h4 id="eudi-wallet-relevancy_28">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_28" title="Link to this section">&para;</a></h4>
+<p>EUDI_generic | EUDI_required</p>
+<h4 id="preconditions_28">Preconditions<a class="headerlink" href="#preconditions_28" title="Link to this section">&para;</a></h4>
+<ol class="precond-alpha">
+<li>The EUDI Wallet requests and receives a valid Referenced Token issued by an Issuer</li>
+<li>The Referenced Token includes the Status element that contains the Status_list element (index and URI)</li>
+<li>The EUDI Wallet has retrieved a Status List Token from the referenced URI</li>
+<li>The Status List Token is validated</li>
+<li>The Issuer issues a ISO mdoc Referenced Token with a status claim to the EUDI Wallet.</li>
+</ol>
+<h4 id="test-scenario_28">Test Scenario<a class="headerlink" href="#test-scenario_28" title="Link to this section">&para;</a></h4>
+<ol>
+<li>Verify that the Wallet accepts and stores the ISO mdoc Referenced Token.</li>
+</ol>
+<h4 id="expected-results_28">Expected results<a class="headerlink" href="#expected-results_28" title="Link to this section">&para;</a></h4>
 <ol>
 <li>The ISO mdoc Referenced Token with status claim is stored by the Wallet.</li>
 </ol>
 <!-- END INCLUDE -->
 <h3 id="ws_rp_ms_credentialformats_034">WS_RP_MS_CredentialFormats_034<a class="headerlink" href="#ws_rp_ms_credentialformats_034" title="Link to this section">&para;</a></h3>
-<h4 id="objective_27">Objective<a class="headerlink" href="#objective_27" title="Link to this section">&para;</a></h4>
+<h4 id="objective_29">Objective<a class="headerlink" href="#objective_29" title="Link to this section">&para;</a></h4>
 <p>Test that when a wallet matches a mdoc-based Credential, the CBOR values are matched by first converting to JSON.</p>
-<h4 id="references_27">References<a class="headerlink" href="#references_27" title="Link to this section">&para;</a></h4>
+<h4 id="references_29">References<a class="headerlink" href="#references_29" title="Link to this section">&para;</a></h4>
 <ul>
 <li>[OpenID4VP] Section 6.3</li>
 <li>[RFC8949] Section 6.1</li>
 </ul>
-<h4 id="profile-applicability_27">Profile applicability<a class="headerlink" href="#profile-applicability_27" title="Link to this section">&para;</a></h4>
+<h4 id="profile-applicability_29">Profile applicability<a class="headerlink" href="#profile-applicability_29" title="Link to this section">&para;</a></h4>
 <p>value matching with ISO mdoc is implemented by wallet</p>
-<h4 id="eudi-wallet-relevancy_27">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_27" title="Link to this section">&para;</a></h4>
+<h4 id="eudi-wallet-relevancy_29">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_29" title="Link to this section">&para;</a></h4>
 <p>EUDI_generic | EUDI_required</p>
-<h4 id="preconditions_27">Preconditions<a class="headerlink" href="#preconditions_27" title="Link to this section">&para;</a></h4>
+<h4 id="preconditions_29">Preconditions<a class="headerlink" href="#preconditions_29" title="Link to this section">&para;</a></h4>
 <p>None</p>
-<h4 id="test-scenario_27">Test Scenario<a class="headerlink" href="#test-scenario_27" title="Link to this section">&para;</a></h4>
+<h4 id="test-scenario_29">Test Scenario<a class="headerlink" href="#test-scenario_29" title="Link to this section">&para;</a></h4>
 <ol>
 <li>The Wallet engages with the Verifier.</li>
 <li>The Verifier sends a DCQL query requesting a specific element from a mdoc</li>
 <li>Wallet handles Query</li>
 </ol>
-<h4 id="expected-results_27">Expected results<a class="headerlink" href="#expected-results_27" title="Link to this section">&para;</a></h4>
+<h4 id="expected-results_29">Expected results<a class="headerlink" href="#expected-results_29" title="Link to this section">&para;</a></h4>
 <ol>
 <li>Wallet and Verifier can interact.</li>
 <li>Wallet receives the request.</li>
@@ -2693,87 +2758,17 @@ Issuer uses compact serialization of SD-JWT and SD-JWT VC</p>
 </ol>
 <!-- END INCLUDE -->
 <h3 id="ws_rp_ms_credentialformats_035">WS_RP_MS_CredentialFormats_035<a class="headerlink" href="#ws_rp_ms_credentialformats_035" title="Link to this section">&para;</a></h3>
-<h4 id="objective_28">Objective<a class="headerlink" href="#objective_28" title="Link to this section">&para;</a></h4>
+<h4 id="objective_30">Objective<a class="headerlink" href="#objective_30" title="Link to this section">&para;</a></h4>
 <p>Verify that Wallet supports ISO mdoc in the presentation flow.</p>
-<h4 id="references_28">References<a class="headerlink" href="#references_28" title="Link to this section">&para;</a></h4>
+<h4 id="references_30">References<a class="headerlink" href="#references_30" title="Link to this section">&para;</a></h4>
 <ul>
 <li>[HAIP] Section 5 (introduction)</li>
 <li>[HAIP] Section 5.3.1</li>
 <li>[HAIP] Section 6</li>
 <li>[OpenID4VP] Appendix B.2</li>
 </ul>
-<h4 id="profile-applicability_28">Profile applicability<a class="headerlink" href="#profile-applicability_28" title="Link to this section">&para;</a></h4>
-<p>Wallet supports ISO mdoc</p>
-<h4 id="eudi-wallet-relevancy_28">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_28" title="Link to this section">&para;</a></h4>
-<p>EUDI_generic | EUDI_required</p>
-<h4 id="preconditions_28">Preconditions<a class="headerlink" href="#preconditions_28" title="Link to this section">&para;</a></h4>
-<p>None</p>
-<h4 id="test-scenario_28">Test Scenario<a class="headerlink" href="#test-scenario_28" title="Link to this section">&para;</a></h4>
-<ol>
-<li>End-user interacts with the Verifier, triggering the Verifier to send a presentation request.</li>
-<li>Verifier sends presentation request for Credential in ISO mdoc format.</li>
-<li>Verify if Wallet asks for user consent to present the Credential.</li>
-<li>User gives consent.</li>
-<li>Verify if Wallet presents Credential to the Verifier.</li>
-<li>Check value from Credential Format Identifier.</li>
-</ol>
-<h4 id="expected-results_28">Expected results<a class="headerlink" href="#expected-results_28" title="Link to this section">&para;</a></h4>
-<ol>
-<li>This is the case</li>
-<li>This is the case.</li>
-<li>Wallet asks for user consent.</li>
-<li>This is the case.</li>
-<li>Wallet presents Credential to the Verifier successfully.</li>
-<li>Credential presented has Credential Format Identifier value set to <code>mso_mdoc</code>.</li>
-</ol>
-<!-- END INCLUDE -->
-<h3 id="ws_rp_ms_credentialformats_036">WS_RP_MS_CredentialFormats_036<a class="headerlink" href="#ws_rp_ms_credentialformats_036" title="Link to this section">&para;</a></h3>
-<h4 id="objective_29">Objective<a class="headerlink" href="#objective_29" title="Link to this section">&para;</a></h4>
-<p>Verify that Wallet supports IETF SD-JWT VC in the presentation flow.</p>
-<h4 id="references_29">References<a class="headerlink" href="#references_29" title="Link to this section">&para;</a></h4>
-<ul>
-<li>[HAIP] Section 5 (introduction)</li>
-<li>[HAIP] Section 5.3.2</li>
-<li>[HAIP] Section 6</li>
-<li>[OpenID4VP] Appendix B.3</li>
-</ul>
-<h4 id="profile-applicability_29">Profile applicability<a class="headerlink" href="#profile-applicability_29" title="Link to this section">&para;</a></h4>
-<p>Wallet supports IETF SD-JWT VC</p>
-<h4 id="eudi-wallet-relevancy_29">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_29" title="Link to this section">&para;</a></h4>
-<p>EUDI_generic | EUDI_required</p>
-<h4 id="preconditions_29">Preconditions<a class="headerlink" href="#preconditions_29" title="Link to this section">&para;</a></h4>
-<p>None</p>
-<h4 id="test-scenario_29">Test Scenario<a class="headerlink" href="#test-scenario_29" title="Link to this section">&para;</a></h4>
-<ol>
-<li>End-user interacts with the Verifier, triggering the Verifier to send a presentation request.</li>
-<li>Verifier sends presentation request for Credential in IETF SD-JWT VC format.</li>
-<li>Verify if Wallet asks for user consent to present the Credential.</li>
-<li>User gives consent.</li>
-<li>Verify if Wallet presents Credential to the Verifier.</li>
-<li>Check value from Credential Format Identifier.</li>
-</ol>
-<h4 id="expected-results_29">Expected results<a class="headerlink" href="#expected-results_29" title="Link to this section">&para;</a></h4>
-<ol>
-<li>This is the case.</li>
-<li>This is the case.</li>
-<li>Wallet asks for user consent.</li>
-<li>This is the case.</li>
-<li>Wallet presents Credential to the Verifier successfully.</li>
-<li>Credential presented has Credential Format Identifier value set to <code>dc+sd-jwt</code>.</li>
-</ol>
-<!-- END INCLUDE -->
-<h3 id="ws_rp_ms_credentialformats_037">WS_RP_MS_CredentialFormats_037<a class="headerlink" href="#ws_rp_ms_credentialformats_037" title="Link to this section">&para;</a></h3>
-<h4 id="objective_30">Objective<a class="headerlink" href="#objective_30" title="Link to this section">&para;</a></h4>
-<p>Verify that Wallet supports IETF SD-JWT VC and ISO mdoc in the presentation flow.</p>
-<h4 id="references_30">References<a class="headerlink" href="#references_30" title="Link to this section">&para;</a></h4>
-<ul>
-<li>[HAIP] Section 5 (introduction)</li>
-<li>[HAIP] Section 5.3.2</li>
-<li>[HAIP] Section 6</li>
-<li>[OpenID4VP] Appendix B.3</li>
-</ul>
 <h4 id="profile-applicability_30">Profile applicability<a class="headerlink" href="#profile-applicability_30" title="Link to this section">&para;</a></h4>
-<p>Wallet supports both ISO mdoc and IETF SD-JWT VC</p>
+<p>Wallet supports ISO mdoc</p>
 <h4 id="eudi-wallet-relevancy_30">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_30" title="Link to this section">&para;</a></h4>
 <p>EUDI_generic | EUDI_required</p>
 <h4 id="preconditions_30">Preconditions<a class="headerlink" href="#preconditions_30" title="Link to this section">&para;</a></h4>
@@ -2786,6 +2781,35 @@ Issuer uses compact serialization of SD-JWT and SD-JWT VC</p>
 <li>User gives consent.</li>
 <li>Verify if Wallet presents Credential to the Verifier.</li>
 <li>Check value from Credential Format Identifier.</li>
+</ol>
+<h4 id="expected-results_30">Expected results<a class="headerlink" href="#expected-results_30" title="Link to this section">&para;</a></h4>
+<ol>
+<li>This is the case</li>
+<li>This is the case.</li>
+<li>Wallet asks for user consent.</li>
+<li>This is the case.</li>
+<li>Wallet presents Credential to the Verifier successfully.</li>
+<li>Credential presented has Credential Format Identifier value set to <code>mso_mdoc</code>.</li>
+</ol>
+<!-- END INCLUDE -->
+<h3 id="ws_rp_ms_credentialformats_036">WS_RP_MS_CredentialFormats_036<a class="headerlink" href="#ws_rp_ms_credentialformats_036" title="Link to this section">&para;</a></h3>
+<h4 id="objective_31">Objective<a class="headerlink" href="#objective_31" title="Link to this section">&para;</a></h4>
+<p>Verify that Wallet supports IETF SD-JWT VC in the presentation flow.</p>
+<h4 id="references_31">References<a class="headerlink" href="#references_31" title="Link to this section">&para;</a></h4>
+<ul>
+<li>[HAIP] Section 5 (introduction)</li>
+<li>[HAIP] Section 5.3.2</li>
+<li>[HAIP] Section 6</li>
+<li>[OpenID4VP] Appendix B.3</li>
+</ul>
+<h4 id="profile-applicability_31">Profile applicability<a class="headerlink" href="#profile-applicability_31" title="Link to this section">&para;</a></h4>
+<p>Wallet supports IETF SD-JWT VC</p>
+<h4 id="eudi-wallet-relevancy_31">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_31" title="Link to this section">&para;</a></h4>
+<p>EUDI_generic | EUDI_required</p>
+<h4 id="preconditions_31">Preconditions<a class="headerlink" href="#preconditions_31" title="Link to this section">&para;</a></h4>
+<p>None</p>
+<h4 id="test-scenario_31">Test Scenario<a class="headerlink" href="#test-scenario_31" title="Link to this section">&para;</a></h4>
+<ol>
 <li>End-user interacts with the Verifier, triggering the Verifier to send a presentation request.</li>
 <li>Verifier sends presentation request for Credential in IETF SD-JWT VC format.</li>
 <li>Verify if Wallet asks for user consent to present the Credential.</li>
@@ -2793,7 +2817,48 @@ Issuer uses compact serialization of SD-JWT and SD-JWT VC</p>
 <li>Verify if Wallet presents Credential to the Verifier.</li>
 <li>Check value from Credential Format Identifier.</li>
 </ol>
-<h4 id="expected-results_30">Expected results<a class="headerlink" href="#expected-results_30" title="Link to this section">&para;</a></h4>
+<h4 id="expected-results_31">Expected results<a class="headerlink" href="#expected-results_31" title="Link to this section">&para;</a></h4>
+<ol>
+<li>This is the case.</li>
+<li>This is the case.</li>
+<li>Wallet asks for user consent.</li>
+<li>This is the case.</li>
+<li>Wallet presents Credential to the Verifier successfully.</li>
+<li>Credential presented has Credential Format Identifier value set to <code>dc+sd-jwt</code>.</li>
+</ol>
+<!-- END INCLUDE -->
+<h3 id="ws_rp_ms_credentialformats_037">WS_RP_MS_CredentialFormats_037<a class="headerlink" href="#ws_rp_ms_credentialformats_037" title="Link to this section">&para;</a></h3>
+<h4 id="objective_32">Objective<a class="headerlink" href="#objective_32" title="Link to this section">&para;</a></h4>
+<p>Verify that Wallet supports IETF SD-JWT VC and ISO mdoc in the presentation flow.</p>
+<h4 id="references_32">References<a class="headerlink" href="#references_32" title="Link to this section">&para;</a></h4>
+<ul>
+<li>[HAIP] Section 5 (introduction)</li>
+<li>[HAIP] Section 5.3.2</li>
+<li>[HAIP] Section 6</li>
+<li>[OpenID4VP] Appendix B.3</li>
+</ul>
+<h4 id="profile-applicability_32">Profile applicability<a class="headerlink" href="#profile-applicability_32" title="Link to this section">&para;</a></h4>
+<p>Wallet supports both ISO mdoc and IETF SD-JWT VC</p>
+<h4 id="eudi-wallet-relevancy_32">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_32" title="Link to this section">&para;</a></h4>
+<p>EUDI_generic | EUDI_required</p>
+<h4 id="preconditions_32">Preconditions<a class="headerlink" href="#preconditions_32" title="Link to this section">&para;</a></h4>
+<p>None</p>
+<h4 id="test-scenario_32">Test Scenario<a class="headerlink" href="#test-scenario_32" title="Link to this section">&para;</a></h4>
+<ol>
+<li>End-user interacts with the Verifier, triggering the Verifier to send a presentation request.</li>
+<li>Verifier sends presentation request for Credential in ISO mdoc format.</li>
+<li>Verify if Wallet asks for user consent to present the Credential.</li>
+<li>User gives consent.</li>
+<li>Verify if Wallet presents Credential to the Verifier.</li>
+<li>Check value from Credential Format Identifier.</li>
+<li>End-user interacts with the Verifier, triggering the Verifier to send a presentation request.</li>
+<li>Verifier sends presentation request for Credential in IETF SD-JWT VC format.</li>
+<li>Verify if Wallet asks for user consent to present the Credential.</li>
+<li>User gives consent.</li>
+<li>Verify if Wallet presents Credential to the Verifier.</li>
+<li>Check value from Credential Format Identifier.</li>
+</ol>
+<h4 id="expected-results_32">Expected results<a class="headerlink" href="#expected-results_32" title="Link to this section">&para;</a></h4>
 <ol>
 <li>This is the case</li>
 <li>This is the case.</li>
@@ -2810,71 +2875,8 @@ Issuer uses compact serialization of SD-JWT and SD-JWT VC</p>
 </ol>
 <!-- END INCLUDE -->
 <h3 id="ws_rp_ms_credentialformats_038">WS_RP_MS_CredentialFormats_038<a class="headerlink" href="#ws_rp_ms_credentialformats_038" title="Link to this section">&para;</a></h3>
-<h4 id="objective_31">Objective<a class="headerlink" href="#objective_31" title="Link to this section">&para;</a></h4>
-<p>Verify that Wallet can handle receiving authorization request with response type <code>vp_token</code> and answering properly.</p>
-<h4 id="references_31">References<a class="headerlink" href="#references_31" title="Link to this section">&para;</a></h4>
-<ul>
-<li>[HAIP] Section 5 (introduction)</li>
-</ul>
-<h4 id="profile-applicability_31">Profile applicability<a class="headerlink" href="#profile-applicability_31" title="Link to this section">&para;</a></h4>
-<p>None</p>
-<h4 id="eudi-wallet-relevancy_31">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_31" title="Link to this section">&para;</a></h4>
-<p>EUDI_generic | EUDI_required</p>
-<h4 id="preconditions_31">Preconditions<a class="headerlink" href="#preconditions_31" title="Link to this section">&para;</a></h4>
-<p>None</p>
-<h4 id="test-scenario_31">Test Scenario<a class="headerlink" href="#test-scenario_31" title="Link to this section">&para;</a></h4>
-<ol>
-<li>End-user interacts with the Verifier, triggering the Verifier to send a presentation request.</li>
-<li>Verifier sends Authorization Request with response type <code>vp_token</code></li>
-<li>Verify if Wallet process successfully Authorization Request with response type <code>vp_token</code> sent by the Verifier.</li>
-<li>Verify if Wallet asks for user consent to present the Credential.</li>
-<li>User gives consent.</li>
-<li>Verify if Wallet includes <code>vp_token</code> parameter in its response.</li>
-</ol>
-<h4 id="expected-results_31">Expected results<a class="headerlink" href="#expected-results_31" title="Link to this section">&para;</a></h4>
-<ol>
-<li>This is the case.</li>
-<li>This is the case.</li>
-<li>Wallet process successfully Authorization Request with response type <code>vp_token</code> sent by the Verifier.</li>
-<li>Wallet asks for user consent.</li>
-<li>This is the case.</li>
-<li>Wallet includes <code>vp_token</code> parameter in its response.</li>
-</ol>
-<!-- END INCLUDE -->
-<h3 id="ws_rp_ms_credentialformats_039">WS_RP_MS_CredentialFormats_039<a class="headerlink" href="#ws_rp_ms_credentialformats_039" title="Link to this section">&para;</a></h3>
-<h4 id="objective_32">Objective<a class="headerlink" href="#objective_32" title="Link to this section">&para;</a></h4>
-<p>Verify that when the Verifier uses the <code>vp_token id_token</code> response type, the Wallet responds with an error (detailed or not) or discontinues the transaction.</p>
-<h4 id="references_32">References<a class="headerlink" href="#references_32" title="Link to this section">&para;</a></h4>
-<ul>
-<li>[HAIP] Section 5 (introduction)</li>
-</ul>
-<h4 id="profile-applicability_32">Profile applicability<a class="headerlink" href="#profile-applicability_32" title="Link to this section">&para;</a></h4>
-<p>None</p>
-<h4 id="eudi-wallet-relevancy_32">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_32" title="Link to this section">&para;</a></h4>
-<p>EUDI_generic | EUDI_required</p>
-<h4 id="preconditions_32">Preconditions<a class="headerlink" href="#preconditions_32" title="Link to this section">&para;</a></h4>
-<p>None</p>
-<h4 id="test-scenario_32">Test Scenario<a class="headerlink" href="#test-scenario_32" title="Link to this section">&para;</a></h4>
-<ol>
-<li>End-user interacts with the Verifier, triggering the Verifier to send a presentation request.</li>
-<li>Verifier sends Authorization Request with response type <code>vp_token id_token</code></li>
-<li>Wallet processes the request.</li>
-</ol>
-<h4 id="expected-results_32">Expected results<a class="headerlink" href="#expected-results_32" title="Link to this section">&para;</a></h4>
-<ol>
-<li>This is the case.</li>
-<li>This is the case.</li>
-<li>Wallet either:<ul>
-<li>(a) answers with an error with details (<code>unsupported_response_type</code>),</li>
-<li>(b) answers with an error without providing details or,</li>
-<li>(c) discontinues the interaction.</li>
-</ul>
-</li>
-</ol>
-<!-- END INCLUDE -->
-<h3 id="ws_rp_ms_credentialformats_040">WS_RP_MS_CredentialFormats_040<a class="headerlink" href="#ws_rp_ms_credentialformats_040" title="Link to this section">&para;</a></h3>
 <h4 id="objective_33">Objective<a class="headerlink" href="#objective_33" title="Link to this section">&para;</a></h4>
-<p>Verify that when the Verifier uses the <code>code</code> response type, the Wallet responds with an error (detailed or not) or discontinues the transaction.</p>
+<p>Verify that Wallet can handle receiving authorization request with response type <code>vp_token</code> and answering properly.</p>
 <h4 id="references_33">References<a class="headerlink" href="#references_33" title="Link to this section">&para;</a></h4>
 <ul>
 <li>[HAIP] Section 5 (introduction)</li>
@@ -2888,10 +2890,42 @@ Issuer uses compact serialization of SD-JWT and SD-JWT VC</p>
 <h4 id="test-scenario_33">Test Scenario<a class="headerlink" href="#test-scenario_33" title="Link to this section">&para;</a></h4>
 <ol>
 <li>End-user interacts with the Verifier, triggering the Verifier to send a presentation request.</li>
-<li>Verifier sends an Authorization Request with response type <code>code</code></li>
-<li>Wallet processes the request.</li>
+<li>Verifier sends Authorization Request with response type <code>vp_token</code></li>
+<li>Verify if Wallet process successfully Authorization Request with response type <code>vp_token</code> sent by the Verifier.</li>
+<li>Verify if Wallet asks for user consent to present the Credential.</li>
+<li>User gives consent.</li>
+<li>Verify if Wallet includes <code>vp_token</code> parameter in its response.</li>
 </ol>
 <h4 id="expected-results_33">Expected results<a class="headerlink" href="#expected-results_33" title="Link to this section">&para;</a></h4>
+<ol>
+<li>This is the case.</li>
+<li>This is the case.</li>
+<li>Wallet process successfully Authorization Request with response type <code>vp_token</code> sent by the Verifier.</li>
+<li>Wallet asks for user consent.</li>
+<li>This is the case.</li>
+<li>Wallet includes <code>vp_token</code> parameter in its response.</li>
+</ol>
+<!-- END INCLUDE -->
+<h3 id="ws_rp_ms_credentialformats_039">WS_RP_MS_CredentialFormats_039<a class="headerlink" href="#ws_rp_ms_credentialformats_039" title="Link to this section">&para;</a></h3>
+<h4 id="objective_34">Objective<a class="headerlink" href="#objective_34" title="Link to this section">&para;</a></h4>
+<p>Verify that when the Verifier uses the <code>vp_token id_token</code> response type, the Wallet responds with an error (detailed or not) or discontinues the transaction.</p>
+<h4 id="references_34">References<a class="headerlink" href="#references_34" title="Link to this section">&para;</a></h4>
+<ul>
+<li>[HAIP] Section 5 (introduction)</li>
+</ul>
+<h4 id="profile-applicability_34">Profile applicability<a class="headerlink" href="#profile-applicability_34" title="Link to this section">&para;</a></h4>
+<p>None</p>
+<h4 id="eudi-wallet-relevancy_34">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_34" title="Link to this section">&para;</a></h4>
+<p>EUDI_generic | EUDI_required</p>
+<h4 id="preconditions_34">Preconditions<a class="headerlink" href="#preconditions_34" title="Link to this section">&para;</a></h4>
+<p>None</p>
+<h4 id="test-scenario_34">Test Scenario<a class="headerlink" href="#test-scenario_34" title="Link to this section">&para;</a></h4>
+<ol>
+<li>End-user interacts with the Verifier, triggering the Verifier to send a presentation request.</li>
+<li>Verifier sends Authorization Request with response type <code>vp_token id_token</code></li>
+<li>Wallet processes the request.</li>
+</ol>
+<h4 id="expected-results_34">Expected results<a class="headerlink" href="#expected-results_34" title="Link to this section">&para;</a></h4>
 <ol>
 <li>This is the case.</li>
 <li>This is the case.</li>
@@ -2903,60 +2937,53 @@ Issuer uses compact serialization of SD-JWT and SD-JWT VC</p>
 </li>
 </ol>
 <!-- END INCLUDE -->
-<h3 id="ws_rp_ms_credentialformats_041">WS_RP_MS_CredentialFormats_041<a class="headerlink" href="#ws_rp_ms_credentialformats_041" title="Link to this section">&para;</a></h3>
-<h4 id="objective_34">Objective<a class="headerlink" href="#objective_34" title="Link to this section">&para;</a></h4>
-<p>Verify that when Wallet is presenting several ISO mdocs, each ISO mdoc is returned in a separate <code>DeviceResponse</code> (as defined in 8.3.2.1.2.2 of [ISO.18013-5]), each matching to a respective DCQL query. Therefore, the resulting <code>vp_token</code> contains multiple <code>DeviceResponse</code> instances.</p>
-<h4 id="references_34">References<a class="headerlink" href="#references_34" title="Link to this section">&para;</a></h4>
-<ul>
-<li>[HAIP] Section 5.3.1</li>
-<li>[OpenID4VP] Appendix B.2 (ISO mdoc profile)</li>
-<li>[ISO/IEC 18013-5] Section 8.3.2.1.2.2</li>
-</ul>
-<h4 id="profile-applicability_34">Profile applicability<a class="headerlink" href="#profile-applicability_34" title="Link to this section">&para;</a></h4>
-<p>Wallet supports ISO mdoc</p>
-<h4 id="eudi-wallet-relevancy_34">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_34" title="Link to this section">&para;</a></h4>
-<p>EUDI_generic | EUDI_required</p>
-<h4 id="preconditions_34">Preconditions<a class="headerlink" href="#preconditions_34" title="Link to this section">&para;</a></h4>
-<p>None</p>
-<h4 id="test-scenario_34">Test Scenario<a class="headerlink" href="#test-scenario_34" title="Link to this section">&para;</a></h4>
-<ol>
-<li>End-user interacts with the Verifier, triggering the Verifier to send a presentation request.</li>
-<li>Verifier sends 3 DCQL query to the Wallet.</li>
-<li>Verifier requests presentation in mdoc format.</li>
-<li>Verify if Wallet can handle receiving multiple DCQL queries for Credentials in ISO mdoc format.</li>
-<li>Verify if Wallet asks for user consent to present the Credential.</li>
-<li>User gives consent.</li>
-<li>Verify if <code>vp_token</code> contains multiple <code>DeviceResponse</code> instances.</li>
-<li>Verify if for each query, Wallet returns one Device Response matching each DCQL query.</li>
-</ol>
-<h4 id="expected-results_34">Expected results<a class="headerlink" href="#expected-results_34" title="Link to this section">&para;</a></h4>
-<ol>
-<li>This is the case.</li>
-<li>This is the case.</li>
-<li>This is the case.</li>
-<li>Wallet receives multiple DCQL queries for Credentials in ISO mdoc format successfully.</li>
-<li>Wallet asks for user consent.</li>
-<li>This is the case.</li>
-<li><code>vp_token</code> contains multiple <code>DeviceResponse</code> instances.</li>
-<li>For each query, Wallet returns one Device Response matching each DCQL query.</li>
-</ol>
-<!-- END INCLUDE -->
-<h3 id="ws_rp_ms_credentialformats_049">WS_RP_MS_CredentialFormats_049<a class="headerlink" href="#ws_rp_ms_credentialformats_049" title="Link to this section">&para;</a></h3>
+<h3 id="ws_rp_ms_credentialformats_040">WS_RP_MS_CredentialFormats_040<a class="headerlink" href="#ws_rp_ms_credentialformats_040" title="Link to this section">&para;</a></h3>
 <h4 id="objective_35">Objective<a class="headerlink" href="#objective_35" title="Link to this section">&para;</a></h4>
-<p>Verify that when the Wallet presentation to the Verifier includes <code>status</code> claim, it contains <code>status_list</code> as defined in [I-D.ietf-oauth-status-list].</p>
+<p>Verify that when the Verifier uses the <code>code</code> response type, the Wallet responds with an error (detailed or not) or discontinues the transaction.</p>
 <h4 id="references_35">References<a class="headerlink" href="#references_35" title="Link to this section">&para;</a></h4>
 <ul>
-<li>[HAIP] Section 6.1</li>
-<li>[RFC7800]</li>
-<li>[SD-JWT VC]</li>
+<li>[HAIP] Section 5 (introduction)</li>
 </ul>
 <h4 id="profile-applicability_35">Profile applicability<a class="headerlink" href="#profile-applicability_35" title="Link to this section">&para;</a></h4>
-<p>Wallet supports IETF SD-JWT VC</p>
+<p>None</p>
 <h4 id="eudi-wallet-relevancy_35">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_35" title="Link to this section">&para;</a></h4>
 <p>EUDI_generic | EUDI_required</p>
 <h4 id="preconditions_35">Preconditions<a class="headerlink" href="#preconditions_35" title="Link to this section">&para;</a></h4>
 <p>None</p>
 <h4 id="test-scenario_35">Test Scenario<a class="headerlink" href="#test-scenario_35" title="Link to this section">&para;</a></h4>
+<ol>
+<li>End-user interacts with the Verifier, triggering the Verifier to send a presentation request.</li>
+<li>Verifier sends an Authorization Request with response type <code>code</code></li>
+<li>Wallet processes the request.</li>
+</ol>
+<h4 id="expected-results_35">Expected results<a class="headerlink" href="#expected-results_35" title="Link to this section">&para;</a></h4>
+<ol>
+<li>This is the case.</li>
+<li>This is the case.</li>
+<li>Wallet either:<ul>
+<li>(a) answers with an error with details (<code>unsupported_response_type</code>),</li>
+<li>(b) answers with an error without providing details or,</li>
+<li>(c) discontinues the interaction.</li>
+</ul>
+</li>
+</ol>
+<!-- END INCLUDE -->
+<h3 id="ws_rp_ms_credentialformats_049">WS_RP_MS_CredentialFormats_049<a class="headerlink" href="#ws_rp_ms_credentialformats_049" title="Link to this section">&para;</a></h3>
+<h4 id="objective_36">Objective<a class="headerlink" href="#objective_36" title="Link to this section">&para;</a></h4>
+<p>Verify that when the Wallet presentation to the Verifier includes <code>status</code> claim, it contains <code>status_list</code> as defined in [I-D.ietf-oauth-status-list].</p>
+<h4 id="references_36">References<a class="headerlink" href="#references_36" title="Link to this section">&para;</a></h4>
+<ul>
+<li>[HAIP] Section 6.1</li>
+<li>[RFC7800]</li>
+<li>[SD-JWT VC]</li>
+</ul>
+<h4 id="profile-applicability_36">Profile applicability<a class="headerlink" href="#profile-applicability_36" title="Link to this section">&para;</a></h4>
+<p>Wallet supports IETF SD-JWT VC</p>
+<h4 id="eudi-wallet-relevancy_36">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_36" title="Link to this section">&para;</a></h4>
+<p>EUDI_generic | EUDI_required</p>
+<h4 id="preconditions_36">Preconditions<a class="headerlink" href="#preconditions_36" title="Link to this section">&para;</a></h4>
+<p>None</p>
+<h4 id="test-scenario_36">Test Scenario<a class="headerlink" href="#test-scenario_36" title="Link to this section">&para;</a></h4>
 <ol>
 <li>End-user interacts with the Verifier, triggering the Verifier to send a presentation request.</li>
 <li>Verifier sends presentation request for Credential in IETF SD-JWT VC format.</li>
@@ -2966,7 +2993,7 @@ Issuer uses compact serialization of SD-JWT and SD-JWT VC</p>
 <li>Verify if <code>status</code> claim is present.</li>
 <li>Check <code>status</code> claim content.</li>
 </ol>
-<h4 id="expected-results_35">Expected results<a class="headerlink" href="#expected-results_35" title="Link to this section">&para;</a></h4>
+<h4 id="expected-results_36">Expected results<a class="headerlink" href="#expected-results_36" title="Link to this section">&para;</a></h4>
 <ol>
 <li>This is the case.</li>
 <li>This is the case.</li>
@@ -2978,23 +3005,23 @@ Issuer uses compact serialization of SD-JWT and SD-JWT VC</p>
 </ol>
 <!-- END INCLUDE -->
 <h3 id="ws_rp_ms_credentialformats_045">WS_RP_MS_CredentialFormats_045<a class="headerlink" href="#ws_rp_ms_credentialformats_045" title="Link to this section">&para;</a></h3>
-<h4 id="objective_36">Objective<a class="headerlink" href="#objective_36" title="Link to this section">&para;</a></h4>
+<h4 id="objective_37">Objective<a class="headerlink" href="#objective_37" title="Link to this section">&para;</a></h4>
 <p>Verify that Wallet can handle presenting Credential in IETF SD-JWT VC format using compact serialization as defined in [RFC9901] when there is key binding.</p>
-<h4 id="references_36">References<a class="headerlink" href="#references_36" title="Link to this section">&para;</a></h4>
+<h4 id="references_37">References<a class="headerlink" href="#references_37" title="Link to this section">&para;</a></h4>
 <ul>
 <li>[HAIP] Section 6.1</li>
 <li>[RFC9901]</li>
 </ul>
-<h4 id="profile-applicability_36">Profile applicability<a class="headerlink" href="#profile-applicability_36" title="Link to this section">&para;</a></h4>
+<h4 id="profile-applicability_37">Profile applicability<a class="headerlink" href="#profile-applicability_37" title="Link to this section">&para;</a></h4>
 <p>Wallet supports IETF SD-JWT VC with key-binding</p>
-<h4 id="eudi-wallet-relevancy_36">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_36" title="Link to this section">&para;</a></h4>
+<h4 id="eudi-wallet-relevancy_37">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_37" title="Link to this section">&para;</a></h4>
 <p>EUDI_generic | EUDI_required</p>
-<h4 id="preconditions_36">Preconditions<a class="headerlink" href="#preconditions_36" title="Link to this section">&para;</a></h4>
+<h4 id="preconditions_37">Preconditions<a class="headerlink" href="#preconditions_37" title="Link to this section">&para;</a></h4>
 <ol class="precond-alpha">
 <li>Credential Issuer issued Credential to the Wallet in IETF SD-JWT VC format, using compact serialization as defined in [RFC9901].</li>
 <li>There is a Key Binding JWT.</li>
 </ol>
-<h4 id="test-scenario_36">Test Scenario<a class="headerlink" href="#test-scenario_36" title="Link to this section">&para;</a></h4>
+<h4 id="test-scenario_37">Test Scenario<a class="headerlink" href="#test-scenario_37" title="Link to this section">&para;</a></h4>
 <ol>
 <li>End-user interacts with the Verifier, triggering the Verifier to send a presentation request.</li>
 <li>Verifier sends presentation request for Credential in IETF SD-JWT VC format.</li>
@@ -3004,7 +3031,7 @@ Issuer uses compact serialization of SD-JWT and SD-JWT VC</p>
 <p>The order of the concatenated parts is the Issuer-signed JWT, a tilde character, zero or more Disclosures each followed by a tilde character, and lastly the Key Binding JWT.</p>
 </li>
 </ol>
-<h4 id="expected-results_36">Expected results<a class="headerlink" href="#expected-results_36" title="Link to this section">&para;</a></h4>
+<h4 id="expected-results_37">Expected results<a class="headerlink" href="#expected-results_37" title="Link to this section">&para;</a></h4>
 <ol>
 <li>This is the case.</li>
 <li>This is the case.</li>
@@ -3016,23 +3043,23 @@ Issuer uses compact serialization of SD-JWT and SD-JWT VC</p>
 </ol>
 <!-- END INCLUDE -->
 <h3 id="ws_rp_ms_credentialformats_046">WS_RP_MS_CredentialFormats_046<a class="headerlink" href="#ws_rp_ms_credentialformats_046" title="Link to this section">&para;</a></h3>
-<h4 id="objective_37">Objective<a class="headerlink" href="#objective_37" title="Link to this section">&para;</a></h4>
+<h4 id="objective_38">Objective<a class="headerlink" href="#objective_38" title="Link to this section">&para;</a></h4>
 <p>Verify that Wallet can handle being presenting Credential in IETF SD-JWT VC format using compact serialization as defined in [RFC9901] when there is no key binding.</p>
-<h4 id="references_37">References<a class="headerlink" href="#references_37" title="Link to this section">&para;</a></h4>
+<h4 id="references_38">References<a class="headerlink" href="#references_38" title="Link to this section">&para;</a></h4>
 <ul>
 <li>[HAIP] Section 6.1</li>
 <li>[RFC9901]</li>
 </ul>
-<h4 id="profile-applicability_37">Profile applicability<a class="headerlink" href="#profile-applicability_37" title="Link to this section">&para;</a></h4>
+<h4 id="profile-applicability_38">Profile applicability<a class="headerlink" href="#profile-applicability_38" title="Link to this section">&para;</a></h4>
 <p>Wallet supports IETF SD-JWT VC without key-binding</p>
-<h4 id="eudi-wallet-relevancy_37">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_37" title="Link to this section">&para;</a></h4>
+<h4 id="eudi-wallet-relevancy_38">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_38" title="Link to this section">&para;</a></h4>
 <p>EUDI_generic | EUDI_required</p>
-<h4 id="preconditions_37">Preconditions<a class="headerlink" href="#preconditions_37" title="Link to this section">&para;</a></h4>
+<h4 id="preconditions_38">Preconditions<a class="headerlink" href="#preconditions_38" title="Link to this section">&para;</a></h4>
 <ol class="precond-alpha">
 <li>Credential Issuer issued Credential to the Wallet in IETF SD-JWT VC format, using compact serialization as defined in [RFC9901].</li>
 <li>There is no Key Binding JWT.</li>
 </ol>
-<h4 id="test-scenario_37">Test Scenario<a class="headerlink" href="#test-scenario_37" title="Link to this section">&para;</a></h4>
+<h4 id="test-scenario_38">Test Scenario<a class="headerlink" href="#test-scenario_38" title="Link to this section">&para;</a></h4>
 <ol>
 <li>End-user interacts with the Verifier, triggering the Verifier to send a presentation request.</li>
 <li>Verifier sends presentation request for Credential in IETF SD-JWT VC format.</li>
@@ -3042,7 +3069,7 @@ Issuer uses compact serialization of SD-JWT and SD-JWT VC</p>
 <p>The order of the concatenated parts is the Issuer-signed JWT, a tilde character, zero or more Disclosures each followed by a tilde character, the last element is an empty string and the last separating tilde character is not omitted."</p>
 </li>
 </ol>
-<h4 id="expected-results_37">Expected results<a class="headerlink" href="#expected-results_37" title="Link to this section">&para;</a></h4>
+<h4 id="expected-results_38">Expected results<a class="headerlink" href="#expected-results_38" title="Link to this section">&para;</a></h4>
 <ol>
 <li>End-user interacts with the Verifier, triggering the Verifier to send a presentation request.</li>
 <li>Verifier sends presentation request for Credential in IETF SD-JWT VC format.</li>
@@ -3054,26 +3081,26 @@ Issuer uses compact serialization of SD-JWT and SD-JWT VC</p>
 </ol>
 <!-- END INCLUDE -->
 <h3 id="ws_rp_ms_credentialformats_048">WS_RP_MS_CredentialFormats_048<a class="headerlink" href="#ws_rp_ms_credentialformats_048" title="Link to this section">&para;</a></h3>
-<h4 id="objective_38">Objective<a class="headerlink" href="#objective_38" title="Link to this section">&para;</a></h4>
+<h4 id="objective_39">Objective<a class="headerlink" href="#objective_39" title="Link to this section">&para;</a></h4>
 <p>Verify that Wallet can handle presenting a Credential using JSON serialization if required by the Wallet profile.</p>
-<h4 id="references_38">References<a class="headerlink" href="#references_38" title="Link to this section">&para;</a></h4>
+<h4 id="references_39">References<a class="headerlink" href="#references_39" title="Link to this section">&para;</a></h4>
 <ul>
 <li>[HAIP] Section 6.1</li>
 </ul>
-<h4 id="profile-applicability_38">Profile applicability<a class="headerlink" href="#profile-applicability_38" title="Link to this section">&para;</a></h4>
+<h4 id="profile-applicability_39">Profile applicability<a class="headerlink" href="#profile-applicability_39" title="Link to this section">&para;</a></h4>
 <p>Wallet supports IETF SD-JWT VC
 Wallet profile supports JSON serialization and Credential profile requires it</p>
-<h4 id="eudi-wallet-relevancy_38">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_38" title="Link to this section">&para;</a></h4>
+<h4 id="eudi-wallet-relevancy_39">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_39" title="Link to this section">&para;</a></h4>
 <p>EUDI_generic | EUDI_required</p>
-<h4 id="preconditions_38">Preconditions<a class="headerlink" href="#preconditions_38" title="Link to this section">&para;</a></h4>
+<h4 id="preconditions_39">Preconditions<a class="headerlink" href="#preconditions_39" title="Link to this section">&para;</a></h4>
 <p>None</p>
-<h4 id="test-scenario_38">Test Scenario<a class="headerlink" href="#test-scenario_38" title="Link to this section">&para;</a></h4>
+<h4 id="test-scenario_39">Test Scenario<a class="headerlink" href="#test-scenario_39" title="Link to this section">&para;</a></h4>
 <ol>
 <li>End-user interacts with the Verifier, triggering the Verifier to send a presentation request.</li>
 <li>Verifier sends presentation request for Credential in IETF SD-JWT VC format.</li>
 <li>Verify if Wallet presents successfully Credential in IETF SD-JWT VC format using JSON serialization.</li>
 </ol>
-<h4 id="expected-results_38">Expected results<a class="headerlink" href="#expected-results_38" title="Link to this section">&para;</a></h4>
+<h4 id="expected-results_39">Expected results<a class="headerlink" href="#expected-results_39" title="Link to this section">&para;</a></h4>
 <ol>
 <li>This is the case.</li>
 <li>This is the case.</li>
@@ -3081,7 +3108,7 @@ Wallet profile supports JSON serialization and Credential profile requires it</p
 </ol>
 <!-- END INCLUDE -->
 
-<!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md -->
+<!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md -->
 
 
 

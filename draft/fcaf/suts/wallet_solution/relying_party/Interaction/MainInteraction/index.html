@@ -3601,56 +3601,28 @@ Presentation via Redirects</p>
 <li>Wallet does NOT return EITHER credential, sends a privacy keeping requirement not met response</li>
 </ol>
 <!-- END INCLUDE -->
-<h3 id="ws_rp_ia_maininteraction_035">WS_RP_IA_MainInteraction_035<a class="headerlink" href="#ws_rp_ia_maininteraction_035" title="Link to this section">&para;</a></h3>
+<h3 id="ws_rp_ia_maininteraction_060">WS_RP_IA_MainInteraction_060<a class="headerlink" href="#ws_rp_ia_maininteraction_060" title="Link to this section">&para;</a></h3>
 <h4 id="objective_57">Objective<a class="headerlink" href="#objective_57" title="Link to this section">&para;</a></h4>
-<p>Test that the wallet returns the VP token in the Authorization response if the response type value is vp_token.</p>
+<p>Test the Wallet redirects the user agent to the redirect_uri if this parameter is included in the initial Authorization Request.</p>
 <h4 id="references_57">References<a class="headerlink" href="#references_57" title="Link to this section">&para;</a></h4>
 <ul>
 <li>[OpenID4VP] Section 8</li>
 </ul>
 <h4 id="profile-applicability_57">Profile applicability<a class="headerlink" href="#profile-applicability_57" title="Link to this section">&para;</a></h4>
-<p>None</p>
-<h4 id="eudi-wallet-relevancy_57">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_57" title="Link to this section">&para;</a></h4>
-<p>EUDI_generic | EUDI_required</p>
-<h4 id="preconditions_57">Preconditions<a class="headerlink" href="#preconditions_57" title="Link to this section">&para;</a></h4>
-<ol class="precond-alpha">
-<li>The wallet contains a valid, matching credential requested by the Verifier.</li>
-</ol>
-<h4 id="test-scenario_57">Test Scenario<a class="headerlink" href="#test-scenario_57" title="Link to this section">&para;</a></h4>
-<ol>
-<li>The Wallet engages with the Verifier.</li>
-<li>The Verifier sends an Authorization Request with the response_type value set to vp_token and a valid dcql_query requesting the wallet's stored credential.</li>
-<li>The Wallet processes the request and the user Authorizes the presentation.</li>
-</ol>
-<h4 id="expected-results_57">Expected results<a class="headerlink" href="#expected-results_57" title="Link to this section">&para;</a></h4>
-<ol>
-<li>Wallet and Verifier can interact.</li>
-<li>The Wallet prompts the user to release the requested credential.</li>
-<li>The Verifier receives an Authorization Response containing a valid vp_token parameter holding the cryptographically signed credential data.</li>
-</ol>
-<!-- END INCLUDE -->
-<h3 id="ws_rp_ia_maininteraction_060">WS_RP_IA_MainInteraction_060<a class="headerlink" href="#ws_rp_ia_maininteraction_060" title="Link to this section">&para;</a></h3>
-<h4 id="objective_58">Objective<a class="headerlink" href="#objective_58" title="Link to this section">&para;</a></h4>
-<p>Test the Wallet redirects the user agent to the redirect_uri if this parameter is included in the initial Authorization Request.</p>
-<h4 id="references_58">References<a class="headerlink" href="#references_58" title="Link to this section">&para;</a></h4>
-<ul>
-<li>[OpenID4VP] Section 8</li>
-</ul>
-<h4 id="profile-applicability_58">Profile applicability<a class="headerlink" href="#profile-applicability_58" title="Link to this section">&para;</a></h4>
 <p>Same device
 response_mode=direct_post</p>
-<h4 id="eudi-wallet-relevancy_58">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_58" title="Link to this section">&para;</a></h4>
+<h4 id="eudi-wallet-relevancy_57">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_57" title="Link to this section">&para;</a></h4>
 <p>EUDI_generic | EUDI_forbidden</p>
-<h4 id="preconditions_58">Preconditions<a class="headerlink" href="#preconditions_58" title="Link to this section">&para;</a></h4>
+<h4 id="preconditions_57">Preconditions<a class="headerlink" href="#preconditions_57" title="Link to this section">&para;</a></h4>
 <p>None</p>
-<h4 id="test-scenario_58">Test Scenario<a class="headerlink" href="#test-scenario_58" title="Link to this section">&para;</a></h4>
+<h4 id="test-scenario_57">Test Scenario<a class="headerlink" href="#test-scenario_57" title="Link to this section">&para;</a></h4>
 <ol>
 <li>The wallet engages with the verifier.</li>
 <li>The verifier sends an Authorization request, with response_type=vp_token, and parameter redirect_uri.</li>
 <li>The wallet processes the request.</li>
 <li>The wallet constructs the URL.</li>
 </ol>
-<h4 id="expected-results_58">Expected results<a class="headerlink" href="#expected-results_58" title="Link to this section">&para;</a></h4>
+<h4 id="expected-results_57">Expected results<a class="headerlink" href="#expected-results_57" title="Link to this section">&para;</a></h4>
 <ol>
 <li>Wallet-verifier interaction is successfully initiated.</li>
 <li>Wallet receives request.</li>
@@ -3659,20 +3631,20 @@ response_mode=direct_post</p>
 </ol>
 <!-- END INCLUDE -->
 <h3 id="ws_rp_ia_maininteraction_065">WS_RP_IA_MainInteraction_065<a class="headerlink" href="#ws_rp_ia_maininteraction_065" title="Link to this section">&para;</a></h3>
-<h4 id="objective_59">Objective<a class="headerlink" href="#objective_59" title="Link to this section">&para;</a></h4>
+<h4 id="objective_58">Objective<a class="headerlink" href="#objective_58" title="Link to this section">&para;</a></h4>
 <p>Verify that Wallet supports receiving a Credential Query from the Verifier in DCQL language, including the object <code>trusted_authorities</code> (aki)-based as defined in section 6.1.1.1 of [OIDF.OID4VP].</p>
-<h4 id="references_59">References<a class="headerlink" href="#references_59" title="Link to this section">&para;</a></h4>
+<h4 id="references_58">References<a class="headerlink" href="#references_58" title="Link to this section">&para;</a></h4>
 <ul>
 <li>[HAIP] Section 5</li>
 <li>[OpenID4VP] Section 6.1.1.1</li>
 </ul>
-<h4 id="profile-applicability_59">Profile applicability<a class="headerlink" href="#profile-applicability_59" title="Link to this section">&para;</a></h4>
+<h4 id="profile-applicability_58">Profile applicability<a class="headerlink" href="#profile-applicability_58" title="Link to this section">&para;</a></h4>
 <p>None</p>
-<h4 id="eudi-wallet-relevancy_59">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_59" title="Link to this section">&para;</a></h4>
+<h4 id="eudi-wallet-relevancy_58">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_58" title="Link to this section">&para;</a></h4>
 <p>EUDI_generic | EUDI_required</p>
-<h4 id="preconditions_59">Preconditions<a class="headerlink" href="#preconditions_59" title="Link to this section">&para;</a></h4>
+<h4 id="preconditions_58">Preconditions<a class="headerlink" href="#preconditions_58" title="Link to this section">&para;</a></h4>
 <p>None</p>
-<h4 id="test-scenario_59">Test Scenario<a class="headerlink" href="#test-scenario_59" title="Link to this section">&para;</a></h4>
+<h4 id="test-scenario_58">Test Scenario<a class="headerlink" href="#test-scenario_58" title="Link to this section">&para;</a></h4>
 <ol>
 <li>The wallet engages with the verifier.</li>
 <li>The verifier sends an Authorization Request containing a DCQL credential query that specifies an Authority Key Identifier (AKI) inside the trusted_authorities object.</li>
@@ -3681,7 +3653,7 @@ response_mode=direct_post</p>
 <li>The user provides consent.</li>
 <li>The wallet transmits the Authorization Response back to the verifier.</li>
 </ol>
-<h4 id="expected-results_59">Expected results<a class="headerlink" href="#expected-results_59" title="Link to this section">&para;</a></h4>
+<h4 id="expected-results_58">Expected results<a class="headerlink" href="#expected-results_58" title="Link to this section">&para;</a></h4>
 <ol>
 <li>Wallet-verifier interaction is successfully initiated.</li>
 <li>Wallet receives the request.</li>
@@ -3692,7 +3664,7 @@ response_mode=direct_post</p>
 </ol>
 <!-- END INCLUDE -->
 
-<!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md -->
+<!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md -->
 
 
 
