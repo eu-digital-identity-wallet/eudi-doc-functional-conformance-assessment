@@ -53,4 +53,5 @@ The syntax follows that used for the EUDI Wallet Architecture and Reference Fram
 | [RFC9126] | - | [RFC 9126](https://datatracker.ietf.org/doc/html/rfc9126): OAuth 2.0 Pushed Authorization Requests. |
 | [RFC9700] | - | [RFC 9700](https://datatracker.ietf.org/doc/html/rfc9700): Best Current Practice for OAuth 2.0 Security. |
 | [RFC9901] | - | [RFC 9901](https://datatracker.ietf.org/doc/html/rfc9901): Selective Disclosure for JSON Web Tokens (SD-JWT). |
+| [W3C.SRI] | Recommendation, 23 June 2016 | [Subresource Integrity](https://www.w3.org/TR/2016/REC-SRI-20160623/), W3C. |
 | [PID rulebook] | - | [PID rulebook](https://github.com/eu-digital-identity-wallet/eudi-doc-attestation-rulebooks-catalog/blob/main/rulebooks/pid/pid-rulebook.md). |
