@@ -1,0 +1,21 @@
+name: Publish release docs
+
+# Thin caller. A release created on a tag of this branch publishes that
+# version: the site under its version number and the PDF as an asset of the
+# release. The build lives on the `site` branch in .github/workflows/pages.yml,
+# which takes the tag of the release as the content to publish.
+#
+# A release event runs the workflows of the tagged commit, so this file has to
+# be on the branch the tag is cut from.
+
+on:
+  release:
+    types: [created]
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    if: github.repository == 'eu-digital-identity-wallet/eudi-doc-functional-conformance-assessment'
+    uses: eu-digital-identity-wallet/eudi-doc-functional-conformance-assessment/.github/workflows/pages.yml@site
