@@ -1694,8 +1694,8 @@ Content progresses through defined maturity stages:</p>
 <ul>
 <li><strong><a href="https://github.com/eu-digital-identity-wallet/eudi-doc-functional-conformance-assessment/blob/site/CHANGELOG.md">Framework &amp; site changelog</a></strong> - build, MkDocs configuration, styling, templates and other scaffolding (version-based).</li>
 <li><strong><a href="fcaf/CHANGELOG/">FCAF content changelog</a></strong> - changes to the test-case content itself. It is kept
-  <strong>per maturity stage</strong>, so this link follows whichever version you are viewing. Today only
-  <code>submitted</code> carries one; <code>reviewed</code>, <code>rc</code> and <code>main</code> get theirs as content is promoted.</li>
+  <strong>per maturity stage</strong>, so this link follows whichever version you are viewing. <code>submitted</code>
+  and <code>reviewed</code> carry one; <code>rc</code> and <code>main</code> get theirs as content is promoted.</li>
 </ul>
 <p>Versioning reflects both <strong>coverage (vX.Y.Z)</strong> and <strong>maturity (beta, release candidate, released baseline)</strong>:</p>
 <ul>
@@ -1704,23 +1704,25 @@ Content progresses through defined maturity stages:</p>
 </li>
 <li>
 <p><strong>vX.Y.Z-beta.n</strong> - Reviewed content  </p>
-</li>
+<ul>
 <li>technically correct and implementable in isolation  </li>
-<li>
-<p>may not yet be fully consistent or consolidated across all layers  </p>
+<li>may not yet be fully consistent or consolidated across all layers  </li>
+</ul>
 </li>
 <li>
 <p><strong>vX.Y.Z-rc.n</strong> - Release candidate  </p>
-</li>
+<ul>
 <li>consolidated across applicable specifications, profiles, and regulatory layers  </li>
-<li>
-<p>suitable for implementation, validation, and pilot use  </p>
+<li>suitable for implementation, validation, and pilot use  </li>
+</ul>
 </li>
 <li>
 <p><strong>vX.Y.Z</strong> - Released baseline  </p>
-</li>
+<ul>
 <li>stable and sufficiently validated for its defined scope  </li>
 <li>suitable for implementation and conformance assessment  </li>
+</ul>
+</li>
 </ul>
 <p>The <strong>v0.X.Y series represents iterative development</strong>, where coverage is expanded incrementally across functional areas.</p>
 <p>Individual releases in this phase may contain <strong>implementation-ready subsets of functionality</strong>, but do not yet represent the full scope of the framework.</p>
