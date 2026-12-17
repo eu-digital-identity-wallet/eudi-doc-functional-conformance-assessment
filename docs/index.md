@@ -11,9 +11,9 @@ to support wallet certification and improve interoperability across Member State
 > Content is published early to enable **feedback, structured review, and iterative refinement**.
 > Content progresses through defined maturity stages:
 >
-> - **Submitted** - latest working draft; not yet suitable for implementation; may contain errors. Selected content, such as the baseline test cases, may be used for pilot testing and feedback.
-> - **Reviewed (beta)** - technically correct and implementable in isolation  
-> - **Release candidate (RC)** - consolidated and suitable for validation and pilot use  
+> - **Submitted** - latest working draft; not yet suitable for implementation; may contain errors.
+> - **Reviewed (beta)** - technically correct against the applicable specifications, profiles and Implementing Regulations, internally consistent and implementable as black-box tests; coverage is partial and the content is not yet validated through implementation. Selected content, such as the baseline test cases, may be used for pilot testing and feedback.  
+> - **Release candidate (RC)** - complete for its declared scope and suitable for validation and pilot use  
 > - **Released baseline** - stable for its defined scope and suitable for regulatory use in certification  
 >
 > Individual releases may provide implementation-ready subsets of functionality, but may not yet cover the full scope of the framework.
@@ -52,11 +52,12 @@ Versioning reflects both **coverage (vX.Y.Z)** and **maturity (beta, release can
 - **v0.0.x** - Bootstrap phase (structure, orientation, initial content)  
 
 - **vX.Y.Z-beta.n** - Reviewed content  
-    - technically correct and implementable in isolation  
-    - may not yet be fully consistent or consolidated across all layers  
+    - technically correct against the applicable specifications, profiles and Implementing Regulations  
+    - internally consistent and implementable as black-box tests  
+    - coverage is partial, and the content is not yet validated through implementation  
 
 - **vX.Y.Z-rc.n** - Release candidate  
-    - consolidated across applicable specifications, profiles, and regulatory layers  
+    - complete for its declared scope, with a coverage report and a gap analysis  
     - suitable for implementation, validation, and pilot use  
 
 - **vX.Y.Z** - Released baseline  

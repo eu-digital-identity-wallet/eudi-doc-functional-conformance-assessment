@@ -47,11 +47,11 @@ The relationship between maturity stages and versions is as follows:
 
 - **Reviewed → Beta (`vX.Y.Z-beta.n`)**
   - reviewed content
-  - technically sound and implementable in isolation
-  - not yet fully consolidated across all applicable specifications and regulatory layers
+  - technically correct against the applicable specifications, profiles and Implementing Regulations, internally consistent and implementable as black-box tests
+  - partial coverage, not yet validated through implementation
 
 - **Release candidate → RC (`vX.Y.Z-rc.n`)**
-  - consolidated across standards, profiles, and Implementing Acts
+  - complete for its declared scope, with a coverage report and a gap analysis
   - first usable baseline for implementation
   - subject to stakeholder validation and governance feedback (e.g., EDICG)
 
