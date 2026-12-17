@@ -96,23 +96,23 @@ Within the test cases, the Technology section lists the technologies that apply 
 Unlike the Implementation Conformance Statement, the Technology section can list technologies that are mandatory for the subject under test to support.
 Its goal is to let the tester search and select groups of test cases that belong to a certain technology.
 
-| Technology |
-| --- |
-| Credential in SD-JWT VC format |
-| Credential in mdoc format |
-| Credential in W3C VC format |
-| Credential with Key Binding |
-| Credential with revocation status information |
-| Credential with revocation status information in Token Status List Format |
-| Presentation using OpenID4VP |
-| Presentation via Redirects |
-| Presentation via the W3C Digital Credentials API or equivalent platform API |
-| Same-device flow |
-| Encrypted response ('direct_post.jwt') |
-| WRPRC |
-| Issuance via Redirects |
-| Wallet supports invocation through the custom URL scheme `eu-eaa-offer://` |
-| Credential Issuance using the Authorization Code Flow |
-| OpenID4VCI Credential Endpoint requests |
-| OpenID4VCI Credential Endpoint response handling |
-| OpenID4VCI Credential Endpoint error-response handling |
+| ID | Technology |
+| --- | --- |
+| T.1 | Credential in SD-JWT VC format |
+| T.2 | Credential in mdoc format |
+| T.3 | Credential in W3C VC format |
+| T.4 | Credential with Key Binding |
+| T.5 | Credential with revocation status information |
+| T.6 | Credential with revocation status information in Token Status List Format |
+| T.7 | Presentation using OpenID4VP |
+| T.8 | Presentation via Redirects |
+| T.9 | Presentation via the W3C Digital Credentials API or equivalent platform API |
+| T.10 | Same-device flow |
+| T.11 | Encrypted response ('direct_post.jwt') |
+| T.12 | WRPRC |
+| T.13 | Issuance via Redirects |
+| T.14 | Wallet supports invocation through the custom URL scheme `eu-eaa-offer://` |
+| T.15 | Credential Issuance using the Authorization Code Flow |
+| T.16 | OpenID4VCI Credential Endpoint requests |
+| T.17 | OpenID4VCI Credential Endpoint response handling |
+| T.18 | OpenID4VCI Credential Endpoint error-response handling |
