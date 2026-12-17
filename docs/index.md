@@ -12,7 +12,7 @@ to support wallet certification and improve interoperability across Member State
 > Content progresses through defined maturity stages:
 >
 > - **Submitted** - latest working draft; not yet suitable for implementation; may contain errors.
-> - **Reviewed (beta)** - technically correct against the applicable specifications, profiles and Implementing Regulations, internally consistent and implementable as black-box tests; coverage is partial and the content is not yet validated through implementation. Selected content, such as the baseline test cases, may be used for pilot testing and feedback.  
+> - **Reviewed (beta)** - technically correct against the applicable specifications, profiles and Implementing Regulations, internally consistent and implementable as black-box tests; coverage is partial and the content is not yet validated through implementation  
 > - **Release candidate (RC)** - complete for its declared scope and suitable for validation and pilot use  
 > - **Released baseline** - stable for its defined scope and suitable for regulatory use in certification  
 >
