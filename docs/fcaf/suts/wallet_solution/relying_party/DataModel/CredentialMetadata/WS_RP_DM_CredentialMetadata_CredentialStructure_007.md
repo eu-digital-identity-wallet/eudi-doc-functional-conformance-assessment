@@ -1,12 +1,16 @@
-# WS_RP_DM_CredentialMetadata_CredentialStructure007
+# WS_RP_DM_CredentialMetadata_CredentialStructure_007
 
 ## Objective
 
-Test when valid credential_sets is present, the Wallet can handle these and applies the constraints when processing the request.
+Test when valid `credential_sets` is present, the Wallet can handle these and applies the constraints when processing the request.
 
 ## References
 
-- [OpenID4VP] Section 6
+- [CIR 2024/2982 amended] Article 5(2)
+- [CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01
+- [ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01
+- [HAIP] section 5
+- [OpenID4VP] sections 6.2, 6.4.2
 
 ## Profile applicability
 
@@ -16,18 +20,20 @@ None
 
 EUDI_generic | EUDI_required
 
+## Technology
+
+Presentation using OpenID4VP
+
 ## Preconditions
 
-None
+1. Wallet is set to `default_configuration_1`
+2. Wallet holds 'default_credential_A' and 'default_credential_B'.
+3. Wallet and Verifier are engaged, and a presentation using OpenID4VP has been initiated.
 
 ## Test Scenario
 
-1. The Wallet engages with the Verifier.
-2. The Verifier sends an Authorization Request with a DCQL-query with a valid "credential_sets" property.
-3. The Wallet evaluates the request.
+1. The Verifier sends an Authorization Request whose DCQL query lists both 'default_credential_A' (`id` `cred_a`) and 'default_credential_B' (`id` `cred_b`) in `credentials`, with a `credential_sets` of `options` `[["cred_a"]]`.
 
 ## Expected results
 
-1. Wallet and Verifier can interact.
-2. Wallet receives the request.
-3. The wallet MUST have used the constraints defined by "credential_sets", to create its response.
+1. The Wallet responds with a presentation of 'default_credential_A' only, and does not include 'default_credential_B' as it is not referenced by the `credential_sets` option.
