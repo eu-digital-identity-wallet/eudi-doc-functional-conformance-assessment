@@ -20,10 +20,10 @@ Work concentrates on completing and reviewing test cases across the functional a
 
 ## Baseline test cases
 
-The **baseline test cases** and the Implementation Conformance Statement (ICS) references to **ISO/IEC TS 18013-6** are available at the **submitted** stage. They are a usable starting point, not the released baseline: they can already be used for pilot testing, for example by conformity assessment bodies, and feedback from such use is expected and welcome.
+The **baseline test cases** and the Implementation Conformance Statement (ICS) references to **ISO/IEC TS 18013-6** are part of the first **beta release**, v0.1.0-beta.1 (reviewed stage). They are a usable starting point, not the released baseline: they can already be used for pilot testing, for example by conformity assessment bodies, and feedback from such use is expected and welcome.
 
-A versioned **beta release** (reviewed stage) is planned once the public feedback on the baseline test cases has been processed. Further updates towards the release candidate are to be expected.
+Further beta releases follow as more test cases reach the beta quality level. The next larger beta release is planned for the **first quarter of 2027**.
 
 ## Towards the release candidate
 
-The goal is a **release candidate in the first quarter of 2027**, consolidated across the applicable specifications, profiles and regulatory layers. The **v1.0.0 release** that follows will represent the first full-scope baseline suitable for certification.
+A **release candidate** is published once the content is complete for its declared scope. The **v1.0.0 release** that follows will represent the first full-scope baseline suitable for certification.

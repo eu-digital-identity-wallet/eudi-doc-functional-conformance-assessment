@@ -86,9 +86,9 @@ Framework content and test cases are refined through a staged maturity model.
 
 Content is initially created or updated in the **submitted** stage, which represents ongoing work and the latest working draft. At this stage, content may contain inconsistencies or gaps and is not yet considered implementation-ready.
 
-Through structured review by designated reviewers, content progresses to the **reviewed** stage. At this point, it is technically correct, internally consistent, and implementable as a black-box test. Reviewed content represents reference-quality test cases, although it may not yet be fully consolidated across all applicable specifications, profiles, and regulatory layers.
+Through structured review by designated reviewers, content progresses to the **reviewed** stage. At this point, it is technically correct against the applicable specifications, profiles and Implementing Regulations, internally consistent, and implementable as a black-box test. Reviewed content represents reference-quality test cases, although it does not yet cover all requirements and is not yet validated through implementation.
 
-A selected subset of reviewed content may then be promoted to the **release candidate (RC)** stage. At this stage, content is sufficiently consolidated across applicable layers, including standards, profiles, and Implementing Acts, and forms the first usable baseline for implementation. Release candidates are used by stakeholders for implementation, testing, and evaluation, and may be iterated based on feedback.
+A selected subset of reviewed content may then be promoted to the **release candidate (RC)** stage. At this stage, content is complete for its declared scope, comes with a coverage report and a gap analysis, and forms the first usable baseline for implementation. Release candidates are used by stakeholders for implementation, testing, and evaluation, and may be iterated based on feedback.
 
 Finally, content is promoted to a **released baseline** once it is considered sufficiently stable and usable. This decision is based on implementation feedback, resolution of critical issues, and endorsement by relevant governance bodies (e.g. EDICG).
 
@@ -175,8 +175,8 @@ Reviewed content may be published as **beta versions**:
 Beta versions represent:
 
 - reviewed content,
-- technically sound and implementable in isolation,
-- not yet fully consolidated across all applicable specifications, profiles, and regulatory layers.
+- technically correct against the applicable specifications, profiles and Implementing Regulations, internally consistent and implementable as black-box tests,
+- partial coverage, not yet validated through implementation.
 
 Beta versions are typically created from the **reviewed branch** and provide early visibility for implementers and reviewers.
 
@@ -190,7 +190,7 @@ Release candidates are published as:
 
 Release candidates represent:
 
-- content consolidated across applicable layers (standards, profiles, Implementing Acts),
+- content complete for its declared scope, with a coverage report and a gap analysis,
 - the first usable baseline for implementation,
 - content prepared for stakeholder validation and governance feedback.
 
@@ -237,7 +237,7 @@ The **v1.0.0 release** will represent the first full-scope baseline that is:
 - validated to a sufficient degree, and
 - suitable as a certification-relevant baseline.
 
-The target is to progress towards a release candidate (RC) by mid-July, subject to stakeholder participation.
+The indicative timing is described in the [roadmap](docs/roadmap.md).
 
 ---
 
