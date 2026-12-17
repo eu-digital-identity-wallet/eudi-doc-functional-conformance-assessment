@@ -1653,8 +1653,16 @@
 <h2 id="test-specification-approach-for-isoiec-18013-5">Test specification approach for ISO/IEC 18013-5<a class="headerlink" href="#test-specification-approach-for-isoiec-18013-5" title="Link to this section">&para;</a></h2>
 <p>The test specification approach for ISO/IEC 18013-5 (mdoc) slightly deviates from that for other STS. Given the test method coverage for 18013-5 is standardized in 18013-6, the FCAF follows the 18013-6 approach. Effectively, a profile for ISO/IEC TS 18013-6:2025 for EUDI-wallets is defined.</p>
 <p>Below you will find a partially filled Implementation Conformity Statement (ICS) form template. Certain options have been pre-selected as they are applicable for any EUDI-wallet implementations. Remaining options are for the implementor to fill, matching their implementation choices.</p>
+<p>ISO/IEC TS 18013-6 does not cover the wallet-relying party registration certificate (WRPRC), and it covers the wallet-relying party access certificate (WRPAC) only as mdoc reader authentication certificate. The test cases selected through the ICS below therefore assume that the test apparatus acts as a Relying Party that meets the EUDI requirements:</p>
+<ol>
+<li>The Wallet trusts the CAs issuing the Relying Party's WRPAC and WRPRC (i.e. through the EUDI trust lists).</li>
+<li>Each element of <code>docRequests</code> in an mdoc request contains <code>readerAuth</code>, signed with the private key corresponding to the public key in a valid WRPAC of the Relying Party; its <code>x5chain</code> contains that WRPAC and its certificate path up to, but excluding, the trust anchor ([CIR 2024/2982 amended] Annex II; [ETSI TS 119 472-2] clause 5.3.2, ISO/IEC 18013-REQ-01 to -03).</li>
+<li>Every mdoc request contains a valid WRPRC of the Relying Party in CWT format as <code>euWrprc</code> in <code>requestInfo</code> ([CIR 2024/2982 amended] Annex II, ISO/IEC 18013-5-REQ-04 to -07; [ETSI TS 119 475]). The WRPRC's <code>sub</code> field or, where the Relying Party acts through an intermediary, its <code>intermediary.sub</code> field has the same value as the WRPAC's <code>organizationIdentifier</code>, and its <code>credentials</code> field covers the requested document types and data elements.</li>
+</ol>
+<p>Where a test case uses an invalid mdoc reader authentication certificate on purpose, only that certificate differs.</p>
 <h2 id="eudi-wallet-implementation-conformance-statement-template">EUDI-wallet Implementation Conformance Statement template<a class="headerlink" href="#eudi-wallet-implementation-conformance-statement-template" title="Link to this section">&para;</a></h2>
 <p>The ICS below is pre-filled with mandatory items for EUDI-wallets, aligned with Annex B of ISO/IEC TS 18013-6:2025. All items are 'EUDI_generic' and the underlying requirements for implementations are specified in ISO/IEC 18013-5.</p>
+<p>The ICS is imported from [ISO/IEC TS 18013-6], Annex B: the columns "#", "ICS" and "value" with the items 45 to 80 are taken from there, and the column "EUDI-wallet" is added by the FCAF. That column says how a statement is answered for an EUDI Wallet, with the labels of the section <a href="../../../../#eudi-wallet-relevancy">EUDI-wallet Relevancy</a> of the methodology. An answer or option that is struck through cannot be given: with <code>EUDI_required</code> the remaining answer is mandatory, and with <code>EUDI_forbidden</code> the struck-through answer or option is excluded for EUDI Wallets. A statement marked <code>EUDI_optional</code> or <code>EUDI_undefined</code> is answered according to the implementation.</p>
 <p>Test cases are specified in ISO/IEC TS 18013-6:2025. This test standards allows selection of applicable test cases using the statements below.</p>
 <p>Note that data model and use case test cases are excluded here, as they will be covered under tests related to "the mDL rulebook". Testing of other doctypes, like PID, are likewise covered elsewhere.</p>
 <p>Further note that IACA, linking and Document signer certificate test are applicable for the mDL issuing authority, or QEAA/PubEAA Provider in EUDI-wallet terminology. Reader authentication certificates tests are applicable for  Readers, or Relying Party (instances) and Providers of Wallet-Relying Party Access Certificates in EUDI-wallet terminology.</p>
@@ -1752,19 +1760,19 @@
 <td style="text-align: left;">58</td>
 <td style="text-align: left;">mdoc supports server retrieval using OIDC.</td>
 <td style="text-align: left;"><del>Yes</del>/No</td>
-<td style="text-align: left;">EUDI_prohibited; Server retrieval is explicitly prohibited in [CIR 2024/2979 amended].</td>
+<td style="text-align: left;">EUDI_forbidden; Server retrieval is explicitly prohibited in [CIR 2024/2979 amended].</td>
 </tr>
 <tr>
 <td style="text-align: left;">59</td>
 <td style="text-align: left;">mdoc supports server retrieval using WebAPI.</td>
 <td style="text-align: left;"><del>Yes</del>/No</td>
-<td style="text-align: left;">EUDI_prohibited; Server retrieval is explicitly prohibited in [CIR 2024/2979 amended].</td>
+<td style="text-align: left;">EUDI_forbidden; Server retrieval is explicitly prohibited in [CIR 2024/2979 amended].</td>
 </tr>
 <tr>
 <td style="text-align: left;">60</td>
 <td style="text-align: left;">mdoc supports transferring server retrieval information in the device engagement structure.</td>
 <td style="text-align: left;"><del>Yes</del>/No</td>
-<td style="text-align: left;">EUDI_prohibited; Server retrieval is explicitly prohibited in [CIR 2024/2979 amended].</td>
+<td style="text-align: left;">EUDI_forbidden; Server retrieval is explicitly prohibited in [CIR 2024/2979 amended].</td>
 </tr>
 <tr>
 <td style="text-align: left;">61</td>
@@ -1826,13 +1834,13 @@
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"><del>X25519</del></td>
-<td style="text-align: left;">EUDI_prohibited; algorithm not listed in [EUCC]</td>
+<td style="text-align: left;">EUDI_forbidden; algorithm not listed in [EUCC]</td>
 </tr>
 <tr>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"><del>X448</del></td>
-<td style="text-align: left;">EUDI_prohibited; algorithm not listed in [EUCC]</td>
+<td style="text-align: left;">EUDI_forbidden; algorithm not listed in [EUCC]</td>
 </tr>
 <tr>
 <td style="text-align: left;"></td>
@@ -1844,7 +1852,7 @@
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"><del>brainpoolP320r1</del></td>
-<td style="text-align: left;">EUDI_prohibited; algorithm not listed in [EUCC]</td>
+<td style="text-align: left;">EUDI_forbidden; algorithm not listed in [EUCC]</td>
 </tr>
 <tr>
 <td style="text-align: left;"></td>
@@ -1892,13 +1900,13 @@
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"><del>X25519</del></td>
-<td style="text-align: left;">EUDI_prohibited; algorithm not listed in [EUCC]</td>
+<td style="text-align: left;">EUDI_forbidden; algorithm not listed in [EUCC]</td>
 </tr>
 <tr>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"><del>X448</del></td>
-<td style="text-align: left;">EUDI_prohibited; algorithm not listed in [EUCC]</td>
+<td style="text-align: left;">EUDI_forbidden; algorithm not listed in [EUCC]</td>
 </tr>
 <tr>
 <td style="text-align: left;"></td>
@@ -1910,7 +1918,7 @@
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"><del>brainpoolP320r1</del></td>
-<td style="text-align: left;">EUDI_prohibited; algorithm not listed in [EUCC]</td>
+<td style="text-align: left;">EUDI_forbidden; algorithm not listed in [EUCC]</td>
 </tr>
 <tr>
 <td style="text-align: left;"></td>
@@ -1952,13 +1960,13 @@
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"><del>X25519</del></td>
-<td style="text-align: left;">EUDI_prohibited; algorithm not listed in [EUCC]</td>
+<td style="text-align: left;">EUDI_forbidden; algorithm not listed in [EUCC]</td>
 </tr>
 <tr>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"><del>X448</del></td>
-<td style="text-align: left;">EUDI_prohibited; algorithm not listed in [EUCC]</td>
+<td style="text-align: left;">EUDI_forbidden; algorithm not listed in [EUCC]</td>
 </tr>
 <tr>
 <td style="text-align: left;"></td>
@@ -1970,7 +1978,7 @@
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"><del>brainpoolP320r1</del></td>
-<td style="text-align: left;">EUDI_prohibited; algorithm not listed in [EUCC]</td>
+<td style="text-align: left;">EUDI_forbidden; algorithm not listed in [EUCC]</td>
 </tr>
 <tr>
 <td style="text-align: left;"></td>
@@ -1988,7 +1996,7 @@
 <td style="text-align: left;">71</td>
 <td style="text-align: left;">The mdoc supports mdoc ECDSA/<del>EdDSA</del> authentication.</td>
 <td style="text-align: left;">Yes/No</td>
-<td style="text-align: left;"></td>
+<td style="text-align: left;">EUDI_optional</td>
 </tr>
 <tr>
 <td style="text-align: left;">72</td>
@@ -2012,13 +2020,13 @@
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"><del>X25519</del></td>
-<td style="text-align: left;">EUDI_prohibited; algorithm not listed in [EUCC]</td>
+<td style="text-align: left;">EUDI_forbidden; algorithm not listed in [EUCC]</td>
 </tr>
 <tr>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"><del>X448</del></td>
-<td style="text-align: left;">EUDI_prohibited; algorithm not listed in [EUCC]</td>
+<td style="text-align: left;">EUDI_forbidden; algorithm not listed in [EUCC]</td>
 </tr>
 <tr>
 <td style="text-align: left;"></td>
@@ -2030,7 +2038,7 @@
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"><del>brainpoolP320r1</del></td>
-<td style="text-align: left;">EUDI_prohibited; algorithm not listed in [EUCC]</td>
+<td style="text-align: left;">EUDI_forbidden; algorithm not listed in [EUCC]</td>
 </tr>
 <tr>
 <td style="text-align: left;"></td>
@@ -2072,13 +2080,13 @@
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"><del>X25519</del></td>
-<td style="text-align: left;">EUDI_prohibited; algorithm not listed in [EUCC]</td>
+<td style="text-align: left;">EUDI_forbidden; algorithm not listed in [EUCC]</td>
 </tr>
 <tr>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"><del>X448</del></td>
-<td style="text-align: left;">EUDI_prohibited; algorithm not listed in [EUCC]</td>
+<td style="text-align: left;">EUDI_forbidden; algorithm not listed in [EUCC]</td>
 </tr>
 <tr>
 <td style="text-align: left;"></td>
@@ -2090,7 +2098,7 @@
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"><del>brainpoolP320r1</del></td>
-<td style="text-align: left;">EUDI_prohibited; algorithm not listed in [EUCC]</td>
+<td style="text-align: left;">EUDI_forbidden; algorithm not listed in [EUCC]</td>
 </tr>
 <tr>
 <td style="text-align: left;"></td>
@@ -2113,32 +2121,67 @@
 <tr>
 <td style="text-align: left;">76</td>
 <td style="text-align: left;">If yes, if mdoc reader authentication fails, are there any data elements that the mdoc will not release? If so, please list them all by namespace and identifier.</td>
-<td style="text-align: left;">Yes / No</td>
-<td style="text-align: left;"></td>
+<td style="text-align: left;">Yes / <del>No</del></td>
+<td style="text-align: left;">EUDI_required (note: the list is "any data element": a Wallet releases no data element when mdoc reader authentication fails, because it responds to successfully authenticated and validated requests; [CIR 2024/2982 amended] Article 3(1), 3(3) and 5(2))</td>
 </tr>
 <tr>
 <td style="text-align: left;">77</td>
 <td style="text-align: left;">If yes, mdoc supports retrieving OCSP information, if available, when verifying a mdoc reader authentication certificate.</td>
 <td style="text-align: left;">Yes / No</td>
-<td style="text-align: left;"></td>
+<td style="text-align: left;">EUDI_undefined</td>
 </tr>
 <tr>
 <td style="text-align: left;">78</td>
 <td style="text-align: left;">A test CRL for all IACA root certificate provided by applicant is available during testing.</td>
 <td style="text-align: left;">Yes / No</td>
-<td style="text-align: left;"></td>
+<td style="text-align: left;">EUDI_undefined</td>
 </tr>
 <tr>
 <td style="text-align: left;">79</td>
 <td style="text-align: left;">A test CRL for all Document Signer certificate provided by applicant is available during testing.</td>
 <td style="text-align: left;">Yes / No</td>
-<td style="text-align: left;"></td>
+<td style="text-align: left;">EUDI_undefined</td>
 </tr>
 <tr>
 <td style="text-align: left;">80</td>
 <td style="text-align: left;">If yes, mdoc supports retrieving CRL information when verifying a mdoc reader authentication certificate.</td>
 <td style="text-align: left;">Yes / No</td>
-<td style="text-align: left;"></td>
+<td style="text-align: left;">EUDI_undefined</td>
+</tr>
+</tbody>
+</table>
+<h2 id="test-specification-approach-for-isoiec-ts-18013-7">Test specification approach for ISO/IEC TS 18013-7<a class="headerlink" href="#test-specification-approach-for-isoiec-ts-18013-7" title="Link to this section">&para;</a></h2>
+<p>Similar to test coverage for ISO/IEC 18013-5, a test specification for ISO/IEC TS 18013-7 is being prepared by the responsible ISO working group. A next edition of ISO/IEC TS 18013-6 is planned to include coverage for ISO/IEC TS 18013-7 as well.</p>
+<p>Drafts for the next edition are available in the ISO working group, as documents N3011 up to N3016 in ISO/IEC JTC 1/SC 17/WG 10. Of particular interest is appendix 4 (document N3015), with test cases applicable to a mdoc presentation "over the internet".</p>
+<p>Only the test cases covering [ISO/IEC 18013-7] Annex C are part of the FCAF test suite. The assumptions on the Relying Party stated above for ISO/IEC 18013-5 apply to them as well: [CIR 2024/2982 amended] Annex II applies the same requirements on the mdoc request to the API-mediated mechanism (ISO/IEC 18013-7-API-01). The test cases for Annex A and Annex B are not part of the FCAF test suite; for Annex A, see the note in the table below.</p>
+<p>Like for testing ISO/IEC 18013-5, the tests covering ISO/IEC TS 18013-7 will use an ICS. This ICS effectively will state, with relevant EUDI-wallet requirements taken into account:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">#</th>
+<th style="text-align: left;">ICS</th>
+<th style="text-align: left;">value</th>
+<th style="text-align: left;">EUDI-wallet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">TBD</td>
+<td style="text-align: left;">mdoc supports remote presentation according to ISO/IEC TS 18013-7 annex A.</td>
+<td style="text-align: left;">Yes/no</td>
+<td style="text-align: left;">EUDI_undefined (note: neither [ISO/IEC 18013-7] nor the EUDI requirements define how the registration certificate of a Relying Party is used with Annex A; the access certificate of a Relying Party is assumed to be equal to the reader authentication certificate through the dependency on [ISO/IEC 18013-5], like in proximity presentations)</td>
+</tr>
+<tr>
+<td style="text-align: left;">TBD</td>
+<td style="text-align: left;">mdoc supports remote presentation according to ISO/IEC TS 18013-7 annex B.</td>
+<td style="text-align: left;">Yes/no</td>
+<td style="text-align: left;">EUDI_undefined (note: Annex B of [ISO/IEC 18013-7] is based on draft 18 of OpenID4VP, and not compatible with [OpenID4VP] as profiled by [HAIP] and [ETSI TS 119 472-2])</td>
+</tr>
+<tr>
+<td style="text-align: left;">TBD</td>
+<td style="text-align: left;">mdoc supports remote presentation according to ISO/IEC TS 18013-7 annex C.</td>
+<td style="text-align: left;">Yes/<del>no</del></td>
+<td style="text-align: left;">EUDI_required; the mediating API with the Annex C protocol is mandatory per [CIR 2024/2982 amended] Annex II (ETSI TS 119 472-2 as adapted: EAAP-API-GEN-01 and ISO/IEC 18013-SUPPORT-02).</td>
 </tr>
 </tbody>
 </table>
