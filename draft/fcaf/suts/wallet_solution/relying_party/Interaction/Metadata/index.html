@@ -1651,276 +1651,107 @@
 
 <h1 id="interaction-metadata">Interaction - Metadata<a class="headerlink" href="#interaction-metadata" title="Link to this section">&para;</a></h1>
 <!-- BEGIN INCLUDE ./[A-Z]*.md -->
-<h3 id="ws_rp_ia_metadata_008">WS_RP_IA_Metadata_008<a class="headerlink" href="#ws_rp_ia_metadata_008" title="Link to this section">&para;</a></h3>
+<h3 id="ws_rp_ia_metadata_012">WS_RP_IA_Metadata_012<a class="headerlink" href="#ws_rp_ia_metadata_012" title="Link to this section">&para;</a></h3>
 <h4 id="objective">Objective<a class="headerlink" href="#objective" title="Link to this section">&para;</a></h4>
-<p>Verify that when the Wallet receives an Authorization Request with response_mode = "direct_post.jwt" and a valid HTTPS response_uri, it sends the Authorization Response (vp_token) to the response_uri via an HTTP POST request using HTTPS</p>
+<p>Verify that when the Wallet receives a Request Object using Static Discovery metadata with the aud claim set to the SIOPv2 static identifier "https://self-issued.me/v2", it accepts and processes the request.</p>
 <h4 id="references">References<a class="headerlink" href="#references" title="Link to this section">&para;</a></h4>
 <ul>
-<li>[OpenID4VP] Sections 5.2, 8.2, 8.3</li>
+<li>[CIR 2024/2982 amended] Article 5(2)</li>
+<li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-COMMON-REQ-RO-22</li>
+<li>[ETSI TS 119 472-2] section 6.3.2.2 OIDFVP-HAIP-COMMON-REQ-RO-22</li>
+<li>[OpenID4VP] section 5.8, 13.1.1</li>
 </ul>
 <h4 id="profile-applicability">Profile applicability<a class="headerlink" href="#profile-applicability" title="Link to this section">&para;</a></h4>
 <p>None</p>
 <h4 id="eudi-wallet-relevancy">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy" title="Link to this section">&para;</a></h4>
 <p>EUDI_generic | EUDI_required</p>
+<h4 id="technology">Technology<a class="headerlink" href="#technology" title="Link to this section">&para;</a></h4>
+<p>Presentation using OpenID4VP
+Presentation via Redirects</p>
 <h4 id="preconditions">Preconditions<a class="headerlink" href="#preconditions" title="Link to this section">&para;</a></h4>
-<p>None</p>
+<ol class="precond-alpha">
+<li>Wallet is set to <code>default_configuration_1</code>.</li>
+<li>Wallet holds 'default_credential_A'.</li>
+<li>Wallet and Verifier are engaged, and a presentation using OpenID4VP has been initiated.</li>
+</ol>
 <h4 id="test-scenario">Test Scenario<a class="headerlink" href="#test-scenario" title="Link to this section">&para;</a></h4>
 <ol>
-<li>Engage wallet-verifier interaction (e.g. click link / scan QR code).</li>
-<li>The Wallet receives an Authorization Request with response_mode = 'direct_post.jwt' and a valid HTTPS response_uri.</li>
+<li>Verifier sends an Authorization Request without the <code>request_uri_method</code> parameter, so that Static Discovery metadata is used, and a Request Object with the <code>aud</code> claim set to "https://self-issued.me/v2" and a <code>dcql_query</code> requesting 'default_credential_A'.</li>
 </ol>
 <h4 id="expected-results">Expected results<a class="headerlink" href="#expected-results" title="Link to this section">&para;</a></h4>
 <ol>
-<li>Wallet-verifier interaction is successfully initiated.</li>
-<li>Wallet sends the vp_token Authorization Response to the response_uri via an HTTP POST request using HTTPS; response body is encoded as application/x-www-form-urlencoded.</li>
+<li>The Wallet accepts the Request Object and returns an Authorization Response with a <code>vp_token</code> that presents 'default_credential_A'.</li>
 </ol>
 <!-- END INCLUDE -->
-<h3 id="ws_rp_ia_metadata_009">WS_RP_IA_Metadata_009<a class="headerlink" href="#ws_rp_ia_metadata_009" title="Link to this section">&para;</a></h3>
+<h3 id="ws_rp_ia_metadata_013">WS_RP_IA_Metadata_013<a class="headerlink" href="#ws_rp_ia_metadata_013" title="Link to this section">&para;</a></h3>
 <h4 id="objective_1">Objective<a class="headerlink" href="#objective_1" title="Link to this section">&para;</a></h4>
-<p>Verify that when the Wallet receives an Authorization Request with response_mode = "direct_post.jwt", it sends the Authorization Response to the response_uri as an encrypted JWE over HTTPS.</p>
+<p>Verify that when the Wallet receives a Request Object using Static Discovery metadata with an aud claim whose value is NOT the SIOPv2 static identifier "https://self-issued.me/v2", it responds with an error (detailed or not) or discontinues the transaction.</p>
 <h4 id="references_1">References<a class="headerlink" href="#references_1" title="Link to this section">&para;</a></h4>
 <ul>
-<li>[OpenID4VP] Sections 5.2, 8.2, 8.3</li>
+<li>[CIR 2024/2982 amended] Article 3(3)</li>
+<li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-COMMON-REQ-RO-22</li>
+<li>[ETSI TS 119 472-2] section 6.3.2.2 OIDFVP-HAIP-COMMON-REQ-RO-22</li>
+<li>[OpenID4VP] section 5.8, 5.10.1, 8.5, 13.1.1</li>
+<li>[RFC9101] section 4</li>
+<li>[RFC7519] section 4.1.3</li>
 </ul>
 <h4 id="profile-applicability_1">Profile applicability<a class="headerlink" href="#profile-applicability_1" title="Link to this section">&para;</a></h4>
 <p>None</p>
 <h4 id="eudi-wallet-relevancy_1">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_1" title="Link to this section">&para;</a></h4>
 <p>EUDI_generic | EUDI_required</p>
+<h4 id="technology_1">Technology<a class="headerlink" href="#technology_1" title="Link to this section">&para;</a></h4>
+<p>Presentation using OpenID4VP
+Presentation via Redirects</p>
 <h4 id="preconditions_1">Preconditions<a class="headerlink" href="#preconditions_1" title="Link to this section">&para;</a></h4>
-<p>None</p>
+<ol class="precond-alpha">
+<li>Wallet is set to <code>default_configuration_1</code>.</li>
+<li>Wallet holds a Credential.</li>
+<li>Wallet and Verifier are engaged, and a presentation using OpenID4VP has been initiated.</li>
+</ol>
 <h4 id="test-scenario_1">Test Scenario<a class="headerlink" href="#test-scenario_1" title="Link to this section">&para;</a></h4>
 <ol>
-<li>Engage wallet-verifier interaction (e.g. click link / scan QR code).</li>
-<li>The Wallet receives an Authorization Request with response_mode = 'direct_post.jwt' requesting an encrypted response.</li>
+<li>Verifier sends an Authorization Request without the <code>request_uri_method</code> parameter, so that Static Discovery metadata is used, and a Request Object with the <code>aud</code> claim set to <code>https://not-this-wallet.example.org</code>, a value that is neither "https://self-issued.me/v2" nor an identifier of the Wallet.</li>
 </ol>
 <h4 id="expected-results_1">Expected results<a class="headerlink" href="#expected-results_1" title="Link to this section">&para;</a></h4>
 <ol>
-<li>Wallet-verifier interaction is successfully initiated.</li>
-<li>Wallet sends an encrypted Authorization Response (JWE) to the response_uri via HTTPS.</li>
+<li>The Wallet does not complete the presentation interaction, and<ol>
+<li>aborts the interaction with the Verifier, either by<ol>
+<li>responding with an error <code>invalid_request_object</code> or <code>invalid_request</code>, or</li>
+<li>responding by returning an error without any details, or</li>
+<li>discontinuing the interaction, e.g. by closing the communication channel, if applicable.</li>
+</ol>
+</li>
+<li>if any response is shared to the Verifier, the response does not include a <code>vp_token</code>.</li>
+</ol>
+</li>
 </ol>
 <!-- END INCLUDE -->
-<h3 id="ws_rp_ia_metadata_010">WS_RP_IA_Metadata_010<a class="headerlink" href="#ws_rp_ia_metadata_010" title="Link to this section">&para;</a></h3>
+<h3 id="ws_rp_ia_metadata_017">WS_RP_IA_Metadata_017<a class="headerlink" href="#ws_rp_ia_metadata_017" title="Link to this section">&para;</a></h3>
 <h4 id="objective_2">Objective<a class="headerlink" href="#objective_2" title="Link to this section">&para;</a></h4>
-<p>Verify that when the Wallet receives an Authorization Request with response_mode = "direct_post.jwt" where both response_uri and redirect_uri are present, it rejects the request with an invalid_request error since the two parameters are mutually exclusive.</p>
+<p>Verify that Wallet states explicit in its metadata which other algorithms and key types are supported for the cryptographic operations.</p>
 <h4 id="references_2">References<a class="headerlink" href="#references_2" title="Link to this section">&para;</a></h4>
 <ul>
-<li>[OpenID4VP] Sections 5.2, 8.2, 8.3</li>
+<li>[HAIP] Section 7</li>
 </ul>
 <h4 id="profile-applicability_2">Profile applicability<a class="headerlink" href="#profile-applicability_2" title="Link to this section">&para;</a></h4>
-<p>None</p>
+<p>Wallet supports other crypto suites</p>
 <h4 id="eudi-wallet-relevancy_2">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_2" title="Link to this section">&para;</a></h4>
-<p>EUDI_generic | EUDI_required</p>
+<p>EUDI_generic | EUDI_optional</p>
 <h4 id="preconditions_2">Preconditions<a class="headerlink" href="#preconditions_2" title="Link to this section">&para;</a></h4>
 <p>None</p>
 <h4 id="test-scenario_2">Test Scenario<a class="headerlink" href="#test-scenario_2" title="Link to this section">&para;</a></h4>
 <ol>
-<li>Engage wallet-verifier interaction (e.g. click link / scan QR code).</li>
-<li>The Wallet receives an Authorization Request with response_mode = 'direct_post.jwt' where redirect_uri is also present.</li>
-</ol>
-<h4 id="expected-results_2">Expected results<a class="headerlink" href="#expected-results_2" title="Link to this section">&para;</a></h4>
-<ol>
-<li>Wallet-verifier interaction is successfully initiated.</li>
-<li>Wallet returns an invalid_request error because redirect_uri and response_uri MUST NOT both be present.</li>
-</ol>
-<!-- END INCLUDE -->
-<h3 id="ws_rp_ia_metadata_011">WS_RP_IA_Metadata_011<a class="headerlink" href="#ws_rp_ia_metadata_011" title="Link to this section">&para;</a></h3>
-<h4 id="objective_3">Objective<a class="headerlink" href="#objective_3" title="Link to this section">&para;</a></h4>
-<p>Test that the wallet rejects the Authorization Request if aud does NOT match the issuer claim value in the wallet metadata.</p>
-<h4 id="references_3">References<a class="headerlink" href="#references_3" title="Link to this section">&para;</a></h4>
-<ul>
-<li>[OpenID4VP] Section 5.8</li>
-</ul>
-<h4 id="profile-applicability_3">Profile applicability<a class="headerlink" href="#profile-applicability_3" title="Link to this section">&para;</a></h4>
-<p>Dynamic discovery</p>
-<h4 id="eudi-wallet-relevancy_3">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_3" title="Link to this section">&para;</a></h4>
-<p>EUDI_generic | EUDI_required</p>
-<h4 id="preconditions_3">Preconditions<a class="headerlink" href="#preconditions_3" title="Link to this section">&para;</a></h4>
-<p>None</p>
-<h4 id="test-scenario_3">Test Scenario<a class="headerlink" href="#test-scenario_3" title="Link to this section">&para;</a></h4>
-<ol>
-<li>The wallet engages with the verifier.</li>
-<li>The Wallet receives a Request Object (Dynamic Discovery) where the aud claim does NOT match the iss value in the wallet metadata.</li>
-<li>The Wallet returns a response to the Verifier.</li>
-</ol>
-<h4 id="expected-results_3">Expected results<a class="headerlink" href="#expected-results_3" title="Link to this section">&para;</a></h4>
-<ol>
-<li>Wallet-verifier interaction is successfully initiated.</li>
-<li>The Wallet rejects the Request Object due to the aud mismatch and does not proceed to credential selection or user authorization.</li>
-<li>The Wallet returns an error response (e.g. invalid_request).</li>
-</ol>
-<!-- END INCLUDE -->
-<h3 id="ws_rp_ia_metadata_012">WS_RP_IA_Metadata_012<a class="headerlink" href="#ws_rp_ia_metadata_012" title="Link to this section">&para;</a></h3>
-<h4 id="objective_4">Objective<a class="headerlink" href="#objective_4" title="Link to this section">&para;</a></h4>
-<p>Verify that when the Wallet receives a Request Object using Static Discovery metadata with the aud claim set to the SIOPv2 static identifier "https://self-issued.me/v2", it accepts and processes the request.</p>
-<h4 id="references_4">References<a class="headerlink" href="#references_4" title="Link to this section">&para;</a></h4>
-<ul>
-<li>[OpenID4VP] Section 5.8</li>
-</ul>
-<h4 id="profile-applicability_4">Profile applicability<a class="headerlink" href="#profile-applicability_4" title="Link to this section">&para;</a></h4>
-<p>static discovery</p>
-<h4 id="eudi-wallet-relevancy_4">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_4" title="Link to this section">&para;</a></h4>
-<p>EUDI_generic | EUDI_required</p>
-<h4 id="preconditions_4">Preconditions<a class="headerlink" href="#preconditions_4" title="Link to this section">&para;</a></h4>
-<p>None</p>
-<h4 id="test-scenario_4">Test Scenario<a class="headerlink" href="#test-scenario_4" title="Link to this section">&para;</a></h4>
-<ol>
-<li>Engage wallet-verifier interaction (e.g. click link / scan QR code).</li>
-<li>Wallet receives a Request Object using Static Discovery metadata with the aud claim set to "https://self-issued.me/v2".</li>
-<li>Wallet parses the Request Object.</li>
-<li>Wallet validates the aud claim against the expected SIOPv2 static identifier.</li>
-<li>Wallet proceeds with request processing.</li>
-</ol>
-<h4 id="expected-results_4">Expected results<a class="headerlink" href="#expected-results_4" title="Link to this section">&para;</a></h4>
-<ol>
-<li>Wallet-verifier interaction is successfully initiated.</li>
-<li>Wallet successfully receives the Request Object.</li>
-<li>Wallet successfully parses the Request Object.</li>
-<li>Wallet validates that the aud claim equals "https://self-issued.me/v2".</li>
-<li>Wallet accepts and processes the request; the flow proceeds normally.</li>
-</ol>
-<!-- END INCLUDE -->
-<h3 id="ws_rp_ia_metadata_013">WS_RP_IA_Metadata_013<a class="headerlink" href="#ws_rp_ia_metadata_013" title="Link to this section">&para;</a></h3>
-<h4 id="objective_5">Objective<a class="headerlink" href="#objective_5" title="Link to this section">&para;</a></h4>
-<p>Verify that when the Wallet receives a Request Object using Static Discovery metadata with an aud claim whose value is NOT the SIOPv2 static identifier "https://self-issued.me/v2", it rejects the request and returns an invalid_request error.</p>
-<h4 id="references_5">References<a class="headerlink" href="#references_5" title="Link to this section">&para;</a></h4>
-<ul>
-<li>[OpenID4VP] Section 5.8</li>
-</ul>
-<h4 id="profile-applicability_5">Profile applicability<a class="headerlink" href="#profile-applicability_5" title="Link to this section">&para;</a></h4>
-<p>static discovery</p>
-<h4 id="eudi-wallet-relevancy_5">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_5" title="Link to this section">&para;</a></h4>
-<p>EUDI_generic | EUDI_required</p>
-<h4 id="preconditions_5">Preconditions<a class="headerlink" href="#preconditions_5" title="Link to this section">&para;</a></h4>
-<p>None</p>
-<h4 id="test-scenario_5">Test Scenario<a class="headerlink" href="#test-scenario_5" title="Link to this section">&para;</a></h4>
-<ol>
-<li>Engage wallet-verifier interaction (e.g. click link / scan QR code).</li>
-<li>Wallet receives a Request Object using Static Discovery metadata with the aud claim set to a value OTHER than "https://self-issued.me/v2".</li>
-<li>Wallet parses the Request Object.</li>
-<li>Wallet validates the aud claim against the expected SIOPv2 static identifier.</li>
-<li>Wallet detects the mismatch.</li>
-</ol>
-<h4 id="expected-results_5">Expected results<a class="headerlink" href="#expected-results_5" title="Link to this section">&para;</a></h4>
-<ol>
-<li>Wallet-verifier interaction is successfully initiated.</li>
-<li>Wallet successfully receives the Request Object.</li>
-<li>Wallet successfully parses the Request Object.</li>
-<li>Wallet validates the aud claim and detects that it does not equal "https://self-issued.me/v2".</li>
-<li>Wallet rejects the request and returns an invalid_request error due to the invalid aud value.</li>
-</ol>
-<!-- END INCLUDE -->
-<h3 id="ws_rp_ia_metadata_014">WS_RP_IA_Metadata_014<a class="headerlink" href="#ws_rp_ia_metadata_014" title="Link to this section">&para;</a></h3>
-<h4 id="objective_6">Objective<a class="headerlink" href="#objective_6" title="Link to this section">&para;</a></h4>
-<p>Verify that when the Wallet receives an Authorization Request using the openid_federation Client Identifier Prefix with a resolvable Entity Identifier, the Wallet resolves the Entity via OpenID Federation and processes the request.</p>
-<h4 id="references_6">References<a class="headerlink" href="#references_6" title="Link to this section">&para;</a></h4>
-<ul>
-<li>[OpenID4VP] Section 5.9.3</li>
-</ul>
-<h4 id="profile-applicability_6">Profile applicability<a class="headerlink" href="#profile-applicability_6" title="Link to this section">&para;</a></h4>
-<p>None</p>
-<h4 id="eudi-wallet-relevancy_6">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_6" title="Link to this section">&para;</a></h4>
-<p>EUDI_generic | EUDI_forbidden</p>
-<h4 id="preconditions_6">Preconditions<a class="headerlink" href="#preconditions_6" title="Link to this section">&para;</a></h4>
-<p>None</p>
-<h4 id="test-scenario_6">Test Scenario<a class="headerlink" href="#test-scenario_6" title="Link to this section">&para;</a></h4>
-<ol>
-<li>Engage wallet-verifier interaction (e.g. click link / scan QR code).</li>
-<li>Wallet receives an Authorization Request with client_id using the openid_federation: prefix containing a resolvable Entity Identifier.</li>
-<li>Wallet parses the Authorization Request.</li>
-<li>Wallet recognizes the openid_federation: prefix and resolves the Entity Identifier following OpenID Federation processing rules.</li>
-</ol>
-<h4 id="expected-results_6">Expected results<a class="headerlink" href="#expected-results_6" title="Link to this section">&para;</a></h4>
-<ol>
-<li>Wallet-verifier interaction is successfully initiated.</li>
-<li>Wallet successfully receives the Authorization Request.</li>
-<li>Wallet successfully parses the Authorization Request.</li>
-<li>Wallet successfully resolves the Entity via OpenID Federation and processes the request; presentation flow proceeds.</li>
-</ol>
-<!-- END INCLUDE -->
-<h3 id="ws_rp_ia_metadata_015">WS_RP_IA_Metadata_015<a class="headerlink" href="#ws_rp_ia_metadata_015" title="Link to this section">&para;</a></h3>
-<h4 id="objective_7">Objective<a class="headerlink" href="#objective_7" title="Link to this section">&para;</a></h4>
-<p>Verify that when the Wallet receives a Request Object using the decentralized_identifier Client Identifier Prefix with a resolvable DID Document and all non-key Verifier metadata present in client_metadata, the Wallet performs DID Resolution for the public key and obtains all other metadata from client_metadata.</p>
-<h4 id="references_7">References<a class="headerlink" href="#references_7" title="Link to this section">&para;</a></h4>
-<ul>
-<li>[OpenID4VP] Section 5.9.3</li>
-</ul>
-<h4 id="profile-applicability_7">Profile applicability<a class="headerlink" href="#profile-applicability_7" title="Link to this section">&para;</a></h4>
-<p>None</p>
-<h4 id="eudi-wallet-relevancy_7">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_7" title="Link to this section">&para;</a></h4>
-<p>EUDI_generic | EUDI_required</p>
-<h4 id="preconditions_7">Preconditions<a class="headerlink" href="#preconditions_7" title="Link to this section">&para;</a></h4>
-<p>None</p>
-<h4 id="test-scenario_7">Test Scenario<a class="headerlink" href="#test-scenario_7" title="Link to this section">&para;</a></h4>
-<ol>
-<li>Engage wallet-verifier interaction (e.g. click link / scan QR code).</li>
-<li>Wallet receives a Request Object using decentralized_identifier: prefix; client_metadata contains all non-key Verifier metadata; DID Document is resolvable.</li>
-<li>Wallet parses the Request Object.</li>
-<li>Wallet performs DID Resolution to obtain the public key.</li>
-<li>Wallet extracts all non-key Verifier metadata from client_metadata.</li>
-</ol>
-<h4 id="expected-results_7">Expected results<a class="headerlink" href="#expected-results_7" title="Link to this section">&para;</a></h4>
-<ol>
-<li>Wallet-verifier interaction is successfully initiated.</li>
-<li>Wallet successfully receives the Request Object.</li>
-<li>Wallet successfully parses the Request Object.</li>
-<li>Wallet successfully resolves the DID Document and obtains the public key.</li>
-<li>Wallet uses client_metadata for all non-key Verifier metadata; presentation flow proceeds.</li>
-</ol>
-<!-- END INCLUDE -->
-<h3 id="ws_rp_ia_metadata_016">WS_RP_IA_Metadata_016<a class="headerlink" href="#ws_rp_ia_metadata_016" title="Link to this section">&para;</a></h3>
-<h4 id="objective_8">Objective<a class="headerlink" href="#objective_8" title="Link to this section">&para;</a></h4>
-<p>Verify that when the Wallet receives a Request Object using the decentralized_identifier Client Identifier Prefix with an empty client_metadata parameter, the Wallet rejects the request since non-key Verifier metadata MUST be obtained from client_metadata.</p>
-<h4 id="references_8">References<a class="headerlink" href="#references_8" title="Link to this section">&para;</a></h4>
-<ul>
-<li>[OpenID4VP] Section 5.9.3</li>
-</ul>
-<h4 id="profile-applicability_8">Profile applicability<a class="headerlink" href="#profile-applicability_8" title="Link to this section">&para;</a></h4>
-<p>None</p>
-<h4 id="eudi-wallet-relevancy_8">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_8" title="Link to this section">&para;</a></h4>
-<p>EUDI_generic | EUDI_required</p>
-<h4 id="preconditions_8">Preconditions<a class="headerlink" href="#preconditions_8" title="Link to this section">&para;</a></h4>
-<p>None</p>
-<h4 id="test-scenario_8">Test Scenario<a class="headerlink" href="#test-scenario_8" title="Link to this section">&para;</a></h4>
-<ol>
-<li>Engage wallet-verifier interaction (e.g. click link / scan QR code).</li>
-<li>Wallet receives a Request Object using decentralized_identifier: prefix with an empty client_metadata parameter.</li>
-<li>Wallet parses the Request Object.</li>
-<li>Wallet attempts to extract non-key Verifier metadata.</li>
-</ol>
-<h4 id="expected-results_8">Expected results<a class="headerlink" href="#expected-results_8" title="Link to this section">&para;</a></h4>
-<ol>
-<li>Wallet-verifier interaction is successfully initiated.</li>
-<li>Wallet successfully receives the Request Object.</li>
-<li>Wallet successfully parses the Request Object.</li>
-<li>Wallet rejects the Authorization Request and returns an invalid_request error due to empty client_metadata (required for non-key Verifier metadata); presentation flow is not initiated.</li>
-</ol>
-<!-- END INCLUDE -->
-<h3 id="ws_rp_ia_metadata_017">WS_RP_IA_Metadata_017<a class="headerlink" href="#ws_rp_ia_metadata_017" title="Link to this section">&para;</a></h3>
-<h4 id="objective_9">Objective<a class="headerlink" href="#objective_9" title="Link to this section">&para;</a></h4>
-<p>Verify that Wallet states explicit in its metadata which other algorithms and key types are supported for the cryptographic operations.</p>
-<h4 id="references_9">References<a class="headerlink" href="#references_9" title="Link to this section">&para;</a></h4>
-<ul>
-<li>[HAIP] Section 7</li>
-</ul>
-<h4 id="profile-applicability_9">Profile applicability<a class="headerlink" href="#profile-applicability_9" title="Link to this section">&para;</a></h4>
-<p>Wallet supports other crypto suites</p>
-<h4 id="eudi-wallet-relevancy_9">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_9" title="Link to this section">&para;</a></h4>
-<p>EUDI_generic | EUDI_optional</p>
-<h4 id="preconditions_9">Preconditions<a class="headerlink" href="#preconditions_9" title="Link to this section">&para;</a></h4>
-<p>None</p>
-<h4 id="test-scenario_9">Test Scenario<a class="headerlink" href="#test-scenario_9" title="Link to this section">&para;</a></h4>
-<ol>
 <li>Verifier obtains Wallet Metadata (dynamically, out of band mechanism, or pre-obtained static set).</li>
 <li>Check Wallet Metadata</li>
 </ol>
-<h4 id="expected-results_9">Expected results<a class="headerlink" href="#expected-results_9" title="Link to this section">&para;</a></h4>
+<h4 id="expected-results_2">Expected results<a class="headerlink" href="#expected-results_2" title="Link to this section">&para;</a></h4>
 <ol>
 <li>This is the case.</li>
 <li>Verify if Wallet Metadata is explicit for which other algorithms and key types are supported for the cryptographic operations.</li>
 </ol>
 <!-- END INCLUDE -->
 
-<!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md -->
+<!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md -->
 
 
 

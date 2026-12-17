@@ -1951,6 +1951,30 @@ repeated here.</p>
 <td>Yes/No</td>
 <td>EUDI_undefined; [CIR 2024/2979 amended] Article 8 with Annex II lists clauses 2 to 6 of [ETSI TS 119 472-1] (SD-JWT VC and mdoc), and [CIR 2024/2982 amended] Annex II applies clauses 4.1, 4.2, 5 and 6 of [ETSI TS 119 472-2]; no binding text addresses the W3C Verifiable Credentials formats of [OpenID4VP] Appendix B.1.</td>
 </tr>
+<tr>
+<td>P.12</td>
+<td>Wallet supports cross-device presentation flows through the W3C Digital Credentials API or an equivalent platform API.</td>
+<td>Yes/No</td>
+<td>EUDI_optional; [CIR 2024/2982 amended] Annex II makes the mediating API mandatory (OIDFVP-HAIP-SUPPORT-02, EAAP-API-GEN-01) and regulates cross-device flows that use it (OIDFVP-HAIP-ADD-API-05); it replaces the requirement of [ETSI TS 119 472-2] to support the cross-device flow (OIDFVP-HAIP-SUPPORT-03) with a recommendation on redirects, so no clause requires the Wallet to support a cross-device flow; [OpenID4VP] Appendix A leaves the transport between the devices to the platform.</td>
+</tr>
+<tr>
+<td>P.13</td>
+<td>Wallet allows the user to approve a request whose registration certificate failed validation.</td>
+<td>Yes/No</td>
+<td>EUDI_optional; [CIR 2024/2982 amended] Annex II (WRP-VALIDATION-03): the wallet provider determines whether and under which conditions failed validation checks may be bypassed by the wallet user. Where a Wallet allows it for some of the checks only, the information provided with the ICS names them.</td>
+</tr>
+<tr>
+<td>P.14</td>
+<td>Wallet allows the user to continue after an overasking warning.</td>
+<td>Yes/No</td>
+<td>EUDI_optional; [CIR 2024/2982 amended] Annex II (WRP-OVERASKING-03): the wallet provider determines whether the wallet user may continue despite the warning, whether only the registered subset may be disclosed, or whether the request is rejected.</td>
+</tr>
+<tr>
+<td>P.15</td>
+<td>Wallet requires the Verifier to encrypt the Request Object.</td>
+<td>Yes/No</td>
+<td>EUDI_optional; [OpenID4VP] section 5.10 foresees Wallets that require an encrypted Request Object (they pass their public encryption keys in <code>wallet_metadata</code>); [HAIP], [ETSI TS 119 472-2] and [CIR 2024/2982 amended] Annex II do not profile it.</td>
+</tr>
 </tbody>
 </table>
 <h2 id="issuance-related-capabilities">Issuance-related capabilities<a class="headerlink" href="#issuance-related-capabilities" title="Link to this section">&para;</a></h2>

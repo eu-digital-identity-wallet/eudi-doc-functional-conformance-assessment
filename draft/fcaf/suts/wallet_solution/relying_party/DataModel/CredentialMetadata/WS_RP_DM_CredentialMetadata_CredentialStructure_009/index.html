@@ -23,7 +23,7 @@
     
     
       
-        <title>WS_RP_DM_CredentialMetadata_CredentialStructure009 - European Digital Identity</title>
+        <title>WS_RP_DM_CredentialMetadata_CredentialStructure_009 - European Digital Identity</title>
       
     
     
@@ -78,7 +78,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#ws_rp_dm_credentialmetadata_credentialstructure009" class="md-skip">
+        <a href="#ws_rp_dm_credentialmetadata_credentialstructure_009" class="md-skip">
           Skip to content
         </a>
       
@@ -117,7 +117,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              WS_RP_DM_CredentialMetadata_CredentialStructure009
+              WS_RP_DM_CredentialMetadata_CredentialStructure_009
             
           </span>
         </div>
@@ -1649,30 +1649,46 @@
   
 
 
-<h1 id="ws_rp_dm_credentialmetadata_credentialstructure009">WS_RP_DM_CredentialMetadata_CredentialStructure009<a class="headerlink" href="#ws_rp_dm_credentialmetadata_credentialstructure009" title="Link to this section">&para;</a></h1>
+<h1 id="ws_rp_dm_credentialmetadata_credentialstructure_009">WS_RP_DM_CredentialMetadata_CredentialStructure_009<a class="headerlink" href="#ws_rp_dm_credentialmetadata_credentialstructure_009" title="Link to this section">&para;</a></h1>
 <h2 id="objective">Objective<a class="headerlink" href="#objective" title="Link to this section">&para;</a></h2>
 <p>Test that a wallet which holds no matching credentials to the DCQL "credentials", will NOT return any credentials</p>
 <h2 id="references">References<a class="headerlink" href="#references" title="Link to this section">&para;</a></h2>
 <ul>
-<li>[OpenID4VP] Section 6.1</li>
+<li>[CIR 2024/2982 amended] Article 5(2)</li>
+<li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
+<li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
+<li>[HAIP] section 5</li>
+<li>[OpenID4VP] sections 6.1, 6.4.2, 8.5</li>
 </ul>
 <h2 id="profile-applicability">Profile applicability<a class="headerlink" href="#profile-applicability" title="Link to this section">&para;</a></h2>
 <p>None</p>
 <h2 id="eudi-wallet-relevancy">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy" title="Link to this section">&para;</a></h2>
 <p>EUDI_generic | EUDI_required</p>
+<h2 id="technology">Technology<a class="headerlink" href="#technology" title="Link to this section">&para;</a></h2>
+<p>Presentation using OpenID4VP</p>
 <h2 id="preconditions">Preconditions<a class="headerlink" href="#preconditions" title="Link to this section">&para;</a></h2>
-<p>None</p>
+<ol class="precond-alpha">
+<li>Wallet is set to <code>default_configuration_1</code>.</li>
+<li>Wallet does not hold a Credential of the type that the Verifier requests.</li>
+<li>Wallet and Verifier are engaged, and a presentation using OpenID4VP has been initiated.</li>
+</ol>
 <h2 id="test-scenario">Test Scenario<a class="headerlink" href="#test-scenario" title="Link to this section">&para;</a></h2>
 <ol>
-<li>The Wallet engages with the Verifier.</li>
-<li>The Verifier sends an Authorization Request with a DCQL-query with "credentials" that the wallet does NOT contain.</li>
-<li>The Wallet evaluates the request.</li>
+<li>The Verifier sends an Authorization Request whose DCQL query lists one Credential Query (<code>id</code> <code>cred_x</code>) in <code>credentials</code> for a Credential type that the Wallet does not hold, with no <code>credential_sets</code>.</li>
 </ol>
 <h2 id="expected-results">Expected results<a class="headerlink" href="#expected-results" title="Link to this section">&para;</a></h2>
 <ol>
-<li>Wallet and Verifier can interact.</li>
-<li>Wallet receives the request.</li>
-<li>The wallet will either return an "invalid request" error, or an empty VP token</li>
+<li>The Wallet does not complete the presentation interaction, and<ol>
+<li>informs, if applicable, the user of not having the requested credential, and</li>
+<li>aborts the interaction with the Verifier, either by<ol>
+<li>responding with an error <code>access_denied</code>, or</li>
+<li>responding by returning an error without any details, or</li>
+<li>discontinuing the interaction, e.g. by closing the communication channel, if applicable.</li>
+</ol>
+</li>
+<li>if any response is shared to the Verifier, the response does not include a <code>vp_token</code>.</li>
+</ol>
+</li>
 </ol>
 
 
