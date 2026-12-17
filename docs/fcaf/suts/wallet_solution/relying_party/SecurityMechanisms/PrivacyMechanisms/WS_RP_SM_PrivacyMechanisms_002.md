@@ -7,8 +7,8 @@ When an SD-JWT VC is issued and presented whose `cnf` claim contains a JWK with 
 ## References
 
 - [CIR 2024/2979 amended] Article 8
-- [CIR 2024/2979 amended] Annex II EAA-5.5-03, EAA-5.5-04
-- [ETSI TS 119 472-1] clause 5.5 EAA-5.5-03, EAA-5.5-04
+- [CIR 2024/2979 amended] Annex II EAA-5.5-02
+- [ETSI TS 119 472-1] clause 5.5 EAA-5.5-02
 - [SD-JWT VC] section 11.3
 - [RFC7517] section 4.6
 
@@ -18,7 +18,7 @@ None
 
 ## EUDI-wallet relevancy
 
-EUDI_generic | EUDI_required
+EUDI_generic | EUDI_undefined
 
 ## Technology
 
@@ -41,3 +41,5 @@ Credential in SD-JWT VC format
 ## Comments
 
 This case tests a recommendation: [SD-JWT VC] section 11.3 advises Holders not to follow or resolve remote references for key material in the `cnf` claim, and states that only confirmation methods that do not require remote retrieval of key material SHOULD be supported.
+
+An `x5u` parameter in the `cnf` claim is outside the EUDI profile: the `cnf` claim contains the key as a `jwk` member, and the certificate representations are not used, as read in the erratum "ETSI TS 119 472-1 v1.2.1 (2026-02) - Public key in the `cnf` claim in clause 5.5, requirements EAA-5.5-02 to EAA-5.5-06" (https://github.com/eu-digital-identity-wallet/eudi-doc-standards-and-technical-specifications/issues/691).

@@ -7,8 +7,8 @@ When processing an issued SD-JWT VC, verify that the wallet rejects an SD-JWT VC
 ## References
 
 - [CIR 2024/2979 amended] Article 8
-- [CIR 2024/2979 amended] Annex II EAA-5.2.1.2-03
-- [ETSI TS 119 472-1] clause 5.2.1.2 EAA-5.2.1.2-03
+- [CIR 2024/2979 amended] Annex II EAA-5.1-01
+- [ETSI TS 119 472-1] clause 5.1 EAA-5.1-01
 - [SD-JWT VC] sections 3.2.2.2 and 3.4
 - [RFC9901] sections 7.1 and 7.2
 
@@ -30,7 +30,7 @@ Credential in SD-JWT VC format
 
 ## Test Scenario
 
-1. Issuer A issues the SD-JWT VC variant of `default_credential_A` to the wallet with its `vct#integrity` claim conveyed in a Disclosure instead of in the Issuer-signed JWT payload.
+1. Issuer A issues the SD-JWT VC variant of `default_credential_A` to the wallet with a `vct#integrity` claim that is conveyed in a Disclosure instead of in the Issuer-signed JWT payload.
 
 ## Expected results
 

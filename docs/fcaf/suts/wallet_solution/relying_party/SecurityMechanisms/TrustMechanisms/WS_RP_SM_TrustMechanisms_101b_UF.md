@@ -42,7 +42,7 @@ WRPRC
     3. is signed by the Verifier using the private key corresponding to the public key in the valid WRPAC.
     4. contains a `verifier_info` property that is an array containing one object with the following properties:
         1. has a `format` property with the value `registration_cert`,
-        2. has a `data` property with as value a string with the base64url encoding of a WRPRC, where
+        2. has a `data` property with as value a WRPRC in JWT format, where
             1. the WRPRC has an invalid signature value (e.g. using a XOR pattern on a valid signature value).
             2. the WRPRC's `sub` field has the same value as the WRPAC's `organizationIdentifier`.
             3. the WRPRC does not contain an `intermediary` field.
@@ -57,3 +57,8 @@ WRPRC
         2. responding by returning an error without any details, or
         3. discontinuing the interaction, e.g. by closing the communication channel, if applicable.
     2. if any response is shared to the Verifier, the response does not include a `vp_token`.
+
+## Comments
+
+- The `data` value is the registration certificate in JWT format, without a further base64url encoding, as read in the erratum "ETSI TS 119 472-2 v1.2.1 (2026-03) and ETSI TS 119 472-3 v1.1.1 (2026-03) - Format and encoding of the registration certificate in the `verifier_info`, `euWrprc` and `issuer_info` elements" (https://github.com/eu-digital-identity-wallet/eudi-doc-standards-and-technical-specifications/issues/694).
+- That the signature of a registration certificate has to be valid is one of the checks read in the erratum "ETSI TS 119 475 v1.2.1 (2026-03) - Validation of the wallet-relying party registration certificate (WRPRC)" (https://github.com/eu-digital-identity-wallet/eudi-doc-standards-and-technical-specifications/issues/705).

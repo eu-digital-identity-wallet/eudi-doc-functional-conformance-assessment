@@ -65,6 +65,8 @@ A test case with one Profile applicability statement matches one ICS item, and t
 
 A test case with several Profile applicability statements applies only if the ICS has "Yes" for every one of them. For example, a test case has the two Profile applicability statements "The Wallet sends `Accept-Language` header in the HTTP GET request to indicate the language(s) preferred for display is supported." and "The Wallet has more than one preferred language." This test case applies if and only if the ICS has "Yes" for both items.
 
+A Profile applicability statement can also be the negation of an ICS item. For example, a test case with the Profile applicability "Wallet does not support the Request URI Method `post`." applies only if the ICS has "No" for the ICS item P.2. The ICS has no item of its own for the negation.
+
 Some ICS items do not select test cases. They provide input for test execution, for example the cipher suites that the implementation supports.
 
 #### Test preparation
@@ -92,6 +94,19 @@ The configuration should not change during test execution. Changes to the config
 
 Practical concerns may impede test execution. For example, a tester may need to enrol a face or fingerprint on a specific device to perform local authentication, or an issuer system may require specific credentials.
 Such mechanisms are relevant to a comprehensive and realistic solution that meets all EUDI Wallet requirements. How to handle these situations is outside the scope of the FCAF, including whether specific modifications, workarounds, or other deviations are acceptable or can be considered not to pose a compliance risk to the intended final solution.
+
+#### Error response or discontinued interaction
+
+Many test cases on a request that the Wallet has to refuse accept more than one outcome: an error response with the code the specification names, an error response without details, or a discontinued interaction. A Wallet discontinues the interaction when it stops the transaction and sends no response to its peer.
+
+This part applies where a test case leaves the outcome open in this way, or expects that the Wallet sends no response at all. Where a test case states how the transaction ends, the tester observes what the test case states. The test cases of [ISO/IEC TS 18013-6] are an example: [ISO/IEC 18013-5] defines status codes and the termination of a session, and the test cases name the status code that the mdoc returns and check that the mdoc closed the communication channel.
+
+Seen from the test system, a discontinued interaction looks like a request that never arrived. The tester therefore establishes two things:
+
+1. The Wallet received the request. Evidence is, for example, that the Wallet retrieved the request from the test system, that it was invoked with the request, or that it shows the request or an error message to the user.
+2. No response follows. Within a waiting time that the tester sets and records, the test system receives no response to the request from the Wallet, neither the response of a successful flow nor an error response, and the Wallet does not continue the flow with a further message. The waiting time is at least as long as the Wallet needs to complete the same flow successfully, including the user interaction. A message that only closes the communication channel, ends the session or reports that the flow was cancelled is no response.
+
+What the Wallet shows to the user is part of the expected result only where a test case says so.
 
 #### Test completion
 
