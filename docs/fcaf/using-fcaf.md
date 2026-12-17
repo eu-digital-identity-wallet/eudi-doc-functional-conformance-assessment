@@ -55,7 +55,7 @@ The details in a completed ICS can therefore be used to guide and configure test
 
 If an implementation supports multiple deployment settings or configurations, each matching a different ICS, the tester is responsible for executing tests for every valid configuration. A SUT must conform to its ICS because the ICS defines which requirements are relevant to the compliance evaluation and what is tested.
 
-##### Examples: ICS and Profile applicability
+#### Examples: ICS and Profile applicability
 
 The following examples show how the ICS and `Profile applicability` relate.
 
