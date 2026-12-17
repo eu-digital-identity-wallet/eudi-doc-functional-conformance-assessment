@@ -44,24 +44,24 @@ Two changelogs are kept:
 
 - **[Framework &amp; site changelog](https://github.com/eu-digital-identity-wallet/eudi-doc-functional-conformance-assessment/blob/site/CHANGELOG.md)** - build, MkDocs configuration, styling, templates and other scaffolding (version-based).
 - **[FCAF content changelog](fcaf/CHANGELOG.md)** - changes to the test-case content itself. It is kept
-  **per maturity stage**, so this link follows whichever version you are viewing. Today only
-  `submitted` carries one; `reviewed`, `rc` and `main` get theirs as content is promoted.
+  **per maturity stage**, so this link follows whichever version you are viewing. `submitted`
+  and `reviewed` carry one; `rc` and `main` get theirs as content is promoted.
 
 Versioning reflects both **coverage (vX.Y.Z)** and **maturity (beta, release candidate, released baseline)**:
 
 - **v0.0.x** - Bootstrap phase (structure, orientation, initial content)  
 
 - **vX.Y.Z-beta.n** - Reviewed content  
-  - technically correct and implementable in isolation  
-  - may not yet be fully consistent or consolidated across all layers  
+    - technically correct and implementable in isolation  
+    - may not yet be fully consistent or consolidated across all layers  
 
 - **vX.Y.Z-rc.n** - Release candidate  
-  - consolidated across applicable specifications, profiles, and regulatory layers  
-  - suitable for implementation, validation, and pilot use  
+    - consolidated across applicable specifications, profiles, and regulatory layers  
+    - suitable for implementation, validation, and pilot use  
 
 - **vX.Y.Z** - Released baseline  
-  - stable and sufficiently validated for its defined scope  
-  - suitable for implementation and conformance assessment  
+    - stable and sufficiently validated for its defined scope  
+    - suitable for implementation and conformance assessment  
 
 The **v0.X.Y series represents iterative development**, where coverage is expanded incrementally across functional areas.
 
