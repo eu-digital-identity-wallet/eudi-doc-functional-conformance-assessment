@@ -140,8 +140,35 @@ Tests are designed to run in a controlled environment. The FCAF assumes that thi
 A separate environment is necessary to control which systems in the ecosystem are trusted. Functional testing includes tests with explicitly trusted and untrusted systems, as well as unsuccessful flows, or negative test cases, so control of trust relationships is essential. Production trust infrastructure cannot support this because its policies typically do not allow trust in test systems that intentionally produce incorrect data.
 A controlled environment also prevents external changes from influencing or disrupting testing.
 
-To establish trust for tests, and explicit non-trust for unsuccessful flows or negative tests, trusted lists, trust lists, and related certificate hierarchies will be described below. As with Credentials, these are described logically or conceptually. Testers and test tools must supply specific instances of trust lists and certificates.
+To establish trust for tests, and explicit non-trust for unsuccessful flows or negative tests, trusted lists, trust lists, and related certificate hierarchies are described below. As with Credentials, these are described logically or conceptually. Testers and test tools must supply specific instances of trust lists and certificates.
 Specific tests rely on trusted lists or certificates. Those tests assume that the lists or certificates are loaded, are available for the SUT to download, or are otherwise configured. Managing and configuring the SUT's trust anchors is outside the scope of the FCAF.
+
+### Trust anchors
+
+The test environment has the trust anchors below. Each is a certification authority (CA) under the tester's control, apart from the trust anchor of the Wallet Provider, which the Wallet Provider supplies.
+
+| Trust anchor | What chains to it | Trusted by |
+| --- | --- | --- |
+| Access certificate CA | The wallet-relying party access certificate (WRPAC) of the Verifier, and of each default issuer in its role as Credential Issuer. | The Wallet Unit |
+| Registration certificate provider | The wallet-relying party registration certificate (WRPRC) of the Verifier. | The Wallet Unit |
+| Trust anchor of each default issuer (see Default issuers) | The certificate with which the issuer signs its Credentials. | The Wallet Unit |
+| Trust anchor of the Wallet Provider | The certificates with which the Wallet Provider signs the wallet unit attestations of the Wallet Unit. | The test systems that act as issuer |
+| Untrusted CA | Certificates for negative test cases. | Neither the Wallet Unit nor the test systems |
+
+The Wallet Unit learns its trust anchors in the form it supports, for example through a test trusted list or List of Trusted Entities (LoTE) that names the trust anchor and is signed with a key the Wallet Unit is configured to trust, or through a trust store that the tester loads.
+
+### Certificate chains
+
+A certificate chain of the test environment consists of the trust anchor and the end-entity certificate, with an intermediate CA between them where a test case names one. Where a signed object carries its chain depends on its format: a JWS, for example a signed request, an SD-JWT VC or a key attestation, carries it in the `x5c` header parameter, and an mdoc carries it in the `x5chain` element of the `IssuerAuth` header ([ISO/IEC 18013-5]). The `x5c` header parameter carries the chain without the trust anchor, as [HAIP] requires, unless a test case states that deviation.
+
+### What "trusted" means in a test case
+
+Unless a test case states a deviation:
+
+- A WRPAC is valid, chains to the access certificate CA, and belongs to the party that signs with it.
+- A WRPRC is valid and was issued by the registration certificate provider, and its `sub` field has the same value as the `organizationIdentifier` of the WRPAC of the same party.
+- A request, a Credential, an attestation or metadata that a test case calls trusted has a signature that validates with a certificate chaining to the trust anchor of its kind.
+- A certificate that a test case calls not trusted, or not traceable to a trusted CA, is self-signed or chains to the untrusted CA.
 
 ## Default metadata documents
 

@@ -42,7 +42,7 @@ WRPRC
     3. is signed by the Verifier using the private key corresponding to the public key in the valid WRPAC.
     4. contains a `verifier_info` property that is an array containing one object with the following properties:
         1. has a `format` property with the value `registration_cert`,
-        2. has a `data` property with as value a string with the base64url encoding of a valid WRPRC, where
+        2. has a `data` property with as value a valid WRPRC in JWT format, where
             1. the WRPRC's `sub` field has a different value from the WRPAC's `organizationIdentifier`.
             2. the WRPRC does not contain an `intermediary` field.
 2. The user heeds the warning and does not approve the request.
@@ -56,3 +56,8 @@ WRPRC
         2. responding by returning an error without any details, or
         3. discontinuing the interaction, e.g. by closing the communication channel, if applicable.
     2. if any response is shared to the Verifier, the response does not include a `vp_token`.
+
+## Comments
+
+- The `data` value is the registration certificate in JWT format, without a further base64url encoding, as read in the erratum "ETSI TS 119 472-2 v1.2.1 (2026-03) and ETSI TS 119 472-3 v1.1.1 (2026-03) - Format and encoding of the registration certificate in the `verifier_info`, `euWrprc` and `issuer_info` elements" (https://github.com/eu-digital-identity-wallet/eudi-doc-standards-and-technical-specifications/issues/694).
+- That the `sub` field of a registration certificate, or its `intermediary.sub` field, has to match the `organizationIdentifier` of the WRPAC presented in the same request is one of the checks read in the erratum "ETSI TS 119 475 v1.2.1 (2026-03) - Validation of the wallet-relying party registration certificate (WRPRC)" (https://github.com/eu-digital-identity-wallet/eudi-doc-standards-and-technical-specifications/issues/705).

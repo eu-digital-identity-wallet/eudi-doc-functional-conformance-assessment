@@ -33,7 +33,7 @@ Presentation using OpenID4VP
 ## Test Scenario
 
 1. The Verifier sends a valid Authorization Request for a Credential the Wallet holds.
-2. The End-User fails Wallet user authentication.
+2. The End-User fails or cancels the Wallet user authentication until the Wallet offers no further attempt in this transaction.
 
 ## Expected results
 

@@ -23,7 +23,7 @@ EUDI_specific | EUDI_required
 
 Wallet supports the Issuer initiated issuance flow.
 Issuance via Redirects.
-Wallet invocation uses the required custom URL scheme `eu-eaa-offer://`.
+Wallet supports invocation through the custom URL scheme `eu-eaa-offer://`.
 
 ## Preconditions
 
