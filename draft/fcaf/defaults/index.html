@@ -1034,6 +1034,45 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Test trust establishment">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#trust-anchors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trust anchors
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#certificate-chains" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Certificate chains
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-trusted-means-in-a-test-case" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What "trusted" means in a test case
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2255,8 +2294,57 @@ These definitions are intentionally logical rather than physical: they describe 
 <p>Tests are designed to run in a controlled environment. The FCAF assumes that this environment is separate from production and that all aspects of it can be controlled.
 A separate environment is necessary to control which systems in the ecosystem are trusted. Functional testing includes tests with explicitly trusted and untrusted systems, as well as unsuccessful flows, or negative test cases, so control of trust relationships is essential. Production trust infrastructure cannot support this because its policies typically do not allow trust in test systems that intentionally produce incorrect data.
 A controlled environment also prevents external changes from influencing or disrupting testing.</p>
-<p>To establish trust for tests, and explicit non-trust for unsuccessful flows or negative tests, trusted lists, trust lists, and related certificate hierarchies will be described below. As with Credentials, these are described logically or conceptually. Testers and test tools must supply specific instances of trust lists and certificates.
+<p>To establish trust for tests, and explicit non-trust for unsuccessful flows or negative tests, trusted lists, trust lists, and related certificate hierarchies are described below. As with Credentials, these are described logically or conceptually. Testers and test tools must supply specific instances of trust lists and certificates.
 Specific tests rely on trusted lists or certificates. Those tests assume that the lists or certificates are loaded, are available for the SUT to download, or are otherwise configured. Managing and configuring the SUT's trust anchors is outside the scope of the FCAF.</p>
+<h3 id="trust-anchors">Trust anchors<a class="headerlink" href="#trust-anchors" title="Link to this section">&para;</a></h3>
+<p>The test environment has the trust anchors below. Each is a certification authority (CA) under the tester's control, apart from the trust anchor of the Wallet Provider, which the Wallet Provider supplies.</p>
+<table>
+<thead>
+<tr>
+<th>Trust anchor</th>
+<th>What chains to it</th>
+<th>Trusted by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Access certificate CA</td>
+<td>The wallet-relying party access certificate (WRPAC) of the Verifier, and of each default issuer in its role as Credential Issuer.</td>
+<td>The Wallet Unit</td>
+</tr>
+<tr>
+<td>Registration certificate provider</td>
+<td>The wallet-relying party registration certificate (WRPRC) of the Verifier.</td>
+<td>The Wallet Unit</td>
+</tr>
+<tr>
+<td>Trust anchor of each default issuer (see Default issuers)</td>
+<td>The certificate with which the issuer signs its Credentials.</td>
+<td>The Wallet Unit</td>
+</tr>
+<tr>
+<td>Trust anchor of the Wallet Provider</td>
+<td>The certificates with which the Wallet Provider signs the wallet unit attestations of the Wallet Unit.</td>
+<td>The test systems that act as issuer</td>
+</tr>
+<tr>
+<td>Untrusted CA</td>
+<td>Certificates for negative test cases.</td>
+<td>Neither the Wallet Unit nor the test systems</td>
+</tr>
+</tbody>
+</table>
+<p>The Wallet Unit learns its trust anchors in the form it supports, for example through a test trusted list or List of Trusted Entities (LoTE) that names the trust anchor and is signed with a key the Wallet Unit is configured to trust, or through a trust store that the tester loads.</p>
+<h3 id="certificate-chains">Certificate chains<a class="headerlink" href="#certificate-chains" title="Link to this section">&para;</a></h3>
+<p>A certificate chain of the test environment consists of the trust anchor and the end-entity certificate, with an intermediate CA between them where a test case names one. Where a signed object carries its chain depends on its format: a JWS, for example a signed request, an SD-JWT VC or a key attestation, carries it in the <code>x5c</code> header parameter, and an mdoc carries it in the <code>x5chain</code> element of the <code>IssuerAuth</code> header ([ISO/IEC 18013-5]). The <code>x5c</code> header parameter carries the chain without the trust anchor, as [HAIP] requires, unless a test case states that deviation.</p>
+<h3 id="what-trusted-means-in-a-test-case">What "trusted" means in a test case<a class="headerlink" href="#what-trusted-means-in-a-test-case" title="Link to this section">&para;</a></h3>
+<p>Unless a test case states a deviation:</p>
+<ul>
+<li>A WRPAC is valid, chains to the access certificate CA, and belongs to the party that signs with it.</li>
+<li>A WRPRC is valid and was issued by the registration certificate provider, and its <code>sub</code> field has the same value as the <code>organizationIdentifier</code> of the WRPAC of the same party.</li>
+<li>A request, a Credential, an attestation or metadata that a test case calls trusted has a signature that validates with a certificate chaining to the trust anchor of its kind.</li>
+<li>A certificate that a test case calls not trusted, or not traceable to a trusted CA, is self-signed or chains to the untrusted CA.</li>
+</ul>
 <h2 id="default-metadata-documents">Default metadata documents<a class="headerlink" href="#default-metadata-documents" title="Link to this section">&para;</a></h2>
 <p>The documents below are served by the test apparatus with HTTP status <code>200</code> and content type <code>application/json</code>; [SD-JWT VC] section 6.3.1 itself requires only that the response to the GET is a JSON object as defined in its section 6.2. As with Credentials, they are described logically; the tester supplies the URLs and values.</p>
 <h3 id="default_type_metadata_a"><code>default_type_metadata_A</code><a class="headerlink" href="#default_type_metadata_a" title="Link to this section">&para;</a></h3>

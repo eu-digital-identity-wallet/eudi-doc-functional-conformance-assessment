@@ -1655,15 +1655,15 @@
 <h2 id="references">References<a class="headerlink" href="#references" title="Link to this section">&para;</a></h2>
 <ul>
 <li>[CIR 2024/2979 amended] Article 8</li>
-<li>[CIR 2024/2979 amended] Annex II EAA-5.5-03, EAA-5.5-04</li>
-<li>[ETSI TS 119 472-1] clause 5.5 EAA-5.5-03, EAA-5.5-04</li>
+<li>[CIR 2024/2979 amended] Annex II EAA-5.5-02</li>
+<li>[ETSI TS 119 472-1] clause 5.5 EAA-5.5-02</li>
 <li>[SD-JWT VC] section 11.3</li>
 <li>[RFC7517] section 4.6</li>
 </ul>
 <h2 id="profile-applicability">Profile applicability<a class="headerlink" href="#profile-applicability" title="Link to this section">&para;</a></h2>
 <p>None</p>
 <h2 id="eudi-wallet-relevancy">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy" title="Link to this section">&para;</a></h2>
-<p>EUDI_generic | EUDI_required</p>
+<p>EUDI_generic | EUDI_undefined</p>
 <h2 id="technology">Technology<a class="headerlink" href="#technology" title="Link to this section">&para;</a></h2>
 <p>Credential in SD-JWT VC format</p>
 <h2 id="preconditions">Preconditions<a class="headerlink" href="#preconditions" title="Link to this section">&para;</a></h2>
@@ -1682,6 +1682,7 @@
 </ol>
 <h2 id="comments">Comments<a class="headerlink" href="#comments" title="Link to this section">&para;</a></h2>
 <p>This case tests a recommendation: [SD-JWT VC] section 11.3 advises Holders not to follow or resolve remote references for key material in the <code>cnf</code> claim, and states that only confirmation methods that do not require remote retrieval of key material SHOULD be supported.</p>
+<p>An <code>x5u</code> parameter in the <code>cnf</code> claim is outside the EUDI profile: the <code>cnf</code> claim contains the key as a <code>jwk</code> member, and the certificate representations are not used, as read in the erratum "ETSI TS 119 472-1 v1.2.1 (2026-02) - Public key in the <code>cnf</code> claim in clause 5.5, requirements EAA-5.5-02 to EAA-5.5-06" (https://github.com/eu-digital-identity-wallet/eudi-doc-standards-and-technical-specifications/issues/691).</p>
 
 
 

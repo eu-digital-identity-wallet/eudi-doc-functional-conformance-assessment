@@ -1629,6 +1629,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#technologies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Technologies
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1759,6 +1770,9 @@ column stating the constraint the EUDI framework imposes on the answer.</p>
   ICS entry.</p>
 </li>
 <li>
+<p>A test case that applies only to implementations without a capability states the negated ICS item in <code>## Profile applicability</code>, for example "Wallet does not support the Request URI Method <code>post</code>.". It is selected when that ICS item is answered with No. The ICS has no item for the negation.</p>
+</li>
+<li>
 <p>The EUDI-wallet column states the constraint that the European Digital Identity
   framework (Regulation (EU) No 910/2014 and its Implementing Regulations, including the
   standards they make binding) imposes on the declared value, together with the source of the
@@ -1766,9 +1780,7 @@ column stating the constraint the EUDI framework imposes on the answer.</p>
   capabilities that every EUDI Wallet must declare.</p>
 </li>
 <li>
-<p><code>TBD</code> means the EUDI constraint has not yet been established from the authoritative
-  texts; treat the capability as unconstrained for test selection until the constraint
-  is confirmed.</p>
+<p><code>TBD</code>, <code>TODO</code> and empty cells appear only in rows that are not settled yet; treat such a capability as unconstrained for test selection until the row is settled. New rows never carry <code>TBD</code> or an empty cell: they state the relevancy label (<code>EUDI_required</code>, <code>EUDI_optional</code> or <code>EUDI_undefined</code>) with the controlling clause, or <code>None</code> when the EUDI framework imposes no constraint on the answer.</p>
 </li>
 </ul>
 <p>The ISO mdoc proximity capabilities (device engagement, device retrieval, session
@@ -1889,13 +1901,55 @@ repeated here.</p>
 <td>P.2</td>
 <td>Wallet supports the Request URI Method <code>post</code>.</td>
 <td>Yes/No</td>
-<td>TBD</td>
+<td>EUDI_optional; [OpenID4VP] section 5 leaves the method to the Wallet (a Wallet that does not support it may continue with JAR); [HAIP], [ETSI TS 119 472-2] and [CIR 2024/2982 amended] Annex II do not profile it.</td>
 </tr>
 <tr>
 <td>N/A</td>
 <td>Wallet supports <code>response_mode=direct_post.jwt</code> (encrypted authorization responses).</td>
 <td>Yes/<del>No</del></td>
 <td>EUDI_required for redirects; [HAIP] clause 5.1 requires <code>direct_post.jwt</code>, applied through [ETSI TS 119 472-2] clause 6.4.1 (OIDFVP-HAIP-REDIRECTS-01) and [CIR 2024/2982 amended] Annex II.</td>
+</tr>
+<tr>
+<td>P.5</td>
+<td>Wallet supports <code>A128GCM</code> as the JWE <code>enc</code> of encrypted Authorization Responses.</td>
+<td>Yes/No</td>
+<td>EUDI_optional; [HAIP] clause 5 (Wallets MUST support A128GCM or A256GCM, or both), applied through [ETSI TS 119 472-2] clause 6.3.1 (OIDFVP-HAIP-GEN-01) and IA-bound via [CIR 2024/2982 amended] Annex II; at least one of P.5 and P.6 is Yes.</td>
+</tr>
+<tr>
+<td>P.6</td>
+<td>Wallet supports <code>A256GCM</code> as the JWE <code>enc</code> of encrypted Authorization Responses.</td>
+<td>Yes/No</td>
+<td>EUDI_optional; same basis as P.5; where both are supported, [HAIP] clause 5 says the Wallet should use A256GCM, which [ETSI TS 119 472-2] clause 6.3.1 (OIDFVP-HAIP-GEN-02) keeps optional.</td>
+</tr>
+<tr>
+<td>P.7</td>
+<td>Wallet supports <code>PS384</code> (RSASSA-PSS using SHA-384 and MGF1 with SHA-384) for validating signed presentation requests.</td>
+<td>Yes/No</td>
+<td>EUDI_optional; [HAIP] clause 7 sets <code>ES256</code> as the minimum for validating signed presentation requests and lets ecosystem profiles mandate further suites, applied through [ETSI TS 119 472-2] clause 6.3.1 (OIDFVP-HAIP-GEN-01) and IA-bound via [CIR 2024/2982 amended] Annex II; the CIR and [ETSI TS 119 472-2] mandate no further suite.</td>
+</tr>
+<tr>
+<td>P.8</td>
+<td>Wallet includes a <code>wallet_nonce</code> in its request to the Request URI endpoint.</td>
+<td>Yes/No</td>
+<td>EUDI_optional; [OpenID4VP] section 5.10 defines <code>wallet_nonce</code> as OPTIONAL; [HAIP], [ETSI TS 119 472-2] and [CIR 2024/2982 amended] Annex II do not profile it.</td>
+</tr>
+<tr>
+<td>P.9</td>
+<td>Wallet supports the <code>transaction_data</code> request parameter.</td>
+<td>Yes/No</td>
+<td>EUDI_optional; [OpenID4VP] section 8.4 foresees Wallets that do not support the parameter (they reject a request that includes it); [HAIP] and [ETSI TS 119 472-2] define no transaction data type.</td>
+</tr>
+<tr>
+<td>P.10</td>
+<td>Wallet supports requesting presentations using <code>scope</code> values.</td>
+<td>Yes/No</td>
+<td>EUDI_undefined; [OpenID4VP] section 5.5 leaves <code>scope</code> values to the Wallet; [HAIP] clause 5 requires the DCQL query of [OpenID4VP] section 6, applied through [ETSI TS 119 472-2] clause 6.3.1 (OIDFVP-HAIP-GEN-01) and IA-bound via [CIR 2024/2982 amended] Annex II, and does not address <code>scope</code> values.</td>
+</tr>
+<tr>
+<td>P.11</td>
+<td>Wallet supports the Credential Format <code>ldp_vc</code>.</td>
+<td>Yes/No</td>
+<td>EUDI_undefined; [CIR 2024/2979 amended] Article 8 with Annex II lists clauses 2 to 6 of [ETSI TS 119 472-1] (SD-JWT VC and mdoc), and [CIR 2024/2982 amended] Annex II applies clauses 4.1, 4.2, 5 and 6 of [ETSI TS 119 472-2]; no binding text addresses the W3C Verifiable Credentials formats of [OpenID4VP] Appendix B.1.</td>
 </tr>
 </tbody>
 </table>
@@ -1918,15 +1972,15 @@ repeated here.</p>
 </tr>
 <tr>
 <td>I.2</td>
-<td>Wallet uses a <code>jwt</code> Proof Type for Authentication to Credential Issuers.</td>
+<td>Wallet uses the <code>jwt</code> proof type to convey a key attestation in Credential Requests.</td>
 <td>Yes/No</td>
-<td>TBD</td>
+<td>EUDI_optional; [CIR 2024/2979 amended] Annex Ib (TR_KA-3): the wallet unit includes the key attestation in a proof of either type <code>jwt</code> or type <code>attestation</code>; at least one of I.2 and I.3 is Yes.</td>
 </tr>
 <tr>
 <td>I.3</td>
-<td>Wallet uses an <code>attestation</code> Proof Type for Authentication to Credential Issuers.</td>
+<td>Wallet uses the <code>attestation</code> proof type to convey a key attestation in Credential Requests.</td>
 <td>Yes/No</td>
-<td>TBD</td>
+<td>EUDI_optional; [CIR 2024/2979 amended] Annex Ib (TR_KA-3): the wallet unit includes the key attestation in a proof of either type <code>jwt</code> or type <code>attestation</code>; at least one of I.2 and I.3 is Yes.</td>
 </tr>
 <tr>
 <td>N/A</td>
@@ -1951,6 +2005,146 @@ repeated here.</p>
 <td>Wallet supports Credential Issuance using the Pre-Authorization Code Flow.</td>
 <td>Yes/<del>No</del></td>
 <td>EUDI_required; [CIR 2024/2982 amended] Annex I applies [ETSI TS 119 472-3] clause 4.1 (GEN-REQ-4.1-03).</td>
+</tr>
+<tr>
+<td>I.5</td>
+<td>Wallet supports retrieval of SD-JWT VC Type Metadata from a local cache.</td>
+<td>Yes/No</td>
+<td>EUDI_optional; [SD-JWT VC] sections 6.3.4 (a Consumer MAY cache Type Metadata) and 10.4 (Consumers SHOULD implement a local cache); no EUDI clause.</td>
+</tr>
+<tr>
+<td>I.10</td>
+<td>Wallet supports the JWT VC Issuer Metadata issuer signature mechanism.</td>
+<td>Yes/No</td>
+<td>EUDI_undefined; not the EUDI mechanism: [HAIP] clause 6.1.1, applied through [CIR 2024/2982 amended] Annex II clause 6.3.1 (OIDFVP-HAIP-GEN-05), mandates X.509 certificate-based key resolution for Issuer, Wallet and Verifier and the x5c header in every SD-JWT VC, and [ETSI TS 119 472-1] clauses 5.6.2 and 5.6.3 require x5u and x5t#S256 on QEAA and PuB-EAA signatures (CIR 2024/2977 Annex section 4 for PID); no EUDI text addresses the JWT VC Issuer Metadata mechanism of [SD-JWT VC] section 3.5, so its applicability is at the Wallet's discretion.</td>
+</tr>
+<tr>
+<td>I.15</td>
+<td>Wallet supports SVG rendering of SD-JWT VC Type Metadata templates.</td>
+<td>Yes/No</td>
+<td>EUDI_optional; [SD-JWT VC] section 8.1.2 (the svg_templates rendering method is intended for applications that support SVG rendering); the SVG and PNG obligation of [HAIP] clause 4.1 concerns images in Credential Issuer metadata, not Type Metadata templates.</td>
+</tr>
+<tr>
+<td>I.17</td>
+<td>Wallet retrieves SD-JWT VC Type Metadata from the URL in the vct claim.</td>
+<td>Yes/No</td>
+<td>EUDI_optional; [SD-JWT VC] section 6.3.1 (Type Metadata MAY be retrieved from an HTTPS vct URL); no clause of [CIR 2024/2979 amended] Annex II or [ETSI TS 119 472-1] requires Wallet-side retrieval.</td>
+</tr>
+<tr>
+<td>I.18</td>
+<td>Wallet applies the Cache-Control header to cached SD-JWT VC Type Metadata regardless of integrity protection.</td>
+<td>Yes/No</td>
+<td>EUDI_optional; [SD-JWT VC] section 6.3.4 (with an integrity hash the Consumer MAY treat the document as static and cache it indefinitely, so applying the Cache-Control header instead is permitted); no EUDI clause.</td>
+</tr>
+<tr>
+<td>I.20</td>
+<td>Wallet requires SD-JWT VC Type Metadata to accept an SD-JWT VC.</td>
+<td>Yes/No</td>
+<td>EUDI_optional; [SD-JWT VC] section 6.3.1 (Type Metadata MAY be retrieved from an HTTPS vct URL), so whether a Wallet makes the acceptance of an SD-JWT VC depend on its Type Metadata is the Wallet's policy; no clause of [CIR 2024/2979 amended] Annex II or [ETSI TS 119 472-1] requires the Wallet to process Type Metadata.</td>
+</tr>
+<tr>
+<td>I.21</td>
+<td>Wallet displays SD-JWT VCs with the display metadata of SD-JWT VC Type Metadata.</td>
+<td>Yes/No</td>
+<td>EUDI_optional; [SD-JWT VC] sections 6, 8, 8.1.1 and 9.2 (Wallets can use the Type Metadata to display the credential: name and description of the type, the rendering method simple and the labels and descriptions of the claims); no clause of [CIR 2024/2979 amended] Annex II or [ETSI TS 119 472-1] requires a Wallet to display a credential by its Type Metadata.</td>
+</tr>
+<tr>
+<td>I.23</td>
+<td>Maximum size of a data URI claim value in an SD-JWT VC that the Wallet processes.</td>
+<td>Size in bytes/No limit</td>
+<td>None; [SD-JWT VC] section 10.8 recommends reasonable size and content limits for data URIs and names no value, and no clause of [CIR 2024/2979 amended] Annex II or [ETSI TS 119 472-1] names one.</td>
+</tr>
+<tr>
+<td>I.24</td>
+<td>Wallet supports an alternative method for retrieving SD-JWT VC Type Metadata.</td>
+<td>Yes/No</td>
+<td>EUDI_optional; [SD-JWT VC] sections 6.3.2 (a Consumer MAY use a registry) and 6.3.3 (Ecosystems MAY define additional methods); no clause of [CIR 2024/2979 amended] Annex II or [ETSI TS 119 472-1] requires Wallet-side Type Metadata retrieval; the catalogue of attestation schemes under CIR 2025/1569 Article 8 has not been checked for an obligation.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="technologies">Technologies<a class="headerlink" href="#technologies" title="Link to this section">&para;</a></h2>
+<p>Within the test cases, the Technology section lists the technologies that apply to the test case.
+Unlike the Implementation Conformance Statement, the Technology section can list technologies that are mandatory for the subject under test to support.
+Its goal is to let the tester search and select groups of test cases that belong to a certain technology.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Technology</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T.1</td>
+<td>Credential in SD-JWT VC format</td>
+</tr>
+<tr>
+<td>T.2</td>
+<td>Credential in mdoc format</td>
+</tr>
+<tr>
+<td>T.3</td>
+<td>Credential in W3C VC format</td>
+</tr>
+<tr>
+<td>T.4</td>
+<td>Credential with Key Binding</td>
+</tr>
+<tr>
+<td>T.5</td>
+<td>Credential with revocation status information</td>
+</tr>
+<tr>
+<td>T.6</td>
+<td>Credential with revocation status information in Token Status List Format</td>
+</tr>
+<tr>
+<td>T.7</td>
+<td>Presentation using OpenID4VP</td>
+</tr>
+<tr>
+<td>T.8</td>
+<td>Presentation via Redirects</td>
+</tr>
+<tr>
+<td>T.9</td>
+<td>Presentation via the W3C Digital Credentials API or equivalent platform API</td>
+</tr>
+<tr>
+<td>T.10</td>
+<td>Same-device flow</td>
+</tr>
+<tr>
+<td>T.11</td>
+<td>Encrypted response ('direct_post.jwt')</td>
+</tr>
+<tr>
+<td>T.12</td>
+<td>WRPRC</td>
+</tr>
+<tr>
+<td>T.13</td>
+<td>Issuance via Redirects</td>
+</tr>
+<tr>
+<td>T.14</td>
+<td>Wallet supports invocation through the custom URL scheme <code>eu-eaa-offer://</code></td>
+</tr>
+<tr>
+<td>T.15</td>
+<td>Credential Issuance using the Authorization Code Flow</td>
+</tr>
+<tr>
+<td>T.16</td>
+<td>OpenID4VCI Credential Endpoint requests</td>
+</tr>
+<tr>
+<td>T.17</td>
+<td>OpenID4VCI Credential Endpoint response handling</td>
+</tr>
+<tr>
+<td>T.18</td>
+<td>OpenID4VCI Credential Endpoint error-response handling</td>
 </tr>
 </tbody>
 </table>

@@ -1684,7 +1684,7 @@
 <li>is signed by the Verifier using the private key corresponding to the public key in the valid WRPAC.</li>
 <li>contains a <code>verifier_info</code> property that is an array containing one object with the following properties:<ol>
 <li>has a <code>format</code> property with the value <code>registration_cert</code>,</li>
-<li>has a <code>data</code> property with as value a string with the base64url encoding of a valid WRPRC, where<ol>
+<li>has a <code>data</code> property with as value a valid WRPRC in JWT format, where<ol>
 <li>the WRPRC's <code>sub</code> field has a different value from the WRPAC's <code>organizationIdentifier</code>.</li>
 <li>the WRPRC does not contain an <code>intermediary</code> field.</li>
 </ol>
@@ -1709,6 +1709,11 @@
 </ol>
 </li>
 </ol>
+<h2 id="comments">Comments<a class="headerlink" href="#comments" title="Link to this section">&para;</a></h2>
+<ul>
+<li>The <code>data</code> value is the registration certificate in JWT format, without a further base64url encoding, as read in the erratum "ETSI TS 119 472-2 v1.2.1 (2026-03) and ETSI TS 119 472-3 v1.1.1 (2026-03) - Format and encoding of the registration certificate in the <code>verifier_info</code>, <code>euWrprc</code> and <code>issuer_info</code> elements" (https://github.com/eu-digital-identity-wallet/eudi-doc-standards-and-technical-specifications/issues/694).</li>
+<li>That the <code>sub</code> field of a registration certificate, or its <code>intermediary.sub</code> field, has to match the <code>organizationIdentifier</code> of the WRPAC presented in the same request is one of the checks read in the erratum "ETSI TS 119 475 v1.2.1 (2026-03) - Validation of the wallet-relying party registration certificate (WRPRC)" (https://github.com/eu-digital-identity-wallet/eudi-doc-standards-and-technical-specifications/issues/705).</li>
+</ul>
 
 
 

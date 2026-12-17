@@ -1684,7 +1684,7 @@
 <li>is signed by the Verifier using the private key corresponding to the public key in the valid WRPAC.</li>
 <li>contains a <code>verifier_info</code> property that is an array containing one object with the following properties:<ol>
 <li>has a <code>format</code> property with the value <code>registration_cert</code>,</li>
-<li>has a <code>data</code> property with as value a string with the base64url encoding of a valid WRPRC, where<ol>
+<li>has a <code>data</code> property with as value a valid WRPRC in JWT format, where<ol>
 <li>the WRPRC's <code>sub</code> field has the same value as the WRPAC's <code>organizationIdentifier</code>.</li>
 <li>the WRPRC does not contain an <code>intermediary</code> field.</li>
 <li>the WRPRC's <code>credentials</code> field covers 'default_credential_A' and the requested attributes.</li>
@@ -1699,6 +1699,11 @@
 <ol>
 <li>Wallet responds with a presentation of 'default_credential_A'.</li>
 </ol>
+<h4 id="comments">Comments<a class="headerlink" href="#comments" title="Link to this section">&para;</a></h4>
+<ul>
+<li>The <code>data</code> value is the registration certificate in JWT format, without a further base64url encoding, as read in the erratum "ETSI TS 119 472-2 v1.2.1 (2026-03) and ETSI TS 119 472-3 v1.1.1 (2026-03) - Format and encoding of the registration certificate in the <code>verifier_info</code>, <code>euWrprc</code> and <code>issuer_info</code> elements" (https://github.com/eu-digital-identity-wallet/eudi-doc-standards-and-technical-specifications/issues/694).</li>
+<li>A valid WRPRC passes the checks read in the erratum "ETSI TS 119 475 v1.2.1 (2026-03) - Validation of the wallet-relying party registration certificate (WRPRC)" (https://github.com/eu-digital-identity-wallet/eudi-doc-standards-and-technical-specifications/issues/705). Among them: it is signed with ECDSA on P-256, P-384 or P-521, its entitlement is one of [ETSI TS 119 475] annex A.2, and it contains the <code>credentials</code> and <code>purpose</code> elements.</li>
+</ul>
 <!-- END INCLUDE -->
 <h3 id="ws_rp_sm_trustmechanisms_101b_uf">WS_RP_SM_TrustMechanisms_101b_UF<a class="headerlink" href="#ws_rp_sm_trustmechanisms_101b_uf" title="Link to this section">&para;</a></h3>
 <h4 id="objective_1">Objective<a class="headerlink" href="#objective_1" title="Link to this section">&para;</a></h4>
@@ -1735,7 +1740,7 @@
 <li>is signed by the Verifier using the private key corresponding to the public key in the valid WRPAC.</li>
 <li>contains a <code>verifier_info</code> property that is an array containing one object with the following properties:<ol>
 <li>has a <code>format</code> property with the value <code>registration_cert</code>,</li>
-<li>has a <code>data</code> property with as value a string with the base64url encoding of a WRPRC, where<ol>
+<li>has a <code>data</code> property with as value a WRPRC in JWT format, where<ol>
 <li>the WRPRC has an invalid signature value (e.g. using a XOR pattern on a valid signature value).</li>
 <li>the WRPRC's <code>sub</code> field has the same value as the WRPAC's <code>organizationIdentifier</code>.</li>
 <li>the WRPRC does not contain an <code>intermediary</code> field.</li>
@@ -1761,6 +1766,11 @@
 </ol>
 </li>
 </ol>
+<h4 id="comments_1">Comments<a class="headerlink" href="#comments_1" title="Link to this section">&para;</a></h4>
+<ul>
+<li>The <code>data</code> value is the registration certificate in JWT format, without a further base64url encoding, as read in the erratum "ETSI TS 119 472-2 v1.2.1 (2026-03) and ETSI TS 119 472-3 v1.1.1 (2026-03) - Format and encoding of the registration certificate in the <code>verifier_info</code>, <code>euWrprc</code> and <code>issuer_info</code> elements" (https://github.com/eu-digital-identity-wallet/eudi-doc-standards-and-technical-specifications/issues/694).</li>
+<li>That the signature of a registration certificate has to be valid is one of the checks read in the erratum "ETSI TS 119 475 v1.2.1 (2026-03) - Validation of the wallet-relying party registration certificate (WRPRC)" (https://github.com/eu-digital-identity-wallet/eudi-doc-standards-and-technical-specifications/issues/705).</li>
+</ul>
 <!-- END INCLUDE -->
 <h3 id="ws_rp_sm_trustmechanisms_101c_uf">WS_RP_SM_TrustMechanisms_101c_UF<a class="headerlink" href="#ws_rp_sm_trustmechanisms_101c_uf" title="Link to this section">&para;</a></h3>
 <h4 id="objective_2">Objective<a class="headerlink" href="#objective_2" title="Link to this section">&para;</a></h4>
@@ -1797,7 +1807,7 @@
 <li>is signed by the Verifier using the private key corresponding to the public key in the valid WRPAC.</li>
 <li>contains a <code>verifier_info</code> property that is an array containing one object with the following properties:<ol>
 <li>has a <code>format</code> property with the value <code>registration_cert</code>,</li>
-<li>has a <code>data</code> property with as value a string with the base64url encoding of a valid WRPRC, where<ol>
+<li>has a <code>data</code> property with as value a valid WRPRC in JWT format, where<ol>
 <li>the WRPRC's <code>sub</code> field has a different value from the WRPAC's <code>organizationIdentifier</code>.</li>
 <li>the WRPRC does not contain an <code>intermediary</code> field.</li>
 </ol>
@@ -1822,6 +1832,11 @@
 </ol>
 </li>
 </ol>
+<h4 id="comments_2">Comments<a class="headerlink" href="#comments_2" title="Link to this section">&para;</a></h4>
+<ul>
+<li>The <code>data</code> value is the registration certificate in JWT format, without a further base64url encoding, as read in the erratum "ETSI TS 119 472-2 v1.2.1 (2026-03) and ETSI TS 119 472-3 v1.1.1 (2026-03) - Format and encoding of the registration certificate in the <code>verifier_info</code>, <code>euWrprc</code> and <code>issuer_info</code> elements" (https://github.com/eu-digital-identity-wallet/eudi-doc-standards-and-technical-specifications/issues/694).</li>
+<li>That the <code>sub</code> field of a registration certificate, or its <code>intermediary.sub</code> field, has to match the <code>organizationIdentifier</code> of the WRPAC presented in the same request is one of the checks read in the erratum "ETSI TS 119 475 v1.2.1 (2026-03) - Validation of the wallet-relying party registration certificate (WRPRC)" (https://github.com/eu-digital-identity-wallet/eudi-doc-standards-and-technical-specifications/issues/705).</li>
+</ul>
 <!-- END INCLUDE -->
 <h3 id="ws_rp_sm_trustmechanisms_002">WS_RP_SM_TrustMechanisms_002<a class="headerlink" href="#ws_rp_sm_trustmechanisms_002" title="Link to this section">&para;</a></h3>
 <h4 id="objective_3">Objective<a class="headerlink" href="#objective_3" title="Link to this section">&para;</a></h4>
