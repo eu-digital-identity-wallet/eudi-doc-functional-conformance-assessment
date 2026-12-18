@@ -73,8 +73,12 @@ The Credential has at least the following Attributes:
 | `attribute_C` | date | valid date in the past |
 | `attribute_E` | array | at least two elements, each a non-empty string |
 | `attribute_F` | object | at least two properties, each with a non-empty string as value |
+| `attribute_G` | array | at least two elements, each an object whose properties have a non-empty string as value; one property is present in every object, and another property is present in at least one but not all of the objects |
+| `attribute_H` | array | at least two elements, each an array of non-empty strings; the arrays have different lengths, and each has at least one element |
 
-In the SD-JWT VC variant every Attribute is a top-level claim. `attribute_A`, `attribute_B` and `attribute_C`, each element of `attribute_E` and each property of `attribute_F` are selectively disclosable; `attribute_E` and `attribute_F` themselves are not.
+In the SD-JWT VC variant every Attribute is a top-level claim. `attribute_A`, `attribute_B` and `attribute_C`, each element of `attribute_E`, each property of `attribute_F`, each property of the objects in `attribute_G` and each element of the arrays in `attribute_H` are selectively disclosable; `attribute_E`, `attribute_F`, `attribute_G` with its objects and `attribute_H` with its arrays themselves are not.
+
+In the mdoc variant the Attributes are data elements of one namespace. A second namespace of the Credential holds a data element with the identifier of `attribute_A` and a different value.
 
 The Credential carries status information that refers to a Token Status List: the `status` claim in the SD-JWT VC variant, and the `status` element of the MSO in the mdoc variant.
 
