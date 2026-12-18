@@ -2166,9 +2166,20 @@ These definitions are intentionally logical rather than physical: they describe 
 <td>object</td>
 <td>at least two properties, each with a non-empty string as value</td>
 </tr>
+<tr>
+<td><code>attribute_G</code></td>
+<td>array</td>
+<td>at least two elements, each an object whose properties have a non-empty string as value; one property is present in every object, and another property is present in at least one but not all of the objects</td>
+</tr>
+<tr>
+<td><code>attribute_H</code></td>
+<td>array</td>
+<td>at least two elements, each an array of non-empty strings; the arrays have different lengths, and each has at least one element</td>
+</tr>
 </tbody>
 </table>
-<p>In the SD-JWT VC variant every Attribute is a top-level claim. <code>attribute_A</code>, <code>attribute_B</code> and <code>attribute_C</code>, each element of <code>attribute_E</code> and each property of <code>attribute_F</code> are selectively disclosable; <code>attribute_E</code> and <code>attribute_F</code> themselves are not.</p>
+<p>In the SD-JWT VC variant every Attribute is a top-level claim. <code>attribute_A</code>, <code>attribute_B</code> and <code>attribute_C</code>, each element of <code>attribute_E</code>, each property of <code>attribute_F</code>, each property of the objects in <code>attribute_G</code> and each element of the arrays in <code>attribute_H</code> are selectively disclosable; <code>attribute_E</code>, <code>attribute_F</code>, <code>attribute_G</code> with its objects and <code>attribute_H</code> with its arrays themselves are not.</p>
+<p>In the mdoc variant the Attributes are data elements of one namespace. A second namespace of the Credential holds a data element with the identifier of <code>attribute_A</code> and a different value.</p>
 <p>The Credential carries status information that refers to a Token Status List: the <code>status</code> claim in the SD-JWT VC variant, and the <code>status</code> element of the MSO in the mdoc variant.</p>
 <h3 id="default_credential_b"><code>default_credential_B</code><a class="headerlink" href="#default_credential_b" title="Link to this section">&para;</a></h3>
 <p>A Credential, specifically an EAA, in both mdoc and SD-JWT VC format, issued by <code>Issuer B</code>. It is of a type distinct from <code>default_credential_A</code>, identified by its own mdoc <code>doctype</code> or SD-JWT VC <code>vct</code>.</p>
