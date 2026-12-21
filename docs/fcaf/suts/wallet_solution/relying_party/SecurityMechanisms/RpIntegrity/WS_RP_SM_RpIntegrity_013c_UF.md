@@ -12,7 +12,6 @@ Verify that the Wallet does not process a signed Request Object, when using Open
 - [CIR 2024/2982 amended] Annex II OIDFVP-HAIP-COMMON-REQ-RO-23
 - [CIR 2024/2982 amended] Annex II OIDFVP-HAIP-REDIRECTS_RO-01
 - [CIR 2024/2982 amended] Annex II OIDFVP-HAIP-REDIRECTS_RO-02
-- [ETSI TS 119 472-2] section 6.3.2.2 OIDFVP-HAIP-COMMON-REQ-RO-23
 - [ETSI TS 119 472-2] section 6.4.2 OIDFVP-HAIP-REDIRECTS_RO-01
 - [ETSI TS 119 472-2] section 6.4.2 OIDFVP-HAIP-REDIRECTS_RO-02
 - [HAIP] section 5.1
@@ -52,4 +51,4 @@ Presentation via Redirects
 
 ## Comments
 
-- [RFC9101] section 6.2 names the error code `invalid_request_object` for this condition. The Wallet does not return it to the Verifier here: it cannot establish that the Request Object is authentic, and it does not know the Verifier's response endpoint from another source, so it has no trusted endpoint for an error response. OpenID4VP 1.1 (Editor's draft), section 5.10.1, gives this reason for the conditions on which the Wallet terminates request processing.
+- [RFC9101] section 6.2 names the error code `invalid_request_object` for this condition. The Wallet does not return it to the Verifier here: it cannot establish that the Request Object is authentic, and it does not know the Verifier's response endpoint from another source, so it has no trusted endpoint for an error response. That the Wallet returns no response to the Relying Party in this case, also no error response, follows the erratum "ETSI TS 119 472-2 v1.2.1 (2026-03) - Response of a Wallet Unit to a Request Object whose signature it cannot validate, clause 6.4" (https://github.com/eu-digital-identity-wallet/eudi-doc-standards-and-technical-specifications/issues/706).
