@@ -2,7 +2,7 @@
 
 ## Objective
 
-Verify that if X.509 certificate signing the request is self-signed, the Wallet responds with an error (detailed or not) or discontinues the transaction.
+Verify that if X.509 certificate signing the request is self-signed, the Wallet does not process the request and sends no response to the Verifier.
 
 ## References
 
@@ -10,6 +10,8 @@ Verify that if X.509 certificate signing the request is self-signed, the Wallet 
 - [CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01
 - [ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01
 - [HAIP] section 5
+- [OpenID4VP] section 5.9.3
+- [RFC7515] section 4.1.6
 
 ## Profile applicability
 
@@ -22,6 +24,7 @@ EUDI_generic | EUDI_required
 ## Technology
 
 Presentation using OpenID4VP
+Presentation via Redirects
 
 ## Preconditions
 
@@ -36,7 +39,8 @@ Presentation using OpenID4VP
 ## Expected results
 
 1. The Wallet rejects the request, does not complete the presentation flow, and ensures no presentation data or `vp_token` is transmitted to the Verifier.
-2. The Wallet executes one of the following protective actions:
-    1. The Wallet returns an error response with details to the Verifier.
-    2. The Wallet returns an error response to the Verifier without providing details.
-    3. The Wallet discontinues the interaction entirely (e.g., by closing the communication channel).
+2. The Wallet aborts the presentation interaction without sending a response to the Verifier (also no error response), and informs the user the Relying Party could not be authenticated, if applicable.
+
+## Comments
+
+- A self-signed certificate does not chain to a trust anchor of the Wallet, so it fails the validation that [RFC7515] section 4.1.6 requires, and the Wallet cannot validate the signature of the Request Object. That the Wallet then ends the processing and returns no response to the Relying Party, also no error response, follows the erratum "ETSI TS 119 472-2 v1.2.1 (2026-03) - Response of a Wallet Unit to a Request Object whose signature it cannot validate, clause 6.4" (https://github.com/eu-digital-identity-wallet/eudi-doc-standards-and-technical-specifications/issues/706). The erratum does not cover requests over the Digital Credentials API.
