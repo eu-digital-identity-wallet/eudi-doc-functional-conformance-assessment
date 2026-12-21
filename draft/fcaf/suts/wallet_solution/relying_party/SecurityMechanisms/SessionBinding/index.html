@@ -1651,80 +1651,47 @@
 
 <h1 id="security-mechanisms-session-binding">Security Mechanisms - Session Binding<a class="headerlink" href="#security-mechanisms-session-binding" title="Link to this section">&para;</a></h1>
 <!-- BEGIN INCLUDE ./[A-Z]*.md -->
-<h3 id="ws_rp_sm_sessionbinding_001">WS_RP_SM_SessionBinding_001<a class="headerlink" href="#ws_rp_sm_sessionbinding_001" title="Link to this section">&para;</a></h3>
+<h3 id="ws_rp_sm_sessionbinding_003">WS_RP_SM_SessionBinding_003<a class="headerlink" href="#ws_rp_sm_sessionbinding_003" title="Link to this section">&para;</a></h3>
 <h4 id="objective">Objective<a class="headerlink" href="#objective" title="Link to this section">&para;</a></h4>
-<p>Verify that when the Wallet receives an Authorization Request that contains a valid nonce parameter, the wallet will accept the Authorization Request.</p>
+<p>Verify that when the Wallet receives an Authorization Request containing a <code>nonce</code> parameter whose value contains a character that is not an ASCII URL safe character, it responds with an error (detailed or not) or discontinues the transaction.</p>
 <h4 id="references">References<a class="headerlink" href="#references" title="Link to this section">&para;</a></h4>
 <ul>
-<li>[OpenID4VP] Sections 5.2, 14.1</li>
+<li>[CIR 2024/2982 amended] Article 3(3)</li>
+<li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
+<li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
+<li>[HAIP] section 5</li>
+<li>[OpenID4VP] sections 5.2, 8.5</li>
+<li>[RFC6749] section 4.1.2.1</li>
 </ul>
 <h4 id="profile-applicability">Profile applicability<a class="headerlink" href="#profile-applicability" title="Link to this section">&para;</a></h4>
 <p>None</p>
 <h4 id="eudi-wallet-relevancy">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy" title="Link to this section">&para;</a></h4>
 <p>EUDI_generic | EUDI_required</p>
+<h4 id="technology">Technology<a class="headerlink" href="#technology" title="Link to this section">&para;</a></h4>
+<p>Presentation using OpenID4VP</p>
 <h4 id="preconditions">Preconditions<a class="headerlink" href="#preconditions" title="Link to this section">&para;</a></h4>
-<p>None</p>
+<ol class="precond-alpha">
+<li>Wallet is set to <code>default_configuration_1</code>.</li>
+<li>Wallet and Verifier are engaged, and a presentation using OpenID4VP has been initiated.</li>
+</ol>
 <h4 id="test-scenario">Test Scenario<a class="headerlink" href="#test-scenario" title="Link to this section">&para;</a></h4>
 <ol>
-<li>Engage wallet-verifier interaction (e.g. click link / scan QR code).</li>
-<li>The Wallet receives an Authorization Request containing a valid nonce parameter.</li>
+<li>The Verifier sends an Authorization Request that requests 'default_credential_A' and is valid, except that its <code>nonce</code> parameter has the value <code>fcaf-nonce!1</code>, in which the exclamation mark is not an ASCII URL safe character.</li>
 </ol>
 <h4 id="expected-results">Expected results<a class="headerlink" href="#expected-results" title="Link to this section">&para;</a></h4>
 <ol>
-<li>Wallet-verifier interaction is successfully initiated.</li>
-<li>The Wallet successfully receives the Authorization Request.</li>
+<li>The Wallet does not complete the presentation interaction, and<ol>
+<li>aborts the interaction with the Verifier, either by<ol>
+<li>responding with an error <code>invalid_request</code>, or</li>
+<li>responding by returning an error without any details, or</li>
+<li>discontinuing the interaction, e.g. by closing the communication channel, if applicable.</li>
+</ol>
+</li>
+<li>if any response is shared to the Verifier, the response does not include a <code>vp_token</code>.</li>
+</ol>
+</li>
 </ol>
 <!-- END INCLUDE -->
-<h3 id="ws_rp_sm_sessionbinding_002">WS_RP_SM_SessionBinding_002<a class="headerlink" href="#ws_rp_sm_sessionbinding_002" title="Link to this section">&para;</a></h3>
-<h4 id="objective_1">Objective<a class="headerlink" href="#objective_1" title="Link to this section">&para;</a></h4>
-<p>Test that the Wallet rejects Authorization Requests that do not contain a nonce parameter.</p>
-<h4 id="references_1">References<a class="headerlink" href="#references_1" title="Link to this section">&para;</a></h4>
-<ul>
-<li>[OpenID4VP] Sections 5, 14.1</li>
-</ul>
-<h4 id="profile-applicability_1">Profile applicability<a class="headerlink" href="#profile-applicability_1" title="Link to this section">&para;</a></h4>
-<p>None</p>
-<h4 id="eudi-wallet-relevancy_1">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_1" title="Link to this section">&para;</a></h4>
-<p>EUDI_generic | EUDI_required</p>
-<h4 id="preconditions_1">Preconditions<a class="headerlink" href="#preconditions_1" title="Link to this section">&para;</a></h4>
-<p>None</p>
-<h4 id="test-scenario_1">Test Scenario<a class="headerlink" href="#test-scenario_1" title="Link to this section">&para;</a></h4>
-<ol>
-<li>Engage wallet-verifier interaction (e.g. click link / scan QR code).</li>
-<li>The Wallet receives an Authorization Request where the nonce parameter is absent.</li>
-</ol>
-<h4 id="expected-results_1">Expected results<a class="headerlink" href="#expected-results_1" title="Link to this section">&para;</a></h4>
-<ol>
-<li>Wallet-verifier interaction is successfully initiated.</li>
-<li>Wallet rejects the Authorization Request and returns an invalid_request error; presentation flow is not initiated.</li>
-</ol>
-<!-- END INCLUDE -->
-<h3 id="ws_rp_sm_sessionbinding_003">WS_RP_SM_SessionBinding_003<a class="headerlink" href="#ws_rp_sm_sessionbinding_003" title="Link to this section">&para;</a></h3>
-<h4 id="objective_2">Objective<a class="headerlink" href="#objective_2" title="Link to this section">&para;</a></h4>
-<p>Test that the Wallet rejects Authorization Requests that do not contain a valid nonce parameter.</p>
-<h4 id="references_2">References<a class="headerlink" href="#references_2" title="Link to this section">&para;</a></h4>
-<ul>
-<li>[OpenID4VP] Sections 5, 14.1</li>
-</ul>
-<h4 id="profile-applicability_2">Profile applicability<a class="headerlink" href="#profile-applicability_2" title="Link to this section">&para;</a></h4>
-<p>None</p>
-<h4 id="eudi-wallet-relevancy_2">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_2" title="Link to this section">&para;</a></h4>
-<p>EUDI_generic | EUDI_required</p>
-<h4 id="preconditions_2">Preconditions<a class="headerlink" href="#preconditions_2" title="Link to this section">&para;</a></h4>
-<p>None</p>
-<h4 id="test-scenario_2">Test Scenario<a class="headerlink" href="#test-scenario_2" title="Link to this section">&para;</a></h4>
-<ol>
-<li>Engage wallet-verifier interaction (e.g. click link / scan QR code).</li>
-<li>The Wallet receives an Authorization Request where the nonce contains characters outside the ASCII URL safe character set.</li>
-</ol>
-<h4 id="expected-results_2">Expected results<a class="headerlink" href="#expected-results_2" title="Link to this section">&para;</a></h4>
-<ol>
-<li>Wallet-verifier interaction is successfully initiated.</li>
-<li>Wallet rejects the Authorization Request and returns an invalid_request error due to invalid nonce character set.</li>
-</ol>
-<!-- END INCLUDE -->
-
-<!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md -->
 
 
 
