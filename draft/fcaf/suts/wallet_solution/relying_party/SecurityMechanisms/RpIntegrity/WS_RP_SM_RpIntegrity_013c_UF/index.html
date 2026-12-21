@@ -1660,7 +1660,6 @@
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-COMMON-REQ-RO-23</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-REDIRECTS_RO-01</li>
 <li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-REDIRECTS_RO-02</li>
-<li>[ETSI TS 119 472-2] section 6.3.2.2 OIDFVP-HAIP-COMMON-REQ-RO-23</li>
 <li>[ETSI TS 119 472-2] section 6.4.2 OIDFVP-HAIP-REDIRECTS_RO-01</li>
 <li>[ETSI TS 119 472-2] section 6.4.2 OIDFVP-HAIP-REDIRECTS_RO-02</li>
 <li>[HAIP] section 5.1</li>
@@ -1696,7 +1695,7 @@
 </ol>
 <h2 id="comments">Comments<a class="headerlink" href="#comments" title="Link to this section">&para;</a></h2>
 <ul>
-<li>[RFC9101] section 6.2 names the error code <code>invalid_request_object</code> for this condition. The Wallet does not return it to the Verifier here: it cannot establish that the Request Object is authentic, and it does not know the Verifier's response endpoint from another source, so it has no trusted endpoint for an error response. OpenID4VP 1.1 (Editor's draft), section 5.10.1, gives this reason for the conditions on which the Wallet terminates request processing.</li>
+<li>[RFC9101] section 6.2 names the error code <code>invalid_request_object</code> for this condition. The Wallet does not return it to the Verifier here: it cannot establish that the Request Object is authentic, and it does not know the Verifier's response endpoint from another source, so it has no trusted endpoint for an error response. That the Wallet returns no response to the Relying Party in this case, also no error response, follows the erratum "ETSI TS 119 472-2 v1.2.1 (2026-03) - Response of a Wallet Unit to a Request Object whose signature it cannot validate, clause 6.4" (https://github.com/eu-digital-identity-wallet/eudi-doc-standards-and-technical-specifications/issues/706).</li>
 </ul>
 
 
