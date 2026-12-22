@@ -60,7 +60,7 @@ The relationship between maturity stages and versions is as follows:
   - suitable for implementation and certification
   - endorsed by relevant governance bodies including EDICG
 
-Users are encouraged to rely on **release candidates or released baselines** for implementation and testing. Beta versions are provided for early visibility and review.
+Users are encouraged to rely on **release candidates or released baselines** for implementation and testing. Beta versions are provided for early visibility and review. Early implementations of beta versions are welcome and can be declared on the [Implementations](docs/implementations.md) page.
 
 The **v0.x.y series** represents partial coverage and iterative refinement. The **v1.0.0 release** will represent the first full-scope, certification-relevant baseline.
 
