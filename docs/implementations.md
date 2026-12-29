@@ -88,3 +88,4 @@ The rows are in alphabetical order of the organisation names. Every row is a sel
 
 | Organisation | Role | Implemented version(s) | Scope | Description |
 | --- | --- | --- | --- | --- |
+| CLR Labs (Cabinet Louis Reynaud) | test lab | `v0.1.0-beta.1` | T.2, T.4, T.5, T.6, T.7, T.8, T.10, T.11, T.12, T.13, T.14, T.15, T.16, T.17, T.18 | FCAF is implemented as an additional package to our existing testing tools for wallets and relying parties. The tools can easily be used inside automated pipelines for non-regression checking and continuous conformance evaluation. Our lab uses the same tools for the conformity attestations that it issues. |
