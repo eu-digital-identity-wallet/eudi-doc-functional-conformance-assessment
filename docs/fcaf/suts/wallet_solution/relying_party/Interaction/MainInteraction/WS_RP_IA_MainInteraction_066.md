@@ -2,7 +2,7 @@
 
 ## Objective
 
-Verify that, in the same-device redirect flow, if the Verifier omits `redirect_uri` from the HTTP 200 response to the Wallet's POST to the `response_uri`, the Wallet does not navigate the user agent to a Verifier frontend and either shows an error to the End-User or discontinues the transaction.
+Verify that, in the same-device redirect flow, if the Verifier omits `redirect_uri` from the HTTP 200 response to the Wallet's POST to the `response_uri`, the Wallet does not navigate the user agent to a Verifier frontend.
 
 ## References
 
@@ -39,6 +39,8 @@ Presentation via Redirects
 ## Expected results
 
 1. The Wallet posts the Authorization Response to the `response_uri`.
-2. The Wallet does not navigate the user agent to a Verifier frontend and either:
-    - (a) shows an error to the End-User, or
-    - (b) discontinues the interaction.
+2. The Wallet does not navigate the user agent to a Verifier frontend.
+
+## Comments
+
+[OpenID4VP] section 8.2 states that the Wallet is not required to perform any further steps when the response of the Response URI does not contain the `redirect_uri` parameter, so this test case asserts no further behaviour.

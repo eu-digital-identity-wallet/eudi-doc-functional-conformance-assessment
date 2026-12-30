@@ -44,7 +44,7 @@ Credential with Key Binding.
 ## Expected results
 
 1. The Credential Issuer receives a Credential Request at the Credential Endpoint from the Wallet, for the Credential of the credential configuration above.
-2. The Credential Request contains a valid and trusted proof and Key Attestation using the `jwt` Proof Type in the `proofs` parameter, including a fresh nonce value obtained from the Nonce endpoint in the proof.
+2. The Credential Request contains a valid and trusted proof and Key Attestation using the `jwt` Proof Type in the `proofs` parameter, including a nonce value obtained from the Nonce endpoint in the proof.
 
 ## Comments
 

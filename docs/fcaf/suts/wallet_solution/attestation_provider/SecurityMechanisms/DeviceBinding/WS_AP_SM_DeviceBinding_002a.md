@@ -8,13 +8,12 @@ Verify that the Wallet Provider uses an acceptable signature algorithm for signi
 
 - [CIR 2024/2982 amended] Article 4(1), 4(3)(b)
 - [CIR 2024/2979 amended] Article 6(1), 6(2)
-- [CIR 2024/2979 amended] annex Ia, annex Ib SA-1
+- [CIR 2024/2979 amended] annex Ib SA-1
 - [CIR 2024/2982 amended] Annex I AUTH-REQ-4.4.2-01
 - [ETSI TS 119 472-3] section 4.4.2 AUTH-REQ-4.4.2-01
 - [HAIP] section 4.3
 - [OpenID4VCI] section 5.1.4, E
 - [IETF draft-attestation-based-client-auth] section 5.1
-- [ECCG ACM] section 5.2
 
 ## Profile applicability
 
@@ -43,6 +42,8 @@ Credential Issuance using the Authorization Code Flow.
 
 ## Expected results
 
-1. The signature algorithm in `alg`:
-    1. is on the list of acceptable algorithms [ECCG ACM], and
-    2. is one of `ES256`, `ES384`, or `ES512`.
+1. The signature algorithm in `alg` is one of `ES256`, `ES384`, or `ES512`.
+
+## Comments
+
+- The ARF (high-level requirement WUA_04) expects the signature algorithm to be on the list of acceptable algorithms [ECCG ACM]. No binding requirement applies that list to the Client Attestation, so this test case does not assert it.

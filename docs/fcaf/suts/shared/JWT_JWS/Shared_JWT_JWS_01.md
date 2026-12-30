@@ -6,7 +6,7 @@ Verify the syntactic structure of a JSON Web Signature using the JWS Compact Ser
 
 ## References
 
-- [RFC7515] section 7.1
+- [RFC7515] section 2, 7.1
 - [RFC4648] section 5
 
 ## Profile applicability
@@ -29,4 +29,4 @@ EUDI_generic | EUDI_required
 ## Expected results
 
 1. The number is equal to 2.
-2. This is the case. The three parts do not contain line breaks, whitespace, or other additional characters.
+2. This is the case. The three parts do not contain trailing `=` characters, line breaks, whitespace, or other additional characters.
