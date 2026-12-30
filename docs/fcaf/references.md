@@ -29,12 +29,14 @@ The syntax follows that used for the EUDI Wallet Architecture and Reference Fram
 | [SD-JWT VC] | draft-13 | [SD-JWT-based Verifiable Credentials](https://github.com/eu-digital-identity-wallet/eudi-doc-standards-and-technical-specifications/issues/9) (SD-JWT VC). Available at <https://datatracker.ietf.org/doc/draft-ietf-oauth-sd-jwt-vc/13/>. |
 | [Token Status List] | draft-20 | [Token Status List](https://datatracker.ietf.org/doc/draft-ietf-oauth-status-list/), IETF OAuth Working Group. |
 | [DCQL] | - | Digital Credentials Query Language (DCQL), defined in [OpenID4VP]. |
+| [BCP195] | - | [BCP 195](https://www.rfc-editor.org/info/bcp195): Best Current Practice 195 of the IETF, recommendations for the secure use of Transport Layer Security (TLS) and Datagram Transport Layer Security (DTLS). |
 | [RFC2397] | - | [RFC 2397](https://datatracker.ietf.org/doc/html/rfc2397): The "data" URL scheme. |
 | [RFC3339] | - | [RFC 3339](https://datatracker.ietf.org/doc/html/rfc3339): Date and Time on the Internet: Timestamps. |
 | [RFC3986] | - | [RFC 3986](https://datatracker.ietf.org/doc/html/rfc3986): Uniform Resource Identifier (URI): Generic Syntax. |
 | [RFC4648] | - | [RFC 4648](https://datatracker.ietf.org/doc/html/rfc4648): The Base16, Base32, and Base64 Data Encodings. |
 | [RFC5280] | - | [RFC 5280](https://datatracker.ietf.org/doc/html/rfc5280): Internet X.509 Public Key Infrastructure Certificate and Certificate Revocation List (CRL) Profile. |
 | [RFC5322] | - | [RFC 5322](https://datatracker.ietf.org/doc/html/rfc5322): Internet Message Format. |
+| [RFC6125] | - | [RFC 6125](https://datatracker.ietf.org/doc/html/rfc6125): Representation and Verification of Domain-Based Application Service Identity within Internet Public Key Infrastructure Using X.509 (PKIX) Certificates in the Context of Transport Layer Security (TLS). |
 | [RFC6749] | - | [RFC 6749](https://datatracker.ietf.org/doc/html/rfc6749): The OAuth 2.0 Authorization Framework. |
 | [RFC7049] | - | [RFC 7049](https://datatracker.ietf.org/doc/html/rfc7049): Concise Binary Object Representation (CBOR). |
 | [RFC7515] | - | [RFC 7515](https://datatracker.ietf.org/doc/html/rfc7515): JSON Web Signature (JWS). |
