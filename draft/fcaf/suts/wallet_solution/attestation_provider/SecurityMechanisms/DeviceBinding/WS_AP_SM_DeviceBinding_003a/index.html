@@ -1686,13 +1686,12 @@
 <ul>
 <li>[CIR 2024/2982 amended] Article 4(1), 4(3)(b)</li>
 <li>[CIR 2024/2979 amended] Article 6(2)</li>
-<li>[CIR 2024/2979 amended] annex Ia, annex Ib SA-1</li>
+<li>[CIR 2024/2979 amended] annex Ib SA-1</li>
 <li>[CIR 2024/2982 amended] Annex I AUTH-REQ-4.4.2-02</li>
 <li>[ETSI TS 119 472-3] section 4.4.2 AUTH-REQ-4.4.2-02</li>
 <li>[HAIP] section 4.3</li>
 <li>[OpenID4VCI] section 5.1.4, E</li>
 <li>[IETF draft-attestation-based-client-auth] section 5.2</li>
-<li>[ECCG ACM] section 5.2</li>
 </ul>
 <h2 id="profile-applicability">Profile applicability<a class="headerlink" href="#profile-applicability" title="Link to this section">&para;</a></h2>
 <p>None</p>
@@ -1715,12 +1714,12 @@
 </ol>
 <h2 id="expected-results">Expected results<a class="headerlink" href="#expected-results" title="Link to this section">&para;</a></h2>
 <ol>
-<li>The signature algorithm in <code>alg</code>:<ol>
-<li>is on the list of acceptable algorithms [ECCG ACM], and</li>
-<li>is one of <code>ES256</code>, <code>ES384</code>, or <code>ES512</code>.</li>
+<li>The signature algorithm in <code>alg</code> is one of <code>ES256</code>, <code>ES384</code>, or <code>ES512</code>.</li>
 </ol>
-</li>
-</ol>
+<h2 id="comments">Comments<a class="headerlink" href="#comments" title="Link to this section">&para;</a></h2>
+<ul>
+<li>The ARF (high-level requirement WUA_04) expects the signature algorithm to be on the list of acceptable algorithms [ECCG ACM]. No binding requirement applies that list to the Client Attestation Proof of Possession, so this test case does not assert it.</li>
+</ul>
 
 
 

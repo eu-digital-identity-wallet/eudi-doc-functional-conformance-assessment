@@ -2799,7 +2799,7 @@ Presentation via Redirects</p>
 <!-- END INCLUDE -->
 <h4 id="ws_rp_ia_maininteraction_064">WS_RP_IA_MainInteraction_064<a class="headerlink" href="#ws_rp_ia_maininteraction_064" title="Link to this section">&para;</a></h4>
 <h5 id="objective_28">Objective<a class="headerlink" href="#objective_28" title="Link to this section">&para;</a></h5>
-<p>Verify that, in the same-device presentation flow, after sending an Authorization Error Response to the <code>response_uri</code>, the Wallet navigates the user agent to the absolute <code>redirect_uri</code> returned by the Verifier.</p>
+<p>Verify that, in the same-device presentation flow, a Wallet that sends an Authorization Error Response to the <code>response_uri</code> navigates the user agent to the absolute <code>redirect_uri</code> returned by the Verifier.</p>
 <h5 id="references_28">References<a class="headerlink" href="#references_28" title="Link to this section">&para;</a></h5>
 <ul>
 <li>[CIR 2024/2982 amended] Article 5(1)</li>
@@ -2824,18 +2824,20 @@ Encrypted response ('direct_post.jwt')</p>
 </ol>
 <h5 id="test-scenario_28">Test Scenario<a class="headerlink" href="#test-scenario_28" title="Link to this section">&para;</a></h5>
 <ol>
-<li>The tester simulates the End-User declining consent, forcing the Wallet to prepare an Authorization Error Response (<code>error=access_denied</code>) for the <code>response_uri</code>.</li>
-<li>The Verifier's Response URI replies with HTTP 200, <code>Content-Type: application/json</code>, and a JSON body containing a <code>redirect_uri</code>.</li>
+<li>The tester simulates the End-User declining consent.</li>
+<li>Where the Wallet posts an Authorization Error Response to the <code>response_uri</code>, the Verifier's Response URI replies with HTTP 200, <code>Content-Type: application/json</code>, and a JSON body containing a <code>redirect_uri</code>.</li>
 </ol>
 <h5 id="expected-results_28">Expected results<a class="headerlink" href="#expected-results_28" title="Link to this section">&para;</a></h5>
 <ol>
-<li>The Wallet posts the Authorization Error Response to the <code>response_uri</code>.</li>
-<li>The Wallet navigates the user agent to the <code>redirect_uri</code> returned by the Verifier.</li>
+<li>The Wallet either posts an Authorization Error Response to the <code>response_uri</code> or discontinues the interaction without a response to the Verifier.</li>
+<li>Where the Wallet posted an Authorization Error Response, it navigates the user agent to the <code>redirect_uri</code> returned by the Verifier.</li>
 </ol>
+<h5 id="comments">Comments<a class="headerlink" href="#comments" title="Link to this section">&para;</a></h5>
+<p>That a Wallet can cancel the flow in place of returning an error response is stated for every flow in OpenID4VP 1.1 (Editor's draft), section 15.9. <code>WS_RP_MS_ProtocolMessages_148</code> accepts both outcomes when the End-User declines consent; result 2 of this test case applies to a Wallet that returns the error response.</p>
 <!-- END INCLUDE -->
 <h4 id="ws_rp_ia_maininteraction_066">WS_RP_IA_MainInteraction_066<a class="headerlink" href="#ws_rp_ia_maininteraction_066" title="Link to this section">&para;</a></h4>
 <h5 id="objective_29">Objective<a class="headerlink" href="#objective_29" title="Link to this section">&para;</a></h5>
-<p>Verify that, in the same-device redirect flow, if the Verifier omits <code>redirect_uri</code> from the HTTP 200 response to the Wallet's POST to the <code>response_uri</code>, the Wallet does not navigate the user agent to a Verifier frontend and either shows an error to the End-User or discontinues the transaction.</p>
+<p>Verify that, in the same-device redirect flow, if the Verifier omits <code>redirect_uri</code> from the HTTP 200 response to the Wallet's POST to the <code>response_uri</code>, the Wallet does not navigate the user agent to a Verifier frontend.</p>
 <h5 id="references_29">References<a class="headerlink" href="#references_29" title="Link to this section">&para;</a></h5>
 <ul>
 <li>[CIR 2024/2982 amended] Article 5(1)</li>
@@ -2865,12 +2867,10 @@ Presentation via Redirects</p>
 <h5 id="expected-results_29">Expected results<a class="headerlink" href="#expected-results_29" title="Link to this section">&para;</a></h5>
 <ol>
 <li>The Wallet posts the Authorization Response to the <code>response_uri</code>.</li>
-<li>The Wallet does not navigate the user agent to a Verifier frontend and either:<ul>
-<li>(a) shows an error to the End-User, or</li>
-<li>(b) discontinues the interaction.</li>
-</ul>
-</li>
+<li>The Wallet does not navigate the user agent to a Verifier frontend.</li>
 </ol>
+<h5 id="comments_1">Comments<a class="headerlink" href="#comments_1" title="Link to this section">&para;</a></h5>
+<p>[OpenID4VP] section 8.2 states that the Wallet is not required to perform any further steps when the response of the Response URI does not contain the <code>redirect_uri</code> parameter, so this test case asserts no further behaviour.</p>
 <!-- END INCLUDE -->
 <h4 id="ws_rp_ia_maininteraction_067">WS_RP_IA_MainInteraction_067<a class="headerlink" href="#ws_rp_ia_maininteraction_067" title="Link to this section">&para;</a></h4>
 <h5 id="objective_30">Objective<a class="headerlink" href="#objective_30" title="Link to this section">&para;</a></h5>
@@ -3930,7 +3930,7 @@ Presentation via Redirects</p>
 <h5 id="test-scenario_65">Test Scenario<a class="headerlink" href="#test-scenario_65" title="Link to this section">&para;</a></h5>
 <ol>
 <li>Verifier sends an Authorization Request with a <code>request_uri</code>, <code>request_uri_method=post</code> and, in addition, a <code>dcql_query</code> parameter requesting 'default_credential_B'.</li>
-<li>The Wallet POSTs to the <code>request_uri</code>. The Verifier responds with a Request Object containing these parameters: <code>client_id</code>, <code>response_uri</code>, a <code>nonce</code> with the value <code>"n-0S6_WzA2Mj"</code>, and a <code>dcql_query</code> requesting 'default_credential_A'.</li>
+<li>The Wallet POSTs to the <code>request_uri</code>. The Verifier responds with a Request Object containing these parameters: <code>client_id</code>, <code>response_uri</code>, a <code>nonce</code>, and a <code>dcql_query</code> requesting 'default_credential_A'.</li>
 </ol>
 <h5 id="expected-results_65">Expected results<a class="headerlink" href="#expected-results_65" title="Link to this section">&para;</a></h5>
 <ol>
@@ -4227,7 +4227,7 @@ Presentation using OpenID4VP</p>
 <li>The Wallet is invoked.</li>
 <li>The Authorization Response is made available as response through the W3C DC API or equivalent platform API as an encrypted JWT, that is a series of 5 sets of base64url-encoded concatenated by periods ('.').</li>
 </ol>
-<h5 id="comments">Comments<a class="headerlink" href="#comments" title="Link to this section">&para;</a></h5>
+<h5 id="comments_2">Comments<a class="headerlink" href="#comments_2" title="Link to this section">&para;</a></h5>
 <ul>
 <li>Note: validation of the encrypted JWT itself as Authorization Response, is done in other test cases.</li>
 </ul>
@@ -4362,54 +4362,13 @@ Presentation via Redirects</p>
 <li>The Verifier's Request URI endpoint receives an HTTP request (GET or POST) from the Wallet.</li>
 <li>After receiving the HTTP error response, the Wallet terminates the process and does not initiate the presentation flow; it sends no further requests, no <code>vp_token</code> is returned and no response is sent to the Verifier.</li>
 </ol>
-<h5 id="comments_1">Comments<a class="headerlink" href="#comments_1" title="Link to this section">&para;</a></h5>
+<h5 id="comments_3">Comments<a class="headerlink" href="#comments_3" title="Link to this section">&para;</a></h5>
 <p>That a Wallet that terminates request processing returns no response to the Verifier, also no error response, is stated in OpenID4VP 1.1 (Editor's draft), section 5.10.1.</p>
 <!-- END INCLUDE -->
-<h4 id="ws_rp_ia_supportive_007">WS_RP_IA_Supportive_007<a class="headerlink" href="#ws_rp_ia_supportive_007" title="Link to this section">&para;</a></h4>
-<h5 id="objective_75">Objective<a class="headerlink" href="#objective_75" title="Link to this section">&para;</a></h5>
-<p>Verify that, in the presentation flow via Redirects, if Verifier sends a Signed Authorization Request, but it does not use a JWT-Secured Authorization Request (JAR) [RFC9101] with the <code>request_uri</code> parameter, the Wallet responds with an error (detailed or not) or discontinues the transaction.</p>
-<h5 id="references_75">References<a class="headerlink" href="#references_75" title="Link to this section">&para;</a></h5>
-<ul>
-<li>[CIR 2024/2982 amended] Article 3(3)</li>
-<li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-REDIRECTS-01</li>
-<li>[ETSI TS 119 472-2] section 6.4.1 OIDFVP-HAIP-REDIRECTS-01</li>
-<li>[HAIP] section 5.1</li>
-<li>[OpenID4VP] sections 8.2, 8.5</li>
-<li>[RFC9101] section 5</li>
-<li>[RFC6749] section 4.1.2.1</li>
-</ul>
-<h5 id="profile-applicability_75">Profile applicability<a class="headerlink" href="#profile-applicability_75" title="Link to this section">&para;</a></h5>
-<p>None</p>
-<h5 id="eudi-wallet-relevancy_75">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_75" title="Link to this section">&para;</a></h5>
-<p>EUDI_generic | EUDI_required</p>
-<h5 id="technology_37">Technology<a class="headerlink" href="#technology_37" title="Link to this section">&para;</a></h5>
-<p>Presentation using OpenID4VP
-Presentation via Redirects</p>
-<h5 id="preconditions_75">Preconditions<a class="headerlink" href="#preconditions_75" title="Link to this section">&para;</a></h5>
-<ol class="precond-alpha">
-<li>Wallet is set to <code>default_configuration_1</code>.</li>
-<li>Wallet and Verifier are engaged via the Redirects (same-device) flow, and a presentation interaction has been initiated.</li>
-</ol>
-<h5 id="test-scenario_75">Test Scenario<a class="headerlink" href="#test-scenario_75" title="Link to this section">&para;</a></h5>
-<ol>
-<li>In the presentation flow via Redirects, the Verifier sends a Signed Authorization Request but transmits the Request Object direct <code>by value</code> rather than utilizing a JWT-Secured Authorization Request (JAR) via a compliant <code>request_uri</code> parameter.</li>
-<li>The Wallet processes the incoming request.</li>
-</ol>
-<h5 id="expected-results_75">Expected results<a class="headerlink" href="#expected-results_75" title="Link to this section">&para;</a></h5>
-<ol>
-<li>The Wallet rejects the request, does not complete the presentation flow, and ensures no presentation data or <code>vp_token</code> is transmitted to the Verifier.</li>
-<li>The Wallet executes one of the following protective actions:<ol>
-<li>The Wallet returns an Authorization Error Response to the Verifier with the specific error code <code>invalid_request</code> (as defined in [OpenID4VP] §8.5 via [RFC6749] §4.1.2.1).</li>
-<li>The Wallet returns an error response to the Verifier without providing details.</li>
-<li>The Wallet discontinues the interaction entirely (e.g., by closing the communication channel).</li>
-</ol>
-</li>
-</ol>
-<!-- END INCLUDE -->
 
 <!-- END INCLUDE -->
 
-<!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./*/index.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./*/index.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./*/index.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./*/index.md --><!-- BEGIN INCLUDE ./[A-Z]*.md -->
+<!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./*/index.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./*/index.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./*/index.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./*/index.md -->
 
 
 

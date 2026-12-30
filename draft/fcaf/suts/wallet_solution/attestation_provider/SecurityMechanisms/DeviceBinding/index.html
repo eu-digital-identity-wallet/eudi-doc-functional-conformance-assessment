@@ -1762,13 +1762,12 @@
 <ul>
 <li>[CIR 2024/2982 amended] Article 4(1), 4(3)(b)</li>
 <li>[CIR 2024/2979 amended] Article 6(1), 6(2)</li>
-<li>[CIR 2024/2979 amended] annex Ia, annex Ib SA-1</li>
+<li>[CIR 2024/2979 amended] annex Ib SA-1</li>
 <li>[CIR 2024/2982 amended] Annex I AUTH-REQ-4.4.2-01</li>
 <li>[ETSI TS 119 472-3] section 4.4.2 AUTH-REQ-4.4.2-01</li>
 <li>[HAIP] section 4.3</li>
 <li>[OpenID4VCI] section 5.1.4, E</li>
 <li>[IETF draft-attestation-based-client-auth] section 5.1</li>
-<li>[ECCG ACM] section 5.2</li>
 </ul>
 <h4 id="profile-applicability_2">Profile applicability<a class="headerlink" href="#profile-applicability_2" title="Link to this section">&para;</a></h4>
 <p>None</p>
@@ -1791,12 +1790,12 @@
 </ol>
 <h4 id="expected-results_2">Expected results<a class="headerlink" href="#expected-results_2" title="Link to this section">&para;</a></h4>
 <ol>
-<li>The signature algorithm in <code>alg</code>:<ol>
-<li>is on the list of acceptable algorithms [ECCG ACM], and</li>
-<li>is one of <code>ES256</code>, <code>ES384</code>, or <code>ES512</code>.</li>
+<li>The signature algorithm in <code>alg</code> is one of <code>ES256</code>, <code>ES384</code>, or <code>ES512</code>.</li>
 </ol>
-</li>
-</ol>
+<h4 id="comments">Comments<a class="headerlink" href="#comments" title="Link to this section">&para;</a></h4>
+<ul>
+<li>The ARF (high-level requirement WUA_04) expects the signature algorithm to be on the list of acceptable algorithms [ECCG ACM]. No binding requirement applies that list to the Client Attestation, so this test case does not assert it.</li>
+</ul>
 <!-- END INCLUDE -->
 <h3 id="ws_ap_sm_devicebinding_002b">WS_AP_SM_DeviceBinding_002b<a class="headerlink" href="#ws_ap_sm_devicebinding_002b" title="Link to this section">&para;</a></h3>
 <h4 id="objective_3">Objective<a class="headerlink" href="#objective_3" title="Link to this section">&para;</a></h4>
@@ -1845,13 +1844,12 @@
 <ul>
 <li>[CIR 2024/2982 amended] Article 4(1), 4(3)(b)</li>
 <li>[CIR 2024/2979 amended] Article 6(2)</li>
-<li>[CIR 2024/2979 amended] annex Ia, annex Ib SA-1</li>
+<li>[CIR 2024/2979 amended] annex Ib SA-1</li>
 <li>[CIR 2024/2982 amended] Annex I AUTH-REQ-4.4.2-02</li>
 <li>[ETSI TS 119 472-3] section 4.4.2 AUTH-REQ-4.4.2-02</li>
 <li>[HAIP] section 4.3</li>
 <li>[OpenID4VCI] section 5.1.4, E</li>
 <li>[IETF draft-attestation-based-client-auth] section 5.2</li>
-<li>[ECCG ACM] section 5.2</li>
 </ul>
 <h4 id="profile-applicability_4">Profile applicability<a class="headerlink" href="#profile-applicability_4" title="Link to this section">&para;</a></h4>
 <p>None</p>
@@ -1874,12 +1872,12 @@
 </ol>
 <h4 id="expected-results_4">Expected results<a class="headerlink" href="#expected-results_4" title="Link to this section">&para;</a></h4>
 <ol>
-<li>The signature algorithm in <code>alg</code>:<ol>
-<li>is on the list of acceptable algorithms [ECCG ACM], and</li>
-<li>is one of <code>ES256</code>, <code>ES384</code>, or <code>ES512</code>.</li>
+<li>The signature algorithm in <code>alg</code> is one of <code>ES256</code>, <code>ES384</code>, or <code>ES512</code>.</li>
 </ol>
-</li>
-</ol>
+<h4 id="comments_1">Comments<a class="headerlink" href="#comments_1" title="Link to this section">&para;</a></h4>
+<ul>
+<li>The ARF (high-level requirement WUA_04) expects the signature algorithm to be on the list of acceptable algorithms [ECCG ACM]. No binding requirement applies that list to the Client Attestation Proof of Possession, so this test case does not assert it.</li>
+</ul>
 <!-- END INCLUDE -->
 <h3 id="ws_ap_sm_devicebinding_003b">WS_AP_SM_DeviceBinding_003b<a class="headerlink" href="#ws_ap_sm_devicebinding_003b" title="Link to this section">&para;</a></h3>
 <h4 id="objective_5">Objective<a class="headerlink" href="#objective_5" title="Link to this section">&para;</a></h4>
@@ -1966,12 +1964,11 @@
 <ul>
 <li>[CIR 2024/2982 amended] Article 4(1), 4(3)(b)</li>
 <li>[CIR 2024/2979 amended] Article 6(2)</li>
-<li>[CIR 2024/2979 amended] annex Ia, annex Ib SA-1</li>
+<li>[CIR 2024/2979 amended] annex Ib SA-1</li>
 <li>[CIR 2024/2982 amended] Annex I CRED-REQ-4.6.1.2-07</li>
 <li>[ETSI TS 119 472-3] section 4.6.1.2 CRED-REQ-4.6.1.2-07</li>
 <li>[HAIP] section 4.5.1</li>
 <li>[OpenID4VCI] section 8.2, F.1</li>
-<li>[ECCG ACM] section 5.2</li>
 </ul>
 <h4 id="profile-applicability_7">Profile applicability<a class="headerlink" href="#profile-applicability_7" title="Link to this section">&para;</a></h4>
 <p>Wallet uses the <code>jwt</code> proof type to convey a key attestation in Credential Requests.</p>
@@ -1995,12 +1992,12 @@
 </ol>
 <h4 id="expected-results_7">Expected results<a class="headerlink" href="#expected-results_7" title="Link to this section">&para;</a></h4>
 <ol>
-<li>The signature algorithm in <code>alg</code>:<ol>
-<li>is on the list of acceptable algorithms [ECCG ACM], and</li>
-<li>is one of <code>ES256</code>, <code>ES384</code>, or <code>ES512</code>.</li>
+<li>The signature algorithm in <code>alg</code> is one of <code>ES256</code>, <code>ES384</code>, or <code>ES512</code>.</li>
 </ol>
-</li>
-</ol>
+<h4 id="comments_2">Comments<a class="headerlink" href="#comments_2" title="Link to this section">&para;</a></h4>
+<ul>
+<li>The ARF (high-level requirement WUA_04) expects the signature algorithm to be on the list of acceptable algorithms [ECCG ACM]. No binding requirement applies that list to the proof with Key Attestation, so this test case does not assert it.</li>
+</ul>
 <!-- END INCLUDE -->
 <h3 id="ws_ap_sm_devicebinding_010c">WS_AP_SM_DeviceBinding_010c<a class="headerlink" href="#ws_ap_sm_devicebinding_010c" title="Link to this section">&para;</a></h3>
 <h4 id="objective_8">Objective<a class="headerlink" href="#objective_8" title="Link to this section">&para;</a></h4>
@@ -2114,12 +2111,12 @@
 </ol>
 <h4 id="expected-results_10">Expected results<a class="headerlink" href="#expected-results_10" title="Link to this section">&para;</a></h4>
 <ol>
-<li>The signature algorithm in <code>alg</code>:<ol>
-<li>is on the list of acceptable algorithms [ECCG ACM], and</li>
-<li>is one of <code>ES256</code>, <code>ES384</code>, or <code>ES512</code>.</li>
+<li>The signature algorithm in <code>alg</code> is one of <code>ES256</code>, <code>ES384</code>, or <code>ES512</code>.</li>
 </ol>
-</li>
-</ol>
+<h4 id="comments_3">Comments<a class="headerlink" href="#comments_3" title="Link to this section">&para;</a></h4>
+<ul>
+<li>The ARF (high-level requirement WUA_04) expects the signature algorithm to be on the list of acceptable algorithms [ECCG ACM]. No binding requirement applies that list to the Key Attestation, so this test case does not assert it.</li>
+</ul>
 <!-- END INCLUDE -->
 <h3 id="ws_ap_sm_devicebinding_011b">WS_AP_SM_DeviceBinding_011b<a class="headerlink" href="#ws_ap_sm_devicebinding_011b" title="Link to this section">&para;</a></h3>
 <h4 id="objective_11">Objective<a class="headerlink" href="#objective_11" title="Link to this section">&para;</a></h4>

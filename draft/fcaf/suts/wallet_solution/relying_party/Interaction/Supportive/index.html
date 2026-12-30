@@ -1718,49 +1718,6 @@ Presentation via Redirects</p>
 <h4 id="comments">Comments<a class="headerlink" href="#comments" title="Link to this section">&para;</a></h4>
 <p>That a Wallet that terminates request processing returns no response to the Verifier, also no error response, is stated in OpenID4VP 1.1 (Editor's draft), section 5.10.1.</p>
 <!-- END INCLUDE -->
-<h3 id="ws_rp_ia_supportive_007">WS_RP_IA_Supportive_007<a class="headerlink" href="#ws_rp_ia_supportive_007" title="Link to this section">&para;</a></h3>
-<h4 id="objective_1">Objective<a class="headerlink" href="#objective_1" title="Link to this section">&para;</a></h4>
-<p>Verify that, in the presentation flow via Redirects, if Verifier sends a Signed Authorization Request, but it does not use a JWT-Secured Authorization Request (JAR) [RFC9101] with the <code>request_uri</code> parameter, the Wallet responds with an error (detailed or not) or discontinues the transaction.</p>
-<h4 id="references_1">References<a class="headerlink" href="#references_1" title="Link to this section">&para;</a></h4>
-<ul>
-<li>[CIR 2024/2982 amended] Article 3(3)</li>
-<li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-REDIRECTS-01</li>
-<li>[ETSI TS 119 472-2] section 6.4.1 OIDFVP-HAIP-REDIRECTS-01</li>
-<li>[HAIP] section 5.1</li>
-<li>[OpenID4VP] sections 8.2, 8.5</li>
-<li>[RFC9101] section 5</li>
-<li>[RFC6749] section 4.1.2.1</li>
-</ul>
-<h4 id="profile-applicability_1">Profile applicability<a class="headerlink" href="#profile-applicability_1" title="Link to this section">&para;</a></h4>
-<p>None</p>
-<h4 id="eudi-wallet-relevancy_1">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_1" title="Link to this section">&para;</a></h4>
-<p>EUDI_generic | EUDI_required</p>
-<h4 id="technology_1">Technology<a class="headerlink" href="#technology_1" title="Link to this section">&para;</a></h4>
-<p>Presentation using OpenID4VP
-Presentation via Redirects</p>
-<h4 id="preconditions_1">Preconditions<a class="headerlink" href="#preconditions_1" title="Link to this section">&para;</a></h4>
-<ol class="precond-alpha">
-<li>Wallet is set to <code>default_configuration_1</code>.</li>
-<li>Wallet and Verifier are engaged via the Redirects (same-device) flow, and a presentation interaction has been initiated.</li>
-</ol>
-<h4 id="test-scenario_1">Test Scenario<a class="headerlink" href="#test-scenario_1" title="Link to this section">&para;</a></h4>
-<ol>
-<li>In the presentation flow via Redirects, the Verifier sends a Signed Authorization Request but transmits the Request Object direct <code>by value</code> rather than utilizing a JWT-Secured Authorization Request (JAR) via a compliant <code>request_uri</code> parameter.</li>
-<li>The Wallet processes the incoming request.</li>
-</ol>
-<h4 id="expected-results_1">Expected results<a class="headerlink" href="#expected-results_1" title="Link to this section">&para;</a></h4>
-<ol>
-<li>The Wallet rejects the request, does not complete the presentation flow, and ensures no presentation data or <code>vp_token</code> is transmitted to the Verifier.</li>
-<li>The Wallet executes one of the following protective actions:<ol>
-<li>The Wallet returns an Authorization Error Response to the Verifier with the specific error code <code>invalid_request</code> (as defined in [OpenID4VP] §8.5 via [RFC6749] §4.1.2.1).</li>
-<li>The Wallet returns an error response to the Verifier without providing details.</li>
-<li>The Wallet discontinues the interaction entirely (e.g., by closing the communication channel).</li>
-</ol>
-</li>
-</ol>
-<!-- END INCLUDE -->
-
-<!-- BEGIN INCLUDE ./[A-Z]*.md -->
 
 
 

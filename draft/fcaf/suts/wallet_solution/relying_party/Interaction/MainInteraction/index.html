@@ -2668,7 +2668,7 @@ Presentation via Redirects</p>
 <!-- END INCLUDE -->
 <h3 id="ws_rp_ia_maininteraction_064">WS_RP_IA_MainInteraction_064<a class="headerlink" href="#ws_rp_ia_maininteraction_064" title="Link to this section">&para;</a></h3>
 <h4 id="objective_24">Objective<a class="headerlink" href="#objective_24" title="Link to this section">&para;</a></h4>
-<p>Verify that, in the same-device presentation flow, after sending an Authorization Error Response to the <code>response_uri</code>, the Wallet navigates the user agent to the absolute <code>redirect_uri</code> returned by the Verifier.</p>
+<p>Verify that, in the same-device presentation flow, a Wallet that sends an Authorization Error Response to the <code>response_uri</code> navigates the user agent to the absolute <code>redirect_uri</code> returned by the Verifier.</p>
 <h4 id="references_24">References<a class="headerlink" href="#references_24" title="Link to this section">&para;</a></h4>
 <ul>
 <li>[CIR 2024/2982 amended] Article 5(1)</li>
@@ -2693,18 +2693,20 @@ Encrypted response ('direct_post.jwt')</p>
 </ol>
 <h4 id="test-scenario_24">Test Scenario<a class="headerlink" href="#test-scenario_24" title="Link to this section">&para;</a></h4>
 <ol>
-<li>The tester simulates the End-User declining consent, forcing the Wallet to prepare an Authorization Error Response (<code>error=access_denied</code>) for the <code>response_uri</code>.</li>
-<li>The Verifier's Response URI replies with HTTP 200, <code>Content-Type: application/json</code>, and a JSON body containing a <code>redirect_uri</code>.</li>
+<li>The tester simulates the End-User declining consent.</li>
+<li>Where the Wallet posts an Authorization Error Response to the <code>response_uri</code>, the Verifier's Response URI replies with HTTP 200, <code>Content-Type: application/json</code>, and a JSON body containing a <code>redirect_uri</code>.</li>
 </ol>
 <h4 id="expected-results_24">Expected results<a class="headerlink" href="#expected-results_24" title="Link to this section">&para;</a></h4>
 <ol>
-<li>The Wallet posts the Authorization Error Response to the <code>response_uri</code>.</li>
-<li>The Wallet navigates the user agent to the <code>redirect_uri</code> returned by the Verifier.</li>
+<li>The Wallet either posts an Authorization Error Response to the <code>response_uri</code> or discontinues the interaction without a response to the Verifier.</li>
+<li>Where the Wallet posted an Authorization Error Response, it navigates the user agent to the <code>redirect_uri</code> returned by the Verifier.</li>
 </ol>
+<h4 id="comments">Comments<a class="headerlink" href="#comments" title="Link to this section">&para;</a></h4>
+<p>That a Wallet can cancel the flow in place of returning an error response is stated for every flow in OpenID4VP 1.1 (Editor's draft), section 15.9. <code>WS_RP_MS_ProtocolMessages_148</code> accepts both outcomes when the End-User declines consent; result 2 of this test case applies to a Wallet that returns the error response.</p>
 <!-- END INCLUDE -->
 <h3 id="ws_rp_ia_maininteraction_066">WS_RP_IA_MainInteraction_066<a class="headerlink" href="#ws_rp_ia_maininteraction_066" title="Link to this section">&para;</a></h3>
 <h4 id="objective_25">Objective<a class="headerlink" href="#objective_25" title="Link to this section">&para;</a></h4>
-<p>Verify that, in the same-device redirect flow, if the Verifier omits <code>redirect_uri</code> from the HTTP 200 response to the Wallet's POST to the <code>response_uri</code>, the Wallet does not navigate the user agent to a Verifier frontend and either shows an error to the End-User or discontinues the transaction.</p>
+<p>Verify that, in the same-device redirect flow, if the Verifier omits <code>redirect_uri</code> from the HTTP 200 response to the Wallet's POST to the <code>response_uri</code>, the Wallet does not navigate the user agent to a Verifier frontend.</p>
 <h4 id="references_25">References<a class="headerlink" href="#references_25" title="Link to this section">&para;</a></h4>
 <ul>
 <li>[CIR 2024/2982 amended] Article 5(1)</li>
@@ -2734,12 +2736,10 @@ Presentation via Redirects</p>
 <h4 id="expected-results_25">Expected results<a class="headerlink" href="#expected-results_25" title="Link to this section">&para;</a></h4>
 <ol>
 <li>The Wallet posts the Authorization Response to the <code>response_uri</code>.</li>
-<li>The Wallet does not navigate the user agent to a Verifier frontend and either:<ul>
-<li>(a) shows an error to the End-User, or</li>
-<li>(b) discontinues the interaction.</li>
-</ul>
-</li>
+<li>The Wallet does not navigate the user agent to a Verifier frontend.</li>
 </ol>
+<h4 id="comments_1">Comments<a class="headerlink" href="#comments_1" title="Link to this section">&para;</a></h4>
+<p>[OpenID4VP] section 8.2 states that the Wallet is not required to perform any further steps when the response of the Response URI does not contain the <code>redirect_uri</code> parameter, so this test case asserts no further behaviour.</p>
 <!-- END INCLUDE -->
 <h3 id="ws_rp_ia_maininteraction_067">WS_RP_IA_MainInteraction_067<a class="headerlink" href="#ws_rp_ia_maininteraction_067" title="Link to this section">&para;</a></h3>
 <h4 id="objective_26">Objective<a class="headerlink" href="#objective_26" title="Link to this section">&para;</a></h4>

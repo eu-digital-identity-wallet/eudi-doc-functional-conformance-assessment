@@ -2031,17 +2031,18 @@
 <li>The SD-JWT VC is accepted and made available for use.</li>
 </ol>
 <!-- END INCLUDE -->
-<h3 id="ws_ap_sm_issuerintegrity_012">WS_AP_SM_IssuerIntegrity_012<a class="headerlink" href="#ws_ap_sm_issuerintegrity_012" title="Link to this section">&para;</a></h3>
+<h3 id="ws_ap_sm_issuerintegrity_013">WS_AP_SM_IssuerIntegrity_013<a class="headerlink" href="#ws_ap_sm_issuerintegrity_013" title="Link to this section">&para;</a></h3>
 <h4 id="objective_11">Objective<a class="headerlink" href="#objective_11" title="Link to this section">&para;</a></h4>
-<p>When a SD-JWT VC credential is issued, if it does not explicitly specify the digest algorithm for selective disclosures but uses the default SHA-256 hash for selective disclosure hashes, verify the credential is accepted by the wallet and the credential is made available for use.</p>
+<p>When a SD-JWT VC credential is issued using the X.509 Certificate Issuer Signature Mechanism, if the signing X.509 certificate in <code>x5c</code> is self-signed, verify that the wallet rejects the credential.</p>
 <h4 id="references_11">References<a class="headerlink" href="#references_11" title="Link to this section">&para;</a></h4>
 <ul>
 <li>[CIR 2024/2982 amended] Article 4(3)(d)</li>
 <li>[CIR 2024/2979 amended] Article 8</li>
 <li>[CIR 2024/2979 amended] Annex II EAA-5.1-01</li>
 <li>[ETSI TS 119 472-1] clause 5.1 EAA-5.1-01</li>
-<li>[RFC9901] section 4.1.1</li>
-<li>[HAIP] section 8</li>
+<li>[SD-JWT VC] section 3.5</li>
+<li>[RFC7515] section 4.1.6</li>
+<li>[HAIP] section 6.1.1</li>
 </ul>
 <h4 id="profile-applicability_11">Profile applicability<a class="headerlink" href="#profile-applicability_11" title="Link to this section">&para;</a></h4>
 <p>None</p>
@@ -2055,25 +2056,23 @@
 </ol>
 <h4 id="test-scenario_11">Test Scenario<a class="headerlink" href="#test-scenario_11" title="Link to this section">&para;</a></h4>
 <ol>
-<li>Issuer A issues the SD-JWT VC variant of <code>default_credential_A</code> to the wallet with selectively disclosable claims, without an <code>_sd_alg</code> claim and with digests calculated with SHA-256.</li>
+<li>Issuer A issues the SD-JWT VC variant of <code>default_credential_A</code> to the wallet with an <code>x5c</code> header that contains one self-signed certificate, which is not a trust anchor of the wallet, and with a signature of the Issuer-signed JWT that verifies with the public key of that certificate.</li>
 </ol>
 <h4 id="expected-results_11">Expected results<a class="headerlink" href="#expected-results_11" title="Link to this section">&para;</a></h4>
 <ol>
-<li>The SD-JWT VC is accepted and made available for use.</li>
+<li>The Wallet does not store the Credential and does not make it available for use. The End-user is informed that the Credential was not accepted, if applicable.</li>
 </ol>
 <!-- END INCLUDE -->
-<h3 id="ws_ap_sm_issuerintegrity_013">WS_AP_SM_IssuerIntegrity_013<a class="headerlink" href="#ws_ap_sm_issuerintegrity_013" title="Link to this section">&para;</a></h3>
+<h3 id="ws_ap_sm_issuerintegrity_032">WS_AP_SM_IssuerIntegrity_032<a class="headerlink" href="#ws_ap_sm_issuerintegrity_032" title="Link to this section">&para;</a></h3>
 <h4 id="objective_12">Objective<a class="headerlink" href="#objective_12" title="Link to this section">&para;</a></h4>
-<p>When a SD-JWT VC credential is issued using the X.509 Certificate Issuer Signature Mechanism, if the signing X.509 certificate in <code>x5c</code> is self-signed, verify that the wallet rejects the credential.</p>
+<p>When a SD-JWT VC credential is issued, if its <code>_sd_alg</code> claim has a value that the wallet does not understand, verify the credential is rejected by the wallet.</p>
 <h4 id="references_12">References<a class="headerlink" href="#references_12" title="Link to this section">&para;</a></h4>
 <ul>
 <li>[CIR 2024/2982 amended] Article 4(3)(d)</li>
 <li>[CIR 2024/2979 amended] Article 8</li>
 <li>[CIR 2024/2979 amended] Annex II EAA-5.1-01</li>
 <li>[ETSI TS 119 472-1] clause 5.1 EAA-5.1-01</li>
-<li>[SD-JWT VC] section 3.5</li>
-<li>[RFC7515] section 4.1.6</li>
-<li>[HAIP] section 6.1.1</li>
+<li>[RFC9901] sections 4.1.1, 7.1 and 7.2</li>
 </ul>
 <h4 id="profile-applicability_12">Profile applicability<a class="headerlink" href="#profile-applicability_12" title="Link to this section">&para;</a></h4>
 <p>None</p>
@@ -2087,7 +2086,7 @@
 </ol>
 <h4 id="test-scenario_12">Test Scenario<a class="headerlink" href="#test-scenario_12" title="Link to this section">&para;</a></h4>
 <ol>
-<li>Issuer A issues the SD-JWT VC variant of <code>default_credential_A</code> to the wallet with an <code>x5c</code> header that contains one self-signed certificate, which is not a trust anchor of the wallet, and with a signature of the Issuer-signed JWT that verifies with the public key of that certificate.</li>
+<li>Issuer A issues the SD-JWT VC variant of <code>default_credential_A</code> to the wallet with selectively disclosable claims, digests calculated with SHA-256 and an <code>_sd_alg</code> claim whose value is a string that no specification defines as a hash algorithm identifier (for example <code>fcaf_unknown_hash</code>).</li>
 </ol>
 <h4 id="expected-results_12">Expected results<a class="headerlink" href="#expected-results_12" title="Link to this section">&para;</a></h4>
 <ol>

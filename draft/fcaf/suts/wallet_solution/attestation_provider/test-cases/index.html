@@ -2867,7 +2867,7 @@ Wallet does not use the <code>attestation</code> proof type to convey a key atte
 <h6 id="expected-results_21">Expected results<a class="headerlink" href="#expected-results_21" title="Link to this section">&para;</a></h6>
 <ol>
 <li>The Credential Issuer receives a Credential Request at the Credential Endpoint from the Wallet, for the Credential of the credential configuration above.</li>
-<li>The Credential Request contains a valid and trusted proof and Key Attestation using the <code>jwt</code> Proof Type in the <code>proofs</code> parameter, including a fresh nonce value obtained from the Nonce endpoint in the proof.</li>
+<li>The Credential Request contains a valid and trusted proof and Key Attestation using the <code>jwt</code> Proof Type in the <code>proofs</code> parameter, including a nonce value obtained from the Nonce endpoint in the proof.</li>
 </ol>
 <h6 id="comments_3">Comments<a class="headerlink" href="#comments_3" title="Link to this section">&para;</a></h6>
 <ul>
@@ -2916,7 +2916,7 @@ Wallet does not use the <code>jwt</code> proof type to convey a key attestation 
 <h6 id="expected-results_22">Expected results<a class="headerlink" href="#expected-results_22" title="Link to this section">&para;</a></h6>
 <ol>
 <li>The Credential Issuer receives a Credential Request at the Credential Endpoint from the Wallet, for the Credential of the credential configuration above.</li>
-<li>The Credential Request contains a valid and trusted Key Attestation using the <code>attestation</code> Proof Type in the <code>proofs</code> parameter, including a fresh nonce value obtained from the Nonce endpoint in the Key Attestation.</li>
+<li>The Credential Request contains a valid and trusted Key Attestation using the <code>attestation</code> Proof Type in the <code>proofs</code> parameter, including a nonce value obtained from the Nonce endpoint in the Key Attestation.</li>
 </ol>
 <h6 id="comments_4">Comments<a class="headerlink" href="#comments_4" title="Link to this section">&para;</a></h6>
 <ul>
@@ -2964,7 +2964,7 @@ Wallet does not use the <code>jwt</code> proof type to convey a key attestation 
 <h6 id="expected-results_23">Expected results<a class="headerlink" href="#expected-results_23" title="Link to this section">&para;</a></h6>
 <ol>
 <li>The Credential Issuer receives a Credential Request at the Credential Endpoint from the Wallet, for the Credential of the credential configuration above.</li>
-<li>The Credential Request contains a valid and trusted proof and Key Attestation using the <code>jwt</code> Proof Type in the <code>proofs</code> parameter, including a fresh nonce value obtained from the Nonce endpoint in the proof.</li>
+<li>The Credential Request contains a valid and trusted proof and Key Attestation using the <code>jwt</code> Proof Type in the <code>proofs</code> parameter, including a nonce value obtained from the Nonce endpoint in the proof.</li>
 </ol>
 <h6 id="comments_5">Comments<a class="headerlink" href="#comments_5" title="Link to this section">&para;</a></h6>
 <ul>
@@ -3013,7 +3013,7 @@ Wallet does not use the <code>jwt</code> proof type to convey a key attestation 
 <h6 id="expected-results_24">Expected results<a class="headerlink" href="#expected-results_24" title="Link to this section">&para;</a></h6>
 <ol>
 <li>The Credential Issuer receives a Credential Request at the Credential Endpoint from the Wallet, for the Credential of the credential configuration above.</li>
-<li>The Credential Request contains a valid and trusted Key Attestation using the <code>attestation</code> Proof Type in the <code>proofs</code> parameter, including a fresh nonce value obtained from the Nonce endpoint in the Key Attestation.</li>
+<li>The Credential Request contains a valid and trusted Key Attestation using the <code>attestation</code> Proof Type in the <code>proofs</code> parameter, including a nonce value obtained from the Nonce endpoint in the Key Attestation.</li>
 </ol>
 <h6 id="comments_6">Comments<a class="headerlink" href="#comments_6" title="Link to this section">&para;</a></h6>
 <ul>
@@ -4112,6 +4112,7 @@ Wallet requires SD-JWT VC Type Metadata to accept an SD-JWT VC.</p>
 <p>When processing an issued SD-JWT VC, verify that the wallet rejects an SD-JWT VC that does not include a <code>vct</code> claim.</p>
 <h6 id="references_54">References<a class="headerlink" href="#references_54" title="Link to this section">&para;</a></h6>
 <ul>
+<li>[CIR 2024/2982 amended] Article 4(3)(d)</li>
 <li>[CIR 2024/2979 amended] Article 8</li>
 <li>[CIR 2024/2979 amended] Annex II EAA-5.2.1.2-01</li>
 <li>[ETSI TS 119 472-1] clause 5.2.1.2 EAA-5.2.1.2-01</li>
@@ -4142,6 +4143,7 @@ Wallet requires SD-JWT VC Type Metadata to accept an SD-JWT VC.</p>
 <p>When processing an issued SD-JWT VC, verify that the wallet rejects an SD-JWT VC in which the <code>iss</code> claim is included in the disclosures.</p>
 <h6 id="references_55">References<a class="headerlink" href="#references_55" title="Link to this section">&para;</a></h6>
 <ul>
+<li>[CIR 2024/2982 amended] Article 4(3)(d)</li>
 <li>[CIR 2024/2979 amended] Article 8</li>
 <li>[CIR 2024/2979 amended] Annex II EAA-5.1-01</li>
 <li>[ETSI TS 119 472-1] clause 5.1 EAA-5.1-01</li>
@@ -4172,6 +4174,7 @@ Wallet requires SD-JWT VC Type Metadata to accept an SD-JWT VC.</p>
 <p>When processing an issued SD-JWT VC, verify that the wallet rejects an SD-JWT VC in which the <code>nbf</code> claim is included in the Disclosures.</p>
 <h6 id="references_56">References<a class="headerlink" href="#references_56" title="Link to this section">&para;</a></h6>
 <ul>
+<li>[CIR 2024/2982 amended] Article 4(3)(d)</li>
 <li>[CIR 2024/2979 amended] Article 8</li>
 <li>[CIR 2024/2979 amended] Annex II EAA-5.2.7.1-01</li>
 <li>[ETSI TS 119 472-1] clause 5.2.7.1 EAA-5.2.7.1-01</li>
@@ -4202,6 +4205,7 @@ Wallet requires SD-JWT VC Type Metadata to accept an SD-JWT VC.</p>
 <p>When processing an issued SD-JWT VC, verify that the wallet rejects an SD-JWT VC in which the <code>exp</code> claim is included in the Disclosures.</p>
 <h6 id="references_57">References<a class="headerlink" href="#references_57" title="Link to this section">&para;</a></h6>
 <ul>
+<li>[CIR 2024/2982 amended] Article 4(3)(d)</li>
 <li>[CIR 2024/2979 amended] Article 8</li>
 <li>[CIR 2024/2979 amended] Annex II EAA-5.2.7.1-03</li>
 <li>[ETSI TS 119 472-1] clause 5.2.7.1 EAA-5.2.7.1-03</li>
@@ -4232,6 +4236,7 @@ Wallet requires SD-JWT VC Type Metadata to accept an SD-JWT VC.</p>
 <p>When processing an issued SD-JWT VC, verify that the wallet rejects an SD-JWT VC in which the <code>cnf</code> claim is included in the Disclosures.</p>
 <h6 id="references_58">References<a class="headerlink" href="#references_58" title="Link to this section">&para;</a></h6>
 <ul>
+<li>[CIR 2024/2982 amended] Article 4(3)(d)</li>
 <li>[CIR 2024/2979 amended] Article 8</li>
 <li>[CIR 2024/2979 amended] Annex II EAA-5.5-01</li>
 <li>[ETSI TS 119 472-1] clause 5.5 EAA-5.5-01</li>
@@ -4262,6 +4267,7 @@ Wallet requires SD-JWT VC Type Metadata to accept an SD-JWT VC.</p>
 <p>When processing an issued SD-JWT VC, verify that the wallet rejects an SD-JWT VC in which the <code>vct</code> claim is included in the Disclosures.</p>
 <h6 id="references_59">References<a class="headerlink" href="#references_59" title="Link to this section">&para;</a></h6>
 <ul>
+<li>[CIR 2024/2982 amended] Article 4(3)(d)</li>
 <li>[CIR 2024/2979 amended] Article 8</li>
 <li>[CIR 2024/2979 amended] Annex II EAA-5.2.1.2-01</li>
 <li>[ETSI TS 119 472-1] clause 5.2.1.2 EAA-5.2.1.2-01</li>
@@ -4292,6 +4298,7 @@ Wallet requires SD-JWT VC Type Metadata to accept an SD-JWT VC.</p>
 <p>When processing an issued SD-JWT VC, verify that the wallet rejects an SD-JWT VC in which the <code>vct#integrity</code> claim is included in the Disclosures.</p>
 <h6 id="references_60">References<a class="headerlink" href="#references_60" title="Link to this section">&para;</a></h6>
 <ul>
+<li>[CIR 2024/2982 amended] Article 4(3)(d)</li>
 <li>[CIR 2024/2979 amended] Article 8</li>
 <li>[CIR 2024/2979 amended] Annex II EAA-5.1-01</li>
 <li>[ETSI TS 119 472-1] clause 5.1 EAA-5.1-01</li>
@@ -4322,6 +4329,7 @@ Wallet requires SD-JWT VC Type Metadata to accept an SD-JWT VC.</p>
 <p>When processing an issued SD-JWT VC, verify that the wallet rejects an SD-JWT VC in which the <code>status</code> claim is included in the Disclosures.</p>
 <h6 id="references_61">References<a class="headerlink" href="#references_61" title="Link to this section">&para;</a></h6>
 <ul>
+<li>[CIR 2024/2982 amended] Article 4(3)(d)</li>
 <li>[CIR 2024/2979 amended] Article 8</li>
 <li>[CIR 2024/2979 amended] Annex II EAA-5.2.10.1-02</li>
 <li>[ETSI TS 119 472-1] clause 5.2.10.1 EAA-5.2.10.1-02</li>
@@ -4352,6 +4360,7 @@ Wallet requires SD-JWT VC Type Metadata to accept an SD-JWT VC.</p>
 <p>When processing an issued SD-JWT VC, verify that the wallet rejects an SD-JWT VC in which the <code>vct</code> claim value is not a string.</p>
 <h6 id="references_62">References<a class="headerlink" href="#references_62" title="Link to this section">&para;</a></h6>
 <ul>
+<li>[CIR 2024/2982 amended] Article 4(3)(d)</li>
 <li>[CIR 2024/2979 amended] Article 8</li>
 <li>[CIR 2024/2979 amended] Annex II EAA-5.2.1.2-01</li>
 <li>[ETSI TS 119 472-1] clause 5.2.1.2 EAA-5.2.1.2-01</li>
@@ -8019,13 +8028,12 @@ Wallet displays SD-JWT VCs with the display metadata of SD-JWT VC Type Metadata.
 <ul>
 <li>[CIR 2024/2982 amended] Article 4(1), 4(3)(b)</li>
 <li>[CIR 2024/2979 amended] Article 6(1), 6(2)</li>
-<li>[CIR 2024/2979 amended] annex Ia, annex Ib SA-1</li>
+<li>[CIR 2024/2979 amended] annex Ib SA-1</li>
 <li>[CIR 2024/2982 amended] Annex I AUTH-REQ-4.4.2-01</li>
 <li>[ETSI TS 119 472-3] section 4.4.2 AUTH-REQ-4.4.2-01</li>
 <li>[HAIP] section 4.3</li>
 <li>[OpenID4VCI] section 5.1.4, E</li>
 <li>[IETF draft-attestation-based-client-auth] section 5.1</li>
-<li>[ECCG ACM] section 5.2</li>
 </ul>
 <h6 id="profile-applicability_158">Profile applicability<a class="headerlink" href="#profile-applicability_158" title="Link to this section">&para;</a></h6>
 <p>None</p>
@@ -8048,12 +8056,12 @@ Wallet displays SD-JWT VCs with the display metadata of SD-JWT VC Type Metadata.
 </ol>
 <h6 id="expected-results_158">Expected results<a class="headerlink" href="#expected-results_158" title="Link to this section">&para;</a></h6>
 <ol>
-<li>The signature algorithm in <code>alg</code>:<ol>
-<li>is on the list of acceptable algorithms [ECCG ACM], and</li>
-<li>is one of <code>ES256</code>, <code>ES384</code>, or <code>ES512</code>.</li>
+<li>The signature algorithm in <code>alg</code> is one of <code>ES256</code>, <code>ES384</code>, or <code>ES512</code>.</li>
 </ol>
-</li>
-</ol>
+<h6 id="comments_65">Comments<a class="headerlink" href="#comments_65" title="Link to this section">&para;</a></h6>
+<ul>
+<li>The ARF (high-level requirement WUA_04) expects the signature algorithm to be on the list of acceptable algorithms [ECCG ACM]. No binding requirement applies that list to the Client Attestation, so this test case does not assert it.</li>
+</ul>
 <!-- END INCLUDE -->
 <h5 id="ws_ap_sm_devicebinding_002b">WS_AP_SM_DeviceBinding_002b<a class="headerlink" href="#ws_ap_sm_devicebinding_002b" title="Link to this section">&para;</a></h5>
 <h6 id="objective_159">Objective<a class="headerlink" href="#objective_159" title="Link to this section">&para;</a></h6>
@@ -8102,13 +8110,12 @@ Wallet displays SD-JWT VCs with the display metadata of SD-JWT VC Type Metadata.
 <ul>
 <li>[CIR 2024/2982 amended] Article 4(1), 4(3)(b)</li>
 <li>[CIR 2024/2979 amended] Article 6(2)</li>
-<li>[CIR 2024/2979 amended] annex Ia, annex Ib SA-1</li>
+<li>[CIR 2024/2979 amended] annex Ib SA-1</li>
 <li>[CIR 2024/2982 amended] Annex I AUTH-REQ-4.4.2-02</li>
 <li>[ETSI TS 119 472-3] section 4.4.2 AUTH-REQ-4.4.2-02</li>
 <li>[HAIP] section 4.3</li>
 <li>[OpenID4VCI] section 5.1.4, E</li>
 <li>[IETF draft-attestation-based-client-auth] section 5.2</li>
-<li>[ECCG ACM] section 5.2</li>
 </ul>
 <h6 id="profile-applicability_160">Profile applicability<a class="headerlink" href="#profile-applicability_160" title="Link to this section">&para;</a></h6>
 <p>None</p>
@@ -8131,12 +8138,12 @@ Wallet displays SD-JWT VCs with the display metadata of SD-JWT VC Type Metadata.
 </ol>
 <h6 id="expected-results_160">Expected results<a class="headerlink" href="#expected-results_160" title="Link to this section">&para;</a></h6>
 <ol>
-<li>The signature algorithm in <code>alg</code>:<ol>
-<li>is on the list of acceptable algorithms [ECCG ACM], and</li>
-<li>is one of <code>ES256</code>, <code>ES384</code>, or <code>ES512</code>.</li>
+<li>The signature algorithm in <code>alg</code> is one of <code>ES256</code>, <code>ES384</code>, or <code>ES512</code>.</li>
 </ol>
-</li>
-</ol>
+<h6 id="comments_66">Comments<a class="headerlink" href="#comments_66" title="Link to this section">&para;</a></h6>
+<ul>
+<li>The ARF (high-level requirement WUA_04) expects the signature algorithm to be on the list of acceptable algorithms [ECCG ACM]. No binding requirement applies that list to the Client Attestation Proof of Possession, so this test case does not assert it.</li>
+</ul>
 <!-- END INCLUDE -->
 <h5 id="ws_ap_sm_devicebinding_003b">WS_AP_SM_DeviceBinding_003b<a class="headerlink" href="#ws_ap_sm_devicebinding_003b" title="Link to this section">&para;</a></h5>
 <h6 id="objective_161">Objective<a class="headerlink" href="#objective_161" title="Link to this section">&para;</a></h6>
@@ -8223,12 +8230,11 @@ Wallet displays SD-JWT VCs with the display metadata of SD-JWT VC Type Metadata.
 <ul>
 <li>[CIR 2024/2982 amended] Article 4(1), 4(3)(b)</li>
 <li>[CIR 2024/2979 amended] Article 6(2)</li>
-<li>[CIR 2024/2979 amended] annex Ia, annex Ib SA-1</li>
+<li>[CIR 2024/2979 amended] annex Ib SA-1</li>
 <li>[CIR 2024/2982 amended] Annex I CRED-REQ-4.6.1.2-07</li>
 <li>[ETSI TS 119 472-3] section 4.6.1.2 CRED-REQ-4.6.1.2-07</li>
 <li>[HAIP] section 4.5.1</li>
 <li>[OpenID4VCI] section 8.2, F.1</li>
-<li>[ECCG ACM] section 5.2</li>
 </ul>
 <h6 id="profile-applicability_163">Profile applicability<a class="headerlink" href="#profile-applicability_163" title="Link to this section">&para;</a></h6>
 <p>Wallet uses the <code>jwt</code> proof type to convey a key attestation in Credential Requests.</p>
@@ -8252,12 +8258,12 @@ Wallet displays SD-JWT VCs with the display metadata of SD-JWT VC Type Metadata.
 </ol>
 <h6 id="expected-results_163">Expected results<a class="headerlink" href="#expected-results_163" title="Link to this section">&para;</a></h6>
 <ol>
-<li>The signature algorithm in <code>alg</code>:<ol>
-<li>is on the list of acceptable algorithms [ECCG ACM], and</li>
-<li>is one of <code>ES256</code>, <code>ES384</code>, or <code>ES512</code>.</li>
+<li>The signature algorithm in <code>alg</code> is one of <code>ES256</code>, <code>ES384</code>, or <code>ES512</code>.</li>
 </ol>
-</li>
-</ol>
+<h6 id="comments_67">Comments<a class="headerlink" href="#comments_67" title="Link to this section">&para;</a></h6>
+<ul>
+<li>The ARF (high-level requirement WUA_04) expects the signature algorithm to be on the list of acceptable algorithms [ECCG ACM]. No binding requirement applies that list to the proof with Key Attestation, so this test case does not assert it.</li>
+</ul>
 <!-- END INCLUDE -->
 <h5 id="ws_ap_sm_devicebinding_010c">WS_AP_SM_DeviceBinding_010c<a class="headerlink" href="#ws_ap_sm_devicebinding_010c" title="Link to this section">&para;</a></h5>
 <h6 id="objective_164">Objective<a class="headerlink" href="#objective_164" title="Link to this section">&para;</a></h6>
@@ -8371,12 +8377,12 @@ Wallet displays SD-JWT VCs with the display metadata of SD-JWT VC Type Metadata.
 </ol>
 <h6 id="expected-results_166">Expected results<a class="headerlink" href="#expected-results_166" title="Link to this section">&para;</a></h6>
 <ol>
-<li>The signature algorithm in <code>alg</code>:<ol>
-<li>is on the list of acceptable algorithms [ECCG ACM], and</li>
-<li>is one of <code>ES256</code>, <code>ES384</code>, or <code>ES512</code>.</li>
+<li>The signature algorithm in <code>alg</code> is one of <code>ES256</code>, <code>ES384</code>, or <code>ES512</code>.</li>
 </ol>
-</li>
-</ol>
+<h6 id="comments_68">Comments<a class="headerlink" href="#comments_68" title="Link to this section">&para;</a></h6>
+<ul>
+<li>The ARF (high-level requirement WUA_04) expects the signature algorithm to be on the list of acceptable algorithms [ECCG ACM]. No binding requirement applies that list to the Key Attestation, so this test case does not assert it.</li>
+</ul>
 <!-- END INCLUDE -->
 <h5 id="ws_ap_sm_devicebinding_011b">WS_AP_SM_DeviceBinding_011b<a class="headerlink" href="#ws_ap_sm_devicebinding_011b" title="Link to this section">&para;</a></h5>
 <h6 id="objective_167">Objective<a class="headerlink" href="#objective_167" title="Link to this section">&para;</a></h6>
@@ -8849,17 +8855,18 @@ Wallet displays SD-JWT VCs with the display metadata of SD-JWT VC Type Metadata.
 <li>The SD-JWT VC is accepted and made available for use.</li>
 </ol>
 <!-- END INCLUDE -->
-<h5 id="ws_ap_sm_issuerintegrity_012">WS_AP_SM_IssuerIntegrity_012<a class="headerlink" href="#ws_ap_sm_issuerintegrity_012" title="Link to this section">&para;</a></h5>
+<h5 id="ws_ap_sm_issuerintegrity_013">WS_AP_SM_IssuerIntegrity_013<a class="headerlink" href="#ws_ap_sm_issuerintegrity_013" title="Link to this section">&para;</a></h5>
 <h6 id="objective_181">Objective<a class="headerlink" href="#objective_181" title="Link to this section">&para;</a></h6>
-<p>When a SD-JWT VC credential is issued, if it does not explicitly specify the digest algorithm for selective disclosures but uses the default SHA-256 hash for selective disclosure hashes, verify the credential is accepted by the wallet and the credential is made available for use.</p>
+<p>When a SD-JWT VC credential is issued using the X.509 Certificate Issuer Signature Mechanism, if the signing X.509 certificate in <code>x5c</code> is self-signed, verify that the wallet rejects the credential.</p>
 <h6 id="references_181">References<a class="headerlink" href="#references_181" title="Link to this section">&para;</a></h6>
 <ul>
 <li>[CIR 2024/2982 amended] Article 4(3)(d)</li>
 <li>[CIR 2024/2979 amended] Article 8</li>
 <li>[CIR 2024/2979 amended] Annex II EAA-5.1-01</li>
 <li>[ETSI TS 119 472-1] clause 5.1 EAA-5.1-01</li>
-<li>[RFC9901] section 4.1.1</li>
-<li>[HAIP] section 8</li>
+<li>[SD-JWT VC] section 3.5</li>
+<li>[RFC7515] section 4.1.6</li>
+<li>[HAIP] section 6.1.1</li>
 </ul>
 <h6 id="profile-applicability_181">Profile applicability<a class="headerlink" href="#profile-applicability_181" title="Link to this section">&para;</a></h6>
 <p>None</p>
@@ -8873,25 +8880,23 @@ Wallet displays SD-JWT VCs with the display metadata of SD-JWT VC Type Metadata.
 </ol>
 <h6 id="test-scenario_181">Test Scenario<a class="headerlink" href="#test-scenario_181" title="Link to this section">&para;</a></h6>
 <ol>
-<li>Issuer A issues the SD-JWT VC variant of <code>default_credential_A</code> to the wallet with selectively disclosable claims, without an <code>_sd_alg</code> claim and with digests calculated with SHA-256.</li>
+<li>Issuer A issues the SD-JWT VC variant of <code>default_credential_A</code> to the wallet with an <code>x5c</code> header that contains one self-signed certificate, which is not a trust anchor of the wallet, and with a signature of the Issuer-signed JWT that verifies with the public key of that certificate.</li>
 </ol>
 <h6 id="expected-results_181">Expected results<a class="headerlink" href="#expected-results_181" title="Link to this section">&para;</a></h6>
 <ol>
-<li>The SD-JWT VC is accepted and made available for use.</li>
+<li>The Wallet does not store the Credential and does not make it available for use. The End-user is informed that the Credential was not accepted, if applicable.</li>
 </ol>
 <!-- END INCLUDE -->
-<h5 id="ws_ap_sm_issuerintegrity_013">WS_AP_SM_IssuerIntegrity_013<a class="headerlink" href="#ws_ap_sm_issuerintegrity_013" title="Link to this section">&para;</a></h5>
+<h5 id="ws_ap_sm_issuerintegrity_032">WS_AP_SM_IssuerIntegrity_032<a class="headerlink" href="#ws_ap_sm_issuerintegrity_032" title="Link to this section">&para;</a></h5>
 <h6 id="objective_182">Objective<a class="headerlink" href="#objective_182" title="Link to this section">&para;</a></h6>
-<p>When a SD-JWT VC credential is issued using the X.509 Certificate Issuer Signature Mechanism, if the signing X.509 certificate in <code>x5c</code> is self-signed, verify that the wallet rejects the credential.</p>
+<p>When a SD-JWT VC credential is issued, if its <code>_sd_alg</code> claim has a value that the wallet does not understand, verify the credential is rejected by the wallet.</p>
 <h6 id="references_182">References<a class="headerlink" href="#references_182" title="Link to this section">&para;</a></h6>
 <ul>
 <li>[CIR 2024/2982 amended] Article 4(3)(d)</li>
 <li>[CIR 2024/2979 amended] Article 8</li>
 <li>[CIR 2024/2979 amended] Annex II EAA-5.1-01</li>
 <li>[ETSI TS 119 472-1] clause 5.1 EAA-5.1-01</li>
-<li>[SD-JWT VC] section 3.5</li>
-<li>[RFC7515] section 4.1.6</li>
-<li>[HAIP] section 6.1.1</li>
+<li>[RFC9901] sections 4.1.1, 7.1 and 7.2</li>
 </ul>
 <h6 id="profile-applicability_182">Profile applicability<a class="headerlink" href="#profile-applicability_182" title="Link to this section">&para;</a></h6>
 <p>None</p>
@@ -8905,7 +8910,7 @@ Wallet displays SD-JWT VCs with the display metadata of SD-JWT VC Type Metadata.
 </ol>
 <h6 id="test-scenario_182">Test Scenario<a class="headerlink" href="#test-scenario_182" title="Link to this section">&para;</a></h6>
 <ol>
-<li>Issuer A issues the SD-JWT VC variant of <code>default_credential_A</code> to the wallet with an <code>x5c</code> header that contains one self-signed certificate, which is not a trust anchor of the wallet, and with a signature of the Issuer-signed JWT that verifies with the public key of that certificate.</li>
+<li>Issuer A issues the SD-JWT VC variant of <code>default_credential_A</code> to the wallet with selectively disclosable claims, digests calculated with SHA-256 and an <code>_sd_alg</code> claim whose value is a string that no specification defines as a hash algorithm identifier (for example <code>fcaf_unknown_hash</code>).</li>
 </ol>
 <h6 id="expected-results_182">Expected results<a class="headerlink" href="#expected-results_182" title="Link to this section">&para;</a></h6>
 <ol>

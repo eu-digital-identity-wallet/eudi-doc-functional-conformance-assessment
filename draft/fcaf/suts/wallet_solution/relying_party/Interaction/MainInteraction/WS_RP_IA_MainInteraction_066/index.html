@@ -1681,7 +1681,7 @@
 
 <h1 id="ws_rp_ia_maininteraction_066">WS_RP_IA_MainInteraction_066<a class="headerlink" href="#ws_rp_ia_maininteraction_066" title="Link to this section">&para;</a></h1>
 <h2 id="objective">Objective<a class="headerlink" href="#objective" title="Link to this section">&para;</a></h2>
-<p>Verify that, in the same-device redirect flow, if the Verifier omits <code>redirect_uri</code> from the HTTP 200 response to the Wallet's POST to the <code>response_uri</code>, the Wallet does not navigate the user agent to a Verifier frontend and either shows an error to the End-User or discontinues the transaction.</p>
+<p>Verify that, in the same-device redirect flow, if the Verifier omits <code>redirect_uri</code> from the HTTP 200 response to the Wallet's POST to the <code>response_uri</code>, the Wallet does not navigate the user agent to a Verifier frontend.</p>
 <h2 id="references">References<a class="headerlink" href="#references" title="Link to this section">&para;</a></h2>
 <ul>
 <li>[CIR 2024/2982 amended] Article 5(1)</li>
@@ -1711,12 +1711,10 @@ Presentation via Redirects</p>
 <h2 id="expected-results">Expected results<a class="headerlink" href="#expected-results" title="Link to this section">&para;</a></h2>
 <ol>
 <li>The Wallet posts the Authorization Response to the <code>response_uri</code>.</li>
-<li>The Wallet does not navigate the user agent to a Verifier frontend and either:<ul>
-<li>(a) shows an error to the End-User, or</li>
-<li>(b) discontinues the interaction.</li>
-</ul>
-</li>
+<li>The Wallet does not navigate the user agent to a Verifier frontend.</li>
 </ol>
+<h2 id="comments">Comments<a class="headerlink" href="#comments" title="Link to this section">&para;</a></h2>
+<p>[OpenID4VP] section 8.2 states that the Wallet is not required to perform any further steps when the response of the Response URI does not contain the <code>redirect_uri</code> parameter, so this test case asserts no further behaviour.</p>
 
 
 

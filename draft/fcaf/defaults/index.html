@@ -1106,6 +1106,89 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#default-presentation-request" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Default presentation request
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Default presentation request">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#request-object" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Request Object
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verifier-metadata" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verifier metadata
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#registration-certificate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Registration certificate
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#presentation-via-redirects" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Presentation via Redirects
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#presentation-via-the-w3c-digital-credentials-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Presentation via the W3C Digital Credentials API
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dcql-query" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DCQL query
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#default-metadata-documents" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2386,6 +2469,168 @@ Specific tests rely on trusted lists or certificates. Those tests assume that th
 <li>A request, a Credential, an attestation or metadata that a test case calls trusted has a signature that validates with a certificate chaining to the trust anchor of its kind.</li>
 <li>A certificate that a test case calls not trusted, or not traceable to a trusted CA, is self-signed or chains to the untrusted CA.</li>
 </ul>
+<h2 id="default-presentation-request">Default presentation request<a class="headerlink" href="#default-presentation-request" title="Link to this section">&para;</a></h2>
+<p>Unless a test case states a deviation, a request that the Verifier sends in a presentation using OpenID4VP is valid, comes from a Verifier that the Wallet Unit trusts (see Test trust establishment), and has the properties below. This is the request that a test case means by "a valid request", "a valid, trusted request" or "all required parameters with valid values". What a test case says about the request names the parameters it sets or varies; everything else is as defined here. As with Credentials, the request is described logically; the tester or the test tooling supplies the values.</p>
+<h3 id="request-object">Request Object<a class="headerlink" href="#request-object" title="Link to this section">&para;</a></h3>
+<p>The Request Object is a JWT that is signed with the private key of the Verifier's WRPAC and is not encrypted. Its JOSE header carries:</p>
+<ul>
+<li><code>typ</code> with the value <code>oauth-authz-req+jwt</code> ([OpenID4VP] section 5);</li>
+<li><code>alg</code> with the value <code>ES256</code> ([HAIP] section 7);</li>
+<li><code>x5c</code> with the WRPAC as its first element, followed by its certificate path up to, but excluding, the trust anchor ([CIR 2024/2982 amended] Annex II OIDFVP-HAIP-REDIRECTS_RO-01 and OIDFVP-HAIP-REDIRECTS_RO-02; [HAIP] section 5; [OpenID4VP] section 5.9.3);</li>
+<li>in a presentation via Redirects, <code>iat</code> with the time at which the request was signed ([CIR 2024/2982 amended] Annex II OIDFVP-HAIP-REDIRECTS_RO-03).</li>
+</ul>
+<p>Its payload has the following parameters:</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>client_id</code></td>
+<td>The Client Identifier Prefix <code>x509_hash</code>, a colon, and the base64url-encoded SHA-256 hash of the DER-encoded WRPAC ([HAIP] section 5; [OpenID4VP] section 5.9.3; [CIR 2024/2982 amended] Annex II OIDFVP-HAIP-COMMON-REQ-RO-23).</td>
+</tr>
+<tr>
+<td><code>response_type</code></td>
+<td><code>vp_token</code> ([HAIP] section 5).</td>
+</tr>
+<tr>
+<td><code>response_mode</code></td>
+<td><code>direct_post.jwt</code> ([HAIP] section 5.1).</td>
+</tr>
+<tr>
+<td><code>response_uri</code></td>
+<td>An HTTPS URL of the Verifier ([OpenID4VP] section 8.2).</td>
+</tr>
+<tr>
+<td><code>nonce</code></td>
+<td>A fresh, cryptographically random value with at least 128 bits of entropy, consisting of ASCII URL safe characters ([OpenID4VP] section 5.2).</td>
+</tr>
+<tr>
+<td><code>state</code></td>
+<td>A fresh value consisting of ASCII URL safe characters ([OpenID4VP] section 5.2).</td>
+</tr>
+<tr>
+<td><code>aud</code></td>
+<td><code>https://self-issued.me/v2</code>. Where the Wallet Unit sent <code>wallet_metadata</code> with an <code>issuer</code> value in its request to the Request URI, that value ([CIR 2024/2982 amended] Annex II OIDFVP-HAIP-COMMON-REQ-RO-22; [OpenID4VP] section 5.8).</td>
+</tr>
+<tr>
+<td><code>dcql_query</code></td>
+<td>The DCQL query of the test case, completed as defined under "DCQL query" below ([HAIP] section 5; [OpenID4VP] section 5.1).</td>
+</tr>
+<tr>
+<td><code>client_metadata</code></td>
+<td>The Verifier metadata defined below ([CIR 2024/2982 amended] Annex II OIDFVP-HAIP-COMMON-REQ-RO-18).</td>
+</tr>
+<tr>
+<td><code>verifier_info</code></td>
+<td>An array with one object that has <code>format</code> with the value <code>registration_cert</code>, <code>data</code> with the WRPRC of the Verifier, and no <code>credential_ids</code> ([CIR 2024/2982 amended] Annex II OIDFVP-HAIP-COMMON-REQ-RO-01 and OIDFVP-HAIP-COMMON-REQ-RO-13 to OIDFVP-HAIP-COMMON-REQ-RO-16).</td>
+</tr>
+<tr>
+<td><code>wallet_nonce</code></td>
+<td>Only where the Wallet Unit sent a <code>wallet_nonce</code> in its request to the Request URI: that value ([OpenID4VP] section 5.10).</td>
+</tr>
+</tbody>
+</table>
+<p>It has no other parameter: no <code>iss</code>, no <code>scope</code>, no <code>redirect_uri</code>, no <code>transaction_data</code>, and none that no specification defines.</p>
+<h3 id="verifier-metadata">Verifier metadata<a class="headerlink" href="#verifier-metadata" title="Link to this section">&para;</a></h3>
+<p>The <code>client_metadata</code> parameter is a JSON object with the following members and no other:</p>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>jwks</code></td>
+<td>A JWK Set with one public key that the Verifier created for this request: <code>kty</code> <code>EC</code>, <code>crv</code> <code>P-256</code>, <code>use</code> <code>enc</code>, <code>alg</code> <code>ECDH-ES</code>, and a <code>kid</code> ([CIR 2024/2982 amended] Annex II OIDFVP-HAIP-COMMON-REQ-RO-19 to OIDFVP-HAIP-COMMON-REQ-RO-21; [HAIP] section 5; [OpenID4VP] sections 5.1 and 8.3).</td>
+</tr>
+<tr>
+<td><code>encrypted_response_enc_values_supported</code></td>
+<td>An array with <code>A128GCM</code> and <code>A256GCM</code> ([HAIP] section 5).</td>
+</tr>
+<tr>
+<td><code>vp_formats_supported</code></td>
+<td>An object that has the Credential Format Identifier of each format that the DCQL query asks for as a name (<code>dc+sd-jwt</code>, <code>mso_mdoc</code>). Each value is an object; where it lists algorithms, those of the requested Credentials are among them ([OpenID4VP] sections 11.1, B.2.2 and B.3.4).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="registration-certificate">Registration certificate<a class="headerlink" href="#registration-certificate" title="Link to this section">&para;</a></h3>
+<p>The WRPRC in <code>verifier_info</code> is valid and trusted as defined under Test trust establishment. In addition:</p>
+<ul>
+<li>The <code>data</code> value is the registration certificate in JWT format, without a further base64url encoding, as read in the erratum "ETSI TS 119 472-2 v1.2.1 (2026-03) and ETSI TS 119 472-3 v1.1.1 (2026-03) - Format and encoding of the registration certificate in the <code>verifier_info</code>, <code>euWrprc</code> and <code>issuer_info</code> elements" (https://github.com/eu-digital-identity-wallet/eudi-doc-standards-and-technical-specifications/issues/694).</li>
+<li>It passes the checks read in the erratum "ETSI TS 119 475 v1.2.1 (2026-03) - Validation of the wallet-relying party registration certificate (WRPRC)" (https://github.com/eu-digital-identity-wallet/eudi-doc-standards-and-technical-specifications/issues/705). Among them: it is signed with ECDSA on P-256, P-384 or P-521, it is neither expired nor revoked, its entitlement is one of [ETSI TS 119 475] annex A.2, and it contains the <code>credentials</code> and <code>purpose</code> elements.</li>
+<li>Its <code>credentials</code> element covers every Credential and every claim that the request asks for, and it does not contain an <code>intermediary</code> field.</li>
+</ul>
+<h3 id="presentation-via-redirects">Presentation via Redirects<a class="headerlink" href="#presentation-via-redirects" title="Link to this section">&para;</a></h3>
+<p>In a presentation via Redirects the Verifier passes the request by reference, in the same-device flow ([HAIP] section 5.1):</p>
+<ul>
+<li>The link that invokes the Wallet Unit uses the custom URL scheme <code>eu-eaap://</code> ([CIR 2024/2982 amended] Annex II OIDFVP-HAIP-REDIRECTS-03). It carries <code>client_id</code>, with the same value as in the Request Object, and <code>request_uri</code>, an HTTPS URL of the Verifier that cannot be guessed. It carries no <code>request_uri_method</code>.</li>
+<li>The Request URI is served over TLS with a server certificate that the Wallet Unit trusts. It answers the request of the Wallet Unit with HTTP status <code>200</code>, the content type <code>application/oauth-authz-req+jwt</code> and the Request Object as body ([OpenID4VP] section 5.10.1; [RFC9101] sections 5.2 and 8).</li>
+<li>The Response URI answers the HTTP POST request of the Wallet Unit with HTTP status <code>200</code>, the content type <code>application/json</code> and a JSON object that contains <code>redirect_uri</code>: an absolute URI of the Verifier that includes a fresh, cryptographically random value of at least 128 bits ([OpenID4VP] section 8.2; [HAIP] section 5.1).</li>
+</ul>
+<h3 id="presentation-via-the-w3c-digital-credentials-api">Presentation via the W3C Digital Credentials API<a class="headerlink" href="#presentation-via-the-w3c-digital-credentials-api" title="Link to this section">&para;</a></h3>
+<p>In a presentation via the W3C Digital Credentials API or an equivalent platform API the request is a signed request: the exchange protocol value is <code>openid4vp-v1-signed</code>, and the <code>request</code> member of the data that is passed to the API holds the Request Object in JWS Compact Serialization ([HAIP] section 5.2; [OpenID4VP] sections A.1 and A.3.2.1). The Request Object is the one defined above, with these differences ([OpenID4VP] section A.2):</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>response_mode</code></td>
+<td><code>dc_api.jwt</code> ([HAIP] section 5.2).</td>
+</tr>
+<tr>
+<td><code>expected_origins</code></td>
+<td>An array with the Origin of the Verifier that makes the request.</td>
+</tr>
+<tr>
+<td><code>aud</code></td>
+<td><code>https://self-issued.me/v2</code>.</td>
+</tr>
+<tr>
+<td><code>response_uri</code>, <code>state</code>, <code>wallet_nonce</code></td>
+<td>Not present.</td>
+</tr>
+</tbody>
+</table>
+<p>Its JOSE header has no <code>iat</code>. A multi-signed request (<code>openid4vp-v1-multisigned</code>) is used only where a test case says so; it carries <code>client_id</code> and <code>verifier_info</code> in the protected header of each signature object and every other parameter in the payload ([OpenID4VP] section A.3.2.2).</p>
+<h3 id="dcql-query">DCQL query<a class="headerlink" href="#dcql-query" title="Link to this section">&para;</a></h3>
+<p>Where a test case lists the properties of a Credential Query, the Credential Query has these properties, an <code>id</code>, and no other. Where a test case does not describe the DCQL query, or names only the Credential and the claims it asks for, the query has one Credential Query for each requested Credential and no <code>credential_sets</code>, and each Credential Query has:</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>A non-empty string of alphanumeric characters, underscores or hyphens that no other Credential Query of the request has ([OpenID4VP] section 6.1).</td>
+</tr>
+<tr>
+<td><code>format</code></td>
+<td><code>dc+sd-jwt</code> for a Credential in SD-JWT VC format, <code>mso_mdoc</code> for a Credential in mdoc format ([HAIP] sections 5.3.1 and 5.3.2).</td>
+</tr>
+<tr>
+<td><code>meta</code></td>
+<td>For <code>dc+sd-jwt</code> an object with <code>vct_values</code>, an array with the type of the requested Credential. For <code>mso_mdoc</code> an object with <code>doctype_value</code>, the document type of the requested Credential ([OpenID4VP] sections B.3.5 and B.2.3).</td>
+</tr>
+<tr>
+<td><code>claims</code></td>
+<td>One Claims Query for each claim that the test case names, each with a <code>path</code> that addresses the claim ([OpenID4VP] sections 6.3 and 7). Where the test case names no claim, at least one Claims Query for an Attribute of the requested Credential; where it asks for all claims or all data elements, one for each Attribute. No claim is addressed twice.</td>
+</tr>
+</tbody>
+</table>
+<p>The Credential Query has no other property: no <code>multiple</code>, no <code>require_cryptographic_holder_binding</code>, no <code>trusted_authorities</code> and no <code>claim_sets</code>. A Claims Query has no <code>values</code>.</p>
 <h2 id="default-metadata-documents">Default metadata documents<a class="headerlink" href="#default-metadata-documents" title="Link to this section">&para;</a></h2>
 <p>The documents below are served by the test apparatus with HTTP status <code>200</code> and content type <code>application/json</code>; [SD-JWT VC] section 6.3.1 itself requires only that the response to the GET is a JSON object as defined in its section 6.2. As with Credentials, they are described logically; the tester supplies the URLs and values.</p>
 <h3 id="default_type_metadata_a"><code>default_type_metadata_A</code><a class="headerlink" href="#default_type_metadata_a" title="Link to this section">&para;</a></h3>
