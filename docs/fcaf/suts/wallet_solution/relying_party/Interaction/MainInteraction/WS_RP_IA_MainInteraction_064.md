@@ -2,7 +2,7 @@
 
 ## Objective
 
-Verify that, in the same-device presentation flow, after sending an Authorization Error Response to the `response_uri`, the Wallet navigates the user agent to the absolute `redirect_uri` returned by the Verifier.
+Verify that, in the same-device presentation flow, a Wallet that sends an Authorization Error Response to the `response_uri` navigates the user agent to the absolute `redirect_uri` returned by the Verifier.
 
 ## References
 
@@ -34,10 +34,14 @@ Encrypted response ('direct_post.jwt')
 
 ## Test Scenario
 
-1. The tester simulates the End-User declining consent, forcing the Wallet to prepare an Authorization Error Response (`error=access_denied`) for the `response_uri`.
-2. The Verifier's Response URI replies with HTTP 200, `Content-Type: application/json`, and a JSON body containing a `redirect_uri`.
+1. The tester simulates the End-User declining consent.
+2. Where the Wallet posts an Authorization Error Response to the `response_uri`, the Verifier's Response URI replies with HTTP 200, `Content-Type: application/json`, and a JSON body containing a `redirect_uri`.
 
 ## Expected results
 
-1. The Wallet posts the Authorization Error Response to the `response_uri`.
-2. The Wallet navigates the user agent to the `redirect_uri` returned by the Verifier.
+1. The Wallet either posts an Authorization Error Response to the `response_uri` or discontinues the interaction without a response to the Verifier.
+2. Where the Wallet posted an Authorization Error Response, it navigates the user agent to the `redirect_uri` returned by the Verifier.
+
+## Comments
+
+That a Wallet can cancel the flow in place of returning an error response is stated for every flow in OpenID4VP 1.1 (Editor's draft), section 15.9. `WS_RP_MS_ProtocolMessages_148` accepts both outcomes when the End-User declines consent; result 2 of this test case applies to a Wallet that returns the error response.

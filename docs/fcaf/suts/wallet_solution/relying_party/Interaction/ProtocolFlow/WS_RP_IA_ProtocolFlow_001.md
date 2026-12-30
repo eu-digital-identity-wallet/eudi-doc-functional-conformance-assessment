@@ -35,7 +35,7 @@ Presentation via Redirects
 ## Test Scenario
 
 1. Verifier sends an Authorization Request with a `request_uri`, `request_uri_method=post` and, in addition, a `dcql_query` parameter requesting 'default_credential_B'.
-2. The Wallet POSTs to the `request_uri`. The Verifier responds with a Request Object containing these parameters: `client_id`, `response_uri`, a `nonce` with the value `"n-0S6_WzA2Mj"`, and a `dcql_query` requesting 'default_credential_A'.
+2. The Wallet POSTs to the `request_uri`. The Verifier responds with a Request Object containing these parameters: `client_id`, `response_uri`, a `nonce`, and a `dcql_query` requesting 'default_credential_A'.
 
 ## Expected results
 

@@ -42,6 +42,8 @@ Credential with Key Binding.
 
 ## Expected results
 
-1. The signature algorithm in `alg`:
-    1. is on the list of acceptable algorithms [ECCG ACM], and
-    2. is one of `ES256`, `ES384`, or `ES512`.
+1. The signature algorithm in `alg` is one of `ES256`, `ES384`, or `ES512`.
+
+## Comments
+
+- The ARF (high-level requirement WUA_04) expects the signature algorithm to be on the list of acceptable algorithms [ECCG ACM]. No binding requirement applies that list to the Key Attestation, so this test case does not assert it.

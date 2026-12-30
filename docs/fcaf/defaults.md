@@ -174,6 +174,89 @@ Unless a test case states a deviation:
 - A request, a Credential, an attestation or metadata that a test case calls trusted has a signature that validates with a certificate chaining to the trust anchor of its kind.
 - A certificate that a test case calls not trusted, or not traceable to a trusted CA, is self-signed or chains to the untrusted CA.
 
+## Default presentation request
+
+Unless a test case states a deviation, a request that the Verifier sends in a presentation using OpenID4VP is valid, comes from a Verifier that the Wallet Unit trusts (see Test trust establishment), and has the properties below. This is the request that a test case means by "a valid request", "a valid, trusted request" or "all required parameters with valid values". What a test case says about the request names the parameters it sets or varies; everything else is as defined here. As with Credentials, the request is described logically; the tester or the test tooling supplies the values.
+
+### Request Object
+
+The Request Object is a JWT that is signed with the private key of the Verifier's WRPAC and is not encrypted. Its JOSE header carries:
+
+- `typ` with the value `oauth-authz-req+jwt` ([OpenID4VP] section 5);
+- `alg` with the value `ES256` ([HAIP] section 7);
+- `x5c` with the WRPAC as its first element, followed by its certificate path up to, but excluding, the trust anchor ([CIR 2024/2982 amended] Annex II OIDFVP-HAIP-REDIRECTS_RO-01 and OIDFVP-HAIP-REDIRECTS_RO-02; [HAIP] section 5; [OpenID4VP] section 5.9.3);
+- in a presentation via Redirects, `iat` with the time at which the request was signed ([CIR 2024/2982 amended] Annex II OIDFVP-HAIP-REDIRECTS_RO-03).
+
+Its payload has the following parameters:
+
+| Parameter | Value |
+| --- | --- |
+| `client_id` | The Client Identifier Prefix `x509_hash`, a colon, and the base64url-encoded SHA-256 hash of the DER-encoded WRPAC ([HAIP] section 5; [OpenID4VP] section 5.9.3; [CIR 2024/2982 amended] Annex II OIDFVP-HAIP-COMMON-REQ-RO-23). |
+| `response_type` | `vp_token` ([HAIP] section 5). |
+| `response_mode` | `direct_post.jwt` ([HAIP] section 5.1). |
+| `response_uri` | An HTTPS URL of the Verifier ([OpenID4VP] section 8.2). |
+| `nonce` | A fresh, cryptographically random value with at least 128 bits of entropy, consisting of ASCII URL safe characters ([OpenID4VP] section 5.2). |
+| `state` | A fresh value consisting of ASCII URL safe characters ([OpenID4VP] section 5.2). |
+| `aud` | `https://self-issued.me/v2`. Where the Wallet Unit sent `wallet_metadata` with an `issuer` value in its request to the Request URI, that value ([CIR 2024/2982 amended] Annex II OIDFVP-HAIP-COMMON-REQ-RO-22; [OpenID4VP] section 5.8). |
+| `dcql_query` | The DCQL query of the test case, completed as defined under "DCQL query" below ([HAIP] section 5; [OpenID4VP] section 5.1). |
+| `client_metadata` | The Verifier metadata defined below ([CIR 2024/2982 amended] Annex II OIDFVP-HAIP-COMMON-REQ-RO-18). |
+| `verifier_info` | An array with one object that has `format` with the value `registration_cert`, `data` with the WRPRC of the Verifier, and no `credential_ids` ([CIR 2024/2982 amended] Annex II OIDFVP-HAIP-COMMON-REQ-RO-01 and OIDFVP-HAIP-COMMON-REQ-RO-13 to OIDFVP-HAIP-COMMON-REQ-RO-16). |
+| `wallet_nonce` | Only where the Wallet Unit sent a `wallet_nonce` in its request to the Request URI: that value ([OpenID4VP] section 5.10). |
+
+It has no other parameter: no `iss`, no `scope`, no `redirect_uri`, no `transaction_data`, and none that no specification defines.
+
+### Verifier metadata
+
+The `client_metadata` parameter is a JSON object with the following members and no other:
+
+| Member | Value |
+| --- | --- |
+| `jwks` | A JWK Set with one public key that the Verifier created for this request: `kty` `EC`, `crv` `P-256`, `use` `enc`, `alg` `ECDH-ES`, and a `kid` ([CIR 2024/2982 amended] Annex II OIDFVP-HAIP-COMMON-REQ-RO-19 to OIDFVP-HAIP-COMMON-REQ-RO-21; [HAIP] section 5; [OpenID4VP] sections 5.1 and 8.3). |
+| `encrypted_response_enc_values_supported` | An array with `A128GCM` and `A256GCM` ([HAIP] section 5). |
+| `vp_formats_supported` | An object that has the Credential Format Identifier of each format that the DCQL query asks for as a name (`dc+sd-jwt`, `mso_mdoc`). Each value is an object; where it lists algorithms, those of the requested Credentials are among them ([OpenID4VP] sections 11.1, B.2.2 and B.3.4). |
+
+### Registration certificate
+
+The WRPRC in `verifier_info` is valid and trusted as defined under Test trust establishment. In addition:
+
+- The `data` value is the registration certificate in JWT format, without a further base64url encoding, as read in the erratum "ETSI TS 119 472-2 v1.2.1 (2026-03) and ETSI TS 119 472-3 v1.1.1 (2026-03) - Format and encoding of the registration certificate in the `verifier_info`, `euWrprc` and `issuer_info` elements" (https://github.com/eu-digital-identity-wallet/eudi-doc-standards-and-technical-specifications/issues/694).
+- It passes the checks read in the erratum "ETSI TS 119 475 v1.2.1 (2026-03) - Validation of the wallet-relying party registration certificate (WRPRC)" (https://github.com/eu-digital-identity-wallet/eudi-doc-standards-and-technical-specifications/issues/705). Among them: it is signed with ECDSA on P-256, P-384 or P-521, it is neither expired nor revoked, its entitlement is one of [ETSI TS 119 475] annex A.2, and it contains the `credentials` and `purpose` elements.
+- Its `credentials` element covers every Credential and every claim that the request asks for, and it does not contain an `intermediary` field.
+
+### Presentation via Redirects
+
+In a presentation via Redirects the Verifier passes the request by reference, in the same-device flow ([HAIP] section 5.1):
+
+- The link that invokes the Wallet Unit uses the custom URL scheme `eu-eaap://` ([CIR 2024/2982 amended] Annex II OIDFVP-HAIP-REDIRECTS-03). It carries `client_id`, with the same value as in the Request Object, and `request_uri`, an HTTPS URL of the Verifier that cannot be guessed. It carries no `request_uri_method`.
+- The Request URI is served over TLS with a server certificate that the Wallet Unit trusts. It answers the request of the Wallet Unit with HTTP status `200`, the content type `application/oauth-authz-req+jwt` and the Request Object as body ([OpenID4VP] section 5.10.1; [RFC9101] sections 5.2 and 8).
+- The Response URI answers the HTTP POST request of the Wallet Unit with HTTP status `200`, the content type `application/json` and a JSON object that contains `redirect_uri`: an absolute URI of the Verifier that includes a fresh, cryptographically random value of at least 128 bits ([OpenID4VP] section 8.2; [HAIP] section 5.1).
+
+### Presentation via the W3C Digital Credentials API
+
+In a presentation via the W3C Digital Credentials API or an equivalent platform API the request is a signed request: the exchange protocol value is `openid4vp-v1-signed`, and the `request` member of the data that is passed to the API holds the Request Object in JWS Compact Serialization ([HAIP] section 5.2; [OpenID4VP] sections A.1 and A.3.2.1). The Request Object is the one defined above, with these differences ([OpenID4VP] section A.2):
+
+| Parameter | Value |
+| --- | --- |
+| `response_mode` | `dc_api.jwt` ([HAIP] section 5.2). |
+| `expected_origins` | An array with the Origin of the Verifier that makes the request. |
+| `aud` | `https://self-issued.me/v2`. |
+| `response_uri`, `state`, `wallet_nonce` | Not present. |
+
+Its JOSE header has no `iat`. A multi-signed request (`openid4vp-v1-multisigned`) is used only where a test case says so; it carries `client_id` and `verifier_info` in the protected header of each signature object and every other parameter in the payload ([OpenID4VP] section A.3.2.2).
+
+### DCQL query
+
+Where a test case lists the properties of a Credential Query, the Credential Query has these properties, an `id`, and no other. Where a test case does not describe the DCQL query, or names only the Credential and the claims it asks for, the query has one Credential Query for each requested Credential and no `credential_sets`, and each Credential Query has:
+
+| Property | Value |
+| --- | --- |
+| `id` | A non-empty string of alphanumeric characters, underscores or hyphens that no other Credential Query of the request has ([OpenID4VP] section 6.1). |
+| `format` | `dc+sd-jwt` for a Credential in SD-JWT VC format, `mso_mdoc` for a Credential in mdoc format ([HAIP] sections 5.3.1 and 5.3.2). |
+| `meta` | For `dc+sd-jwt` an object with `vct_values`, an array with the type of the requested Credential. For `mso_mdoc` an object with `doctype_value`, the document type of the requested Credential ([OpenID4VP] sections B.3.5 and B.2.3). |
+| `claims` | One Claims Query for each claim that the test case names, each with a `path` that addresses the claim ([OpenID4VP] sections 6.3 and 7). Where the test case names no claim, at least one Claims Query for an Attribute of the requested Credential; where it asks for all claims or all data elements, one for each Attribute. No claim is addressed twice. |
+
+The Credential Query has no other property: no `multiple`, no `require_cryptographic_holder_binding`, no `trusted_authorities` and no `claim_sets`. A Claims Query has no `values`.
+
 ## Default metadata documents
 
 The documents below are served by the test apparatus with HTTP status `200` and content type `application/json`; [SD-JWT VC] section 6.3.1 itself requires only that the response to the GET is a JSON object as defined in its section 6.2. As with Credentials, they are described logically; the tester supplies the URLs and values.
