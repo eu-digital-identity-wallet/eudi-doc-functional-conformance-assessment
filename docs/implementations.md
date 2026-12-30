@@ -88,3 +88,4 @@ The rows are in alphabetical order of the organisation names. Every row is a sel
 
 | Organisation | Role | Implemented version(s) | Scope | Description |
 | --- | --- | --- | --- | --- |
+| [Credimi.io](https://credimi.io/pages/how-credimi-implements-fcaf) | test tool provider | `v0.1.0-beta.1` | T.1, T.2, T.4, T.5, T.6, T.7, T.8, T.9, T.10, T.11, T.13, T.14, T.15, T.16, T.17, T.18 | Credimi is an automated FCAF testing service for EUDI Wallet implementations. Wallet developers and test laboratories can run selected Wallet Unit test cases on physical devices, emulators and simulators. Credimi records per-test verdicts and provides PDF and JSON reports linked to execution evidence. |
