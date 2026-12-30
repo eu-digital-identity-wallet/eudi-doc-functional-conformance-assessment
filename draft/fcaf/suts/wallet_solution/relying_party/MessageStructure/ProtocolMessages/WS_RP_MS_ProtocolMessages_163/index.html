@@ -10,7 +10,7 @@
         <meta name="author" content="European Commission - DG CNECT">
       
       
-        <link rel="canonical" href="https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/SecurityMechanisms/RpIntegrity/WS_RP_SM_RpIntegrity__030/">
+        <link rel="canonical" href="https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/MessageStructure/ProtocolMessages/WS_RP_MS_ProtocolMessages_163/">
       
       
       
@@ -23,7 +23,7 @@
     
     
       
-        <title>WS_RP_SM_RpIntegrity_030 - European Digital Identity</title>
+        <title>WS_RP_MS_ProtocolMessages_163 - European Digital Identity</title>
       
     
     
@@ -78,7 +78,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#ws_rp_sm_rpintegrity_030" class="md-skip">
+        <a href="#ws_rp_ms_protocolmessages_163" class="md-skip">
           Skip to content
         </a>
       
@@ -117,7 +117,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              WS_RP_SM_RpIntegrity_030
+              WS_RP_MS_ProtocolMessages_163
             
           </span>
         </div>
@@ -1663,7 +1663,7 @@
 
 
   
-    <a href="https://github.com/eu-digital-identity-wallet/eudi-doc-functional-conformance-assessment/edit/submitted/docs/fcaf/suts/wallet_solution/relying_party/SecurityMechanisms/RpIntegrity/WS_RP_SM_RpIntegrity__030.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+    <a href="https://github.com/eu-digital-identity-wallet/eudi-doc-functional-conformance-assessment/edit/submitted/docs/fcaf/suts/wallet_solution/relying_party/MessageStructure/ProtocolMessages/WS_RP_MS_ProtocolMessages_163.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
       
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
     </a>
@@ -1672,38 +1672,50 @@
     
       
     
-    <a href="https://github.com/eu-digital-identity-wallet/eudi-doc-functional-conformance-assessment/raw/submitted/docs/fcaf/suts/wallet_solution/relying_party/SecurityMechanisms/RpIntegrity/WS_RP_SM_RpIntegrity__030.md" title="View source of this page" class="md-content__button md-icon">
+    <a href="https://github.com/eu-digital-identity-wallet/eudi-doc-functional-conformance-assessment/raw/submitted/docs/fcaf/suts/wallet_solution/relying_party/MessageStructure/ProtocolMessages/WS_RP_MS_ProtocolMessages_163.md" title="View source of this page" class="md-content__button md-icon">
       
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 18c.56 0 1 .44 1 1s-.44 1-1 1-1-.44-1-1 .44-1 1-1m0-3c-2.73 0-5.06 1.66-6 4 .94 2.34 3.27 4 6 4s5.06-1.66 6-4c-.94-2.34-3.27-4-6-4m0 6.5a2.5 2.5 0 0 1-2.5-2.5 2.5 2.5 0 0 1 2.5-2.5 2.5 2.5 0 0 1 2.5 2.5 2.5 2.5 0 0 1-2.5 2.5M9.27 20H6V4h7v5h5v4.07c.7.08 1.36.25 2 .49V8l-6-6H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h4.5a8.2 8.2 0 0 1-1.23-2"/></svg>
     </a>
   
 
 
-<h1 id="ws_rp_sm_rpintegrity_030">WS_RP_SM_RpIntegrity_030<a class="headerlink" href="#ws_rp_sm_rpintegrity_030" title="Link to this section">&para;</a></h1>
+<h1 id="ws_rp_ms_protocolmessages_163">WS_RP_MS_ProtocolMessages_163<a class="headerlink" href="#ws_rp_ms_protocolmessages_163" title="Link to this section">&para;</a></h1>
 <h2 id="objective">Objective<a class="headerlink" href="#objective" title="Link to this section">&para;</a></h2>
-<p>Verify that Wallet supports multi-signed requests.</p>
+<p>Verify that the Wallet does not present a Credential if the <code>openid4vp-v version</code>-<code>request-type</code> of the exchange protocol value used in DC API request does not match <code>openid4vp-v1-unsigned</code></p>
 <h2 id="references">References<a class="headerlink" href="#references" title="Link to this section">&para;</a></h2>
 <ul>
-<li>[HAIP] Section 5.2</li>
+<li>[CIR 2024/2982 amended] Article 3(3)</li>
+<li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-API-01</li>
+<li>[ETSI TS 119 472-2] section 6.5.1 OIDFVP-HAIP-API-01</li>
+<li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-API-03</li>
+<li>[ETSI TS 119 472-2] section 6.5.1 OIDFVP-HAIP-API-03</li>
+<li>[HAIP] section 5.2</li>
+<li>[OpenID4VP] section 8.5</li>
+<li>[OpenID4VP] Appendix A.1, A.3.1</li>
 </ul>
 <h2 id="profile-applicability">Profile applicability<a class="headerlink" href="#profile-applicability" title="Link to this section">&para;</a></h2>
-<p>Presentations via the W3C Digital Credentials API or equivalent platform.</p>
+<p>None</p>
 <h2 id="eudi-wallet-relevancy">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy" title="Link to this section">&para;</a></h2>
 <p>EUDI_generic | EUDI_required</p>
+<h2 id="technology">Technology<a class="headerlink" href="#technology" title="Link to this section">&para;</a></h2>
+<p>Presentation via the W3C Digital Credentials API or equivalent platform API.
+Presentation using OpenID4VP</p>
 <h2 id="preconditions">Preconditions<a class="headerlink" href="#preconditions" title="Link to this section">&para;</a></h2>
-<p>None</p>
+<ol class="precond-alpha">
+<li>Wallet is set to <code>default_configuration_1</code>.</li>
+<li>Wallet holds 'default_credential_A'</li>
+<li>End-user interacts with Verifier using a User-agent.</li>
+</ol>
 <h2 id="test-scenario">Test Scenario<a class="headerlink" href="#test-scenario" title="Link to this section">&para;</a></h2>
 <ol>
-<li>End-user interacts with the Verifier, triggering the Verifier to send a presentation request.</li>
-<li>Verifier sends multi-signed request.</li>
-<li>Verify if Wallet answers multi-signed request successfully.</li>
+<li>The Verifier submits a <code>unsigned</code> OpenID4VP Request with <code>response_mode</code>= <code>dc_api</code> and protocol <code>openid4vp-v1- unsigned</code>.</li>
 </ol>
 <h2 id="expected-results">Expected results<a class="headerlink" href="#expected-results" title="Link to this section">&para;</a></h2>
 <ol>
-<li>This is the case.</li>
-<li>This is the case.</li>
-<li>Wallet answers multi-signed request successfully.</li>
+<li>The Wallet does not return a <code>vp_token</code>: it is not invoked for the request, or it returns an error (e.g. <code>invalid_request</code>) or discontinues the interaction.</li>
 </ol>
+<h2 id="comments">Comments<a class="headerlink" href="#comments" title="Link to this section">&para;</a></h2>
+<p>Exchange protocol value: <code>openid4vp-v1</code>-<code>unsigned</code> is wrongly formatted with a space character - <code>unsigned</code> where -<code>unsigned</code> is expected. EUDI Wallet SHALL NOT support unsigned DC API Authorization Requests, so it does not answer a request with the correctly formatted value <code>openid4vp-v1-unsigned</code> either; OIDFVP-HAIP-API-03 writes that value as "openid4vp-1-unsigned".</p>
 
 
 

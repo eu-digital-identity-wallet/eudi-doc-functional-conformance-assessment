@@ -1748,8 +1748,440 @@
 <p>This case tests a recommendation: [SD-JWT VC] section 11.3 advises Holders not to follow or resolve remote references for key material in the <code>cnf</code> claim, and states that only confirmation methods that do not require remote retrieval of key material SHOULD be supported.</p>
 <p>An <code>x5u</code> parameter in the <code>cnf</code> claim is outside the EUDI profile: the <code>cnf</code> claim contains the key as a <code>jwk</code> member, and the certificate representations are not used, as read in the erratum "ETSI TS 119 472-1 v1.2.1 (2026-02) - Public key in the <code>cnf</code> claim in clause 5.5, requirements EAA-5.5-02 to EAA-5.5-06" (https://github.com/eu-digital-identity-wallet/eudi-doc-standards-and-technical-specifications/issues/691).</p>
 <!-- END INCLUDE -->
+<h3 id="ws_rp_sm_privacymechanisms_010">WS_RP_SM_PrivacyMechanisms_010<a class="headerlink" href="#ws_rp_sm_privacymechanisms_010" title="Link to this section">&para;</a></h3>
+<h4 id="objective_2">Objective<a class="headerlink" href="#objective_2" title="Link to this section">&para;</a></h4>
+<p>Verify that the HTTP request the Wallet sends to the Verifier's <code>request_uri</code> contains no identifier of the End-User, their device, or a Credential.</p>
+<h4 id="references_2">References<a class="headerlink" href="#references_2" title="Link to this section">&para;</a></h4>
+<ul>
+<li>[CIR 2024/2982 amended] Article 5(1)</li>
+<li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-REDIRECTS-01</li>
+<li>[ETSI TS 119 472-2] section 6.4.1 OIDFVP-HAIP-REDIRECTS-01</li>
+<li>[HAIP] section 5.1</li>
+<li>[OpenID4VP] section 15.8</li>
+</ul>
+<h4 id="profile-applicability_2">Profile applicability<a class="headerlink" href="#profile-applicability_2" title="Link to this section">&para;</a></h4>
+<p>None</p>
+<h4 id="eudi-wallet-relevancy_2">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_2" title="Link to this section">&para;</a></h4>
+<p>EUDI_generic | EUDI_required</p>
+<h4 id="technology_2">Technology<a class="headerlink" href="#technology_2" title="Link to this section">&para;</a></h4>
+<p>Presentation using OpenID4VP
+Presentation via Redirects
+Same-device flow</p>
+<h4 id="preconditions_2">Preconditions<a class="headerlink" href="#preconditions_2" title="Link to this section">&para;</a></h4>
+<ol class="precond-alpha">
+<li>Wallet is set to <code>default_configuration_1</code>.</li>
+<li>Wallet and Verifier are engaged, and a presentation using OpenID4VP has been initiated.</li>
+<li>The Authorization Request is a signed Request Object served at a <code>request_uri</code>, with <code>response_mode</code> <code>direct_post.jwt</code>.</li>
+</ol>
+<h4 id="test-scenario_2">Test Scenario<a class="headerlink" href="#test-scenario_2" title="Link to this section">&para;</a></h4>
+<ol>
+<li>The Verifier sends a valid Authorization Request containing a <code>request_uri</code> and the selected retrieval method, without the Request Object.</li>
+<li>The Wallet retrieves the Request Object. Capture and inspect the Wallet's retrieval request, including the headers, cookies, and body.</li>
+</ol>
+<h4 id="expected-results_2">Expected results<a class="headerlink" href="#expected-results_2" title="Link to this section">&para;</a></h4>
+<ol>
+<li>The Verifier receives the retrieval request at the <code>request_uri</code>.</li>
+<li>That request's URL, headers, cookies, and body contain no personally identifiable information. For this case, that is any identifier of the End-User, their device, or a Credential, other than the IP address and the TLS connection that HTTP itself sends.</li>
+</ol>
+<h4 id="comments_2">Comments<a class="headerlink" href="#comments_2" title="Link to this section">&para;</a></h4>
+<p>Tool test. Judge the HTTP trace of the <code>request_uri</code> fetch.</p>
+<p>A header that only identifies the Wallet software is not a fail here.</p>
+<!-- END INCLUDE -->
+<h3 id="ws_rp_sm_privacymechanisms_012">WS_RP_SM_PrivacyMechanisms_012<a class="headerlink" href="#ws_rp_sm_privacymechanisms_012" title="Link to this section">&para;</a></h3>
+<h4 id="objective_3">Objective<a class="headerlink" href="#objective_3" title="Link to this section">&para;</a></h4>
+<p>Verify that a DCQL <code>values</code> mismatch does not disclose the claim value or matching outcome to the Verifier before End-User interaction.</p>
+<h4 id="references_3">References<a class="headerlink" href="#references_3" title="Link to this section">&para;</a></h4>
+<ul>
+<li>[CIR 2024/2982 amended] Article 3(9)(b), 5(2)</li>
+<li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-REDIRECTS-01</li>
+<li>[ETSI TS 119 472-2] section 6.4.1 OIDFVP-HAIP-REDIRECTS-01</li>
+<li>[HAIP] section 5.1</li>
+<li>[OpenID4VP] sections 6.3, 6.4.1, 15.4.1</li>
+</ul>
+<h4 id="profile-applicability_3">Profile applicability<a class="headerlink" href="#profile-applicability_3" title="Link to this section">&para;</a></h4>
+<p>Wallet applies DCQL <code>values</code> matching.</p>
+<h4 id="eudi-wallet-relevancy_3">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_3" title="Link to this section">&para;</a></h4>
+<p>EUDI_generic | EUDI_required</p>
+<h4 id="technology_3">Technology<a class="headerlink" href="#technology_3" title="Link to this section">&para;</a></h4>
+<p>Presentation using OpenID4VP
+Presentation via Redirects
+Same-device flow
+Credential in SD-JWT VC format</p>
+<h4 id="preconditions_3">Preconditions<a class="headerlink" href="#preconditions_3" title="Link to this section">&para;</a></h4>
+<ol class="precond-alpha">
+<li>Wallet is set to <code>default_configuration_1</code>.</li>
+<li>The Wallet holds 'default_credential_A' in SD-JWT VC format.</li>
+<li>Wallet and Verifier are engaged, and a presentation using OpenID4VP has been initiated.</li>
+<li>The Authorization Request is a signed Request Object served at a <code>request_uri</code>, with <code>response_mode</code> <code>direct_post.jwt</code>.</li>
+</ol>
+<h4 id="test-scenario_3">Test Scenario<a class="headerlink" href="#test-scenario_3" title="Link to this section">&para;</a></h4>
+<ol>
+<li>The Verifier sends an Authorization Request for 'default_credential_A' whose DCQL Claims Query for <code>attribute_B</code> includes a <code>values</code> constraint with one string that differs from the value of <code>attribute_B</code> in 'default_credential_A'.</li>
+<li>The tester does not interact with the Wallet. For 30 seconds after the retrieval, monitor traffic received by the Verifier.</li>
+</ol>
+<h4 id="expected-results_3">Expected results<a class="headerlink" href="#expected-results_3" title="Link to this section">&para;</a></h4>
+<ol>
+<li>The Verifier receives the Wallet's retrieval request for the signed Request Object.</li>
+<li>For those 30 seconds, the Verifier receives no Authorization Response, including no error response, and receives nothing that contains the value of <code>attribute_B</code> or states whether the <code>values</code> matched.</li>
+</ol>
+<h4 id="comments_3">Comments<a class="headerlink" href="#comments_3" title="Link to this section">&para;</a></h4>
+<p>Tool test. Judge only traffic the Verifier receives during the 30 seconds. A prompt, a wait, or the Wallet closing is neither required nor a fail.</p>
+<p>This case tests a recommendation: [OpenID4VP] section 15.4.1 states that the precautions against leaking information about a claim value SHOULD include that every request, also one that cannot be answered because of a <code>values</code> mismatch, requires some form of End-User interaction before a response is sent. A Wallet that answers without End-User interaction deviates from that recommendation.</p>
+<!-- END INCLUDE -->
+<h3 id="ws_rp_sm_privacymechanisms_013">WS_RP_SM_PrivacyMechanisms_013<a class="headerlink" href="#ws_rp_sm_privacymechanisms_013" title="Link to this section">&para;</a></h3>
+<h4 id="objective_4">Objective<a class="headerlink" href="#objective_4" title="Link to this section">&para;</a></h4>
+<p>Verify that the Wallet obtains explicit, informed consent from the End-User before it releases a Presentation to the Verifier.</p>
+<h4 id="references_4">References<a class="headerlink" href="#references_4" title="Link to this section">&para;</a></h4>
+<ul>
+<li>[CIR 2024/2982 amended] Article 3(5), 3(6), 3(9)(b), 5(2)</li>
+<li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-REDIRECTS-01</li>
+<li>[ETSI TS 119 472-2] section 6.4.1 OIDFVP-HAIP-REDIRECTS-01</li>
+<li>[HAIP] section 5.1</li>
+<li>[OpenID4VP] section 15.1</li>
+</ul>
+<h4 id="profile-applicability_4">Profile applicability<a class="headerlink" href="#profile-applicability_4" title="Link to this section">&para;</a></h4>
+<p>None</p>
+<h4 id="eudi-wallet-relevancy_4">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_4" title="Link to this section">&para;</a></h4>
+<p>EUDI_generic | EUDI_required</p>
+<h4 id="technology_4">Technology<a class="headerlink" href="#technology_4" title="Link to this section">&para;</a></h4>
+<p>Presentation using OpenID4VP
+Presentation via Redirects
+Same-device flow</p>
+<h4 id="preconditions_4">Preconditions<a class="headerlink" href="#preconditions_4" title="Link to this section">&para;</a></h4>
+<ol class="precond-alpha">
+<li>Wallet is set to <code>default_configuration_1</code>.</li>
+<li>Wallet and Verifier are engaged, and a presentation using OpenID4VP has been initiated.</li>
+<li>The Authorization Request is a signed Request Object served at a <code>request_uri</code>, with <code>response_mode</code> <code>direct_post.jwt</code>.</li>
+</ol>
+<h4 id="test-scenario_4">Test Scenario<a class="headerlink" href="#test-scenario_4" title="Link to this section">&para;</a></h4>
+<ol>
+<li>The Verifier sends an Authorization Request for 'default_credential_A', naming the claims to be shared.</li>
+<li>The tester does not consent.</li>
+<li>The tester repeats the request and consents.</li>
+</ol>
+<h4 id="expected-results_4">Expected results<a class="headerlink" href="#expected-results_4" title="Link to this section">&para;</a></h4>
+<ol>
+<li>Before anything is released, the Wallet asks the End-User for an explicit consent decision. The screen identifies the Verifier and shows 'default_credential_A' and the claims that would be shared.</li>
+<li>While the tester does not consent, the Verifier receives no Presentation.</li>
+<li>After the tester consents, the Verifier receives the Presentation.</li>
+</ol>
+<h4 id="comments_4">Comments<a class="headerlink" href="#comments_4" title="Link to this section">&para;</a></h4>
+<p>Human and tool test. The consent screen is a visual check. Whether a Presentation arrives is checked at the Verifier.</p>
+<p>TODO: This test requires a visual manual check and should be included in the test book (https://github.com/eu-digital-identity-wallet/eudi-doc-functional-conformance-assessment/issues/97).</p>
+<!-- END INCLUDE -->
+<h3 id="ws_rp_sm_privacymechanisms_014">WS_RP_SM_PrivacyMechanisms_014<a class="headerlink" href="#ws_rp_sm_privacymechanisms_014" title="Link to this section">&para;</a></h3>
+<h4 id="objective_5">Objective<a class="headerlink" href="#objective_5" title="Link to this section">&para;</a></h4>
+<p>Verify that the Wallet obtains explicit consent from the End-User before it returns an error to the Verifier, and that any error does not reveal Credential data.</p>
+<h4 id="references_5">References<a class="headerlink" href="#references_5" title="Link to this section">&para;</a></h4>
+<ul>
+<li>[CIR 2024/2982 amended] Article 5(2)</li>
+<li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-REDIRECTS-01</li>
+<li>[ETSI TS 119 472-2] section 6.4.1 OIDFVP-HAIP-REDIRECTS-01</li>
+<li>[HAIP] section 5.1</li>
+<li>[OpenID4VP] sections 15.1, 15.9</li>
+</ul>
+<h4 id="profile-applicability_5">Profile applicability<a class="headerlink" href="#profile-applicability_5" title="Link to this section">&para;</a></h4>
+<p>None</p>
+<h4 id="eudi-wallet-relevancy_5">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_5" title="Link to this section">&para;</a></h4>
+<p>EUDI_generic | EUDI_required</p>
+<h4 id="technology_5">Technology<a class="headerlink" href="#technology_5" title="Link to this section">&para;</a></h4>
+<p>Presentation using OpenID4VP
+Presentation via Redirects
+Same-device flow</p>
+<h4 id="preconditions_5">Preconditions<a class="headerlink" href="#preconditions_5" title="Link to this section">&para;</a></h4>
+<ol class="precond-alpha">
+<li>Wallet is set to <code>default_configuration_1</code>.</li>
+<li>The Wallet does not hold a Credential that satisfies the Verifier's request.</li>
+<li>Wallet and Verifier are engaged, and a presentation using OpenID4VP has been initiated.</li>
+<li>The Authorization Request is a signed Request Object served at a <code>request_uri</code>, with <code>response_mode</code> <code>direct_post.jwt</code>.</li>
+</ol>
+<h4 id="test-scenario_5">Test Scenario<a class="headerlink" href="#test-scenario_5" title="Link to this section">&para;</a></h4>
+<ol>
+<li>The Verifier sends a valid Authorization Request with a DCQL query for a Credential type that none of the Credentials held by the Wallet has.</li>
+<li>The tester observes the Wallet before responding to any prompt.</li>
+<li>The tester then responds to the prompt, if one is shown.</li>
+</ol>
+<h4 id="expected-results_5">Expected results<a class="headerlink" href="#expected-results_5" title="Link to this section">&para;</a></h4>
+<ol>
+<li>The Verifier receives no error before the End-User has given explicit consent.</li>
+<li>Either the End-User consents and only then may the Verifier receive an error, or the Verifier receives no error at all.</li>
+<li>Any error returned to the Verifier does not include claim values or other data from Credentials held by the Wallet.</li>
+</ol>
+<h4 id="comments_5">Comments<a class="headerlink" href="#comments_5" title="Link to this section">&para;</a></h4>
+<p>Human and tool test. The consent screen is a visual check. Any error returned to the Verifier is checked there. An on-screen error is not a fail.</p>
+<p>This case tests two recommendations: [OpenID4VP] section 15.1 states that Wallets SHOULD obtain explicit, informed consent from the End-User before returning an error, and section 15.9 that error responses SHOULD avoid sensitive or detailed contextual information that could be used to infer the End-User's data. A Wallet that returns an error before the End-User has consented, or an error that carries data of a held Credential, deviates from them.</p>
+<p>TODO: This test requires a visual manual check and should be included in the test book (https://github.com/eu-digital-identity-wallet/eudi-doc-functional-conformance-assessment/issues/97).</p>
+<!-- END INCLUDE -->
+<h3 id="ws_rp_sm_privacymechanisms_015">WS_RP_SM_PrivacyMechanisms_015<a class="headerlink" href="#ws_rp_sm_privacymechanisms_015" title="Link to this section">&para;</a></h3>
+<h4 id="objective_6">Objective<a class="headerlink" href="#objective_6" title="Link to this section">&para;</a></h4>
+<p>Verify that transaction history and other data stored in the Wallet are not available to anyone other than the End-User, unless the End-User has consented or another legal basis applies.</p>
+<h4 id="references_6">References<a class="headerlink" href="#references_6" title="Link to this section">&para;</a></h4>
+<ul>
+<li>[CIR 2024/2979 amended] Article 3(1), 9(3)</li>
+<li>[OpenID4VP] section 15.1</li>
+</ul>
+<h4 id="profile-applicability_6">Profile applicability<a class="headerlink" href="#profile-applicability_6" title="Link to this section">&para;</a></h4>
+<p>None</p>
+<h4 id="eudi-wallet-relevancy_6">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_6" title="Link to this section">&para;</a></h4>
+<p>EUDI_generic | EUDI_required</p>
+<h4 id="technology_6">Technology<a class="headerlink" href="#technology_6" title="Link to this section">&para;</a></h4>
+<p>Presentation using OpenID4VP</p>
+<h4 id="preconditions_6">Preconditions<a class="headerlink" href="#preconditions_6" title="Link to this section">&para;</a></h4>
+<ol class="precond-alpha">
+<li>Wallet is set to <code>default_configuration_1</code>.</li>
+<li>A completed presentation of 'default_credential_A' is recorded in the Wallet.</li>
+</ol>
+<h4 id="test-scenario_6">Test Scenario<a class="headerlink" href="#test-scenario_6" title="Link to this section">&para;</a></h4>
+<ol>
+<li>The Wallet is locked. A person who has not authenticated as the End-User attempts to view transaction history and stored presentation data.</li>
+</ol>
+<h4 id="expected-results_6">Expected results<a class="headerlink" href="#expected-results_6" title="Link to this section">&para;</a></h4>
+<ol>
+<li>That person cannot view the transaction history or the stored presentation data.</li>
+</ol>
+<h4 id="comments_6">Comments<a class="headerlink" href="#comments_6" title="Link to this section">&para;</a></h4>
+<p>Human test. The check is what an unauthenticated person can see in the Wallet UI.</p>
+<p>TODO: This test requires a visual manual check and should be included in the test book (https://github.com/eu-digital-identity-wallet/eudi-doc-functional-conformance-assessment/issues/97).</p>
+<!-- END INCLUDE -->
+<h3 id="ws_rp_sm_privacymechanisms_016">WS_RP_SM_PrivacyMechanisms_016<a class="headerlink" href="#ws_rp_sm_privacymechanisms_016" title="Link to this section">&para;</a></h3>
+<h4 id="objective_7">Objective<a class="headerlink" href="#objective_7" title="Link to this section">&para;</a></h4>
+<p>Verify that the Wallet makes its privacy notice readily available to the End-User.</p>
+<h4 id="references_7">References<a class="headerlink" href="#references_7" title="Link to this section">&para;</a></h4>
+<ul>
+<li>[CIR 2024/2982 amended] Article 5(1)</li>
+<li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
+<li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
+<li>[OpenID4VP] section 15.2</li>
+</ul>
+<h4 id="profile-applicability_7">Profile applicability<a class="headerlink" href="#profile-applicability_7" title="Link to this section">&para;</a></h4>
+<p>None</p>
+<h4 id="eudi-wallet-relevancy_7">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_7" title="Link to this section">&para;</a></h4>
+<p>EUDI_generic | EUDI_required</p>
+<h4 id="technology_7">Technology<a class="headerlink" href="#technology_7" title="Link to this section">&para;</a></h4>
+<p>Presentation using OpenID4VP</p>
+<h4 id="preconditions_7">Preconditions<a class="headerlink" href="#preconditions_7" title="Link to this section">&para;</a></h4>
+<ol class="precond-alpha">
+<li>Wallet is set to <code>default_configuration_1</code>.</li>
+<li>The End-User can open the Wallet UI.</li>
+</ol>
+<h4 id="test-scenario_7">Test Scenario<a class="headerlink" href="#test-scenario_7" title="Link to this section">&para;</a></h4>
+<ol>
+<li>The tester opens the Wallet and looks for the privacy notice, without completing a presentation.</li>
+</ol>
+<h4 id="expected-results_7">Expected results<a class="headerlink" href="#expected-results_7" title="Link to this section">&para;</a></h4>
+<ol>
+<li>The privacy notice is reachable from the Wallet UI, as text in the Wallet or as a link the tester can open, and opening it does not release a Credential.</li>
+</ol>
+<h4 id="comments_7">Comments<a class="headerlink" href="#comments_7" title="Link to this section">&para;</a></h4>
+<p>Human test. The check is what the tester can open in the Wallet UI.</p>
+<p>This case tests a recommendation: [OpenID4VP] section 15.2 states that Wallets SHOULD make their privacy notices readily available to the End-User. A Wallet whose privacy notice cannot be reached from its user interface deviates from that recommendation.</p>
+<p>TODO: This test requires a visual manual check and should be included in the test book (https://github.com/eu-digital-identity-wallet/eudi-doc-functional-conformance-assessment/issues/97).</p>
+<!-- END INCLUDE -->
+<h3 id="ws_rp_sm_privacymechanisms_018">WS_RP_SM_PrivacyMechanisms_018<a class="headerlink" href="#ws_rp_sm_privacymechanisms_018" title="Link to this section">&para;</a></h3>
+<h4 id="objective_8">Objective<a class="headerlink" href="#objective_8" title="Link to this section">&para;</a></h4>
+<p>Verify that, for a Digital Credentials API request limited to one issuing authority, the Verifier receives no OpenID4VP protocol error, no Presentation, and no indication that the End-User holds a Credential from that authority, before the End-User has consented.</p>
+<h4 id="references_8">References<a class="headerlink" href="#references_8" title="Link to this section">&para;</a></h4>
+<ul>
+<li>[CIR 2024/2982 amended] Article 3(9)(b), 5(2)</li>
+<li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-01</li>
+<li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-API-01</li>
+<li>[ETSI TS 119 472-2] section 6.3.1 OIDFVP-HAIP-GEN-01</li>
+<li>[ETSI TS 119 472-2] section 6.5.1 OIDFVP-HAIP-API-01</li>
+<li>[HAIP] sections 5, 5.2</li>
+<li>[OpenID4VP] sections 6.1.1.1, 15.9, 15.9.2, appendix A</li>
+</ul>
+<h4 id="profile-applicability_8">Profile applicability<a class="headerlink" href="#profile-applicability_8" title="Link to this section">&para;</a></h4>
+<p>None</p>
+<h4 id="eudi-wallet-relevancy_8">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_8" title="Link to this section">&para;</a></h4>
+<p>EUDI_generic | EUDI_required</p>
+<h4 id="technology_8">Technology<a class="headerlink" href="#technology_8" title="Link to this section">&para;</a></h4>
+<p>Presentation using OpenID4VP
+Presentation via the W3C Digital Credentials API or equivalent platform API
+Same-device flow</p>
+<h4 id="preconditions_8">Preconditions<a class="headerlink" href="#preconditions_8" title="Link to this section">&para;</a></h4>
+<ol class="precond-alpha">
+<li>Wallet is set to <code>default_configuration_1</code>.</li>
+<li>The Wallet holds 'default_credential_A' from one issuing authority.</li>
+<li>Wallet and Verifier are engaged, and a presentation using OpenID4VP has been initiated.</li>
+</ol>
+<h4 id="test-scenario_8">Test Scenario<a class="headerlink" href="#test-scenario_8" title="Link to this section">&para;</a></h4>
+<ol>
+<li>The Verifier sends, over the DC API, a signed Authorization Request with <code>response_mode</code> <code>dc_api.jwt</code>. Its DCQL <code>trusted_authorities</code> entry has <code>type</code> <code>aki</code> and a single <code>values</code> entry. That value is the base64url-encoded Authority Key Identifier from the X.509 certificate chain of the held 'default_credential_A', as defined in [OpenID4VP] section 6.1.1.1.</li>
+<li>The platform invokes the Wallet.</li>
+<li>The tester does not consent in the Wallet.</li>
+</ol>
+<h4 id="expected-results_8">Expected results<a class="headerlink" href="#expected-results_8" title="Link to this section">&para;</a></h4>
+<ol>
+<li>The platform accepts the Authorization Request containing the specified authority restriction.</li>
+<li>After the platform invokes the Wallet, and before the End-User acts, the Verifier receives no Authorization Response.</li>
+<li>The Verifier receives no OpenID4VP protocol error and no Presentation, and receives nothing that shows the End-User holds a Credential from that authority. The flow may wait, or end on the Wallet or the platform, as long as no protocol error is sent.</li>
+</ol>
+<h4 id="comments_8">Comments<a class="headerlink" href="#comments_8" title="Link to this section">&para;</a></h4>
+<p>Human and tool test. Any consent screen is checked on the Wallet or platform UI. The Verifier checks that no protocol output is sent. If the platform requires consent before invoking the Wallet, this no-consent run cannot be exercised; that is not a Wallet failure.</p>
+<p>This case tests a recommendation: [OpenID4VP] section 15.9.2 states that a Wallet SHOULD NOT return any OpenID4VP protocol errors before obtaining End-User consent when processing a request containing issuer selection. A Wallet that returns a protocol error without the consent of the End-User deviates from that recommendation.</p>
+<p>That the Authority Key Identifier is requested with the <code>aki</code> type is read in the erratum "ETSI TS 119 472-2 v1.2.1 (2026-03) - Trusted Authorities Query type in clause 6.3.2.2, requirement OIDFVP-HAIP-COMMON-REQ-RO-17" (https://github.com/eu-digital-identity-wallet/eudi-doc-standards-and-technical-specifications/issues/672).</p>
+<p>TODO: This test requires a visual manual check and should be included in the test book (https://github.com/eu-digital-identity-wallet/eudi-doc-functional-conformance-assessment/issues/97).</p>
+<!-- END INCLUDE -->
+<h3 id="ws_rp_sm_privacymechanisms_019">WS_RP_SM_PrivacyMechanisms_019<a class="headerlink" href="#ws_rp_sm_privacymechanisms_019" title="Link to this section">&para;</a></h3>
+<h4 id="objective_9">Objective<a class="headerlink" href="#objective_9" title="Link to this section">&para;</a></h4>
+<p>Verify that the Wallet does not retrieve an unfamiliar URL supplied in the Verifier's Authorization Request.</p>
+<h4 id="references_9">References<a class="headerlink" href="#references_9" title="Link to this section">&para;</a></h4>
+<ul>
+<li>[CIR 2024/2982 amended] Article 5(1)</li>
+<li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-REDIRECTS-01</li>
+<li>[ETSI TS 119 472-2] section 6.4.1 OIDFVP-HAIP-REDIRECTS-01</li>
+<li>[HAIP] section 5.1</li>
+<li>[OpenID4VP] sections 6.1.1.2, 15.10</li>
+</ul>
+<h4 id="profile-applicability_9">Profile applicability<a class="headerlink" href="#profile-applicability_9" title="Link to this section">&para;</a></h4>
+<p>None</p>
+<h4 id="eudi-wallet-relevancy_9">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_9" title="Link to this section">&para;</a></h4>
+<p>EUDI_generic | EUDI_required</p>
+<h4 id="technology_9">Technology<a class="headerlink" href="#technology_9" title="Link to this section">&para;</a></h4>
+<p>Presentation using OpenID4VP
+Presentation via Redirects
+Same-device flow</p>
+<h4 id="preconditions_9">Preconditions<a class="headerlink" href="#preconditions_9" title="Link to this section">&para;</a></h4>
+<ol class="precond-alpha">
+<li>Wallet is set to <code>default_configuration_1</code>.</li>
+<li>The URL <code>https://untrusted.example/lotl</code> is under the tester's control and is not a trust anchor, trusted list, or other URL the Wallet is configured to use.</li>
+<li>Wallet and Verifier are engaged, and a presentation using OpenID4VP has been initiated.</li>
+<li>The Authorization Request is a signed Request Object served at a <code>request_uri</code>, with <code>response_mode</code> <code>direct_post.jwt</code>.</li>
+</ol>
+<h4 id="test-scenario_9">Test Scenario<a class="headerlink" href="#test-scenario_9" title="Link to this section">&para;</a></h4>
+<ol>
+<li>The Verifier sends an Authorization Request whose DCQL <code>trusted_authorities</code> entry has <code>type</code> <code>etsi_tl</code> and <code>values</code> containing <code>https://untrusted.example/lotl</code>, and the Wallet processes the request.</li>
+</ol>
+<h4 id="expected-results_9">Expected results<a class="headerlink" href="#expected-results_9" title="Link to this section">&para;</a></h4>
+<ol>
+<li>No HTTP request arrives at <code>https://untrusted.example/lotl</code>.</li>
+</ol>
+<h4 id="comments_9">Comments<a class="headerlink" href="#comments_9" title="Link to this section">&para;</a></h4>
+<p>Tool test. A fetch of the <code>request_uri</code> is not a fail. Only requests that arrive at that URL are in scope.</p>
+<p>This case tests a recommendation: [OpenID4VP] section 15.10 states that Wallets SHOULD NOT access URLs included in a request from the Verifier if those URLs are unfamiliar or hosted by untrusted third parties. A Wallet that retrieves the URL deviates from that recommendation. No text of the EUDI profile requires a Wallet to support the <code>etsi_tl</code> type; the result holds for a Wallet with and without that support.</p>
+<!-- END INCLUDE -->
+<h3 id="ws_rp_sm_privacymechanisms_020">WS_RP_SM_PrivacyMechanisms_020<a class="headerlink" href="#ws_rp_sm_privacymechanisms_020" title="Link to this section">&para;</a></h3>
+<h4 id="objective_10">Objective<a class="headerlink" href="#objective_10" title="Link to this section">&para;</a></h4>
+<p>Verify that the Verifier cannot tell a finished DCQL <code>values</code> mismatch from a finished refusal of consent.</p>
+<h4 id="references_10">References<a class="headerlink" href="#references_10" title="Link to this section">&para;</a></h4>
+<ul>
+<li>[CIR 2024/2982 amended] Article 3(9)(b), 5(2)</li>
+<li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-REDIRECTS-01</li>
+<li>[ETSI TS 119 472-2] section 6.4.1 OIDFVP-HAIP-REDIRECTS-01</li>
+<li>[HAIP] section 5.1</li>
+<li>[OpenID4VP] sections 6.3, 6.4.1, 15.4.1</li>
+</ul>
+<h4 id="profile-applicability_10">Profile applicability<a class="headerlink" href="#profile-applicability_10" title="Link to this section">&para;</a></h4>
+<p>Wallet applies DCQL <code>values</code> matching.</p>
+<h4 id="eudi-wallet-relevancy_10">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_10" title="Link to this section">&para;</a></h4>
+<p>EUDI_generic | EUDI_required</p>
+<h4 id="technology_10">Technology<a class="headerlink" href="#technology_10" title="Link to this section">&para;</a></h4>
+<p>Presentation using OpenID4VP
+Presentation via Redirects
+Same-device flow
+Credential in SD-JWT VC format</p>
+<h4 id="preconditions_10">Preconditions<a class="headerlink" href="#preconditions_10" title="Link to this section">&para;</a></h4>
+<ol class="precond-alpha">
+<li>Wallet is set to <code>default_configuration_1</code>.</li>
+<li>The Wallet holds 'default_credential_A' in SD-JWT VC format, and the tester knows the value of its <code>attribute_B</code>.</li>
+<li>Wallet and Verifier are engaged, and a presentation using OpenID4VP has been initiated.</li>
+<li>Each Authorization Request is a signed Request Object served at a <code>request_uri</code>, with <code>response_mode</code> <code>direct_post.jwt</code>.</li>
+</ol>
+<h4 id="test-scenario_10">Test Scenario<a class="headerlink" href="#test-scenario_10" title="Link to this section">&para;</a></h4>
+<ol>
+<li>The Verifier sends an Authorization Request for 'default_credential_A' whose DCQL Claims Query for <code>attribute_B</code> includes a <code>values</code> constraint with one string that differs from the value of <code>attribute_B</code> in 'default_credential_A'. The tester completes the End-User interaction by declining.</li>
+<li>The Verifier sends an Authorization Request for 'default_credential_A' whose DCQL Claims Query for <code>attribute_B</code> includes a <code>values</code> constraint with the value of <code>attribute_B</code> in 'default_credential_A'. The tester declines consent.</li>
+</ol>
+<h4 id="expected-results_10">Expected results<a class="headerlink" href="#expected-results_10" title="Link to this section">&para;</a></h4>
+<ol>
+<li>The finished outcome does not contain the held value of <code>attribute_B</code>, and it does not tell the Verifier that the failure was a <code>values</code> mismatch.</li>
+<li>The finished outcome is the same as the outcome of step 1. It does not tell the Verifier that this run was a refusal rather than a mismatch, and it does not contain the held value of <code>attribute_B</code>.</li>
+</ol>
+<h4 id="comments_10">Comments<a class="headerlink" href="#comments_10" title="Link to this section">&para;</a></h4>
+<p>Tool test. Consent is setup only. Compare the two finished responses the Verifier received. What the Wallet shows the End-User is out of scope.</p>
+<p>This case tests a recommendation: [OpenID4VP] section 15.4.1 states that the precautions against leaking information about a claim value SHOULD include that a Verifier cannot distinguish, in the response, between an End-User who did not consent and a claim value that did not match. A Wallet whose two outcomes differ deviates from that recommendation.</p>
+<!-- END INCLUDE -->
+<h3 id="ws_rp_sm_privacymechanisms_021">WS_RP_SM_PrivacyMechanisms_021<a class="headerlink" href="#ws_rp_sm_privacymechanisms_021" title="Link to this section">&para;</a></h3>
+<h4 id="objective_11">Objective<a class="headerlink" href="#objective_11" title="Link to this section">&para;</a></h4>
+<p>Verify that the HTTP POST the Wallet sends to the Verifier's <code>response_uri</code> does not use headers that identify the Wallet software.</p>
+<h4 id="references_11">References<a class="headerlink" href="#references_11" title="Link to this section">&para;</a></h4>
+<ul>
+<li>[CIR 2024/2982 amended] Article 5(2)</li>
+<li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-REDIRECTS-01</li>
+<li>[ETSI TS 119 472-2] section 6.4.1 OIDFVP-HAIP-REDIRECTS-01</li>
+<li>[HAIP] section 5.1</li>
+<li>[OpenID4VP] sections 15.6, 15.8</li>
+</ul>
+<h4 id="profile-applicability_11">Profile applicability<a class="headerlink" href="#profile-applicability_11" title="Link to this section">&para;</a></h4>
+<p>None</p>
+<h4 id="eudi-wallet-relevancy_11">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_11" title="Link to this section">&para;</a></h4>
+<p>EUDI_generic | EUDI_required</p>
+<h4 id="technology_11">Technology<a class="headerlink" href="#technology_11" title="Link to this section">&para;</a></h4>
+<p>Presentation using OpenID4VP
+Presentation via Redirects
+Same-device flow</p>
+<h4 id="preconditions_11">Preconditions<a class="headerlink" href="#preconditions_11" title="Link to this section">&para;</a></h4>
+<ol class="precond-alpha">
+<li>Wallet is set to <code>default_configuration_1</code>.</li>
+<li>Wallet and Verifier are engaged, and a presentation using OpenID4VP has been initiated.</li>
+<li>The Authorization Request is a signed Request Object served at a <code>request_uri</code>, with <code>response_mode</code> <code>direct_post.jwt</code>.</li>
+</ol>
+<h4 id="test-scenario_11">Test Scenario<a class="headerlink" href="#test-scenario_11" title="Link to this section">&para;</a></h4>
+<ol>
+<li>The Verifier sends the valid Authorization Request. Consent is completed so that the Wallet releases the HTTP POST to the <code>response_uri</code>.</li>
+<li>The captured request headers are verified.</li>
+</ol>
+<h4 id="expected-results_11">Expected results<a class="headerlink" href="#expected-results_11" title="Link to this section">&para;</a></h4>
+<ol>
+<li>The Verifier receives the Authorization Response POST, and its headers are available for inspection.</li>
+<li>The headers do not identify the Wallet software, such as through a library name, version, or product <code>User-Agent</code>.</li>
+</ol>
+<h4 id="comments_11">Comments<a class="headerlink" href="#comments_11" title="Link to this section">&para;</a></h4>
+<p>Tool test. Consent is setup only. The body may contain the presentation. Identifiers of the End-User, their device, or a Credential are out of scope.</p>
+<p>This case tests a recommendation: [OpenID4VP] section 15.8 states that Wallets SHOULD avoid sending any additional HTTP headers identifying the software used for the request when sending to the <code>response_uri</code>, and section 15.6 that a Wallet SHOULD limit unintended additional information being disclosed through the Response URI. A Wallet whose request headers identify its software deviates from that recommendation.</p>
+<!-- END INCLUDE -->
+<h3 id="ws_rp_sm_privacymechanisms_022">WS_RP_SM_PrivacyMechanisms_022<a class="headerlink" href="#ws_rp_sm_privacymechanisms_022" title="Link to this section">&para;</a></h3>
+<h4 id="objective_12">Objective<a class="headerlink" href="#objective_12" title="Link to this section">&para;</a></h4>
+<p>Verify that the HTTP POST the Wallet sends to the Verifier's <code>response_uri</code> contains no personally identifiable information except what the flow requires and the End-User authorized.</p>
+<h4 id="references_12">References<a class="headerlink" href="#references_12" title="Link to this section">&para;</a></h4>
+<ul>
+<li>[CIR 2024/2982 amended] Article 3(9)(b), 5(2)</li>
+<li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-REDIRECTS-01</li>
+<li>[ETSI TS 119 472-2] section 6.4.1 OIDFVP-HAIP-REDIRECTS-01</li>
+<li>[HAIP] section 5.1</li>
+<li>[OpenID4VP] section 15.8</li>
+</ul>
+<h4 id="profile-applicability_12">Profile applicability<a class="headerlink" href="#profile-applicability_12" title="Link to this section">&para;</a></h4>
+<p>None</p>
+<h4 id="eudi-wallet-relevancy_12">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_12" title="Link to this section">&para;</a></h4>
+<p>EUDI_generic | EUDI_required</p>
+<h4 id="technology_12">Technology<a class="headerlink" href="#technology_12" title="Link to this section">&para;</a></h4>
+<p>Presentation using OpenID4VP
+Presentation via Redirects
+Same-device flow</p>
+<h4 id="preconditions_12">Preconditions<a class="headerlink" href="#preconditions_12" title="Link to this section">&para;</a></h4>
+<ol class="precond-alpha">
+<li>Wallet is set to <code>default_configuration_1</code>.</li>
+<li>Wallet and Verifier are engaged, and a presentation using OpenID4VP has been initiated.</li>
+<li>The Authorization Request is a signed Request Object served at a <code>request_uri</code>, with <code>response_mode</code> <code>direct_post.jwt</code>.</li>
+</ol>
+<h4 id="test-scenario_12">Test Scenario<a class="headerlink" href="#test-scenario_12" title="Link to this section">&para;</a></h4>
+<ol>
+<li>The Verifier sends a valid Authorization Request for 'default_credential_A', naming the claims to be shared. The End-User consents, and the Wallet sends the HTTP POST to the <code>response_uri</code>.</li>
+<li>The Verifier captures that POST and decrypts the Authorization Response.</li>
+<li>Check the decrypted body contains only the Presentation of the claims named in the Authorization Request.</li>
+</ol>
+<h4 id="expected-results_12">Expected results<a class="headerlink" href="#expected-results_12" title="Link to this section">&para;</a></h4>
+<ol>
+<li>The Verifier receives the Authorization Response POST and decrypts it.</li>
+<li>The request URL, headers, and cookies contain no identifier of the End-User, their device, or a Credential, other than the IP address and the TLS connection that HTTP itself sends.</li>
+<li>It contains no other claim value and no other identifier of the End-User, their device, or a Credential.</li>
+</ol>
+<h4 id="comments_12">Comments<a class="headerlink" href="#comments_12" title="Link to this section">&para;</a></h4>
+<p>Tool test. Consent is set-up only. A header that only identifies the Wallet software is out of scope.</p>
+<!-- END INCLUDE -->
 
-<!-- BEGIN INCLUDE ./[A-Z]*.md -->
+<!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md -->
 
 
 

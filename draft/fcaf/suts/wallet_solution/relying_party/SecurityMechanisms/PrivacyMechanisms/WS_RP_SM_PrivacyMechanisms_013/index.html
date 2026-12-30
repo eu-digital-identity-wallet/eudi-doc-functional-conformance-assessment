@@ -10,7 +10,7 @@
         <meta name="author" content="European Commission - DG CNECT">
       
       
-        <link rel="canonical" href="https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/SecurityMechanisms/RpIntegrity/WS_RP_SM_RpIntegrity__029/">
+        <link rel="canonical" href="https://conformance.eudi.dev/draft/fcaf/suts/wallet_solution/relying_party/SecurityMechanisms/PrivacyMechanisms/WS_RP_SM_PrivacyMechanisms_013/">
       
       
       
@@ -23,7 +23,7 @@
     
     
       
-        <title>WS_RP_SM_RpIntegrity_029 - European Digital Identity</title>
+        <title>WS_RP_SM_PrivacyMechanisms_013 - European Digital Identity</title>
       
     
     
@@ -78,7 +78,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#ws_rp_sm_rpintegrity_029" class="md-skip">
+        <a href="#ws_rp_sm_privacymechanisms_013" class="md-skip">
           Skip to content
         </a>
       
@@ -117,7 +117,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              WS_RP_SM_RpIntegrity_029
+              WS_RP_SM_PrivacyMechanisms_013
             
           </span>
         </div>
@@ -1663,7 +1663,7 @@
 
 
   
-    <a href="https://github.com/eu-digital-identity-wallet/eudi-doc-functional-conformance-assessment/edit/submitted/docs/fcaf/suts/wallet_solution/relying_party/SecurityMechanisms/RpIntegrity/WS_RP_SM_RpIntegrity__029.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+    <a href="https://github.com/eu-digital-identity-wallet/eudi-doc-functional-conformance-assessment/edit/submitted/docs/fcaf/suts/wallet_solution/relying_party/SecurityMechanisms/PrivacyMechanisms/WS_RP_SM_PrivacyMechanisms_013.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
       
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
     </a>
@@ -1672,38 +1672,53 @@
     
       
     
-    <a href="https://github.com/eu-digital-identity-wallet/eudi-doc-functional-conformance-assessment/raw/submitted/docs/fcaf/suts/wallet_solution/relying_party/SecurityMechanisms/RpIntegrity/WS_RP_SM_RpIntegrity__029.md" title="View source of this page" class="md-content__button md-icon">
+    <a href="https://github.com/eu-digital-identity-wallet/eudi-doc-functional-conformance-assessment/raw/submitted/docs/fcaf/suts/wallet_solution/relying_party/SecurityMechanisms/PrivacyMechanisms/WS_RP_SM_PrivacyMechanisms_013.md" title="View source of this page" class="md-content__button md-icon">
       
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 18c.56 0 1 .44 1 1s-.44 1-1 1-1-.44-1-1 .44-1 1-1m0-3c-2.73 0-5.06 1.66-6 4 .94 2.34 3.27 4 6 4s5.06-1.66 6-4c-.94-2.34-3.27-4-6-4m0 6.5a2.5 2.5 0 0 1-2.5-2.5 2.5 2.5 0 0 1 2.5-2.5 2.5 2.5 0 0 1 2.5 2.5 2.5 2.5 0 0 1-2.5 2.5M9.27 20H6V4h7v5h5v4.07c.7.08 1.36.25 2 .49V8l-6-6H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h4.5a8.2 8.2 0 0 1-1.23-2"/></svg>
     </a>
   
 
 
-<h1 id="ws_rp_sm_rpintegrity_029">WS_RP_SM_RpIntegrity_029<a class="headerlink" href="#ws_rp_sm_rpintegrity_029" title="Link to this section">&para;</a></h1>
+<h1 id="ws_rp_sm_privacymechanisms_013">WS_RP_SM_PrivacyMechanisms_013<a class="headerlink" href="#ws_rp_sm_privacymechanisms_013" title="Link to this section">&para;</a></h1>
 <h2 id="objective">Objective<a class="headerlink" href="#objective" title="Link to this section">&para;</a></h2>
-<p>Verify that Wallet supports signed requests.</p>
+<p>Verify that the Wallet obtains explicit, informed consent from the End-User before it releases a Presentation to the Verifier.</p>
 <h2 id="references">References<a class="headerlink" href="#references" title="Link to this section">&para;</a></h2>
 <ul>
-<li>[HAIP] Section 5.2</li>
+<li>[CIR 2024/2982 amended] Article 3(5), 3(6), 3(9)(b), 5(2)</li>
+<li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-REDIRECTS-01</li>
+<li>[ETSI TS 119 472-2] section 6.4.1 OIDFVP-HAIP-REDIRECTS-01</li>
+<li>[HAIP] section 5.1</li>
+<li>[OpenID4VP] section 15.1</li>
 </ul>
 <h2 id="profile-applicability">Profile applicability<a class="headerlink" href="#profile-applicability" title="Link to this section">&para;</a></h2>
-<p>Presentations via the W3C Digital Credentials API or equivalent platform.</p>
+<p>None</p>
 <h2 id="eudi-wallet-relevancy">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy" title="Link to this section">&para;</a></h2>
 <p>EUDI_generic | EUDI_required</p>
+<h2 id="technology">Technology<a class="headerlink" href="#technology" title="Link to this section">&para;</a></h2>
+<p>Presentation using OpenID4VP
+Presentation via Redirects
+Same-device flow</p>
 <h2 id="preconditions">Preconditions<a class="headerlink" href="#preconditions" title="Link to this section">&para;</a></h2>
-<p>None</p>
+<ol class="precond-alpha">
+<li>Wallet is set to <code>default_configuration_1</code>.</li>
+<li>Wallet and Verifier are engaged, and a presentation using OpenID4VP has been initiated.</li>
+<li>The Authorization Request is a signed Request Object served at a <code>request_uri</code>, with <code>response_mode</code> <code>direct_post.jwt</code>.</li>
+</ol>
 <h2 id="test-scenario">Test Scenario<a class="headerlink" href="#test-scenario" title="Link to this section">&para;</a></h2>
 <ol>
-<li>End-user interacts with the Verifier, triggering the Verifier to send a presentation request.</li>
-<li>Verifier sends signed request.</li>
-<li>Verify if Wallet answers signed request successfully.</li>
+<li>The Verifier sends an Authorization Request for 'default_credential_A', naming the claims to be shared.</li>
+<li>The tester does not consent.</li>
+<li>The tester repeats the request and consents.</li>
 </ol>
 <h2 id="expected-results">Expected results<a class="headerlink" href="#expected-results" title="Link to this section">&para;</a></h2>
 <ol>
-<li>This is the case.</li>
-<li>This is the case.</li>
-<li>Wallet answers signed request successfully.</li>
+<li>Before anything is released, the Wallet asks the End-User for an explicit consent decision. The screen identifies the Verifier and shows 'default_credential_A' and the claims that would be shared.</li>
+<li>While the tester does not consent, the Verifier receives no Presentation.</li>
+<li>After the tester consents, the Verifier receives the Presentation.</li>
 </ol>
+<h2 id="comments">Comments<a class="headerlink" href="#comments" title="Link to this section">&para;</a></h2>
+<p>Human and tool test. The consent screen is a visual check. Whether a Presentation arrives is checked at the Verifier.</p>
+<p>TODO: This test requires a visual manual check and should be included in the test book (https://github.com/eu-digital-identity-wallet/eudi-doc-functional-conformance-assessment/issues/97).</p>
 
 
 

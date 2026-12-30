@@ -1722,6 +1722,84 @@
 </li>
 </ol>
 <!-- END INCLUDE -->
+<h3 id="ws_rp_sm_sessionbinding_042">WS_RP_SM_SessionBinding_042<a class="headerlink" href="#ws_rp_sm_sessionbinding_042" title="Link to this section">&para;</a></h3>
+<h4 id="objective_1">Objective<a class="headerlink" href="#objective_1" title="Link to this section">&para;</a></h4>
+<p>Verify that the Wallet links every Presentation returned in the VP Token to the Client Identifier and the nonce of the Authorization Request, for a request matching more than one Credential in SD-JWT VC format.</p>
+<h4 id="references_1">References<a class="headerlink" href="#references_1" title="Link to this section">&para;</a></h4>
+<ul>
+<li>[CIR 2024/2982 amended] Article 5(3)</li>
+<li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-05</li>
+<li>[ETSI TS 119 472-2] section 6.6</li>
+<li>[OpenID4VP] sections 14.1.2, B.3.6</li>
+</ul>
+<h4 id="profile-applicability_1">Profile applicability<a class="headerlink" href="#profile-applicability_1" title="Link to this section">&para;</a></h4>
+<p>None</p>
+<h4 id="eudi-wallet-relevancy_1">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_1" title="Link to this section">&para;</a></h4>
+<p>EUDI_generic | EUDI_required</p>
+<h4 id="technology_1">Technology<a class="headerlink" href="#technology_1" title="Link to this section">&para;</a></h4>
+<p>Credential in SD-JWT VC format
+Credential with Key Binding
+Presentation using OpenID4VP
+Presentation via Redirects</p>
+<h4 id="preconditions_1">Preconditions<a class="headerlink" href="#preconditions_1" title="Link to this section">&para;</a></h4>
+<ol class="precond-alpha">
+<li>Wallet is set to <code>default_configuration_1</code>.</li>
+<li>Wallet holds 'default_credential_A' and 'default_credential_B', which are key bound.</li>
+<li>Wallet and Verifier are engaged, and a presentation using OpenID4VP has been initiated.</li>
+<li>Verifier sent a valid, trusted Authorization Request containing a Client Identifier and a nonce, and a DCQL query as specified in the Test Scenario.</li>
+<li>End-User authorized the presentation.</li>
+<li>Wallet sent an Authorization Response, received and successfully decrypted by the Verifier, containing a <code>vp_token</code> parameter with syntactically correct presentations.</li>
+</ol>
+<h4 id="test-scenario_1">Test Scenario<a class="headerlink" href="#test-scenario_1" title="Link to this section">&para;</a></h4>
+<ol>
+<li>Verify the Key Binding JWT of each Presentation in the <code>vp_token</code>, for a DCQL query whose <code>credentials</code> array contains two Credential Queries with distinct <code>id</code> values, one matching 'default_credential_A' and one matching 'default_credential_B', both in SD-JWT VC format, and which contains no <code>credential_sets</code> property.</li>
+</ol>
+<h4 id="expected-results_1">Expected results<a class="headerlink" href="#expected-results_1" title="Link to this section">&para;</a></h4>
+<ol>
+<li>The Key Binding JWT of each Presentation in the <code>vp_token</code> has the following characteristics:<ol>
+<li>Its <code>aud</code> claim is the Client Identifier of the Authorization Request, including the Client Identifier Prefix.</li>
+<li>Its <code>nonce</code> claim is the value of the <code>nonce</code> parameter of the Authorization Request.</li>
+</ol>
+</li>
+</ol>
+<!-- END INCLUDE -->
+<h3 id="ws_rp_sm_sessionbinding_043">WS_RP_SM_SessionBinding_043<a class="headerlink" href="#ws_rp_sm_sessionbinding_043" title="Link to this section">&para;</a></h3>
+<h4 id="objective_2">Objective<a class="headerlink" href="#objective_2" title="Link to this section">&para;</a></h4>
+<p>Verify that the Wallet includes the nonce of the Authorization Request in the Presentation, binding it to the authentication transaction, for a Credential in SD-JWT VC format supporting Cryptographic Holder Binding.</p>
+<h4 id="references_2">References<a class="headerlink" href="#references_2" title="Link to this section">&para;</a></h4>
+<ul>
+<li>[CIR 2024/2982 amended] Article 5(3)</li>
+<li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-GEN-05</li>
+<li>[ETSI TS 119 472-2] section 6.6</li>
+<li>[OpenID4VP] sections 5.2, 14.1.2, B.3.6</li>
+</ul>
+<h4 id="profile-applicability_2">Profile applicability<a class="headerlink" href="#profile-applicability_2" title="Link to this section">&para;</a></h4>
+<p>None</p>
+<h4 id="eudi-wallet-relevancy_2">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_2" title="Link to this section">&para;</a></h4>
+<p>EUDI_generic | EUDI_required</p>
+<h4 id="technology_2">Technology<a class="headerlink" href="#technology_2" title="Link to this section">&para;</a></h4>
+<p>Credential in SD-JWT VC format
+Credential with Key Binding
+Presentation using OpenID4VP</p>
+<h4 id="preconditions_2">Preconditions<a class="headerlink" href="#preconditions_2" title="Link to this section">&para;</a></h4>
+<ol class="precond-alpha">
+<li>Wallet is set to <code>default_configuration_1</code>.</li>
+<li>Wallet and Verifier are engaged, and a presentation using OpenID4VP has been initiated.</li>
+<li>Verifier sent a valid, trusted Authorization Request containing a nonce, as specified in the Test Scenario, requesting 'default_credential_A', which is key bound, in SD-JWT VC format.</li>
+<li>End-User authorized the presentation.</li>
+<li>Wallet sent an Authorization Response, received and successfully decrypted by the Verifier, containing a <code>vp_token</code> parameter with syntactically correct presentation(s).</li>
+</ol>
+<h4 id="test-scenario_2">Test Scenario<a class="headerlink" href="#test-scenario_2" title="Link to this section">&para;</a></h4>
+<ol>
+<li>Verify the <code>nonce</code> claim of the Key Binding JWT of the Presentation in the <code>vp_token</code>, for an Authorization Request whose nonce is a fresh value not used in any previous request in this test session.</li>
+</ol>
+<h4 id="expected-results_2">Expected results<a class="headerlink" href="#expected-results_2" title="Link to this section">&para;</a></h4>
+<ol>
+<li>The value of the <code>nonce</code> claim of the Key Binding JWT in the Presentation of 'default_credential_A' is the value of the <code>nonce</code> parameter of the Authorization Request.</li>
+</ol>
+<!-- END INCLUDE -->
+
+<!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md -->
 
 
 

@@ -1782,32 +1782,188 @@
 <li>Wallet is invoked successfully through the W3C Digital Credentials API or an equivalent platform API.</li>
 </ol>
 <!-- END INCLUDE -->
-<h3 id="ws_rp_ia_engagement_001">WS_RP_IA_Engagement_001<a class="headerlink" href="#ws_rp_ia_engagement_001" title="Link to this section">&para;</a></h3>
+<h3 id="ws_rp_ia_engagement_004">WS_RP_IA_Engagement_004<a class="headerlink" href="#ws_rp_ia_engagement_004" title="Link to this section">&para;</a></h3>
 <h4 id="objective_3">Objective<a class="headerlink" href="#objective_3" title="Link to this section">&para;</a></h4>
-<p>Verify that, in the presentation flow via Redirects, wallet can be invoked through custom URL scheme <code>haip-vp://</code> if that is supported by Wallet and Verifier profiles.</p>
+<p>Verify that, in a presentation flow via Redirects, the Wallet is invoked through an https URL bound to the Wallet's domain, if supported by the Wallet.</p>
 <h4 id="references_3">References<a class="headerlink" href="#references_3" title="Link to this section">&para;</a></h4>
 <ul>
-<li>[HAIP] Section 5.1</li>
+<li>[CIR 2024/2982 amended] Article 5(1)</li>
+<li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-REDIRECTS-02</li>
+<li>[ETSI TS 119 472-2] section 6.4.1 OIDFVP-HAIP-REDIRECTS-02</li>
+<li>[HAIP] section 5.1</li>
+<li>[OpenID4VP] section 9</li>
 </ul>
 <h4 id="profile-applicability_3">Profile applicability<a class="headerlink" href="#profile-applicability_3" title="Link to this section">&para;</a></h4>
-<p>Presentations via Redirects; Wallet supports to be invoked through custom URL scheme "haip-vp://".</p>
+<p>Wallet supports invocation through a claimed <code>https</code> URL (Universal Link or App Link).</p>
 <h4 id="eudi-wallet-relevancy_3">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_3" title="Link to this section">&para;</a></h4>
-<p>EUDI_generic | EUDI_required</p>
+<p>EUDI_generic | EUDI_optional</p>
+<h4 id="technology_3">Technology<a class="headerlink" href="#technology_3" title="Link to this section">&para;</a></h4>
+<p>Presentation via Redirects</p>
 <h4 id="preconditions_3">Preconditions<a class="headerlink" href="#preconditions_3" title="Link to this section">&para;</a></h4>
-<p>None</p>
+<ol class="precond-alpha">
+<li>Wallet is set to <code>default_configuration_1</code>.</li>
+<li>The End-user is engaging with a Verifier using a User-agent.</li>
+<li>The Verifier's Authorization Request contains a <code>request_uri</code> referencing a valid signed Request Object from a trusted Verifier, requesting a presentation of <code>default_credential_A</code>.</li>
+</ol>
 <h4 id="test-scenario_3">Test Scenario<a class="headerlink" href="#test-scenario_3" title="Link to this section">&para;</a></h4>
 <ol>
-<li>Verifier invokes the Wallet through custom URL scheme <code>haip-vp://</code>.</li>
-<li>Verify if Wallet is invoked successfully.</li>
+<li>Verifier provides a presentation link to the User-agent that uses an https URL on the domain associated with the Wallet.</li>
+<li>End-user triggers the link to be followed (e.g. clicks a button or link).</li>
 </ol>
 <h4 id="expected-results_3">Expected results<a class="headerlink" href="#expected-results_3" title="Link to this section">&para;</a></h4>
 <ol>
-<li>This is the case.</li>
-<li>Wallet is invoked successfully.</li>
+<li>User-agent presents an option to the End-user to engage the presentation.</li>
+<li>The Wallet is invoked successfully, and no browser page is presented in place of the Wallet.</li>
+</ol>
+<!-- END INCLUDE -->
+<h3 id="ws_rp_ia_engagement_005">WS_RP_IA_Engagement_005<a class="headerlink" href="#ws_rp_ia_engagement_005" title="Link to this section">&para;</a></h3>
+<h4 id="objective_4">Objective<a class="headerlink" href="#objective_4" title="Link to this section">&para;</a></h4>
+<p>Verify that, in a cross-device presentation flow, the Wallet is invoked by scanning with the Wallet a QR code encoding a presentation link that uses the custom URL scheme <code>eu-eaap://</code>, if supported by the Wallet.</p>
+<h4 id="references_4">References<a class="headerlink" href="#references_4" title="Link to this section">&para;</a></h4>
+<ul>
+<li>[CIR 2024/2982 amended] Article 5(1)</li>
+<li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-REDIRECTS-03</li>
+<li>[ETSI TS 119 472-2] section 6.4.1 OIDFVP-HAIP-REDIRECTS-03</li>
+<li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-SUPPORT-03</li>
+<li>[HAIP] section 5.1</li>
+<li>[OpenID4VP] section 9</li>
+</ul>
+<h4 id="profile-applicability_4">Profile applicability<a class="headerlink" href="#profile-applicability_4" title="Link to this section">&para;</a></h4>
+<p>Wallet supports scanning a QR code that encodes a presentation link.</p>
+<h4 id="eudi-wallet-relevancy_4">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_4" title="Link to this section">&para;</a></h4>
+<p>EUDI_generic | EUDI_optional</p>
+<h4 id="technology_4">Technology<a class="headerlink" href="#technology_4" title="Link to this section">&para;</a></h4>
+<p>Presentation via Redirects</p>
+<h4 id="preconditions_4">Preconditions<a class="headerlink" href="#preconditions_4" title="Link to this section">&para;</a></h4>
+<ol class="precond-alpha">
+<li>Wallet is set to <code>default_configuration_1</code>.</li>
+<li>The End-user is engaging with a Verifier using a User-agent on a device other than the device of the Wallet.</li>
+<li>The Verifier's Authorization Request contains a <code>request_uri</code> referencing a valid signed Request Object from a trusted Verifier, requesting a presentation of <code>default_credential_A</code>.</li>
+</ol>
+<h4 id="test-scenario_4">Test Scenario<a class="headerlink" href="#test-scenario_4" title="Link to this section">&para;</a></h4>
+<ol>
+<li>Verifier presents to the User-agent a QR code encoding a presentation link that uses the custom URL scheme <code>eu-eaap://</code>.
+    NOTE: The EUDI Wallet should not support this redirects-based mechanism for cross-device presentation flows; implementing it for cross-device use should not by itself trigger non-compliance.</li>
+<li>End-user scans the QR code using the Wallet.</li>
+</ol>
+<h4 id="expected-results_4">Expected results<a class="headerlink" href="#expected-results_4" title="Link to this section">&para;</a></h4>
+<ol>
+<li>User-agent displays the QR code.</li>
+<li>The Wallet is invoked successfully.</li>
+</ol>
+<!-- END INCLUDE -->
+<h3 id="ws_rp_ia_engagement_006">WS_RP_IA_Engagement_006<a class="headerlink" href="#ws_rp_ia_engagement_006" title="Link to this section">&para;</a></h3>
+<h4 id="objective_5">Objective<a class="headerlink" href="#objective_5" title="Link to this section">&para;</a></h4>
+<p>Verify that, in a cross-device presentation flow, the Wallet is invoked by scanning with the Wallet a QR code encoding a presentation link that uses an https URL bound to the Wallet's domain, if supported by the Wallet.</p>
+<h4 id="references_5">References<a class="headerlink" href="#references_5" title="Link to this section">&para;</a></h4>
+<ul>
+<li>[CIR 2024/2982 amended] Article 5(1)</li>
+<li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-REDIRECTS-02</li>
+<li>[ETSI TS 119 472-2] section 6.4.1 OIDFVP-HAIP-REDIRECTS-02</li>
+<li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-SUPPORT-03</li>
+<li>[HAIP] section 5.1</li>
+<li>[OpenID4VP] section 9</li>
+</ul>
+<h4 id="profile-applicability_5">Profile applicability<a class="headerlink" href="#profile-applicability_5" title="Link to this section">&para;</a></h4>
+<p>Wallet supports scanning a QR code that encodes a presentation link.
+Wallet supports invocation through a claimed <code>https</code> URL (Universal Link or App Link).</p>
+<h4 id="eudi-wallet-relevancy_5">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_5" title="Link to this section">&para;</a></h4>
+<p>EUDI_generic | EUDI_optional</p>
+<h4 id="technology_5">Technology<a class="headerlink" href="#technology_5" title="Link to this section">&para;</a></h4>
+<p>Presentation via Redirects</p>
+<h4 id="preconditions_5">Preconditions<a class="headerlink" href="#preconditions_5" title="Link to this section">&para;</a></h4>
+<ol class="precond-alpha">
+<li>Wallet is set to <code>default_configuration_1</code>.</li>
+<li>The End-user is engaging with a Verifier using a User-agent on a device other than the device of the Wallet.</li>
+<li>The Verifier's Authorization Request contains a <code>request_uri</code> referencing a valid signed Request Object from a trusted Verifier, requesting a presentation of <code>default_credential_A</code>.</li>
+</ol>
+<h4 id="test-scenario_5">Test Scenario<a class="headerlink" href="#test-scenario_5" title="Link to this section">&para;</a></h4>
+<ol>
+<li>Verifier presents to the User-agent a QR code encoding a presentation link that uses an https URL on the domain associated with the Wallet.
+    NOTE: The EUDI Wallet should not support this redirects-based mechanism for cross-device presentation flows; implementing it for cross-device use should not by itself trigger non-compliance.</li>
+<li>End-user scans the QR code using the Wallet.</li>
+</ol>
+<h4 id="expected-results_5">Expected results<a class="headerlink" href="#expected-results_5" title="Link to this section">&para;</a></h4>
+<ol>
+<li>User-agent displays the QR code.</li>
+<li>The Wallet is invoked successfully, and no browser page is presented in place of the Wallet.</li>
+</ol>
+<!-- END INCLUDE -->
+<h3 id="ws_rp_ia_engagement_007">WS_RP_IA_Engagement_007<a class="headerlink" href="#ws_rp_ia_engagement_007" title="Link to this section">&para;</a></h3>
+<h4 id="objective_6">Objective<a class="headerlink" href="#objective_6" title="Link to this section">&para;</a></h4>
+<p>Verify that, in a cross-device presentation flow, the Wallet is invoked by scanning with a camera application other than the Wallet a QR code encoding a presentation link that uses the custom URL scheme <code>eu-eaap://</code>, if supported by the Wallet.</p>
+<h4 id="references_6">References<a class="headerlink" href="#references_6" title="Link to this section">&para;</a></h4>
+<ul>
+<li>[CIR 2024/2982 amended] Article 5(1)</li>
+<li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-REDIRECTS-03</li>
+<li>[ETSI TS 119 472-2] section 6.4.1 OIDFVP-HAIP-REDIRECTS-03</li>
+<li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-SUPPORT-03</li>
+<li>[HAIP] section 5.1</li>
+<li>[OpenID4VP] section 9</li>
+</ul>
+<h4 id="profile-applicability_6">Profile applicability<a class="headerlink" href="#profile-applicability_6" title="Link to this section">&para;</a></h4>
+<p>Wallet supports cross-device presentation flows via redirects.</p>
+<h4 id="eudi-wallet-relevancy_6">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_6" title="Link to this section">&para;</a></h4>
+<p>EUDI_generic | EUDI_optional</p>
+<h4 id="technology_6">Technology<a class="headerlink" href="#technology_6" title="Link to this section">&para;</a></h4>
+<p>Presentation via Redirects</p>
+<h4 id="preconditions_6">Preconditions<a class="headerlink" href="#preconditions_6" title="Link to this section">&para;</a></h4>
+<ol class="precond-alpha">
+<li>Wallet is set to <code>default_configuration_1</code>.</li>
+<li>The End-user is engaging with a Verifier using a User-agent on a device other than the device of the Wallet.</li>
+<li>The Verifier's Authorization Request contains a <code>request_uri</code> referencing a valid signed Request Object from a trusted Verifier, requesting a presentation of <code>default_credential_A</code>.</li>
+</ol>
+<h4 id="test-scenario_6">Test Scenario<a class="headerlink" href="#test-scenario_6" title="Link to this section">&para;</a></h4>
+<ol>
+<li>Verifier presents to the User-agent a QR code encoding a presentation link that uses the custom URL scheme <code>eu-eaap://</code>.
+    NOTE: The EUDI Wallet should not support this redirects-based mechanism for cross-device presentation flows; implementing it for cross-device use should not by itself trigger non-compliance.</li>
+<li>End-user scans the QR code using a camera application other than the Wallet, on the device of the Wallet, and triggers the resulting link to be followed.</li>
+</ol>
+<h4 id="expected-results_6">Expected results<a class="headerlink" href="#expected-results_6" title="Link to this section">&para;</a></h4>
+<ol>
+<li>User-agent displays the QR code.</li>
+<li>The Wallet is invoked successfully.</li>
+</ol>
+<!-- END INCLUDE -->
+<h3 id="ws_rp_ia_engagement_009">WS_RP_IA_Engagement_009<a class="headerlink" href="#ws_rp_ia_engagement_009" title="Link to this section">&para;</a></h3>
+<h4 id="objective_7">Objective<a class="headerlink" href="#objective_7" title="Link to this section">&para;</a></h4>
+<p>Verify that, in a cross-device presentation flow, the Wallet is invoked by scanning with a camera application other than the Wallet a QR code encoding a presentation link that uses an https URL bound to the Wallet's domain, if supported by the Wallet.</p>
+<h4 id="references_7">References<a class="headerlink" href="#references_7" title="Link to this section">&para;</a></h4>
+<ul>
+<li>[CIR 2024/2982 amended] Article 5(1)</li>
+<li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-REDIRECTS-02</li>
+<li>[ETSI TS 119 472-2] section 6.4.1 OIDFVP-HAIP-REDIRECTS-02</li>
+<li>[CIR 2024/2982 amended] Annex II OIDFVP-HAIP-SUPPORT-03</li>
+<li>[HAIP] section 5.1</li>
+<li>[OpenID4VP] section 9</li>
+</ul>
+<h4 id="profile-applicability_7">Profile applicability<a class="headerlink" href="#profile-applicability_7" title="Link to this section">&para;</a></h4>
+<p>Wallet supports cross-device presentation flows via redirects.
+Wallet supports invocation through a claimed <code>https</code> URL (Universal Link or App Link).</p>
+<h4 id="eudi-wallet-relevancy_7">EUDI-wallet relevancy<a class="headerlink" href="#eudi-wallet-relevancy_7" title="Link to this section">&para;</a></h4>
+<p>EUDI_generic | EUDI_optional</p>
+<h4 id="technology_7">Technology<a class="headerlink" href="#technology_7" title="Link to this section">&para;</a></h4>
+<p>Presentation via Redirects</p>
+<h4 id="preconditions_7">Preconditions<a class="headerlink" href="#preconditions_7" title="Link to this section">&para;</a></h4>
+<ol class="precond-alpha">
+<li>Wallet is set to <code>default_configuration_1</code>.</li>
+<li>The End-user is engaging with a Verifier using a User-agent on a device other than the device of the Wallet.</li>
+<li>The Verifier's Authorization Request contains a <code>request_uri</code> referencing a valid signed Request Object from a trusted Verifier, requesting a presentation of <code>default_credential_A</code>.</li>
+</ol>
+<h4 id="test-scenario_7">Test Scenario<a class="headerlink" href="#test-scenario_7" title="Link to this section">&para;</a></h4>
+<ol>
+<li>Verifier presents to the User-agent a QR code encoding a presentation link that uses an https URL on the domain associated with the Wallet.
+    NOTE: The EUDI Wallet should not support this redirects-based mechanism for cross-device presentation flows; implementing it for cross-device use should not by itself trigger non-compliance.</li>
+<li>End-user scans the QR code using a camera application other than the Wallet, on the device of the Wallet, and triggers the resulting link to be followed.</li>
+</ol>
+<h4 id="expected-results_7">Expected results<a class="headerlink" href="#expected-results_7" title="Link to this section">&para;</a></h4>
+<ol>
+<li>User-agent displays the QR code.</li>
+<li>The Wallet is invoked successfully, and no browser page is presented in place of the Wallet.</li>
 </ol>
 <!-- END INCLUDE -->
 
-<!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md -->
+<!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md --><!-- BEGIN INCLUDE ./[A-Z]*.md -->
 
 
 
